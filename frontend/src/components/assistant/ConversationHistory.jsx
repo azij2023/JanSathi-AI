@@ -1,17 +1,17 @@
 import { useEffect, useRef } from 'react'
 
-function ConversationHistory({ messages, welcome, t }) {
+function ConversationHistory({ messages, welcome, isProcessing, t }) {
   const bottomRef = useRef(null)
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
-  }, [messages])
+  }, [messages, isProcessing])
 
   return (
     <section className="conversation-section" aria-labelledby="conversation-heading">
       <div className="conversation-heading-row">
         <h3 id="conversation-heading">{t.conversationTitle}</h3>
-        <span className="conversation-local"><span aria-hidden="true" />{t.localMock}</span>
+        <span className="conversation-local"><span aria-hidden="true" />{t.backendMockLabel}</span>
       </div>
       <div className="conversation-history" aria-live="polite" aria-relevant="additions text">
         <article className="message-row assistant-message">
@@ -29,10 +29,23 @@ function ConversationHistory({ messages, welcome, t }) {
             <div className="message-content">
               <span className="message-author">{message.role === 'assistant' ? t.assistantLabel : t.youLabel}</span>
               <p>{message.text}</p>
-              {message.role === 'assistant' && message.mock && <span className="message-mock-label">{message.mockLabel}</span>}
+              {message.role === 'citizen' && message.delivery === 'failed' && (
+                <span className="message-delivery-error">{t.messageFailed}</span>
+              )}
+              {message.role === 'citizen' && message.delivery === 'pending' && (
+                <span className="message-delivery-pending">{t.sending}</span>
+              )}
+              {message.role === 'assistant' && message.isMock && (
+                <span className="message-mock-label">{t.backendMockLabel}</span>
+              )}
             </div>
           </article>
         ))}
+        {isProcessing && (
+          <div className="assistant-processing" role="status">
+            <span className="processing-dot" aria-hidden="true" />{t.processingMessage}
+          </div>
+        )}
         <div ref={bottomRef} />
       </div>
     </section>

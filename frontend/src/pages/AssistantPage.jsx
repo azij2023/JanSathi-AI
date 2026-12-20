@@ -12,7 +12,7 @@ function AssistantPage({ language, t }) {
       </div>
       <div className="assistant-layout">
         <JourneyProgress t={t} />
-        <VoiceAssistant t={t} />
+        <VoiceAssistant language={language} t={t} />
         <ReadinessPanel t={t} />
       </div>
     </div>

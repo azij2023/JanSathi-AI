@@ -1,7 +1,7 @@
 import { Send } from 'lucide-react'
 import Button from '../common/Button'
 
-function MessageInput({ value, onChange, onSubmit, error, t }) {
+function MessageInput({ value, onChange, onSubmit, error, isProcessing, t }) {
   function handleKeyDown(event) {
     if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
       event.preventDefault()
@@ -26,7 +26,9 @@ function MessageInput({ value, onChange, onSubmit, error, t }) {
         <div id="message-help" className="input-hints"><span>{t.enterHint}</span><span>{t.shiftEnterHint}</span></div>
         <div className="send-controls">
           <span className="character-count" aria-live="polite">{value.length}/2000 {t.characterCount}</span>
-          <Button type="submit" className="send-button" icon={Send} aria-label={t.send}>{t.send}</Button>
+          <Button type="submit" className="send-button" icon={Send} aria-label={t.send} disabled={isProcessing}>
+            {isProcessing ? t.sending : t.send}
+          </Button>
         </div>
       </div>
       {error && <p className="form-error" id="message-error" role="alert">{error}</p>}

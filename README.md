@@ -94,7 +94,7 @@ Example response (the generated session ID and timestamp vary):
 
 ### Architecture
 
-The React/Vite client is under `frontend/src`. Shared layout and assistant components live in `components/`; the assistant, report, and evaluation screens are separate route pages; language copy is centralised in `i18n/translations.js`. The app uses local state and fixed, clearly labelled mock replies. Axios and chart packages are installed for later steps, but this frontend does not call the backend yet.
+The React/Vite client is under `frontend/src`. The shared `ChatProvider` is above React Router so conversation messages and the returned session UUID remain in memory while moving between `/`, `/report`, and `/evaluation`. `useChat` exposes conversation actions to the assistant UI, and `services/api.js` centralises Axios configuration, request validation, and safe error normalization. Centralised translations supply the three supported language identifiers (`en`, `hi`, and `hinglish`).
 
 ### Install and run
 
@@ -103,10 +103,59 @@ From the repository root in PowerShell:
 ```powershell
 cd frontend
 npm ci
+Copy-Item .env.example .env.local
 npm run dev -- --host 127.0.0.1
 ```
 
-Open <http://127.0.0.1:5173>. Available routes are `/` (Assistant), `/report` (Readiness report), and `/evaluation` (System evaluation). Use the header language selector to switch between English (`en`), हिन्दी (`hi`), and Hinglish (`hinglish`) without refreshing; existing conversation messages remain visible during the switch.
+`frontend/.env.example` sets `VITE_API_BASE_URL=http://127.0.0.1:8000`. The client also has that safe local fallback if the variable is absent. Local `.env.local` files are ignored by Git; the example is trackable. Never put backend credentials or the Groq key in Vite variables because `VITE_*` values are exposed to the browser.
+
+Start the backend separately from the repository root:
+
+```powershell
+.\backend\.venv\Scripts\python.exe -m uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+Start the frontend in another terminal from `frontend/` with `npm run dev -- --host 127.0.0.1`. Open <http://127.0.0.1:5173>. The header checks `/health` once on load and offers a manual retry when unavailable. Available language options are read from `/api/v1/languages`; if that request fails, the existing English, Hindi, and Hinglish selector remains available. The health check only indicates backend availability, not AI availability.
+
+### Chat API example
+
+First request (no session yet):
+
+```json
+{
+  "message": "मुझे scholarship के बारे में जानना है",
+  "language": "hi",
+  "session_id": null
+}
+```
+
+The frontend displays the backend response and stores its returned `session_id` in memory. Subsequent requests reuse it:
+
+```json
+{
+  "message": "What should I do next?",
+  "language": "en",
+  "session_id": "0512ae7b-da58-4193-89af-5974b77fcebf"
+}
+```
+
+Response shape (the UUID and UTC timestamp vary):
+
+```json
+{
+  "success": true,
+  "session_id": "0512ae7b-da58-4193-89af-5974b77fcebf",
+  "language": "hi",
+  "response": "नमस्ते! मैं जनसाथी हूँ। कृपया बताइए कि मैं आपकी किस प्रकार सहायता कर सकता हूँ?",
+  "current_stage": "mock",
+  "is_mock": true,
+  "timestamp": "2026-12-20T12:00:00Z"
+}
+```
+
+Restarting the conversation aborts an active request, clears in-memory messages and the session UUID, and makes the next request start with `session_id: null`. Changing language affects the next request without changing old message text. This UUID is a client correlation value only; the backend does not persist conversation memory.
+
+Network, timeout, HTTP 422 validation, server, and unexpected errors are converted into concise English, Hindi, or Hinglish messages. A failed citizen message stays visible and can be retried without adding a duplicate citizen message. No raw server payload or stack trace is shown.
 
 Build and lint the frontend from `frontend/`:
 
@@ -117,7 +166,8 @@ npm run lint
 
 ### Current frontend functionality and limitations
 
-- The assistant supports local mock text chat, Enter-to-send, Shift+Enter for a newline, a 2000-character limit, empty-message validation, and confirmed conversation restart.
+- Chat now uses the FastAPI `/api/v1/chat` endpoint, but the backend still returns a fixed mock response. The assistant supports Enter-to-send, Shift+Enter for a newline, a 2000-character limit, empty-message validation, request loading, retry, and confirmed restart.
+- Messages and the session UUID are held in memory only; they are lost on page reload and are not persisted by the backend.
 - The microphone control explains that voice integration is pending; it does not request microphone permission or record audio.
 - Readiness and evaluation metrics remain “Not assessed” or “Not evaluated”; the report download remains disabled until report generation exists.
-- The client is not connected to FastAPI, Groq, a database, a speech service, or a knowledge graph. It makes no real service recommendations or eligibility claims.
+- Groq, speech processing, LangGraph, knowledge graphs, database persistence, and official service information are not integrated. The application makes no service recommendations or eligibility decisions.

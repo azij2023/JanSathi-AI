@@ -83,3 +83,37 @@ React Router provides `/`, `/report`, and `/evaluation`. Shared language state a
 ### Limitations and pending work
 
 No frontend-to-backend connection, real speech recognition/synthesis, Groq, LangGraph, knowledge graph, database, report generation, or actual service assessment is included. Evaluation indicators remain unmeasured. Step 6 and later stages remain pending.
+
+## Step 6: Axios frontend-to-backend integration
+
+### Files created or modified
+
+- `frontend/.env.example` — local API base URL template; real local `.env.local` remains ignored.
+- `frontend/src/services/api.js` — centralized Axios instance, health/language/chat functions, response validation, cancellation, timeout, and safe error normalization.
+- `frontend/src/hooks/useChat.js` and `frontend/src/hooks/ChatProvider.jsx` — lightweight in-memory conversation/session provider and consumer hook.
+- `frontend/src/App.jsx` and `frontend/src/components/layout/Header.jsx` — health indicator, manual retry, API-provided language options, and app-level provider.
+- `frontend/src/pages/AssistantPage.jsx` and assistant components — real backend response display, processing state, mock label, retry and error UI.
+- `frontend/src/i18n/translations.js` and `frontend/src/index.css` — localized connection/chat errors and restrained status/loading styles.
+- `README.md` and this log — integration setup, request/response examples, session behavior, tests, and limitations.
+
+### Architecture and decisions
+
+Axios uses `VITE_API_BASE_URL` with a local `127.0.0.1:8000` fallback and a 30-second timeout. The API layer normalizes errors without forwarding raw server messages, validates response shapes, and accepts `AbortSignal` for cancellation. A `ChatProvider` above the router holds the citizen messages, returned UUID, processing/error state, and retry target in memory. The first request sends `session_id: null`; later requests reuse the returned UUID. Restart aborts the pending request, increments a generation guard so stale replies cannot update the new conversation, and clears that state. The backend still has no conversation persistence.
+
+The header requests `/health` and `/api/v1/languages` once on startup, with a manual health/language retry and a local language-list fallback. “Backend connected” describes process availability only, not AI availability. The selector sends the exact backend identifiers (`en`, `hi`, `hinglish`). Citizen text is displayed immediately; the assistant bubble uses the actual response body and is labelled as mock only when `is_mock` is true. Failed messages can be retried without duplicating the citizen bubble.
+
+### Verification
+
+- `npm run build` — passed.
+- `npm run lint` — passed with no warnings.
+- `python -m pytest -v` using the project virtual environment — **21 passed**.
+- Browser requests from `http://127.0.0.1:5173` to the live backend returned HTTP 200 for English, Hindi, and Hinglish. First session ID was null; the UUID returned by the first response was reused in both subsequent requests. Hindi Unicode request and response were preserved.
+- Browser navigation from Assistant to Readiness Report and back retained the in-memory conversation. Restart cleared it; the next chat request sent null and received a new UUID.
+- A mocked network failure showed localized error and retry UI; retry returned HTTP 200 and did not duplicate the citizen message. Mocked health failure exposed the unavailable state and manual retry restored connected status.
+- Loading UI was observed while a request was deliberately held in flight; the send button was disabled, and a second submit did not create another HTTP request. Restart aborted an in-flight request and no stale citizen or assistant message appeared afterward.
+- Empty input and the 2000-character boundary were reviewed against the UI limit and existing backend validation. The backend suite covers 2000-character acceptance and over-limit rejection.
+- Intentional intercepted network failures produced browser network-console entries; normal successful chat flows had no uncaught page errors.
+
+### Current limitations and pending stages
+
+The backend still returns fixed mock greetings; no Groq or real AI response is involved. Session IDs are correlation values only and the backend stores no messages. No database persistence, speech recognition/synthesis, LangGraph, knowledge graph, eligibility assessment, or live government integration was added. Step 7 remains pending.
