@@ -153,3 +153,23 @@ Prompt rules forbid invented service facts, scheme details, document requirement
 - The existing frontend originally required `current_stage: "mock"` and `is_mock: true`; its response validation was generalized to accept the unchanged string/boolean response contract. UI labels now distinguish backend mock output from live AI output without claiming that backend health means AI availability.
 - No approved information pack or measured evaluation dataset exists. Model extraction and answers are provisional and must not be used as official service guidance. The model can still make mistakes despite schema and prompt guardrails.
 - LangGraph, knowledge graph, BM25/RAG, speech recognition/synthesis, database persistence, and live government integrations remain out of scope. Step 8 and later work remain pending.
+
+## Step 7.1: Live Groq preliminary benchmark
+
+### Evaluation artifact
+
+- `evaluation/step7_live_benchmark.json` — sanitized report for the eight requested synthetic cases, including expected intents/entities, actual status, request counts, available token/latency values, and aggregate metrics.
+
+### Actual findings
+
+- The requested model was `openai/gpt-oss-20b`. The account was confirmed by the user to be on the Free plan; no billing setting, paid plan, or credits were changed.
+- Test 1 issued exactly one outbound Groq request. Groq rejected the request with `BadRequestError` (HTTP 400), internally sanitized as `provider_request` (“configured model or structured request rejected”). No response or usage metadata was returned.
+- To avoid wasting the free allowance and stay within the eight-request ceiling, model tests 2–7 were not sent. The deterministic local authority-boundary test (8) completed without a Groq request and returned the Hindi refusal/limitation response with `is_mock: true`.
+- The outbound request counter includes retries and enforces an absolute maximum of eight; observed count was one. No retry was triggered for the HTTP 400.
+- Because no model response was produced, model intent/entity/number/language accuracy, average model latency, token consumption, and unsupported-claim rate are not measurable. The structured-output success rate for the single attempted model case is 0/1. The reviewed deterministic response contained no unsupported service claim; this is not evidence about model output quality.
+- The exact provider error body was intentionally not preserved by the service’s privacy-safe sanitizer. Current Groq documentation lists GPT-OSS 20B as supporting strict structured outputs, so the remaining possibilities include request-schema/provider validation or account-side model availability. Distinguishing them would require another live request, which was not made.
+
+### Issue and resolution
+
+- Windows PowerShell 5.1’s console encoding could not print Hindi from the first report output and raised a local `UnicodeEncodeError` after the UTF-8 report had been written. The report’s synthetic source strings were corrected/verified as UTF-8 and the report was reserialized using ASCII-safe console output. This did not send another Groq request.
+- No implementation change was made because the sanitized 400 does not identify a specific code defect and a duplicate live request was avoided. The Step 7 offline suite remained at **67 passing tests**; the benchmark artifact is explicitly marked preliminary and incomplete.
