@@ -40,14 +40,22 @@ def test_supported_languages_endpoint() -> None:
 
 
 @pytest.mark.parametrize(
-    ("language", "message"),
+    ("language", "message", "expected_response"),
     [
-        ("en", "Hello JanSathi"),
-        ("hi", "नमस्ते जनसाथी"),
-        ("hinglish", "Namaste, mujhe help chahiye"),
+        ("en", "Hello JanSathi", "Hello! I am JanSathi. How can I assist you today?"),
+        (
+            "hi",
+            "नमस्ते जनसाथी",
+            "नमस्ते! मैं जनसाथी हूँ। कृपया बताइए कि मैं आपकी किस प्रकार सहायता कर सकता हूँ?",
+        ),
+        (
+            "hinglish",
+            "Namaste, mujhe help chahiye",
+            "Namaste! Main JanSathi hoon. Bataiye, main aapki kaise help kar sakta hoon?",
+        ),
     ],
 )
-def test_chat_returns_mock_response(language: str, message: str) -> None:
+def test_chat_returns_mock_response(language: str, message: str, expected_response: str) -> None:
     response = client.post("/api/v1/chat", json={"message": message, "language": language})
     assert response.status_code == 200
     body = response.json()
@@ -55,7 +63,7 @@ def test_chat_returns_mock_response(language: str, message: str) -> None:
     assert body["language"] == language
     assert body["is_mock"] is True
     assert body["current_stage"] == "mock"
-    assert "mock" in body["response"].lower()
+    assert body["response"] == expected_response
     assert UUID(body["session_id"])
 
 
@@ -114,4 +122,39 @@ def test_unicode_is_preserved_in_mock_chat_response_context() -> None:
     response = client.post("/api/v1/chat", json={"message": message, "language": "hi"})
     assert response.status_code == 200
     assert response.encoding.lower().replace("-", "") == "utf8"
-    assert "यह केवल परीक्षण" in response.json()["response"]
+    assert response.json()["language"] == "hi"
+
+
+def test_exactly_2000_character_message_is_accepted() -> None:
+    response = client.post(
+        "/api/v1/chat", json={"message": "x" * 2000, "language": "en"}
+    )
+    assert response.status_code == 200
+
+
+def test_mock_response_flag_is_true() -> None:
+    response = client.post(
+        "/api/v1/chat", json={"message": "hello", "language": "en"}
+    )
+    assert response.status_code == 200
+    assert response.json()["is_mock"] is True
+
+
+@pytest.mark.parametrize("origin", ["http://localhost:5173", "http://127.0.0.1:5173"])
+def test_allowed_cors_origin_receives_allow_origin_header(origin: str) -> None:
+    response = client.get("/health", headers={"Origin": origin})
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == origin
+
+
+def test_disallowed_cors_origin_does_not_receive_allow_origin_header() -> None:
+    response = client.get("/health", headers={"Origin": "http://example.com"})
+    assert response.status_code == 200
+    assert "access-control-allow-origin" not in response.headers
+
+
+def test_invalid_message_data_type_is_rejected() -> None:
+    response = client.post(
+        "/api/v1/chat", json={"message": 123, "language": "en"}
+    )
+    assert response.status_code == 422

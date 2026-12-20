@@ -51,7 +51,9 @@ class ChatRequest(BaseModel):
         }
     )
 
-    message: ChatMessage = Field(description="Text to echo through the temporary mock chat; max 2000 characters.")
+    message: ChatMessage = Field(
+        description="Text accepted for temporary mock interaction; it is not echoed or stored. Max 2000 characters."
+    )
     language: LanguageId = Field(description="Supported internal language identifier: hi, en, or hinglish.")
     session_id: UUID | None = Field(default=None, description="Optional session UUID; generated if omitted.")
 

@@ -18,9 +18,9 @@ from backend.config import APP_NAME, APP_VERSION
 router = APIRouter()
 
 MOCK_RESPONSES = {
-    "hi": "यह केवल परीक्षण के लिए एक mock जवाब है। अभी इसमें कोई सरकारी सेवा या छात्रवृत्ति की सलाह शामिल नहीं है।",
-    "en": "This is a mock response for testing only. It does not provide government-service or scholarship recommendations.",
-    "hinglish": "Yeh sirf testing ke liye mock response hai. Ismein government service ya scholarship ki recommendation nahi di jaati.",
+    "hi": "नमस्ते! मैं जनसाथी हूँ। कृपया बताइए कि मैं आपकी किस प्रकार सहायता कर सकता हूँ?",
+    "en": "Hello! I am JanSathi. How can I assist you today?",
+    "hinglish": "Namaste! Main JanSathi hoon. Bataiye, main aapki kaise help kar sakta hoon?",
 }
 
 
@@ -81,7 +81,7 @@ def read_languages() -> LanguagesResponse:
     tags=["Conversation"],
     summary="Send a temporary mock chat message",
     description=(
-        "Validates a message and returns a predefined language-specific mock response. "
+        "Validates a message and returns a predefined language-specific greeting mock response. "
         "No LLM or government service is contacted, and the response contains no service recommendations."
     ),
     responses={422: {"description": "Request validation failed; citizen input is not echoed."}},

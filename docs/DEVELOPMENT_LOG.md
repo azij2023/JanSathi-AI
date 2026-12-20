@@ -40,11 +40,12 @@ The application entry point includes the API router. Route functions handle HTTP
 ### Tests and verification
 
 - `python -m pip check` — passed with no broken requirements.
-- `python -m pytest backend/tests -q` — **15 passed**.
-- Live Uvicorn checks: `/`, `/health`, `/docs`, and `/api/v1/languages` returned HTTP 200.
-- Live HTTP POST checks for Hindi, English, and Hinglish returned HTTP 200 mock responses.
-- Chat validation covers blank/whitespace messages, unsupported language, missing message, invalid UUID, generated/preserved session IDs, max length, and Unicode input.
+- `python -m pytest -v` — **21 passed**.
+- HTTP checks: `/`, `/health`, `/docs`, and `/api/v1/languages` returned HTTP 200; POST chat succeeded for Hindi, English, and Hinglish with the requested greetings and `is_mock: true`.
+- Chat validation covers blank/whitespace messages, unsupported language, missing message, invalid UUID, generated/preserved session IDs, max length and exact 2000-character boundary, Unicode input, non-string data, and mock flags.
+- Both allowed CORS origins receive the matching allow-origin header; the disallowed test origin does not.
+- The first console-only HTTP response print hit Windows CP1252 encoding with Hindi characters. The request itself succeeded; rerunning with JSON Unicode escapes confirmed the response. This was terminal rendering, not API encoding.
 
 ### Current limitations and pending stages
 
-The chat endpoint is a mock only. There is no Groq/LangGraph integration, official service content, persistent session storage, operational speech processing, React client, or live government connectivity. Step 5 and later development stages remain pending.
+The chat endpoint returns fixed greetings only and does not echo or persist messages. There is no Groq/LangGraph integration, official service content, persistent session storage, operational speech processing, React client, or live government connectivity. Step 5 and later development stages remain pending.

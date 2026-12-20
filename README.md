@@ -70,7 +70,7 @@ Example response (the generated session ID and timestamp vary):
   "success": true,
   "session_id": "d65754c8-254b-4a56-9c3d-89b464695ee8",
   "language": "hi",
-  "response": "यह केवल परीक्षण के लिए एक mock जवाब है। अभी इसमें कोई सरकारी सेवा या छात्रवृत्ति की सलाह शामिल नहीं है।",
+  "response": "नमस्ते! मैं जनसाथी हूँ। कृपया बताइए कि मैं आपकी किस प्रकार सहायता कर सकता हूँ?",
   "current_stage": "mock",
   "is_mock": true,
   "timestamp": "2026-12-20T00:00:00Z"
@@ -80,12 +80,12 @@ Example response (the generated session ID and timestamp vary):
 ## Run automated tests
 
 ```powershell
-.\backend\.venv\Scripts\python.exe -m pytest backend/tests -q
+.\backend\.venv\Scripts\python.exe -m pytest -v
 ```
 
 ## Current limitations
 
-- Chat responses are fixed mock text and do not use Groq or make recommendations.
+- Chat responses are fixed greeting mock text and do not use Groq or make recommendations.
 - Language options are planned identifiers; speech recognition and text-to-speech are not wired up.
 - Chat sessions are not persisted, and no database is connected.
 - No official eligibility decision or live government integration is provided.
