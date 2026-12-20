@@ -2,6 +2,10 @@ import { useEffect, useRef } from 'react'
 
 function ConversationHistory({ messages, welcome, isProcessing, t }) {
   const bottomRef = useRef(null)
+  const latestAssistantMessage = [...messages].reverse().find((message) => message.role === 'assistant')
+  const responseModeLabel = latestAssistantMessage
+    ? latestAssistantMessage.isMock ? t.backendMockLabel : t.liveAiLabel
+    : t.responseModePending
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
@@ -11,7 +15,7 @@ function ConversationHistory({ messages, welcome, isProcessing, t }) {
     <section className="conversation-section" aria-labelledby="conversation-heading">
       <div className="conversation-heading-row">
         <h3 id="conversation-heading">{t.conversationTitle}</h3>
-        <span className="conversation-local"><span aria-hidden="true" />{t.backendMockLabel}</span>
+        <span className="conversation-local"><span aria-hidden="true" />{responseModeLabel}</span>
       </div>
       <div className="conversation-history" aria-live="polite" aria-relevant="additions text">
         <article className="message-row assistant-message">
@@ -35,8 +39,10 @@ function ConversationHistory({ messages, welcome, isProcessing, t }) {
               {message.role === 'citizen' && message.delivery === 'pending' && (
                 <span className="message-delivery-pending">{t.sending}</span>
               )}
-              {message.role === 'assistant' && message.isMock && (
-                <span className="message-mock-label">{t.backendMockLabel}</span>
+              {message.role === 'assistant' && (
+                <span className="message-mock-label">
+                  {message.isMock ? t.backendMockLabel : t.liveAiLabel}
+                </span>
               )}
             </div>
           </article>

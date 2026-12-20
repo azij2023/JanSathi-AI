@@ -116,4 +116,40 @@ The header requests `/health` and `/api/v1/languages` once on startup, with a ma
 
 ### Current limitations and pending stages
 
-The backend still returns fixed mock greetings; no Groq or real AI response is involved. Session IDs are correlation values only and the backend stores no messages. No database persistence, speech recognition/synthesis, LangGraph, knowledge graph, eligibility assessment, or live government integration was added. Step 7 remains pending.
+The chat UUID is a correlation value only and the backend stores no messages. No database persistence, speech recognition/synthesis, LangGraph, knowledge graph, eligibility assessment, or live government integration was added.
+
+## Step 7: Structured multilingual Groq integration
+
+### Files created or modified
+
+- `backend/intelligence/schemas.py` — strict structured response schema with explicit intent, language, optional extracted facts, correction fields, and user-facing response.
+- `backend/intelligence/prompts.py` — centralized guardrails and language-aware prompt construction; citizen text is JSON-encoded as untrusted data.
+- `backend/intelligence/normalization.py` — deterministic number and income normalization for explicit Indian numeric expressions.
+- `backend/intelligence/extraction.py` — approval-request boundary response and deterministic normalization of explicit income facts.
+- `backend/intelligence/llm.py` — asynchronous Groq client, strict schema request, bounded time/retry/output settings, sanitized errors, token/latency metrics.
+- `backend/config.py`, `backend/api/routes.py`, `backend/api/schemas.py`, and `backend/main.py` — Groq settings, async provider route, stable public response shape, safe error mapping, and client lifecycle cleanup.
+- `backend/.env.example` — safe model/timeout/output settings while leaving the API key blank.
+- `backend/tests/test_api.py` and `backend/tests/test_llm.py` — deterministic API and mocked provider tests; no network inference in the test suite.
+- `frontend/src/services/api.js`, `frontend/src/components/assistant/ConversationHistory.jsx`, and `frontend/src/i18n/translations.js` — response validation and localized indicators for mock versus live AI responses.
+- `README.md` and this development log — current behavior and constraints.
+
+### Architecture and decisions
+
+The async chat route checks for a direct official approval request first and returns a deterministic authority-boundary response. For normal messages, it calls Groq only when the server-side key is present; without a key it retains the existing localized mock response. The default model is `openai/gpt-oss-20b`; requests have a 20-second timeout, a maximum 700 generated tokens, low temperature, SDK retries disabled, and one application retry for transient connection/server failures. Responses use strict JSON Schema and are independently validated by Pydantic. The public `ChatResponse` fields are unchanged. Only a successful validated provider response gets `is_mock: false`; local boundary and no-key responses stay true.
+
+Prompt rules forbid invented service facts, scheme details, document requirements, deadlines, fees, source claims, and eligibility decisions because no organizer-approved service pack is present. Provider and internal errors are mapped to safe localized messages; citizen content and credentials are not logged. Extraction metadata, token counts, and credentials are not exposed through the API. Explicit amount normalization does not infer whether income is personal/family or monthly/annual when the citizen does not say so.
+
+### Verification
+
+- Used only `backend/.venv` and its installed Groq SDK; did not modify global Python/Anaconda.
+- `backend/.venv/Scripts/python.exe -m pytest -q --tb=short` — **67 passed**. Provider behavior is tested with mocks; test suite performs no external inference.
+- Tests cover strict schema shape, supported language extraction examples, untrusted prompt input, numeric normalization, missing/ambiguous facts, deterministic approval boundary, timeout, authentication, rate limit, invalid provider request/output, one transient retry, and API response flags.
+- Frontend API response validation accepts the existing schema for both mock and live provider result; source labels are translated in English, Hindi, and Hinglish.
+- No live Groq request was performed. Although an API key is present locally, the account's billing/rate-limit tier is not known; skipping inference honors the zero-paid-budget constraint.
+- Security review: `.env` remains ignored and was not read or staged; `.env.example` contains no credentials. No API key is included in frontend config or request payloads.
+
+### Issues, resolutions, and limitations
+
+- The existing frontend originally required `current_stage: "mock"` and `is_mock: true`; its response validation was generalized to accept the unchanged string/boolean response contract. UI labels now distinguish backend mock output from live AI output without claiming that backend health means AI availability.
+- No approved information pack or measured evaluation dataset exists. Model extraction and answers are provisional and must not be used as official service guidance. The model can still make mistakes despite schema and prompt guardrails.
+- LangGraph, knowledge graph, BM25/RAG, speech recognition/synthesis, database persistence, and live government integrations remain out of scope. Step 8 and later work remain pending.

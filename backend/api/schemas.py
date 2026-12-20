@@ -70,6 +70,6 @@ class ChatResponse(BaseModel):
     session_id: UUID
     language: LanguageId
     response: str
-    current_stage: Literal["mock"]
-    is_mock: Literal[True]
+    current_stage: str
+    is_mock: bool
     timestamp: datetime

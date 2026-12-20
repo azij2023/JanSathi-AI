@@ -1,6 +1,7 @@
 """Application settings and environment loading."""
 
 from pathlib import Path
+import os
 
 from dotenv import load_dotenv
 
@@ -13,3 +14,26 @@ CORS_ORIGINS = (
     "http://localhost:5173",
     "http://127.0.0.1:5173",
 )
+
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip() or None
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b").strip() or "openai/gpt-oss-20b"
+
+
+def _positive_float(name: str, default: float) -> float:
+    try:
+        value = float(os.getenv(name, str(default)))
+    except (TypeError, ValueError):
+        return default
+    return value if value > 0 else default
+
+
+def _positive_int(name: str, default: int) -> int:
+    try:
+        value = int(os.getenv(name, str(default)))
+    except (TypeError, ValueError):
+        return default
+    return value if value > 0 else default
+
+
+GROQ_TIMEOUT_SECONDS = _positive_float("GROQ_TIMEOUT_SECONDS", 20.0)
+GROQ_MAX_OUTPUT_TOKENS = _positive_int("GROQ_MAX_OUTPUT_TOKENS", 700)

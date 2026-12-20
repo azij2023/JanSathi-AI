@@ -84,8 +84,8 @@ export async function sendChatMessage(request, { signal } = {}) {
       && data.language === request.language
       && typeof data.response === 'string'
       && data.response.length > 0
-      && data.current_stage === 'mock'
-      && data.is_mock === true
+      && typeof data.current_stage === 'string'
+      && typeof data.is_mock === 'boolean'
       && typeof data.timestamp === 'string',
   )
   return data

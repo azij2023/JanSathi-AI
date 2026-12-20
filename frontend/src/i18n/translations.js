@@ -76,21 +76,21 @@ export const translations = {
 export const integrationTranslations = {
   en: {
     checkingBackend: 'Checking backend', backendConnected: 'Backend connected', backendUnavailable: 'Backend unavailable', retryConnection: 'Retry connection',
-    processingMessage: 'Waiting for JanSathi…', sending: 'Sending…', backendMockLabel: 'Backend mock response · not AI-generated', messageFailed: 'Not sent', retryMessage: 'Retry message',
+    processingMessage: 'Waiting for JanSathi…', sending: 'Sending…', backendMockLabel: 'Backend mock response · not AI-generated', liveAiLabel: 'Live AI response · not official guidance', responseModePending: 'Responses are labelled by source', messageFailed: 'Not sent', retryMessage: 'Retry message',
     chatTimeoutError: 'The request took too long. Please try again.', chatNetworkError: 'Could not reach the backend. Check the connection and try again.',
     chatValidationError: 'This message was not accepted. Please check it and try again.', chatServerError: 'The request could not be completed right now. Please try again shortly.',
     chatGenericError: 'Something went wrong. Please try again.',
   },
   hi: {
     checkingBackend: 'बैकएंड से कनेक्शन जाँचा जा रहा है', backendConnected: 'बैकएंड जुड़ा है', backendUnavailable: 'बैकएंड उपलब्ध नहीं', retryConnection: 'कनेक्शन फिर से जाँचें',
-    processingMessage: 'जनसाथी के जवाब की प्रतीक्षा…', sending: 'भेजा जा रहा है…', backendMockLabel: 'बैकएंड का मॉक जवाब · AI से नहीं बना', messageFailed: 'भेजा नहीं गया', retryMessage: 'फिर से कोशिश करें',
+    processingMessage: 'जनसाथी के जवाब की प्रतीक्षा…', sending: 'भेजा जा रहा है…', backendMockLabel: 'बैकएंड का मॉक जवाब · AI से नहीं बना', liveAiLabel: 'AI का लाइव जवाब · आधिकारिक सलाह नहीं', responseModePending: 'जवाब का स्रोत स्पष्ट दिखाया जाएगा', messageFailed: 'भेजा नहीं गया', retryMessage: 'फिर से कोशिश करें',
     chatTimeoutError: 'अनुरोध में अधिक समय लगा। कृपया फिर कोशिश करें।', chatNetworkError: 'बैकएंड से संपर्क नहीं हो सका। कनेक्शन जाँचकर फिर कोशिश करें।',
     chatValidationError: 'यह संदेश स्वीकार नहीं हुआ। कृपया संदेश जाँचकर फिर कोशिश करें।', chatServerError: 'अभी अनुरोध पूरा नहीं हो सका। थोड़ी देर बाद फिर कोशिश करें।',
     chatGenericError: 'कुछ गलत हुआ। कृपया फिर कोशिश करें।',
   },
   hinglish: {
     checkingBackend: 'Backend connection check ho raha hai', backendConnected: 'Backend connected hai', backendUnavailable: 'Backend available nahi hai', retryConnection: 'Connection dobara check karein',
-    processingMessage: 'JanSathi ke jawab ka intezaar…', sending: 'Bheja ja raha hai…', backendMockLabel: 'Backend mock response · AI-generated nahi', messageFailed: 'Send nahi hua', retryMessage: 'Message dobara bhejein',
+    processingMessage: 'JanSathi ke jawab ka intezaar…', sending: 'Bheja ja raha hai…', backendMockLabel: 'Backend mock response · AI-generated nahi', liveAiLabel: 'Live AI response · official guidance nahi', responseModePending: 'Response ka source label hoga', messageFailed: 'Send nahi hua', retryMessage: 'Message dobara bhejein',
     chatTimeoutError: 'Request mein zyada waqt laga. Please dobara try karein.', chatNetworkError: 'Backend se contact nahi ho saka. Connection check karke dobara try karein.',
     chatValidationError: 'Yeh message accept nahi hua. Please check karke dobara try karein.', chatServerError: 'Abhi request complete nahi ho saki. Thodi der baad dobara try karein.',
     chatGenericError: 'Kuch gadbad hui. Please dobara try karein.',

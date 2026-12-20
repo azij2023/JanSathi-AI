@@ -1,6 +1,8 @@
 """FastAPI application entry point."""
 
 import logging
+from contextlib import asynccontextmanager
+from collections.abc import AsyncIterator
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -9,9 +11,16 @@ from fastapi.responses import JSONResponse
 
 from backend.api.routes import router
 from backend.config import APP_DESCRIPTION, APP_NAME, APP_VERSION, CORS_ORIGINS
+from backend.intelligence.llm import close_groq_client
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
 logger = logging.getLogger("jansathi.api")
+
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    yield
+    await close_groq_client()
+
 
 app = FastAPI(
     title=APP_NAME,
@@ -19,6 +28,7 @@ app = FastAPI(
     description=APP_DESCRIPTION,
     docs_url="/docs",
     redoc_url="/redoc",
+    lifespan=lifespan,
 )
 app.add_middleware(
     CORSMiddleware,

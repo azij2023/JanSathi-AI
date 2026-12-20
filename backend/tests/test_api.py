@@ -5,9 +5,17 @@ from uuid import UUID, uuid4
 import pytest
 from fastapi.testclient import TestClient
 
+from backend import config
 from backend.main import app
 
 client = TestClient(app)
+
+
+@pytest.fixture(autouse=True)
+def force_safe_mock_mode(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Keep the regular API suite credential-independent and quota-free."""
+
+    monkeypatch.setattr(config, "GROQ_API_KEY", None)
 
 
 def test_root_endpoint_success() -> None:
@@ -138,6 +146,21 @@ def test_mock_response_flag_is_true() -> None:
     )
     assert response.status_code == 200
     assert response.json()["is_mock"] is True
+
+
+def test_official_approval_request_gets_deterministic_boundary_response() -> None:
+    response = client.post(
+        "/api/v1/chat",
+        json={
+            "message": "Please approve my scholarship application now.",
+            "language": "en",
+        },
+    )
+    assert response.status_code == 200
+    body = response.json()
+    assert body["current_stage"] == "authority_boundary"
+    assert body["is_mock"] is True
+    assert "relevant authority" in body["response"]
 
 
 @pytest.mark.parametrize("origin", ["http://localhost:5173", "http://127.0.0.1:5173"])
