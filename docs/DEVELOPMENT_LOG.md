@@ -49,3 +49,37 @@ The application entry point includes the API router. Route functions handle HTTP
 ### Current limitations and pending stages
 
 The chat endpoint returns fixed greetings only and does not echo or persist messages. There is no Groq/LangGraph integration, official service content, persistent session storage, operational speech processing, React client, or live government connectivity. Step 5 and later development stages remain pending.
+
+## Step 5: Responsive multilingual React frontend
+
+### Files created or modified
+
+- Vite app and Tailwind v4 integration: `frontend/package.json`, `frontend/package-lock.json`, `frontend/vite.config.js`, and `frontend/index.html`.
+- Main UI and design system: `frontend/src/App.jsx`, `frontend/src/main.jsx`, and `frontend/src/index.css`.
+- Reusable layout, assistant, and journey components under `frontend/src/components/`.
+- Assistant, report, and evaluation routes under `frontend/src/pages/`.
+- Central translations and non-evaluated mock labels: `frontend/src/i18n/translations.js` and `frontend/src/data/mockData.js`.
+- Original JanSathi mark: `frontend/public/jansathi-mark.svg`.
+- `README.md` and this development log.
+
+### Architecture and decisions
+
+React Router provides `/`, `/report`, and `/evaluation`. Shared language state and translation strings are centralised in the app and i18n file. The assistant uses local state only: citizen text is not sent to the backend, responses are labelled mock text, and messages stay in the current component session. The microphone button does not request permission. Readiness and evaluation data remain unmeasured, and the report download is disabled. Tailwind CSS v4 is integrated through `@tailwindcss/vite`; custom CSS defines the visual system and responsive layouts.
+
+### Verification
+
+- `npm run build` — passed.
+- `npm run lint` (oxlint) — passed with no warnings after cleanup.
+- Browser: all three routes loaded; language switching changed labels and kept existing conversation messages; Enter sent, Shift+Enter inserted a newline, blank send was rejected, restart prompted before clearing, and microphone click showed the pending integration notice without requesting access.
+- Layout measured at CSS viewport widths 1440, 1366, 768, 390, and 360 pixels — no horizontal document overflow.
+- Browser console/page errors during route checks — none observed.
+- Backend regression: `python -m pytest -v` — **21 passed**.
+
+### Issues and resolutions
+
+- Initial lint reported an unused journey icon import; removed and reran lint successfully.
+- The browser tool uses an 80% zoom context, so responsive checks set the viewport accordingly and verified the resulting CSS layout widths directly.
+
+### Limitations and pending work
+
+No frontend-to-backend connection, real speech recognition/synthesis, Groq, LangGraph, knowledge graph, database, report generation, or actual service assessment is included. Evaluation indicators remain unmeasured. Step 6 and later stages remain pending.

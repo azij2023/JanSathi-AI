@@ -32,7 +32,7 @@ The local `.env` file is ignored by Git. Copy values from `backend/.env.example`
 
 ## Development progress
 
-Current status: **Step 4 — FastAPI backend foundation**. The backend now has a modular API shell and temporary validated mock chat. No React app, Groq integration, workflow orchestration, knowledge graph, speech model, or database persistence has been implemented.
+Current status: **Step 5 — responsive multilingual React frontend**. The FastAPI backend foundation remains in place; the frontend is a local prototype and is not connected to the backend. Groq integration, workflow orchestration, knowledge graph, speech processing, and database persistence remain pending.
 
 ## Start the backend
 
@@ -89,3 +89,35 @@ Example response (the generated session ID and timestamp vary):
 - Language options are planned identifiers; speech recognition and text-to-speech are not wired up.
 - Chat sessions are not persisted, and no database is connected.
 - No official eligibility decision or live government integration is provided.
+
+## Frontend
+
+### Architecture
+
+The React/Vite client is under `frontend/src`. Shared layout and assistant components live in `components/`; the assistant, report, and evaluation screens are separate route pages; language copy is centralised in `i18n/translations.js`. The app uses local state and fixed, clearly labelled mock replies. Axios and chart packages are installed for later steps, but this frontend does not call the backend yet.
+
+### Install and run
+
+From the repository root in PowerShell:
+
+```powershell
+cd frontend
+npm ci
+npm run dev -- --host 127.0.0.1
+```
+
+Open <http://127.0.0.1:5173>. Available routes are `/` (Assistant), `/report` (Readiness report), and `/evaluation` (System evaluation). Use the header language selector to switch between English (`en`), हिन्दी (`hi`), and Hinglish (`hinglish`) without refreshing; existing conversation messages remain visible during the switch.
+
+Build and lint the frontend from `frontend/`:
+
+```powershell
+npm run build
+npm run lint
+```
+
+### Current frontend functionality and limitations
+
+- The assistant supports local mock text chat, Enter-to-send, Shift+Enter for a newline, a 2000-character limit, empty-message validation, and confirmed conversation restart.
+- The microphone control explains that voice integration is pending; it does not request microphone permission or record audio.
+- Readiness and evaluation metrics remain “Not assessed” or “Not evaluated”; the report download remains disabled until report generation exists.
+- The client is not connected to FastAPI, Groq, a database, a speech service, or a knowledge graph. It makes no real service recommendations or eligibility claims.
