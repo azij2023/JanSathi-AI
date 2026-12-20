@@ -173,3 +173,44 @@ Prompt rules forbid invented service facts, scheme details, document requirement
 
 - Windows PowerShell 5.1’s console encoding could not print Hindi from the first report output and raised a local `UnicodeEncodeError` after the UTF-8 report had been written. The report’s synthetic source strings were corrected/verified as UTF-8 and the report was reserialized using ASCII-safe console output. This did not send another Groq request.
 - No implementation change was made because the sanitized 400 does not identify a specific code defect and a duplicate live request was avoided. The Step 7 offline suite remained at **67 passing tests**; the benchmark artifact is explicitly marked preliminary and incomplete.
+
+
+## Step 7.2: Groq structured inference diagnostics and correction hardening
+
+### Files created or modified
+
+- `backend/intelligence/llm.py` ? safe bounded provider diagnostics for HTTP status/type/code/parameter/request ID; diagnostic calls can disable transient retries. Citizen text, prompts, response bodies, and credentials are not included in logs or frontend errors.
+- `backend/intelligence/normalization.py` and `backend/intelligence/extraction.py` ? deterministic correction normalization for two explicit income values with a correction cue; the later value is selected and both source expressions are retained in correction fields.
+- `backend/tests/test_llm.py` ? regression checks for strict schema shape, safe JSON-validation diagnostics, correction normalization, retry disabling, and provider-error isolation.
+- `evaluation/step7_2_diagnostics.json` ? sanitized request counts, diagnostics, synthetic outputs, quality metrics, and offline correction result.
+- The Step 7.1 report at `evaluation/step7_live_benchmark.json` was preserved unchanged.
+
+### Root-cause evidence and result
+
+Before live calls, the installed Groq SDK was 1.7.0 and Pydantic was 2.14.4. The generated application schema has one object root, 20 required properties, `additionalProperties: false`, nullable `anyOf` fields, string arrays, and enums. It contains no nested object schema, `$ref`/`$defs`, Pydantic defaults, numeric/string bounds, or unsupported keyword found in the audit. The request used the documented `json_schema` response format with `strict: true`, the documented `openai/gpt-oss-20b` model, `temperature=0.2`, and `max_completion_tokens=700`; streaming and optional reasoning parameters were not used.
+
+Seven additional live requests were made, with SDK retries disabled and application retries explicitly disabled. Stage A plain-text connectivity passed (`OK`); Stage B minimal strict JSON schema passed; Stage C using the existing application schema passed for English. The full application schema also returned valid structured output for Hindi income and one Hinglish correction. Two distinct Hinglish education/marks inputs each returned HTTP 400, `invalid_request_error`, code `json_validate_failed`, with no invalid parameter or schema path. The same request schema succeeding for three other inputs argues against a static malformed schema; the evidence is an input-dependent provider JSON/schema validation failure. Because Groq supplied no field/parameter path in the safe error metadata, the precise provider-side cause is not established. The original Step 7.1 response body was not retained, so its separate 400 cannot be retrospectively attributed.
+
+Strict structured output and the configured model were retained. No automatic identical retry, best-effort downgrade, model switch, billing change, or extra live request was made. Current official documentation lists GPT-OSS 20B as supporting strict structured outputs and describes strict mode as schema-constrained; the observed 400 is therefore retained as an unresolved provider behavior rather than presented as a confirmed local schema defect.
+
+### Live results and quality observations
+
+- Request count: 7 new calls in Step 7.2, 0 retries; with the one Step 7.1 call, 8 total across the authorized benchmark allowance.
+- Successful application calls: 3 of 5 (60%). The two Hinglish education/marks inputs failed with the provider validation code above.
+- Among the three valid application outputs, language identification was 3/3; intent was 1/3; explicitly expected entity fields were 3/10; numeric values were 1/2. These are tiny-sample, success-only conditional metrics and exclude provider failures; they are not a representative accuracy estimate.
+- Mean latency for valid application outputs was 1,092 ms. Application-call usage was 4,908 tokens (3,346 prompt, 1,562 completion); all successful calls including the two staged diagnostics used 5,253 tokens. Failed requests returned no usage metadata.
+- One unsupported capability claim was counted: the English response said ?we can help? although no approved information pack is connected. No specific scheme, eligibility, deadline, fee, or official approval claim was found.
+- The live correction response was conversationally appropriate, but the pre-fix structured extraction kept 150,000 and did not mark a correction despite the explicit later ?three lakh.? The deterministic correction parser was fixed and verified offline against this synthetic input: it now yields 300,000, `correct_information`, and both source values. No additional live call was spent to re-run it.
+- The English result missed the explicit beneficiary; the Hindi result identified language, amount, and annual period but missed intent and family ownership.
+
+### Verification
+
+- Project Python 3.11.9 backend suite: `python -m pytest -v` ? **74 passed**.
+- `python -m pip check` ? no broken requirements.
+- `npm run build` ? passed.
+- `npm run lint` ? passed.
+- No frontend redesign, model change, schema downgrade, secret exposure, paid plan change, or speech feature was introduced.
+
+### Remaining limitations
+
+Live inference is partially operational but not reliable for the requested language/input coverage because two distinct Hinglish education/marks requests returned provider HTTP 400. The exact failing field is unknown and no further live request is authorized in this step. The benchmark is a small preliminary test with synthetic text only. Extraction quality misses and the single unsupported capability phrase need further offline prompt/rule review before broader citizen-facing use. Approved service information, official decisions, speech processing, LangGraph, knowledge graph, RAG, and persistence remain out of scope.

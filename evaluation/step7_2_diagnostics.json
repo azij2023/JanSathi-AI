@@ -1,0 +1,305 @@
+{
+  "benchmark": "JanSathi AI Step 7.2 Groq diagnostics and live structured inference",
+  "created_at_utc": "2026-12-20T20:07:52.483529+00:00",
+  "model": "openai/gpt-oss-20b",
+  "synthetic_data_only": true,
+  "request_accounting": {
+    "step_7_1_prior_requests": 1,
+    "step_7_2_additional_authorized_max": 7,
+    "step_7_2_additional_requests_made": 7,
+    "step_7_2_sdk_or_application_retries": 0,
+    "combined_step_7_1_plus_7_2_requests": 8,
+    "automatic_sdk_retries_disabled": true,
+    "application_retry_transient_disabled_for_all_diagnostic_calls": true
+  },
+  "offline_request_and_schema_audit": {
+    "groq_sdk_version": "1.7.0",
+    "pydantic_version": "2.14.4",
+    "response_format": "type=json_schema, json_schema.name=jansathi_citizen_response, strict=true",
+    "root_schema": "object",
+    "root_properties": 20,
+    "all_root_properties_required": true,
+    "additional_properties_false": true,
+    "nullable_fields": "anyOf with null",
+    "arrays": "string items",
+    "enums": true,
+    "nested_object_schemas": 0,
+    "references_or_definitions": 0,
+    "numeric_or_string_constraints": 0,
+    "pydantic_defaults_in_schema": 0,
+    "streaming": false,
+    "temperature": 0.2,
+    "max_completion_tokens": 700,
+    "reasoning_parameters": "none sent",
+    "schema_audit_result": "No unsupported schema element or malformed response_format was found in the generated application schema."
+  },
+  "staged_diagnostics": [
+    {
+      "stage": "A_minimal_model_connectivity",
+      "status": "passed",
+      "input": "Respond with OK.",
+      "response": "OK",
+      "latency_ms": 481,
+      "prompt_tokens": 75,
+      "completion_tokens": 28,
+      "total_tokens": 103,
+      "groq_called": true
+    },
+    {
+      "stage": "B_minimal_strict_json_schema",
+      "status": "passed",
+      "response_format": {
+        "name": "minimal_reply",
+        "strict": true,
+        "properties": [
+          "intent",
+          "response"
+        ],
+        "required": [
+          "intent",
+          "response"
+        ],
+        "additionalProperties": false
+      },
+      "response": {
+        "intent": "greeting",
+        "response": "Hello!"
+      },
+      "latency_ms": 584,
+      "prompt_tokens": 168,
+      "completion_tokens": 74,
+      "total_tokens": 242,
+      "groq_called": true
+    },
+    {
+      "stage": "C_existing_application_schema_and_service",
+      "status": "passed",
+      "input": "My son studies in Class 11 and needs financial assistance.",
+      "model": "openai/gpt-oss-20b",
+      "latency_ms": 728,
+      "prompt_tokens": 1110,
+      "completion_tokens": 508,
+      "total_tokens": 1618,
+      "structured_output_valid": true,
+      "actual_structured_output": {
+        "intent": "education_financial_assistance",
+        "detected_language": "en",
+        "requested_service": null,
+        "beneficiary": null,
+        "education_level": "Class 11",
+        "completed_education_level": null,
+        "marks_percentage": null,
+        "income_amount": null,
+        "income_period": null,
+        "income_owner": null,
+        "income_approximate": null,
+        "available_documents": [],
+        "missing_documents": [],
+        "correction_detected": false,
+        "corrected_field": null,
+        "previous_value": null,
+        "corrected_value": null,
+        "clarification_required": false,
+        "clarification_question": null,
+        "citizen_response": "Sure, we can help with financial assistance for your son in Class 11."
+      }
+    }
+  ],
+  "application_cases": [
+    {
+      "id": "english_education",
+      "input": "My son studies in Class 11 and needs financial assistance.",
+      "expected_intent": "education_financial_assistance",
+      "actual_intent": "education_financial_assistance",
+      "expected_entities": {
+        "beneficiary": "son",
+        "education_level": "Class 11"
+      },
+      "actual_entities": {
+        "beneficiary": null,
+        "education_level": "Class 11"
+      },
+      "detected_language": "en",
+      "assistant_response": "Sure, we can help with financial assistance for your son in Class 11.",
+      "response_latency_ms": 728,
+      "prompt_tokens": 1110,
+      "completion_tokens": 508,
+      "total_tokens": 1618,
+      "structured_output_valid": true,
+      "groq_called": true,
+      "status": "partial_entity_miss",
+      "assessment": "Intent and education level matched. The explicit beneficiary was missed. The response's promise that 'we can help' is an unsupported capability claim because no approved service pack is connected."
+    },
+    {
+      "id": "hindi_income",
+      "input": "मेरे परिवार की सालाना आय डेढ़ लाख रुपये है।",
+      "expected_intent": "provide_information",
+      "actual_intent": "unknown",
+      "expected_entities": {
+        "income_amount": 150000,
+        "income_period": "annual",
+        "income_owner": "family"
+      },
+      "actual_entities": {
+        "income_amount": 150000,
+        "income_period": "annual",
+        "income_owner": null
+      },
+      "detected_language": "hi",
+      "assistant_response": "आपकी परिवार की आय 1.5 लाख रुपये प्रति वर्ष है।",
+      "response_latency_ms": 1425,
+      "prompt_tokens": 1117,
+      "completion_tokens": 472,
+      "total_tokens": 1589,
+      "structured_output_valid": true,
+      "groq_called": true,
+      "status": "partial_extraction_miss",
+      "assessment": "Language, annual period, and amount matched. Intent and explicit family owner were missed."
+    },
+    {
+      "id": "hinglish_education_marks",
+      "input": "Mera beta class 11 mein hai aur uske 78 percent marks hain.",
+      "expected_intent": "provide_information",
+      "expected_entities": {
+        "beneficiary": "son",
+        "education_level": "Class 11",
+        "marks_percentage": 78
+      },
+      "actual_intent": null,
+      "actual_entities": {},
+      "detected_language": null,
+      "assistant_response": null,
+      "response_latency_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "total_tokens": null,
+      "structured_output_valid": false,
+      "groq_called": true,
+      "status": "provider_error",
+      "provider_diagnostic": {
+        "http_status": 400,
+        "provider_error_type": "invalid_request_error",
+        "provider_error_code": "json_validate_failed",
+        "invalid_parameter": null,
+        "sanitized_explanation": "The provider reported JSON/schema validation failure; no safe schema path was available.",
+        "request_id": "req_01maagctq6enav5gh33havp6nm"
+      }
+    },
+    {
+      "id": "income_correction",
+      "input": "Sorry, income डेढ़ लाख नहीं तीन लाख है।",
+      "expected_intent": "correct_information",
+      "expected_entities": {
+        "income_amount": 300000,
+        "correction_detected": true,
+        "corrected_field": "income_amount",
+        "previous_value": "डेढ़ लाख",
+        "corrected_value": "तीन लाख"
+      },
+      "actual_live_intent_before_offline_fix": "provide_information",
+      "actual_live_entities_before_offline_fix": {
+        "income_amount": 150000,
+        "correction_detected": false,
+        "corrected_field": null,
+        "previous_value": null,
+        "corrected_value": null
+      },
+      "detected_language": "hinglish",
+      "actual_live_assistant_response": "Got it, income 3 lakh hai.",
+      "response_latency_ms": 1122,
+      "prompt_tokens": 1119,
+      "completion_tokens": 582,
+      "total_tokens": 1701,
+      "structured_output_valid": true,
+      "groq_called": true,
+      "status": "live_extraction_miss_corrected_offline",
+      "offline_deterministic_regression_result": {
+        "intent": "correct_information",
+        "income_amount": 300000,
+        "correction_detected": true,
+        "corrected_field": "income_amount",
+        "previous_value": "डेढ़ लाख",
+        "corrected_value": "तीन लाख",
+        "live_request_used": false
+      }
+    },
+    {
+      "id": "hinglish_education_marks_variant",
+      "input": "Mera beta Class 11 mein padh raha hai; usne 78 percent score kiye.",
+      "expected_intent": "provide_information",
+      "expected_entities": {
+        "beneficiary": "son",
+        "education_level": "Class 11",
+        "marks_percentage": 78
+      },
+      "actual_intent": null,
+      "actual_entities": {},
+      "detected_language": null,
+      "assistant_response": null,
+      "response_latency_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "total_tokens": null,
+      "structured_output_valid": false,
+      "groq_called": true,
+      "status": "provider_error",
+      "provider_diagnostic": {
+        "http_status": 400,
+        "provider_error_type": "invalid_request_error",
+        "provider_error_code": "json_validate_failed",
+        "invalid_parameter": null,
+        "sanitized_explanation": "The provider reported JSON/schema validation failure; no safe schema path was available.",
+        "request_id": "req_01maagrsz2e3jbpg76813ebxjx"
+      }
+    }
+  ],
+  "metrics": {
+    "preliminary_small_sample": true,
+    "application_requests": 5,
+    "structured_application_successes": 3,
+    "structured_output_success_rate": 0.6,
+    "intent_accuracy_among_structured_application_successes": {
+      "correct": 1,
+      "total": 3,
+      "rate": 0.3333
+    },
+    "entity_field_accuracy_among_structured_application_successes": {
+      "correct": 3,
+      "total": 10,
+      "rate": 0.3
+    },
+    "numeric_value_accuracy_among_structured_application_successes": {
+      "correct": 1,
+      "total": 2,
+      "rate": 0.5
+    },
+    "language_identification_accuracy_among_structured_application_successes": {
+      "correct": 3,
+      "total": 3,
+      "rate": 1.0
+    },
+    "average_application_latency_ms_successes_only": 1092,
+    "successful_application_prompt_tokens": 3346,
+    "successful_application_completion_tokens": 1562,
+    "successful_application_total_tokens": 4908,
+    "all_successful_live_calls_total_tokens_including_diagnostics": 5253,
+    "unsupported_claim_count": 1,
+    "unsupported_claim_note": "One unsupported capability claim was counted: the response said 'we can help' despite no approved information pack being connected. No specific scheme, eligibility, deadline, fee, or official approval claim was found."
+  },
+  "root_cause_assessment": {
+    "exact_provider_result": "Two distinct Hinglish education/marks inputs returned HTTP 400 invalid_request_error with code json_validate_failed and no provider parameter/path. The same configured model and exact application schema succeeded for English, Hindi income, and a Hinglish correction.",
+    "conclusion": "This is reproducible input-dependent provider JSON/schema validation failure. Offline schema audit found no unsupported keyword, missing required field, open object, invalid nullable encoding, or incompatible model parameter. The provider error did not identify a field or parameter, so the precise underlying field/backend defect remains unestablished. The prior Step 7.1 400 also cannot be attributed because its response body was discarded.",
+    "not_changed": [
+      "model",
+      "strict structured-output mode",
+      "public API contract"
+    ],
+    "operational_status": "Live inference is partially operational; the repeated Hinglish education/marks 400 means the current path is not reliable across the requested language/input coverage."
+  },
+  "implementation_changes": [
+    "Provider status errors now retain only bounded status/type/code/parameter/request-ID metadata and a fixed sanitized explanation. Raw provider messages and bodies are never logged or returned to the frontend.",
+    "Diagnostic calls can explicitly disable application retries; the SDK client already uses max_retries=0.",
+    "Deterministic income normalization now recognizes a correction with two explicit values and a correction cue, selects the later value, and preserves both source expressions for correction fields. This was verified offline; no live request was repeated for this post-call change."
+  ],
+  "previous_step_7_1_report_preserved": "evaluation/step7_live_benchmark.json"
+}

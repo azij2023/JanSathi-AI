@@ -35,9 +35,18 @@ def normalize_explicit_facts(message: str, result: StructuredReply) -> Structure
     income = normalize_income_details(message)
     if income is None:
         return result
-    return result.model_copy(update={
+    updates: dict[str, object] = {
         "income_amount": income.amount,
         "income_period": income.period,
         "income_owner": income.owner,
         "income_approximate": income.approximate,
-    })
+    }
+    if income.correction_detected:
+        updates.update({
+            "intent": "correct_information",
+            "correction_detected": True,
+            "corrected_field": "income_amount",
+            "previous_value": income.previous_value_text,
+            "corrected_value": income.corrected_value_text,
+        })
+    return result.model_copy(update=updates)

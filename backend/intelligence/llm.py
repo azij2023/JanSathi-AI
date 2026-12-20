@@ -3,17 +3,19 @@
 from __future__ import annotations
 
 import asyncio
+from collections.abc import Mapping
 from dataclasses import dataclass
 import logging
+import re
 from time import perf_counter
 
 from groq import (
     APIConnectionError,
     APIResponseValidationError,
     APITimeoutError,
+    APIStatusError,
     AsyncGroq,
     AuthenticationError,
-    BadRequestError,
     InternalServerError,
     RateLimitError,
 )
@@ -32,9 +34,103 @@ _client_key: str | None = None
 class LLMServiceError(Exception):
     """Provider error with a safe internal category, never provider response text."""
 
-    def __init__(self, kind: str) -> None:
+    def __init__(self, kind: str, diagnostic: dict[str, object] | None = None) -> None:
         super().__init__(kind)
         self.kind = kind
+        self.diagnostic = diagnostic
+
+
+def _safe_diagnostic_identifier(
+    value: object,
+    *,
+    max_length: int = 80,
+    sensitive_values: tuple[str, ...] = (),
+) -> str | None:
+    """Keep provider metadata only when it is a short identifier, never free text."""
+
+    if not isinstance(value, str):
+        return None
+    candidate = value.strip()
+    if not candidate or len(candidate) > max_length:
+        return None
+    if not re.fullmatch(r"[A-Za-z0-9_.:-]+", candidate):
+        return None
+    if re.search(r"(?:gsk_|sk-)[A-Za-z0-9_-]{12,}", candidate, flags=re.IGNORECASE):
+        return None
+    candidate_folded = candidate.casefold()
+    if any(
+        sensitive and (
+            sensitive.casefold() in candidate_folded
+            or (len(candidate) >= 5 and candidate_folded in sensitive.casefold())
+        )
+        for sensitive in sensitive_values
+    ):
+        return None
+    return candidate
+
+
+def safe_provider_diagnostic(
+    error: APIStatusError,
+    *,
+    sensitive_values: tuple[str, ...] = (),
+) -> dict[str, object]:
+    """Extract bounded provider metadata without retaining messages or request data."""
+
+    body = error.body
+    provider_error: Mapping[str, object] = {}
+    if isinstance(body, Mapping):
+        nested = body.get("error")
+        provider_error = nested if isinstance(nested, Mapping) else body
+
+    status = error.status_code if isinstance(error.status_code, int) else None
+    error_type = _safe_diagnostic_identifier(
+        provider_error.get("type"), sensitive_values=sensitive_values
+    )
+    error_code = _safe_diagnostic_identifier(
+        provider_error.get("code"), sensitive_values=sensitive_values
+    )
+    parameter = _safe_diagnostic_identifier(
+        provider_error.get("param") or provider_error.get("parameter"),
+        sensitive_values=sensitive_values,
+    )
+    request_id = None
+    for header_name in ("x-request-id", "x-groq-request-id", "request-id"):
+        request_id = _safe_diagnostic_identifier(
+            error.response.headers.get(header_name),
+            max_length=128,
+            sensitive_values=sensitive_values,
+        )
+        if request_id:
+            break
+
+    if status == 400:
+        if parameter and ("schema" in parameter.casefold() or "response_format" in parameter.casefold()):
+            explanation = "The provider rejected the structured response schema or its configuration."
+        elif parameter:
+            explanation = f"The provider rejected request parameter '{parameter}'."
+        elif error_code == "json_validate_failed":
+            explanation = "The provider reported JSON/schema validation failure; no safe schema path was available."
+        elif error_code and "model" in error_code.casefold():
+            explanation = "The provider rejected the selected model or its availability for this request."
+        else:
+            explanation = "The provider rejected the request syntax or parameter configuration."
+    elif status in {401, 403}:
+        explanation = "The provider rejected authentication or model permissions."
+    elif status == 429:
+        explanation = "The provider rate limit was reached."
+    elif status is not None and status >= 500:
+        explanation = "The provider could not complete the request because of a server-side failure."
+    else:
+        explanation = "The provider rejected the request."
+
+    return {
+        "http_status": status,
+        "provider_error_type": error_type,
+        "provider_error_code": error_code,
+        "invalid_parameter": parameter,
+        "explanation": explanation[:240],
+        "request_id": request_id,
+    }
 
 
 @dataclass(frozen=True)
@@ -81,6 +177,7 @@ async def generate_reply(
     language: LanguageId,
     *,
     client: AsyncGroq | None = None,
+    retry_transient: bool = True,
 ) -> GenerationResult:
     """Run one strict-schema inference call with one transient transport retry."""
 
@@ -89,7 +186,8 @@ async def generate_reply(
     started = perf_counter()
     response = None
 
-    for attempt in range(2):
+    attempts = 2 if retry_transient else 1
+    for attempt in range(attempts):
         try:
             response = await client.chat.completions.create(
                 model=model,
@@ -113,7 +211,7 @@ async def generate_reply(
             logger.warning("Groq request timed out")
             raise LLMServiceError("timeout") from None
         except (APIConnectionError, InternalServerError) as error:
-            if attempt == 0:
+            if attempt + 1 < attempts:
                 await asyncio.sleep(0.2)
                 continue
             logger.warning("Groq transient request failed (type=%s)", type(error).__name__)
@@ -127,9 +225,32 @@ async def generate_reply(
         except APIResponseValidationError:
             logger.error("Groq SDK response validation failed")
             raise LLMServiceError("invalid_output") from None
-        except BadRequestError:
-            logger.error("Groq rejected the configured model or structured request")
-            raise LLMServiceError("provider_request") from None
+        except APIStatusError as error:
+            diagnostic = safe_provider_diagnostic(
+                error,
+                sensitive_values=(
+                    message,
+                    build_system_prompt(language),
+                    build_user_prompt(message),
+                    config.GROQ_API_KEY or "",
+                ),
+            )
+            status = diagnostic["http_status"]
+            kind = (
+                "rate_limit" if status == 429
+                else "authentication" if status in {401, 403}
+                else "unavailable" if isinstance(status, int) and status >= 500
+                else "provider_request"
+            )
+            logger.error(
+                "Groq API status error http_status=%s provider_type=%s provider_code=%s parameter=%s request_id=%s",
+                diagnostic["http_status"],
+                diagnostic["provider_error_type"],
+                diagnostic["provider_error_code"],
+                diagnostic["invalid_parameter"],
+                diagnostic["request_id"],
+            )
+            raise LLMServiceError(kind, diagnostic=diagnostic) from None
 
     if response is None:
         raise LLMServiceError("unavailable")

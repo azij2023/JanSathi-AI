@@ -18,6 +18,7 @@ _WORD_VALUES: tuple[tuple[str, int], ...] = (
     ("dedh lakh", 150_000),
     ("dhai lakh", 250_000),
     ("saadhe teen lakh", 350_000),
+    ("तीन लाख", 300_000),
 )
 
 
@@ -34,6 +35,9 @@ class NormalizedIncome:
     period: str | None
     owner: str | None
     approximate: bool
+    correction_detected: bool = False
+    previous_value_text: str | None = None
+    corrected_value_text: str | None = None
 
 
 def _canonical_digits(value: str) -> str:
@@ -123,9 +127,26 @@ def normalize_income_details(text: str) -> NormalizedIncome | None:
         return None
 
     values = _explicit_money_values(source)
-    if len(values) != 1:
+    correction_cue = re.search(
+        r"\b(?:sorry|correction|corrected|instead|actually|nahi|nahin|not|rather)\b|नहीं|गलत|सुधार",
+        source,
+        flags=re.IGNORECASE,
+    )
+    if len(values) == 2 and correction_cue:
+        # In a correction, the explicitly stated later amount is authoritative.
+        previous_amount = values[0]
+        corrected_amount = values[1]
+        correction_detected = True
+        amount = corrected_amount[2]
+        previous_value_text = source[previous_amount[0]:previous_amount[1]]
+        corrected_value_text = source[corrected_amount[0]:corrected_amount[1]]
+    elif len(values) == 1:
+        correction_detected = False
+        amount = values[0][2]
+        previous_value_text = None
+        corrected_value_text = None
+    else:
         return None
-    amount = values[0][2]
 
     monthly = bool(re.search(r"monthly|per month|each month|a month|monthly|मासिक|प्रतिमाह|हर महीने|महीने की", source, re.IGNORECASE))
     annual = bool(re.search(r"annual|annually|yearly|per year|a year|सालाना|वार्षिक|साल की", source, re.IGNORECASE))
@@ -140,4 +161,12 @@ def normalize_income_details(text: str) -> NormalizedIncome | None:
     owner = "personal" if personal and not family else "family" if family and not personal else None
 
     approximate = bool(re.search(r"\babout\b|\bapprox(?:imately)?\b|\baround\b|\broughly\b|लगभग|करीब|करीबन", source, re.IGNORECASE))
-    return NormalizedIncome(amount=amount, period=period, owner=owner, approximate=approximate)
+    return NormalizedIncome(
+        amount=amount,
+        period=period,
+        owner=owner,
+        approximate=approximate,
+        correction_detected=correction_detected,
+        previous_value_text=previous_value_text,
+        corrected_value_text=corrected_value_text,
+    )

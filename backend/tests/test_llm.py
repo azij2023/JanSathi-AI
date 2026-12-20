@@ -96,7 +96,7 @@ def test_indian_numeric_normalization(text: str, value: int, unit: str) -> None:
 
 def test_ambiguous_number_is_not_normalized() -> None:
     assert normalize_indian_number("class eleven") is None
-    assert normalize_income_details("My income was 1 lakh, correction: 2 lakh.") is None
+    assert normalize_income_details("My income and expenses were 1 lakh and 2 lakh.") is None
 
 
 def test_income_normalization_preserves_period_owner_and_approximation() -> None:
@@ -124,8 +124,28 @@ def test_income_context_does_not_infer_missing_owner_or_period() -> None:
     assert result.owner is None
 
 
-def test_multiple_income_amounts_are_left_for_clarification() -> None:
-    assert normalize_income_details("My income was 1 lakh, correction: 1.5 lakh.") is None
+def test_explicit_income_correction_uses_later_value() -> None:
+    result = normalize_income_details("My income was 1 lakh, correction: 1.5 lakh.")
+    assert result is not None
+    assert result.amount == 150_000
+    assert result.correction_detected is True
+    assert result.previous_value_text == "1 lakh"
+    assert result.corrected_value_text == "1.5 lakh"
+
+
+def test_hindi_income_correction_uses_corrected_value_deterministically() -> None:
+    message = "Sorry, income डेढ़ लाख नहीं तीन लाख है।"
+    model = StructuredReply.model_validate(_payload(
+        intent="provide_information",
+        income_amount=150_000,
+    ))
+    result = normalize_explicit_facts(message, model)
+    assert result.intent == "correct_information"
+    assert result.income_amount == 300_000
+    assert result.correction_detected is True
+    assert result.corrected_field == "income_amount"
+    assert result.previous_value == "डेढ़ लाख"
+    assert result.corrected_value == "तीन लाख"
 
 
 def test_normalization_updates_only_explicit_income_facts() -> None:
@@ -187,6 +207,122 @@ def test_groq_schema_is_strict_required_and_nullable() -> None:
     assert set(schema["required"]) == set(properties)
     assert {"type": "null"} in properties["income_amount"]["anyOf"]
     assert {"type": "null"} in properties["requested_service"]["anyOf"]
+
+
+def test_schema_has_no_provider_incompatible_nested_objects_or_keywords() -> None:
+    schema = strict_json_schema()
+    seen_objects: list[dict[str, Any]] = []
+    unsupported: list[str] = []
+    forbidden_keywords = {
+        "$ref", "$defs", "definitions", "default", "minimum", "maximum",
+        "exclusiveMinimum", "exclusiveMaximum", "minLength", "maxLength",
+        "pattern", "minItems", "maxItems", "uniqueItems",
+    }
+
+    def visit(node: object, path: str = "$") -> None:
+        if isinstance(node, dict):
+            if node.get("type") == "object":
+                seen_objects.append(node)
+                properties = node.get("properties", {})
+                assert set(node.get("required", [])) == set(properties)
+                assert node.get("additionalProperties") is False
+            for key, value in node.items():
+                if key in forbidden_keywords:
+                    unsupported.append(f"{path}.{key}")
+                visit(value, f"{path}.{key}")
+        elif isinstance(node, list):
+            for index, value in enumerate(node):
+                visit(value, f"{path}[{index}]")
+
+    visit(schema)
+    assert len(seen_objects) == 1
+    assert unsupported == []
+    assert schema["properties"]["available_documents"]["items"] == {"type": "string"}
+
+
+def test_provider_diagnostic_keeps_only_safe_bounded_metadata() -> None:
+    citizen_text = "Synthetic citizen message must not appear"
+    secret = "gsk_synthetic_secret_not_real_123456789"
+    request_id = "req-safe-123"
+    response = httpx.Response(400, headers={"x-request-id": request_id}, request=_request())
+    error = BadRequestError(
+        f"{citizen_text} Authorization: Bearer {secret}",
+        response=response,
+        body={
+            "error": {
+                "type": "invalid_request_error",
+                "code": "invalid_json_schema",
+                "param": "response_format",
+                "message": f"{citizen_text} {secret}",
+            }
+        },
+    )
+
+    diagnostic = llm.safe_provider_diagnostic(
+        error,
+        sensitive_values=(citizen_text, "synthetic prompt", secret),
+    )
+    serialized = json.dumps(diagnostic)
+    assert diagnostic == {
+        "http_status": 400,
+        "provider_error_type": "invalid_request_error",
+        "provider_error_code": "invalid_json_schema",
+        "invalid_parameter": "response_format",
+        "explanation": "The provider rejected the structured response schema or its configuration.",
+        "request_id": request_id,
+    }
+    assert citizen_text not in serialized
+    assert secret not in serialized
+    assert "Authorization" not in serialized
+    assert len(diagnostic["explanation"]) <= 240
+
+
+def test_sensitive_identifier_is_removed_from_provider_diagnostic() -> None:
+    response = httpx.Response(400, request=_request())
+    error = BadRequestError(
+        "safe wrapper message",
+        response=response,
+        body={"error": {"type": "invalid_request_error", "code": "gsk_credential_echo_123456"}},
+    )
+    diagnostic = llm.safe_provider_diagnostic(error)
+    assert diagnostic["provider_error_type"] == "invalid_request_error"
+    assert diagnostic["provider_error_code"] is None
+
+
+def test_json_validation_provider_error_gets_specific_sanitized_explanation() -> None:
+    error = BadRequestError(
+        "provider message is intentionally not retained",
+        response=httpx.Response(400, request=_request()),
+        body={
+            "error": {
+                "type": "invalid_request_error",
+                "code": "json_validate_failed",
+                "message": "Synthetic message content that must not be copied",
+            }
+        },
+    )
+    diagnostic = llm.safe_provider_diagnostic(error)
+    assert diagnostic["http_status"] == 400
+    assert diagnostic["provider_error_code"] == "json_validate_failed"
+    assert diagnostic["explanation"] == (
+        "The provider reported JSON/schema validation failure; no safe schema path was available."
+    )
+    assert "Synthetic message content" not in str(diagnostic)
+
+
+def test_transient_retry_can_be_disabled_for_request_budgets() -> None:
+    completions = FakeCompletions(errors=[APIConnectionError(request=_request())])
+    with pytest.raises(llm.LLMServiceError) as raised:
+        asyncio.run(
+            llm.generate_reply(
+                "synthetic",
+                "en",
+                client=_fake_client(completions),
+                retry_transient=False,
+            )
+        )  # type: ignore[arg-type]
+    assert raised.value.kind == "unavailable"
+    assert len(completions.calls) == 1
 
 
 @pytest.mark.parametrize("language", ["en", "hi", "hinglish"])
@@ -330,6 +466,44 @@ def test_provider_timeout_returns_safe_localized_http_error(monkeypatch: pytest.
         )
     assert response.status_code == 504
     assert response.json()["detail"] == "अनुरोध में अधिक समय लगा। कृपया फिर कोशिश करें।"
+
+
+def test_provider_diagnostic_never_reaches_chat_api(monkeypatch: pytest.MonkeyPatch) -> None:
+    citizen_text = "Synthetic private text"
+    secret = "gsk_synthetic_secret_not_real_123456789"
+    monkeypatch.setattr(config, "GROQ_API_KEY", "configured-for-test-only")
+
+    async def fail_with_diagnostic(message: str, language: str) -> None:
+        raise llm.LLMServiceError(
+            "provider_request",
+            diagnostic={
+                "http_status": 400,
+                "provider_error_type": "invalid_request_error",
+                "provider_error_code": "invalid_json_schema",
+                "invalid_parameter": "response_format",
+                "explanation": "sanitized diagnostic",
+                "request_id": "req-synthetic",
+                "echoed_text": citizen_text,
+                "credential": secret,
+            },
+        )
+
+    monkeypatch.setattr(routes, "has_groq_credentials", lambda: True)
+    monkeypatch.setattr(routes, "generate_reply", fail_with_diagnostic)
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/chat",
+            json={"message": citizen_text, "language": "en"},
+        )
+
+    assert response.status_code == 502
+    assert response.json() == {
+        "detail": "The AI service could not process this request. Please try again later."
+    }
+    assert citizen_text not in response.text
+    assert secret not in response.text
+    assert "invalid_json_schema" not in response.text
+    assert "req-synthetic" not in response.text
 
 
 def test_official_approval_is_deterministic_and_not_claimed_as_ai() -> None:
