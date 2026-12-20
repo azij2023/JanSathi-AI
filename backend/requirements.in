@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+groq
+langgraph
+networkx
+rank-bm25
+pydantic
+python-dotenv
+faster-whisper
+python-multipart
+numpy
+pymupdf
+pytest
+httpx
