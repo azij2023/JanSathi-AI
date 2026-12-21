@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { AudioLines, RotateCcw, RotateCw, X } from 'lucide-react'
+import { AudioLines, Pause, Play, RotateCcw, RotateCw, Settings2, Square, Volume2, X } from 'lucide-react'
 import AudioWaveform from './AudioWaveform'
 import ConversationHistory from './ConversationHistory'
 import MessageInput from './MessageInput'
@@ -8,7 +8,8 @@ import Button from '../common/Button'
 import StatusBadge from '../common/StatusBadge'
 import { useChat } from '../../hooks/useChat'
 import { useVoiceRecorder } from '../../hooks/useVoiceRecorder'
-import { voiceTranslations } from '../../i18n/translations'
+import { speechTranslations, voiceTranslations } from '../../i18n/translations'
+import { useSpeechSynthesis } from '../../hooks/useSpeechSynthesis'
 
 function formatDuration(totalSeconds) {
   return `00:${String(totalSeconds).padStart(2, '0')}`
@@ -17,9 +18,7 @@ function formatDuration(totalSeconds) {
 function VoiceAssistant({ language, t }) {
   const [draft, setDraft] = useState('')
   const [pendingTranscript, setPendingTranscript] = useState(null)
-  const draftRef = useRef('')
-  const voice = useVoiceRecorder()
-  const voiceT = voiceTranslations[language] || voiceTranslations.en
+  const [showSpeechSettings, setShowSpeechSettings] = useState(false)
   const {
     messages,
     isProcessing,
@@ -30,6 +29,17 @@ function VoiceAssistant({ language, t }) {
     restartConversation: clearConversation,
     clearError,
   } = useChat()
+  const draftRef = useRef('')
+  const seenAssistantMessagesRef = useRef(new Set(messages.filter((message) => message.role === 'assistant').map((message) => message.id)))
+  const pendingAutoSpeechRef = useRef(null)
+  const previousLanguageRef = useRef(language)
+  const voice = useVoiceRecorder()
+  const speech = useSpeechSynthesis()
+  const stopSpeech = speech.stop
+  const speakSpeech = speech.speak
+  const autoSpeak = speech.autoSpeak
+  const voiceT = voiceTranslations[language] || voiceTranslations.en
+  const speechT = speechTranslations[language] || speechTranslations.en
 
   const errorMessages = {
     empty: t.emptyMessage,
@@ -54,6 +64,38 @@ function VoiceAssistant({ language, t }) {
     }
   }, [voice.transcript])
 
+  useEffect(() => {
+    if (previousLanguageRef.current !== language) {
+      stopSpeech()
+      pendingAutoSpeechRef.current = null
+      previousLanguageRef.current = language
+    }
+  }, [language, stopSpeech])
+
+  useEffect(() => {
+    for (const message of messages) {
+      if (message.role !== 'assistant' || seenAssistantMessagesRef.current.has(message.id)) continue
+      seenAssistantMessagesRef.current.add(message.id)
+      if (autoSpeak && !['requesting', 'recording', 'processing'].includes(voice.status)) {
+        if (speech.availableVoices.length) speakSpeech(message.text, message.language || language, { messageId: message.id })
+        else pendingAutoSpeechRef.current = message
+      }
+    }
+  }, [messages, language, autoSpeak, speakSpeech, speech.availableVoices, voice.status])
+
+  useEffect(() => {
+    if (!autoSpeak) {
+      pendingAutoSpeechRef.current = null
+      return
+    }
+    const message = pendingAutoSpeechRef.current
+    if (!message || !speech.availableVoices.length) return
+    pendingAutoSpeechRef.current = null
+    if (!['requesting', 'recording', 'processing'].includes(voice.status)) {
+      speakSpeech(message.text, message.language || language, { messageId: message.id })
+    }
+  }, [autoSpeak, language, speakSpeech, speech.availableVoices, voice.status])
+
   function handleSubmit(event) {
     event?.preventDefault()
     if (sendMessage(draft, language)) {
@@ -76,6 +118,9 @@ function VoiceAssistant({ language, t }) {
 
   function restartConversation() {
     if (messages.length && !window.confirm(t.restartConfirm)) return
+    speech.stop()
+    speech.clearReplayTarget()
+    pendingAutoSpeechRef.current = null
     clearConversation()
     voice.cancelRecording()
     draftRef.current = ''
@@ -103,6 +148,20 @@ function VoiceAssistant({ language, t }) {
     setPendingTranscript(null)
     voice.clearTranscript()
   }
+
+  function replayMessage(message) {
+    speech.speak(message.text, message.language || language, { messageId: message.id })
+  }
+
+  const speechStatus = speech.isPaused
+    ? speechT.paused
+    : speech.isSpeaking
+      ? speechT.speaking
+      : speech.error
+        ? speechT[speech.error] || speechT.playbackFailed
+        : !speech.isSupported
+          ? speechT.unsupported
+          : speech.availableVoices.length ? speechT.idle : speechT.speechUnavailable
 
   const statusText = voice.status === 'requesting'
     ? voiceT.requesting
@@ -141,7 +200,13 @@ function VoiceAssistant({ language, t }) {
           <MicrophoneButton
             label={microphoneLabel}
             status={voice.status === 'error' ? 'idle' : voice.status}
-            onClick={() => voice.status === 'recording' ? voice.stopRecording() : void voice.startRecording(language)}
+            onClick={() => {
+              if (voice.status === 'recording') voice.stopRecording()
+              else {
+                speech.stop()
+                void voice.startRecording(language)
+              }
+            }}
           />
           <span className="mic-corner mic-corner-one" aria-hidden="true" />
           <span className="mic-corner mic-corner-two" aria-hidden="true" />
@@ -167,7 +232,68 @@ function VoiceAssistant({ language, t }) {
           <Button className="voice-retry-button" onClick={clearVoiceDraft}>{voiceT.clearTranscript}</Button>
         )}
       </div>
-      <ConversationHistory messages={messages} welcome={t.welcome} isProcessing={isProcessing} t={t} />
+      <div className="speech-toolbar">
+        <label className="speech-auto-toggle">
+          <input type="checkbox" checked={speech.autoSpeak} onChange={(event) => speech.setAutoSpeak(event.target.checked)} disabled={!speech.isSupported} />
+          <Volume2 size={15} aria-hidden="true" />
+          <span>{speechT.automatic}</span>
+        </label>
+        <button type="button" className="speech-settings-button" onClick={() => setShowSpeechSettings((open) => !open)} aria-expanded={showSpeechSettings} aria-controls="speech-settings">
+          <Settings2 size={15} aria-hidden="true" />{speechT.settings}
+        </button>
+      </div>
+      {showSpeechSettings && (
+        <section id="speech-settings" className="speech-settings" aria-label={speechT.settings}>
+          <label>
+            <span>{speechT.speed}</span>
+            <select value={speech.speechRate} onChange={(event) => speech.setSpeechRate(event.target.value)}>
+              {[0.75, 0.9, 1, 1.1, 1.25].map((rate) => <option key={rate} value={rate}>{rate === 1 ? '1.0' : rate}x</option>)}
+            </select>
+          </label>
+          <label>
+            <span>{speechT.voice}</span>
+            <select value={speech.selectedVoiceURI} onChange={(event) => speech.selectVoice(event.target.value)} disabled={!speech.isSupported || speech.availableVoices.length === 0}>
+              <option value="">{speechT.defaultVoice}</option>
+              {speech.availableVoices.map((item) => <option key={item.voiceURI} value={item.voiceURI}>
+                {item.name} · {item.lang} · {item.localService === true ? speechT.localVoice : speechT.remoteVoice}{item.default ? ' · default' : ''}
+              </option>)}
+            </select>
+          </label>
+          <label className="speech-volume-control">
+            <span>{speechT.volume}</span>
+            <input type="range" min="0" max="1" step="0.1" value={speech.volume} onChange={(event) => speech.setSpeechVolume(event.target.value)} />
+          </label>
+          <label className="speech-remote-toggle">
+            <input type="checkbox" checked={speech.allowRemoteVoices} onChange={(event) => speech.setAllowRemoteVoices(event.target.checked)} />
+            <span>{speechT.allowRemote}</span>
+          </label>
+          <p className="speech-privacy-note">{speechT.remoteNotice}</p>
+          {speech.availableVoices.length === 0 && speech.isSupported && <p className="speech-privacy-note">{speechT.voicesEmpty}</p>}
+        </section>
+      )}
+      <div className={`speech-status${speech.isSpeaking && !speech.isPaused ? ' is-speaking' : ''}`} role="status" aria-live="polite">
+        <span className="speech-status-dot" aria-hidden="true" />{speechStatus}
+        {speech.isSpeaking && (
+          <div className="speech-playback-controls">
+            <button type="button" onClick={speech.isPaused ? speech.resume : speech.pause} aria-label={speech.isPaused ? speechT.resume : speechT.pause}>
+              {speech.isPaused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
+            </button>
+            <button type="button" onClick={speech.repeat} aria-label={speechT.repeat}><RotateCcw size={14} aria-hidden="true" /></button>
+            <button type="button" onClick={speech.stop} aria-label={speechT.stop}><Square size={13} aria-hidden="true" /></button>
+          </div>
+        )}
+      </div>
+      <ConversationHistory
+        messages={messages}
+        welcome={t.welcome}
+        isProcessing={isProcessing}
+        t={t}
+        onReplay={replayMessage}
+        activeMessageId={speech.activeMessageId}
+        isSpeaking={speech.isSpeaking}
+        isPaused={speech.isPaused}
+        speechT={speechT}
+      />
       {errorCode && errorCode !== 'empty' && errorCode !== 'too-long' && (
         <div className="chat-error" role="alert">
           <span>{errorText}</span>

@@ -141,3 +141,39 @@ export const voiceTranslations = {
     generic: 'Recording ke dauran kuch gadbad hui. Please dobara try karein.', recordingTime: 'Recording',
   },
 }
+
+export const speechTranslations = {
+  en: {
+    voiceResponse: 'Voice response', speaking: 'Speaking…', paused: 'Speech paused', idle: 'Voice is ready',
+    unsupported: 'Speech playback is not supported by this browser.', voiceUnavailable: 'No compatible browser voice is available for this language.',
+    remoteConsentRequired: 'A compatible voice is remote. Enable remote voice use in settings to send this response to that voice service.',
+    voiceLanguageMismatch: 'Choose a voice that supports this response language.', interactionRequired: 'Your browser blocked automatic playback. Use the speaker button to play this response.',
+    playbackFailed: 'Speech playback could not start. Please try again.', repeat: 'Repeat response', stop: 'Stop speaking', pause: 'Pause', resume: 'Resume',
+    settings: 'Voice settings', speed: 'Speaking speed', volume: 'Volume', voice: 'Voice', automatic: 'Speak new assistant replies automatically',
+    localVoice: 'Local', remoteVoice: 'Remote', defaultVoice: 'Automatic voice selection', allowRemote: 'Allow remote voices for this session',
+    remoteNotice: 'Remote voice services may send response text outside this device. Local voices are preferred.', voicesEmpty: 'No browser voices are currently available. Check device speech settings and reload.',
+    speechUnavailable: 'No suitable voice is available. You can still read the response.',
+  },
+  hi: {
+    voiceResponse: 'आवाज़ में जवाब', speaking: 'बोल रहा है…', paused: 'बोलना रुका हुआ है', idle: 'आवाज़ तैयार है',
+    unsupported: 'यह ब्राउज़र आवाज़ में जवाब देने का समर्थन नहीं करता।', voiceUnavailable: 'इस भाषा के लिए कोई उपयुक्त ब्राउज़र आवाज़ उपलब्ध नहीं है।',
+    remoteConsentRequired: 'उपयुक्त आवाज़ रिमोट सेवा की है। उस सेवा को यह जवाब भेजने के लिए सेटिंग में अनुमति दें।',
+    voiceLanguageMismatch: 'इस जवाब की भाषा के लिए उपयुक्त आवाज़ चुनें।', interactionRequired: 'ब्राउज़र ने अपने-आप चलने से रोका। जवाब सुनने के लिए स्पीकर बटन दबाएँ।',
+    playbackFailed: 'आवाज़ शुरू नहीं हो सकी। कृपया फिर कोशिश करें।', repeat: 'जवाब दोबारा सुनें', stop: 'बोलना रोकें', pause: 'विराम दें', resume: 'फिर शुरू करें',
+    settings: 'आवाज़ की सेटिंग', speed: 'बोलने की गति', volume: 'आवाज़ का स्तर', voice: 'आवाज़', automatic: 'सहायक के नए जवाब अपने-आप बोलें',
+    localVoice: 'डिवाइस की आवाज़', remoteVoice: 'रिमोट आवाज़', defaultVoice: 'आवाज़ अपने-आप चुनें', allowRemote: 'इस सत्र में रिमोट आवाज़ की अनुमति दें',
+    remoteNotice: 'रिमोट आवाज़ सेवा जवाब का टेक्स्ट इस डिवाइस से बाहर भेज सकती है। डिवाइस की आवाज़ को प्राथमिकता दी जाती है।', voicesEmpty: 'ब्राउज़र में अभी कोई आवाज़ उपलब्ध नहीं है। डिवाइस की वॉइस सेटिंग जाँचकर पेज फिर खोलें।',
+    speechUnavailable: 'उपयुक्त आवाज़ उपलब्ध नहीं है। आप जवाब पढ़ सकते हैं।',
+  },
+  hinglish: {
+    voiceResponse: 'Voice response', speaking: 'Bol raha hai…', paused: 'Speech pause hai', idle: 'Voice ready hai',
+    unsupported: 'Yeh browser voice playback support nahi karta.', voiceUnavailable: 'Is language ke liye suitable browser voice available nahi hai.',
+    remoteConsentRequired: 'Suitable voice remote service par hai. Is response ko wahan bhejne ke liye settings mein permission dein.',
+    voiceLanguageMismatch: 'Is response language ko support karne wali voice choose karein.', interactionRequired: 'Browser ne automatic playback roka. Response sunne ke liye speaker button dabayein.',
+    playbackFailed: 'Voice playback start nahi ho saka. Please dobara try karein.', repeat: 'Response dobara sunein', stop: 'Bolna rokein', pause: 'Pause', resume: 'Resume',
+    settings: 'Voice settings', speed: 'Bolne ki speed', volume: 'Volume', voice: 'Voice', automatic: 'Assistant ke naye replies automatically bolna',
+    localVoice: 'Device par', remoteVoice: 'Remote', defaultVoice: 'Voice automatically choose karein', allowRemote: 'Is session ke liye remote voice allow karein',
+    remoteNotice: 'Remote voice service response text ko is device se bahar bhej sakti hai. Device voice preferred hai.', voicesEmpty: 'Browser mein abhi voice available nahi hai. Device speech settings check karke page reload karein.',
+    speechUnavailable: 'Suitable voice available nahi hai. Aap response padh sakte hain.',
+  },
+}

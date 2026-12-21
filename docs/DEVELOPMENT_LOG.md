@@ -396,3 +396,32 @@ The live local endpoint check returned HTTP 200 for `/`, `/health`, `/api/v1/lan
 ### Remaining limitations
 
 Base is a compact multilingual model, so proper names, accents, code-switching, noisy environments, and short/quiet speech may be misrecognized. Browser codec support depends on `MediaRecorder` and the installed PyAV/FFmpeg decoders. The permission and audio stream were mocked in browser automation; actual hardware, permission settings, and human Hindi/Hinglish recognition remain unverified. The server's first model load needs network access if the public weights are not cached. Windows Hugging Face cache emitted a symlink warning, so it stores files without symlink deduplication; no system setting was changed. Speech synthesis is intentionally deferred to Step 9.
+
+## Step 9: Browser-native multilingual speech synthesis
+
+### Implementation
+
+- Added `frontend/src/hooks/useSpeechSynthesis.js` to detect the browser Web Speech API, read voices, observe `voiceschanged`, and provide speak, stop, pause, resume, repeat, voice selection, rate, volume, auto-speak, and remote-consent state. A generation token prevents stale utterance callbacks from restoring an obsolete speaking state; unmount cancels browser playback.
+- Added `frontend/src/utils/speechLanguage.js` with locale heuristics and compatible voice selection. Local compatible voices rank ahead of remote voices; `en-IN`/`hi-IN` are preferred when available. Hinglish is resolved from script and Romanized-Hindi cues to Hindi or Indian English, never passed as a fake browser locale. Hindi text is not silently sent to an English-only voice.
+- Added `frontend/src/utils/speechFormatter.js` for spoken-only Markdown/URL cleanup, common abbreviations, Indian currency words, percentages, and Hindi numerals. The source message remains unchanged and negative language/disclaimers are preserved. The number-word conversion is intentionally bounded and falls back to visible digits for unsupported numeric forms.
+- Added per-assistant-message replay buttons, an opt-in automatic-response toggle (off by default), compact speed/voice/volume controls, remote-voice consent, localized status/errors, and pause/resume/stop controls. Preferences and consent remain in memory only.
+- Coordinated microphone and speaker lifecycle: microphone start cancels playback; active recording/transcription suppresses auto-speech; language change and restart cancel playback/pending speech; restart clears the replay target; assistant-route unmount cancels speech. A `seenAssistantMessages` set means only newly arrived assistant messages can be auto-spoken, once. Returning to the assistant route does not replay preserved history.
+- Added 9 Node built-in frontend tests for formatting and voice selection. No package was added.
+
+### Verification
+
+- The Step 8 commit was `d4f4d73`; local `main` was clean and aligned with `origin/main` before this work began.
+- Project interpreter: `backend/.venv/Scripts/python.exe`, Python 3.11.9; pip 26.3.1 is under that venv. The Python-environment helper returned an invalid executable path, so the existing executable was checked directly and used; it was not recreated.
+- `backend/.venv/Scripts/python.exe -m pip check` — no broken requirements.
+- `backend/.venv/Scripts/python.exe -m pytest -v` — **136 passed, 0 failed**. The test process used an empty `GROQ_API_KEY`; no test made a live Groq request.
+- From `frontend/`, `npm test` (`node --test`) — **9 passed, 0 failed**.
+- From `frontend/`, `npm run lint` — passed with no warnings.
+- From `frontend/`, `npm run build` — passed.
+- Shared browser voice enumeration: Web Speech synthesis and `SpeechSynthesisUtterance` were present. The first `getVoices()` call was empty; a subsequent call found three local `en-US` voices (Microsoft David, Mark, and Zira), and no Hindi voice. This confirmed the need to check after listener registration as well as handle `voiceschanged`. Real voice metadata was observed, but audible quality was not verified.
+- A fresh browser page with mocked SpeechSynthesis voices verified asynchronous voice loading, exactly-once auto-speech for a new reply, manual replay, pause/resume/stop, speed/voice settings, local English and Hindi preference, Hindi remote-voice blocking until consent, Hinglish resolving to `hi-IN` from Romanized cues, localized playback error handling, and suppression of historical replay on return. A fake `getUserMedia`/`MediaRecorder` stream verified that microphone start cancels playback and releases its track; no physical microphone was opened.
+- The browser was then connected to the real local FastAPI server with a process-only empty Groq key. Two deterministic chat requests returned the actual backend mock responses, and the browser reused the first returned session UUID on the second request. Mock SpeechSynthesis received both responses. No live Groq request or paid TTS service was used.
+- Browser console `pageerror` checks on the fresh automation page were empty. Synthetic browser chat data was not saved in the repository.
+
+### Remaining limitations
+
+The available desktop browser exposed three local English voices but no Hindi voice, so actual audio rendering, Hindi availability, and pronunciation were not established. Voice lists and pronunciation depend on OS/browser configuration. Remote voices can transmit citizen-related response text away from the device, so they remain blocked unless explicitly enabled for the current session. Hinglish pronunciation and spoken formatting are heuristic; uncommon units, currencies, acronyms, names, and mixed-script sentences may sound unnatural. Do a human listening check on a device with local Hindi and English voices before treating speech as ready for citizens. No Step 10 work was started.

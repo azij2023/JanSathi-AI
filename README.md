@@ -34,7 +34,7 @@ To enable Groq locally, copy `backend/.env.example` to `backend/.env`, then set 
 
 ## Development progress
 
-Current status: **Step 8 — local multilingual speech-to-text integrated and smoke-tested**. The app uses Faster-Whisper Base on CPU INT8 and places transcription in an editable draft; it does not send the transcript until the citizen presses Send. A short synthetic English speech sample was transcribed locally. Real microphone/device behavior and Hindi/Hinglish speech accuracy still require manual testing. No approved service information pack is connected, so responses are not official service guidance or eligibility decisions.
+Current status: **Step 9 — local speech-to-text and browser-native multilingual text-to-speech implemented**. Faster-Whisper Base on CPU INT8 puts transcription in an editable draft; the browser speech synthesizer can read assistant responses using installed voices. Automatic playback is opt-in and off by default. The shared Chromium browser exposed three local English voices but no Hindi voice; audible playback and voice quality still require manual listening, and Hindi playback needs a compatible Hindi voice or explicit remote-voice consent. No approved service information pack is connected, so responses are not official service guidance or eligibility decisions.
 
 ## Start the backend
 
@@ -89,7 +89,7 @@ Illustrative deterministic response when no Groq key is configured (the session 
 ## Current limitations
 
 - Groq is used only to classify ambiguous intent when a backend key is configured. It does not extract citizen facts or generate responses in the current design. Step 7.5 rechecked previous schema failures with a larger completion budget, but that remains a small preliminary benchmark.
-- Speech transcription is local, CPU INT8, and limited to Base model quality; Hindi/Hinglish accuracy, real microphones, background noise, accents, and browser/codec combinations need further testing. Text-to-speech is not implemented.
+- Speech transcription is local, CPU INT8, and limited to Base model quality; Hindi/Hinglish accuracy, real microphones, background noise, accents, and browser/codec combinations need further testing. Text-to-speech uses browser/device voices, whose language coverage, pronunciation, availability, and local-versus-remote behavior vary by platform.
 - Chat sessions are not persisted, and no database is connected.
 - No official eligibility decision or live government integration is provided. Live inference has not been validated against a real Groq request in this development step.
 
@@ -172,10 +172,11 @@ npm run lint
 - Chat uses the FastAPI `/api/v1/chat` endpoint. The backend returns a structured Groq response when configured or a clearly labelled mock response without a key. The assistant supports Enter-to-send, Shift+Enter for a newline, a 2000-character limit, empty-message validation, request loading, retry, and confirmed restart.
 - Messages and the session UUID are held in memory only; they are lost on page reload and are not persisted by the backend.
 - The microphone asks for permission only after a click, records up to 30 seconds, and sends the audio to local Faster-Whisper. The returned transcript is editable and is not sent to chat automatically. Existing typed drafts are not overwritten without an explicit choice.
+- Assistant responses can be replayed with the speaker button. Automatic speech is off until the citizen enables it. Voice controls include pause, resume, stop, speed, volume, and voice selection; playback stops when recording begins, the conversation restarts, the language changes, or the citizen navigates away.
 - Audio uploads are limited to 5 MB and 30 decoded seconds. Supported inputs depend on the installed PyAV/FFmpeg decoders; the browser selects an available MediaRecorder format.
 - Audio is not saved into project storage or conversation history. FastAPI's multipart upload object is closed after handling; in-memory chat and draft data remain ephemeral. A server process downloads the selected model on first initialization if it is not already in the Hugging Face cache.
 - Readiness and evaluation metrics remain “Not assessed” or “Not evaluated”; the report download remains disabled until report generation exists.
-- Text-to-speech, continuous listening, LangGraph, knowledge graphs, database persistence, and approved official service information are not integrated. The application makes no service recommendations or eligibility decisions.
+- Continuous listening, LangGraph, knowledge graphs, database persistence, and approved official service information are not integrated. The application makes no service recommendations or eligibility decisions.
 
 ### Speech recognition
 
@@ -201,12 +202,31 @@ Example response (measured fields vary):
 
 `language_probability` is Whisper's language-identification probability, not transcription accuracy. This synthetic Windows speech sample was only a local wiring smoke test and misrecognized the proper name; it is not an accuracy benchmark.
 
+### Speech synthesis
+
+Text-to-speech uses the browser Web Speech API (`speechSynthesis` and `SpeechSynthesisUtterance`); no TTS server or paid service is added. The app reads the browser's voice list and refreshes it when the browser raises `voiceschanged`, since some browsers initially return an empty list. English prefers a local `en-IN` voice; Hindi requires a Hindi-compatible voice; Hinglish uses script and common Romanized-Hindi cues to choose Hindi or Indian English. Hinglish is not sent as a synthetic locale code.
+
+Local voices are preferred. A remote voice is blocked until **Allow remote voices for this session** is explicitly enabled in Voice settings because remote providers may receive the response text. This consent and all playback preferences stay in memory and are not saved. If no suitable voice is present, the response remains readable and the UI explains the limitation rather than silently using an incompatible voice.
+
+Automatic playback is off by default. Enable **Speak new assistant replies automatically** after opening the assistant. The speaker control beside each assistant message manually replays that one response. Playback controls provide pause, resume, stop, speed (0.75x, 0.9x, 1.0x, 1.1x, 1.25x), volume, and voice selection. A microphone click cancels speech before recording; recording and transcription states suppress automatic playback. Restart and language changes cancel active or pending speech, while navigating away stops playback and returning does not replay history.
+
+Only the spoken copy is formatted: Markdown decoration and URLs are simplified, currency and percentages use English/Hindi words where supported, and negative statements and disclaimers remain. The visible message is unchanged. Conversion is deliberately conservative; unusual amounts, acronyms, code-switching, and pronunciation still depend on the browser voice.
+
+To manually test playback, open the assistant on a device/browser that lists a compatible voice, enable automatic responses or use an assistant message's speaker button, then test pause/resume/stop and voice settings. To test Hindi, confirm a `hi`/`hi-IN` voice appears in Voice settings. If only a remote Hindi voice is listed, enable the explicit remote-voice option before replaying. Actual audible quality must be checked by a person; deterministic browser automation verifies calls and selected voice metadata, not sound quality. The shared Chromium browser loaded three local `en-US` Microsoft voices asynchronously and had no Hindi voice.
+
 ### Step 8 verification
 
 - Installed Faster-Whisper: 1.2.1; CTranslate2: 4.9.4; PyAV: 18.1.1.
 - Multilingual Base model: downloaded and loaded successfully on CPU INT8. Initial load including download took about 78.2 seconds; a later warm local initialization took about 1.14 seconds.
 - A synthetic English speech clip was transcribed by the service and through the live local HTTP endpoint. Browser automation used a mocked microphone stream to validate permission messaging, recording controls, draft insertion/replacement, cancellation, restart-stale-response protection, language switching, and mobile layout. The browser also sent synthetic silent WAV through real CORS/API handling and received the localized no-speech result.
 - Full backend tests, dependency check, frontend build, and lint results are recorded in `docs/DEVELOPMENT_LOG.md`.
+
+### Step 9 verification
+
+- `npm test` — 9 speech formatter and voice-selection tests passed.
+- `npm run build` and `npm run lint` — passed.
+- Mocked browser checks covered delayed voices, automatic playback once, manual replay, pause/resume/stop, language switching, local Hindi priority, remote-consent blocking and opt-in, Hinglish locale selection, microphone interruption with fake media, restart cleanup, navigation cleanup, and no historical replay on return. No physical microphone was opened and all chat/API traffic in that run was intercepted; no live Groq request was made.
+- Actual shared-browser enumeration first returned an empty list, then loaded three local English voices (Microsoft David, Mark, and Zira; `en-US`); no Hindi voice was available. No audible or human pronunciation-quality claim is made.
 
 ## Step 7: Structured multilingual Groq integration (historical baseline; revised in Step 7.3)
 

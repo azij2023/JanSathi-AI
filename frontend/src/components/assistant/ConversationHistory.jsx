@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
+import { Volume2 } from 'lucide-react'
 
-function ConversationHistory({ messages, welcome, isProcessing, t }) {
+function ConversationHistory({ messages, welcome, isProcessing, t, onReplay, activeMessageId, isSpeaking, isPaused, speechT }) {
   const bottomRef = useRef(null)
   const latestAssistantMessage = [...messages].reverse().find((message) => message.role === 'assistant')
   const responseModeLabel = latestAssistantMessage
@@ -30,7 +31,7 @@ function ConversationHistory({ messages, welcome, isProcessing, t }) {
             <span className={`message-avatar ${message.role === 'assistant' ? 'assistant-avatar' : 'citizen-avatar'}`} aria-hidden="true">
               {message.role === 'assistant' ? 'J' : 'Y'}
             </span>
-            <div className="message-content">
+            <div className={`message-content${message.id === activeMessageId && isSpeaking ? ' message-speaking' : ''}`}>
               <span className="message-author">{message.role === 'assistant' ? t.assistantLabel : t.youLabel}</span>
               <p>{message.text}</p>
               {message.role === 'citizen' && message.delivery === 'failed' && (
@@ -40,9 +41,20 @@ function ConversationHistory({ messages, welcome, isProcessing, t }) {
                 <span className="message-delivery-pending">{t.sending}</span>
               )}
               {message.role === 'assistant' && (
-                <span className="message-mock-label">
-                  {message.isMock ? t.backendMockLabel : t.liveAiLabel}
-                </span>
+                <div className="assistant-message-footer">
+                  <span className="message-mock-label">{message.isMock ? t.backendMockLabel : t.liveAiLabel}</span>
+                  <button
+                    type="button"
+                    className="speech-replay-button"
+                    onClick={() => onReplay(message)}
+                    aria-label={`${speechT.repeat}: ${message.text}`}
+                    aria-pressed={message.id === activeMessageId && isSpeaking}
+                    title={speechT.repeat}
+                  >
+                    <Volume2 size={15} aria-hidden="true" />
+                    <span>{message.id === activeMessageId && isPaused ? speechT.paused : speechT.repeat}</span>
+                  </button>
+                </div>
               )}
             </div>
           </article>
