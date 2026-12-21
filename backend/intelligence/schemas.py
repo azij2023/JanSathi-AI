@@ -19,6 +19,7 @@ Intent = Literal[
 DetectedLanguage = Literal["hi", "en", "hinglish"]
 IncomePeriod = Literal["monthly", "annual"]
 IncomeOwner = Literal["personal", "family", "other"]
+DocumentStatus = Literal["available", "missing", "expired", "pending", "unknown"]
 
 
 class StructuredReply(BaseModel):
@@ -39,6 +40,7 @@ class StructuredReply(BaseModel):
     income_approximate: bool | None
     available_documents: list[str]
     missing_documents: list[str]
+    document_states: dict[str, DocumentStatus] = Field(default_factory=dict)
     correction_detected: bool
     corrected_field: str | None
     previous_value: str | None

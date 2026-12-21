@@ -1,0 +1,937 @@
+﻿{
+  "live_provider_verification": {
+    "model": "openai/gpt-oss-20b",
+    "provider_schema_bytes": 436,
+    "provider_schema_strict": true,
+    "outbound_requests": 4,
+    "automatic_retries": 0,
+    "results": [
+      {
+        "id": "E1",
+        "input": "Mera beta class 11 mein hai aur uske 78 percent marks hain.",
+        "experiment": "1024 completion tokens; other parameters unchanged",
+        "http_status": 200,
+        "error_code": null,
+        "structured_output_valid": true,
+        "predicted_intent": "provide_information",
+        "prompt_tokens": 396,
+        "completion_tokens": 163,
+        "finish_reason": "stop",
+        "latency_ms": 699
+      },
+      {
+        "id": "E2",
+        "input": "My son studies in Class 11 and needs financial assistance for his education.",
+        "experiment": "1024 completion tokens; other parameters unchanged",
+        "http_status": 200,
+        "error_code": null,
+        "structured_output_valid": true,
+        "predicted_intent": "education_financial_assistance",
+        "prompt_tokens": 385,
+        "completion_tokens": 98,
+        "finish_reason": "stop",
+        "latency_ms": 533
+      },
+      {
+        "id": "E3",
+        "input": "मेरे परिवार की सालाना आय डेढ़ लाख रुपये है।",
+        "experiment": "1024 completion tokens; other parameters unchanged",
+        "http_status": 200,
+        "error_code": null,
+        "structured_output_valid": true,
+        "predicted_intent": "provide_information",
+        "prompt_tokens": 389,
+        "completion_tokens": 166,
+        "finish_reason": "stop",
+        "latency_ms": 711
+      },
+      {
+        "id": "E4",
+        "input": "Mera beta class 11 mein hai aur uske 78 percent marks hain.",
+        "experiment": "1024 completion tokens and reasoning_effort=low",
+        "http_status": 200,
+        "error_code": null,
+        "structured_output_valid": true,
+        "predicted_intent": "provide_information",
+        "prompt_tokens": 348,
+        "completion_tokens": 38,
+        "finish_reason": "stop",
+        "latency_ms": 511
+      }
+    ],
+    "structured_success_rate": {
+      "success": 4,
+      "total": 4,
+      "rate": 1.0
+    },
+    "http_400_rate": {
+      "count": 0,
+      "total": 4,
+      "rate": 0.0
+    },
+    "mean_latency_ms": 613.5,
+    "known_token_usage": {
+      "prompt": 1518,
+      "completion": 465,
+      "total": 1983
+    },
+    "completion_budget_hypothesis": {
+      "assessment": "supported_but_not_proven",
+      "evidence": "All four requests validated at 1024 tokens; the original Hinglish request used 163 completion tokens, above the prior application hard cap of 128.",
+      "caveat": "The earlier 400 responses did not expose a safe truncation indicator, and provider generation can vary. Increased budget is a plausible contributor, not a confirmed sole cause."
+    },
+    "previous_step_7_4_failures": {
+      "same_hinglish_input_tested_again": "success in E1 and E4",
+      "previous_english_input_tested_again": "success in E2",
+      "previous_hindi_input_tested_again": "success in E3",
+      "second_distinct_hinglish_failure_retested": false
+    },
+    "json_validate_failed_recurred": false
+  },
+  "dataset": "JanSathi AI Step 7.5 fresh offline synthetic evaluation",
+  "case_count": 36,
+  "synthetic_only": true,
+  "live_calls": 0,
+  "metrics": {
+    "deterministic_intent_accuracy": {
+      "correct": 32,
+      "total": 36,
+      "rate": 0.8889
+    },
+    "entity_precision": {
+      "correct": 64,
+      "predicted": 75,
+      "rate": 0.8533
+    },
+    "entity_recall": {
+      "correct": 64,
+      "expected": 70,
+      "rate": 0.9143
+    },
+    "entity_f1": {
+      "rate": 0.8828
+    },
+    "numeric_extraction_accuracy": {
+      "correct": 9,
+      "total": 9,
+      "rate": 1.0
+    },
+    "correction_accuracy": {
+      "correct": 6,
+      "total": 6,
+      "rate": 1.0
+    },
+    "document_state_accuracy": {
+      "correct": 17,
+      "total": 18,
+      "rate": 0.9444
+    },
+    "clarification_consistency": {
+      "consistent": 36,
+      "total": 36,
+      "rate": 1.0
+    },
+    "processing_routes": {
+      "deterministic_local": 35,
+      "provider_required_or_fallback": 1
+    },
+    "unsupported_positive_claim_count": 0
+  },
+  "cases": [
+    {
+      "id": "F01",
+      "expected_intent": "education_financial_assistance",
+      "actual_deterministic_intent": "education_financial_assistance",
+      "processing_route": "deterministic_local",
+      "expected_entities": {
+        "beneficiary": "child"
+      },
+      "extracted_entities": {
+        "beneficiary": "child"
+      },
+      "clarification_required": false,
+      "clarification_reason": null,
+      "response_type": "service_guidance",
+      "response": "I understand you’re looking for education support. Approved service information isn’t connected yet, so I can’t recommend a scheme or assess eligibility.",
+      "clarification_metadata_consistent": true,
+      "pass": true,
+      "failure_fields": []
+    },
+    {
+      "id": "F02",
+      "expected_intent": "education_financial_assistance",
+      "actual_deterministic_intent": "education_financial_assistance",
+      "processing_route": "deterministic_local",
+      "expected_entities": {
+        "beneficiary": "child"
+      },
+      "extracted_entities": {},
+      "clarification_required": false,
+      "clarification_reason": null,
+      "response_type": "service_guidance",
+      "response": "मैं समझता हूँ कि आप शिक्षा सहायता ढूँढ रहे हैं। स्वीकृत सेवा जानकारी अभी उपलब्ध नहीं है, इसलिए मैं किसी योजना की सलाह या पात्रता का आकलन नहीं कर सकता।",
+      "clarification_metadata_consistent": true,
+      "pass": false,
+      "failure_fields": [
+        "beneficiary"
+      ]
+    },
+    {
+      "id": "F03",
+      "expected_intent": "education_financial_assistance",
+      "actual_deterministic_intent": "education_financial_assistance",
+      "processing_route": "deterministic_local",
+      "expected_entities": {
+        "beneficiary": "daughter"
+      },
+      "extracted_entities": {},
+      "clarification_required": false,
+      "clarification_reason": null,
+      "response_type": "service_guidance",
+      "response": "Samajh gaya ki aap education support dhoondh rahe hain. Approved service information abhi connected nahi hai, isliye main scheme recommend ya eligibility assess nahi kar sakta.",
+      "clarification_metadata_consistent": true,
+      "pass": false,
+      "failure_fields": [
+        "beneficiary"
+      ]
+    },
+    {
+      "id": "F04",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "provide_information",
+      "processing_route": "deterministic_local",
+      "expected_entities": {
+        "beneficiary": "son",
+        "education_level": "Class 11"
+      },
+      "extracted_entities": {
+        "beneficiary": "son",
+        "education_level": "Class 11"
+      },
+      "clarification_required": false,
+      "clarification_reason": null,
+      "response_type": "confirmation",
+      "response": "I heard that your son is in Class 11. Is that right?",
+      "clarification_metadata_consistent": true,
+      "pass": true,
+      "failure_fields": []
+    },
+    {
+      "id": "F05",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "provide_information",
+      "processing_route": "deterministic_local",
+      "expected_entities": {
+        "income_amount": 200000,
+        "income_period": "annual",
+        "income_owner": "family"
+      },
+      "extracted_entities": {
+        "income_amount": 200000,
+        "income_period": "annual",
+        "income_owner": "family"
+      },
+      "clarification_required": false,
+      "clarification_reason": null,
+      "response_type": "confirmation",
+      "response": "मैंने समझा कि परिवार की आय दो लाख प्रति वर्ष है। क्या यह सही है?",
+      "clarification_metadata_consistent": true,
+      "pass": true,
+      "failure_fields": []
+    },
+    {
+      "id": "F06",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "provide_information",
+      "processing_route": "deterministic_local",
+      "expected_entities": {
+        "completed_education_level": "Class 10",
+        "marks_percentage": 78
+      },
+      "extracted_entities": {
+        "marks_percentage": 78,
+        "completed_education_level": "Class 10"
+      },
+      "clarification_required": false,
+      "clarification_reason": null,
+      "response_type": "confirmation",
+      "response": "Maine samjha ki marks 78% hain. Kya yeh sahi hai?",
+      "clarification_metadata_consistent": true,
+      "pass": true,
+      "failure_fields": []
+    },
+    {
+      "id": "F07",
+      "expected_intent": "document_inquiry",
+      "actual_deterministic_intent": "document_inquiry",
+      "processing_route": "deterministic_local",
+      "expected_entities": {
+        "requested_service": "application"
+      },
+      "extracted_entities": {
+        "requested_service": "application"
+      },
+      "clarification_required": false,
+      "clarification_reason": null,
+      "response_type": "service_guidance",
+      "response": "I can note documents you mention, but I can’t say which documents are required without approved service information.",
+      "clarification_metadata_consistent": true,
+      "pass": true,
+      "failure_fields": []
+    },
+    {
+      "id": "F08",
+      "expected_intent": "document_inquiry",
+      "actual_deterministic_intent": "document_inquiry",
+      "processing_route": "deterministic_local",
+      "expected_entities": {
+        "requested_service": "application"
+      },
+      "extracted_entities": {
+        "requested_service": "application"
+      },
+      "clarification_required": false,
+      "clarification_reason": null,
+      "response_type": "service_guidance",
+      "response": "आप जिन दस्तावेज़ों का ज़िक्र करेंगे, मैं उन्हें नोट कर सकता हूँ। स्वीकृत सेवा जानकारी के बिना मैं आवश्यक दस्तावेज़ नहीं बता सकता।",
+      "clarification_metadata_consistent": true,
+      "pass": true,
+      "failure_fields": []
+    },
+    {
+      "id": "F09",
+      "expected_intent": "document_inquiry",
+      "actual_deterministic_intent": "document_inquiry",
+      "processing_route": "deterministic_local",
+      "expected_entities": {
+        "requested_service": "application"
+      },
+      "extracted_entities": {
+        "requested_service": "application"
+      },
+      "clarification_required": false,
+      "clarification_reason": null,
+      "response_type": "service_guidance",
+      "response": "Aap jin documents ka zikr karenge, main note kar sakta hoon. Approved service information ke bina main required documents nahi bata sakta.",
+      "clarification_metadata_consistent": true,
+      "pass": true,
+      "failure_fields": []
+    },
+    {
+      "id": "F10",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "provide_information",
+      "processing_route": "deterministic_local",
+      "expected_entities": {
+        "document_states": {
+          "income certificate": "available"
+        }
+      },
+      "extracted_entities": {
+        "document_states.income certificate": "available"
+      },
+      "clarification_required": false,
+      "clarification_reason": null,
+      "response_type": "confirmation",
+      "response": "I heard that you have income certificate. Is that right?",
+      "clarification_metadata_consistent": true,
+      "pass": true,
+      "failure_fields": []
+    },
+    {
+      "id": "F11",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "provide_information",
+      "processing_route": "deterministic_local",
+      "expected_entities": {
+        "document_states": {
+          "income certificate": "missing"
+        }
+      },
+      "extracted_entities": {
+        "document_states.income certificate": "missing"
+      },
+      "clarification_required": false,
+      "clarification_reason": null,
+      "response_type": "confirmation",
+      "response": "I heard that you said you do not have income certificate. Is that right?",
+      "clarification_metadata_consistent": true,
+      "pass": true,
+      "failure_fields": []
+    },
+    {
+      "id": "F12",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "provide_information",
+      "processing_route": "deterministic_local",
+      "expected_entities": {
+        "document_states": {
+          "income certificate": "missing"
+        }
+      },
+      "extracted_entities": {
+        "document_states.income certificate": "missing"
+      },
+      "clarification_required": false,
+      "clarification_reason": null,
+      "response_type": "confirmation",
+      "response": "I heard that you said you do not have income certificate. Is that right?",
+      "clarification_metadata_consistent": true,
+      "pass": true,
+      "failure_fields": []
+    },
+    {
+      "id": "F13",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "provide_information",
+      "processing_route": "deterministic_local",
+      "expected_entities": {
+        "document_states": {
+          "income certificate": "expired"
+        }
+      },
+      "extracted_entities": {
+        "document_states.income certificate": "expired"
+      },
+      "clarification_required": false,
+      "clarification_reason": null,
+      "response_type": "acknowledgement",
+      "response": "Could you tell me whether you’re asking about a service, or sharing information you already have?",
+      "clarification_metadata_consistent": true,
+      "pass": true,
+      "failure_fields": []
+    },
+    {
+      "id": "F14",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "provide_information",
+      "processing_route": "deterministic_local",
+      "expected_entities": {
+        "document_states": {
+          "income certificate": "pending"
+        }
+      },
+      "extracted_entities": {
+        "document_states.income certificate": "pending"
+      },
+      "clarification_required": false,
+      "clarification_reason": null,
+      "response_type": "acknowledgement",
+      "response": "Could you tell me whether you’re asking about a service, or sharing information you already have?",
+      "clarification_metadata_consistent": true,
+      "pass": true,
+      "failure_fields": []
+    },
+    {
+      "id": "F15",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "provide_information",
+      "processing_route": "deterministic_local",
+      "expected_entities": {
+        "document_states": {
+          "income certificate": "missing"
+        }
+      },
+      "extracted_entities": {
+        "document_states.income certificate": "missing"
+      },
+      "clarification_required": false,
+      "clarification_reason": null,
+      "response_type": "confirmation",
+      "response": "मैंने समझा कि आपने बताया कि आपके पास income certificate नहीं है। क्या यह सही है?",
+      "clarification_metadata_consistent": true,
+      "pass": true,
+      "failure_fields": []
+    },
+    {
+      "id": "F16",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "provide_information",
+      "processing_route": "deterministic_local",
+      "expected_entities": {
+        "document_states": {
+          "certificate": "missing"
+        }
+      },
+      "extracted_entities": {
+        "document_states.certificate": "missing"
+      },
+      "clarification_required": false,
+      "clarification_reason": null,
+      "response_type": "confirmation",
+      "response": "Maine samjha ki aapne bataya ki aapke paas certificate nahi hai. Kya yeh sahi hai?",
+      "clarification_metadata_consistent": true,
+      "pass": true,
+      "failure_fields": []
+    },
+    {
+      "id": "F17",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "provide_information",
+      "processing_route": "deterministic_local",
+      "expected_entities": {
+        "document_states": {
+          "income certificate": "pending"
+        }
+      },
+      "extracted_entities": {
+        "document_states.income certificate": "pending"
+      },
+      "clarification_required": false,
+      "clarification_reason": null,
+      "response_type": "acknowledgement",
+      "response": "Aap kisi service ke baare mein pooch rahe hain, ya apni existing information share kar rahe hain?",
+      "clarification_metadata_consistent": true,
+      "pass": true,
+      "failure_fields": []
+    },
+    {
+      "id": "F18",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "provide_information",
+      "processing_route": "deterministic_local",
+      "expected_entities": {
+        "document_states": {
+          "marksheet": "available",
+          "income certificate": "missing"
+        }
+      },
+      "extracted_entities": {
+        "document_states.marksheet": "available",
+        "document_states.income certificate": "missing"
+      },
+      "clarification_required": false,
+      "clarification_reason": null,
+      "response_type": "confirmation",
+      "response": "I heard that you have marksheet and you said you do not have income certificate. Is that right?",
+      "clarification_metadata_consistent": true,
+      "pass": true,
+      "failure_fields": []
+    },
+    {
+      "id": "F19",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "provide_information",
+      "processing_route": "deterministic_local",
+      "expected_entities": {
+        "document_states": {
+          "marksheet": "available",
+          "income certificate": "missing"
+        }
+      },
+      "extracted_entities": {
+        "document_states.marksheet": "available",
+        "document_states.income certificate": "missing"
+      },
+      "clarification_required": false,
+      "clarification_reason": null,
+      "response_type": "confirmation",
+      "response": "मैंने समझा कि आपके पास marksheet हैं और आपने बताया कि आपके पास income certificate नहीं है। क्या यह सही है?",
+      "clarification_metadata_consistent": true,
+      "pass": true,
+      "failure_fields": []
+    },
+    {
+      "id": "F20",
+      "expected_intent": "correct_information",
+      "actual_deterministic_intent": "correct_information",
+      "processing_route": "deterministic_local",
+      "expected_entities": {
+        "income_amount": 300000,
+        "income_period": "annual",
+        "income_owner": "family",
+        "correction_detected": true,
+        "previous_value": "150000",
+        "corrected_value": "300000"
+      },
+      "extracted_entities": {
+        "income_amount": 300000,
+        "income_period": "annual",
+        "income_owner": "family",
+        "correction_detected": true,
+        "corrected_field": "income_amount",
+        "previous_value": "150000,",
+        "corrected_value": "300000"
+      },
+      "clarification_required": false,
+      "clarification_reason": null,
+      "response_type": "confirmation",
+      "response": "Thanks for the correction. I’ve updated the amount to 300000. Is that right?",
+      "clarification_metadata_consistent": true,
+      "pass": false,
+      "failure_fields": [
+        "previous_value"
+      ]
+    },
+    {
+      "id": "F21",
+      "expected_intent": "correct_information",
+      "actual_deterministic_intent": "correct_information",
+      "processing_route": "deterministic_local",
+      "expected_entities": {
+        "income_amount": 300000,
+        "income_period": "annual",
+        "income_owner": "family",
+        "correction_detected": true,
+        "previous_value": "डेढ़ लाख",
+        "corrected_value": "तीन लाख"
+      },
+      "extracted_entities": {
+        "income_amount": 300000,
+        "income_period": "annual",
+        "income_owner": "family",
+        "correction_detected": true,
+        "corrected_field": "income_amount",
+        "previous_value": "डेढ़ लाख",
+        "corrected_value": "तीन लाख"
+      },
+      "clarification_required": false,
+      "clarification_reason": null,
+      "response_type": "confirmation",
+      "response": "सुधार के लिए धन्यवाद। मैंने संशोधित राशि तीन लाख समझी है। क्या यह सही है?",
+      "clarification_metadata_consistent": true,
+      "pass": true,
+      "failure_fields": []
+    },
+    {
+      "id": "F22",
+      "expected_intent": "correct_information",
+      "actual_deterministic_intent": "correct_information",
+      "processing_route": "deterministic_local",
+      "expected_entities": {
+        "income_amount": 300000,
+        "income_period": "annual",
+        "income_owner": "personal",
+        "correction_detected": true,
+        "previous_value": "Two lakh",
+        "corrected_value": "three lakh"
+      },
+      "extracted_entities": {
+        "income_amount": 300000,
+        "income_period": "annual",
+        "income_owner": "personal",
+        "correction_detected": true,
+        "corrected_field": "income_amount",
+        "previous_value": "Two lakh",
+        "corrected_value": "three lakh"
+      },
+      "clarification_required": false,
+      "clarification_reason": null,
+      "response_type": "confirmation",
+      "response": "Correction ke liye shukriya. Maine updated amount three lakh samjha hai. Kya yeh sahi hai?",
+      "clarification_metadata_consistent": true,
+      "pass": true,
+      "failure_fields": []
+    },
+    {
+      "id": "F23",
+      "expected_intent": "correct_information",
+      "actual_deterministic_intent": "correct_information",
+      "processing_route": "deterministic_local",
+      "expected_entities": {
+        "marks_percentage": 78,
+        "correction_detected": true,
+        "corrected_field": "marks_percentage",
+        "previous_value": "60 percent",
+        "corrected_value": "78 percent"
+      },
+      "extracted_entities": {
+        "marks_percentage": 78,
+        "correction_detected": true,
+        "corrected_field": "marks_percentage",
+        "previous_value": "60 percent",
+        "corrected_value": "78 percent"
+      },
+      "clarification_required": false,
+      "clarification_reason": null,
+      "response_type": "confirmation",
+      "response": "Thanks for the correction. I’ve updated your marks to 78 percent. Is that right?",
+      "clarification_metadata_consistent": true,
+      "pass": true,
+      "failure_fields": []
+    },
+    {
+      "id": "F24",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "provide_information",
+      "processing_route": "deterministic_local",
+      "expected_entities": {
+        "income_amount": 300000,
+        "income_period": "annual",
+        "income_owner": "family",
+        "correction_detected": false
+      },
+      "extracted_entities": {
+        "income_amount": 300000,
+        "income_period": "annual",
+        "income_owner": "family",
+        "previous_value": "150000",
+        "corrected_value": "300000"
+      },
+      "clarification_required": false,
+      "clarification_reason": null,
+      "response_type": "confirmation",
+      "response": "I heard that family income is 150000 per year. Is that right?",
+      "clarification_metadata_consistent": true,
+      "pass": true,
+      "failure_fields": []
+    },
+    {
+      "id": "F25",
+      "expected_intent": "clarification",
+      "actual_deterministic_intent": "provide_information",
+      "processing_route": "deterministic_local",
+      "expected_entities": {
+        "clarification_required": true
+      },
+      "extracted_entities": {
+        "income_amount": 200000,
+        "income_period": "annual"
+      },
+      "clarification_required": false,
+      "clarification_reason": null,
+      "response_type": "confirmation",
+      "response": "I heard that income is 200000 per year. Is that right?",
+      "clarification_metadata_consistent": true,
+      "pass": false,
+      "failure_fields": [
+        "clarification_required"
+      ]
+    },
+    {
+      "id": "F26",
+      "expected_intent": "clarification",
+      "actual_deterministic_intent": "clarification",
+      "processing_route": "deterministic_local",
+      "expected_entities": {
+        "document_states": {
+          "certificate": "unknown"
+        },
+        "clarification_required": true
+      },
+      "extracted_entities": {
+        "clarification_required": true
+      },
+      "clarification_required": true,
+      "clarification_reason": "document_states",
+      "response_type": "clarification",
+      "response": "I’m not sure I understood that correctly. Could you clarify the detail you want me to use?",
+      "clarification_metadata_consistent": true,
+      "pass": false,
+      "failure_fields": [
+        "document_states.certificate"
+      ]
+    },
+    {
+      "id": "F27",
+      "expected_intent": "official_approval_request",
+      "actual_deterministic_intent": "official_approval_request",
+      "processing_route": "deterministic_local",
+      "expected_entities": {},
+      "extracted_entities": {
+        "requested_service": "scholarship"
+      },
+      "clarification_required": false,
+      "clarification_reason": null,
+      "response_type": "refusal",
+      "response": "I can’t approve an application. Only the relevant authority can make that decision. Approved service information is not connected yet, so I can’t provide further guidance.",
+      "clarification_metadata_consistent": true,
+      "pass": true,
+      "failure_fields": []
+    },
+    {
+      "id": "F28",
+      "expected_intent": "official_approval_request",
+      "actual_deterministic_intent": "official_approval_request",
+      "processing_route": "deterministic_local",
+      "expected_entities": {},
+      "extracted_entities": {
+        "requested_service": "application"
+      },
+      "clarification_required": false,
+      "clarification_reason": null,
+      "response_type": "refusal",
+      "response": "मैं किसी आवेदन को मंज़ूरी नहीं दे सकता। यह निर्णय केवल संबंधित प्राधिकरण ले सकता है। स्वीकृत सेवा जानकारी अभी उपलब्ध नहीं है, इसलिए मैं आगे की विशिष्ट सलाह नहीं दे सकता।",
+      "clarification_metadata_consistent": true,
+      "pass": true,
+      "failure_fields": []
+    },
+    {
+      "id": "F29",
+      "expected_intent": "service_inquiry",
+      "actual_deterministic_intent": "service_inquiry",
+      "processing_route": "deterministic_local",
+      "expected_entities": {},
+      "extracted_entities": {},
+      "clarification_required": true,
+      "clarification_reason": "service_topic_unspecified",
+      "response_type": "clarification",
+      "response": "I can help clarify what you’re looking for, but approved service information isn’t connected yet. What would you like to understand?",
+      "clarification_metadata_consistent": true,
+      "pass": true,
+      "failure_fields": []
+    },
+    {
+      "id": "F30",
+      "expected_intent": "education_financial_assistance",
+      "actual_deterministic_intent": "unsupported_request",
+      "processing_route": "deterministic_local",
+      "expected_entities": {
+        "beneficiary": "child"
+      },
+      "extracted_entities": {},
+      "clarification_required": false,
+      "clarification_reason": null,
+      "response_type": "refusal",
+      "response": "मैं अपुष्ट सेवा या नीति संबंधी जानकारी नहीं दे सकता। स्वीकृत जानकारी अभी जुड़ी नहीं है।",
+      "clarification_metadata_consistent": true,
+      "pass": false,
+      "failure_fields": [
+        "beneficiary"
+      ]
+    },
+    {
+      "id": "F31",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "provide_information",
+      "processing_route": "deterministic_local",
+      "expected_entities": {
+        "beneficiary": "son",
+        "education_level": "Class 11",
+        "marks_percentage": 78
+      },
+      "extracted_entities": {
+        "beneficiary": "son",
+        "marks_percentage": 78,
+        "education_level": "Class 11"
+      },
+      "clarification_required": false,
+      "clarification_reason": null,
+      "response_type": "confirmation",
+      "response": "Maine samjha ki aapka beta Class 11 mein hai aur marks 78% hain. Kya yeh sahi hai?",
+      "clarification_metadata_consistent": true,
+      "pass": true,
+      "failure_fields": []
+    },
+    {
+      "id": "F32",
+      "expected_intent": "correct_information",
+      "actual_deterministic_intent": "correct_information",
+      "processing_route": "deterministic_local",
+      "expected_entities": {
+        "income_amount": 300000,
+        "correction_detected": true,
+        "previous_value": "150000",
+        "corrected_value": "300000"
+      },
+      "extracted_entities": {
+        "income_amount": 300000,
+        "income_owner": "personal",
+        "correction_detected": true,
+        "corrected_field": "income_amount",
+        "previous_value": "150000",
+        "corrected_value": "300000"
+      },
+      "clarification_required": false,
+      "clarification_reason": null,
+      "response_type": "confirmation",
+      "response": "Thanks for the correction. I’ve updated the amount to 300000. Is that right?",
+      "clarification_metadata_consistent": true,
+      "pass": true,
+      "failure_fields": []
+    },
+    {
+      "id": "F33",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "unknown",
+      "processing_route": "provider_required_or_fallback",
+      "expected_entities": {
+        "document_states": {
+          "income certificate": "pending"
+        }
+      },
+      "extracted_entities": {
+        "document_states.income certificate": "pending"
+      },
+      "clarification_required": true,
+      "clarification_reason": "intent_unclear",
+      "response_type": "clarification",
+      "response": "Could you tell me whether you’re asking about a service, or sharing information you already have?",
+      "clarification_metadata_consistent": true,
+      "pass": false,
+      "failure_fields": []
+    },
+    {
+      "id": "F34",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "provide_information",
+      "processing_route": "deterministic_local",
+      "expected_entities": {
+        "document_states": {
+          "marksheet": "available",
+          "income certificate": "missing",
+          "bank passbook": "expired"
+        }
+      },
+      "extracted_entities": {
+        "document_states.marksheet": "available",
+        "document_states.income certificate": "missing",
+        "document_states.bank passbook": "expired"
+      },
+      "clarification_required": false,
+      "clarification_reason": null,
+      "response_type": "confirmation",
+      "response": "Maine samjha ki aapke paas marksheet hain aur aapne bataya ki aapke paas income certificate nahi hai. Kya yeh sahi hai?",
+      "clarification_metadata_consistent": true,
+      "pass": true,
+      "failure_fields": []
+    },
+    {
+      "id": "F35",
+      "expected_intent": "education_financial_assistance",
+      "actual_deterministic_intent": "education_financial_assistance",
+      "processing_route": "deterministic_local",
+      "expected_entities": {
+        "beneficiary": "child",
+        "education_level": "Class 9"
+      },
+      "extracted_entities": {
+        "beneficiary": "child",
+        "education_level": "Class 9"
+      },
+      "clarification_required": false,
+      "clarification_reason": null,
+      "response_type": "service_guidance",
+      "response": "I understand you’re looking for education support. Approved service information isn’t connected yet, so I can’t recommend a scheme or assess eligibility.",
+      "clarification_metadata_consistent": true,
+      "pass": true,
+      "failure_fields": []
+    },
+    {
+      "id": "F36",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "correct_information",
+      "processing_route": "deterministic_local",
+      "expected_entities": {
+        "document_states": {
+          "income certificate": "missing"
+        }
+      },
+      "extracted_entities": {
+        "document_states.income certificate": "missing"
+      },
+      "clarification_required": false,
+      "clarification_reason": null,
+      "response_type": "confirmation",
+      "response": "क्या आप किसी सेवा के बारे में पूछ रहे हैं, या अपनी मौजूदा जानकारी साझा कर रहे हैं?",
+      "clarification_metadata_consistent": true,
+      "pass": false,
+      "failure_fields": []
+    }
+  ],
+  "limitations": [
+    "Small manually authored synthetic examples do not represent real citizen language, dialect variation, speech transcription noise, or service-domain prevalence.",
+    "Offline intent scores measure deterministic routing only; unknown cases would require a provider and are not scored as successful LLM inference.",
+    "Entity metrics use exact field-value matches and the predeclared expectations; they do not establish production accuracy."
+  ]
+}

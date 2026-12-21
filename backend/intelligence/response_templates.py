@@ -2,8 +2,24 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+
 from backend.api.schemas import LanguageId
 from backend.intelligence.fact_merger import MergedFacts
+
+
+@dataclass(frozen=True)
+class ResponseDecision:
+    """Single validated decision from merged facts to a safe citizen reply."""
+
+    intent: str
+    validated_facts: dict[str, object]
+    clarification_required: bool
+    clarification_reason: str | None
+    clarification_question: str | None
+    response_type: str
+    processing_route: str
+    response: str
 
 
 _AUTHORITY_BOUNDARY = {
@@ -111,7 +127,7 @@ def _fact_confirmation(merged: MergedFacts, language: LanguageId) -> str:
     return "Maine samjha ki " + " aur ".join(details) + ". Kya yeh sahi hai?"
 
 
-def build_safe_response(merged: MergedFacts, language: LanguageId) -> str:
+def _response_for_intent(merged: MergedFacts, language: LanguageId) -> str:
     """Acknowledge facts and ask for clarification without making service claims."""
 
     values = {key: evidence.value for key, evidence in merged.fields.items()}
@@ -122,6 +138,12 @@ def build_safe_response(merged: MergedFacts, language: LanguageId) -> str:
         return _conflict_question(merged, language)
     if values.get("correction_detected"):
         corrected = values.get("corrected_value")
+        if values.get("corrected_field") == "marks_percentage":
+            if language == "en":
+                return f"Thanks for the correction. I’ve updated your marks to {corrected}. Is that right?"
+            if language == "hi":
+                return f"सुधार के लिए धन्यवाद। मैंने संशोधित अंक {corrected} समझे हैं। क्या यह सही है?"
+            return f"Correction ke liye shukriya. Maine updated marks {corrected} samjhe hain. Kya yeh sahi hai?"
         if language == "en":
             return f"Thanks for the correction. I’ve updated the amount to {corrected}. Is that right?"
         if language == "hi":
@@ -129,9 +151,9 @@ def build_safe_response(merged: MergedFacts, language: LanguageId) -> str:
         return f"Correction ke liye shukriya. Maine updated amount {corrected} samjha hai. Kya yeh sahi hai?"
     if intent == "greeting":
         return {
-            "en": "Hello! I’m JanSathi. What would you like help understanding?",
-            "hi": "नमस्ते! मैं जनसाथी हूँ। आप क्या समझना चाहते हैं?",
-            "hinglish": "Namaste! Main JanSathi hoon. Aap kya samajhna chahte hain?",
+            "en": "Hello! I’m JanSathi, ready to listen.",
+            "hi": "नमस्ते! मैं जनसाथी हूँ और आपकी बात सुनने के लिए तैयार हूँ।",
+            "hinglish": "Namaste! Main JanSathi hoon aur aapki baat sunne ke liye taiyaar hoon.",
         }[language]
     if intent == "education_financial_assistance":
         return {
@@ -168,3 +190,70 @@ def build_safe_response(merged: MergedFacts, language: LanguageId) -> str:
         "hi": "क्या आप किसी सेवा के बारे में पूछ रहे हैं, या अपनी मौजूदा जानकारी साझा कर रहे हैं?",
         "hinglish": "Aap kisi service ke baare mein pooch rahe hain, ya apni existing information share kar rahe hain?",
     }[language]
+
+
+def build_response_decision(
+    merged: MergedFacts,
+    language: LanguageId,
+    processing_route: str,
+) -> ResponseDecision:
+    """Build response text and its clarification metadata from the same decision."""
+
+    validated_facts = {key: evidence.value for key, evidence in merged.fields.items()}
+    intent = str(validated_facts.get("intent", "unknown"))
+    response = _response_for_intent(merged, language)
+    clarification_required = False
+    clarification_reason = None
+    clarification_question = None
+    response_type = "service_guidance"
+
+    if intent == "official_approval_request":
+        response_type = "refusal"
+    elif merged.clarification_required:
+        response_type = "clarification"
+        clarification_required = True
+        clarification_reason = next(iter(merged.conflicts), "conflicting_facts")
+        clarification_question = response
+    elif intent == "correct_information" or validated_facts.get("correction_detected"):
+        response_type = "confirmation"
+    elif intent == "greeting":
+        response_type = "acknowledgement"
+    elif intent == "unsupported_request":
+        response_type = "refusal"
+    elif intent == "service_inquiry":
+        response_type = "clarification"
+        clarification_required = True
+        clarification_reason = "service_topic_unspecified"
+        clarification_question = {
+            "en": "What would you like to understand?",
+            "hi": "आप क्या समझना चाहते हैं?",
+            "hinglish": "Aap kya samajhna chahte hain?",
+        }[language]
+    elif intent == "clarification" or intent == "unknown":
+        response_type = "technical_fallback" if processing_route == "deterministic_fallback" else "clarification"
+        clarification_required = True
+        clarification_reason = "intent_unclear"
+        clarification_question = response
+    elif intent == "provide_information":
+        response_type = "confirmation" if any(
+            key in validated_facts for key in (
+                "income_amount", "education_level", "marks_percentage", "available_documents", "missing_documents"
+            )
+        ) else "acknowledgement"
+
+    return ResponseDecision(
+        intent=intent,
+        validated_facts=validated_facts,
+        clarification_required=clarification_required,
+        clarification_reason=clarification_reason,
+        clarification_question=clarification_question,
+        response_type=response_type,
+        processing_route=processing_route,
+        response=response,
+    )
+
+
+def build_safe_response(merged: MergedFacts, language: LanguageId) -> str:
+    """Compatibility wrapper for callers that need only response text."""
+
+    return build_response_decision(merged, language, "deterministic").response

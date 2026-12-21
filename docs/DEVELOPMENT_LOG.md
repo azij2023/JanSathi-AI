@@ -307,3 +307,60 @@ The evaluation cases surfaced deterministic weaknesses in education-assistance i
 - `backend/.venv/Scripts/python.exe -m pip check` — no broken requirements.
 - Frontend `npm run build` — passed; `npm run lint` — passed.
 - The temporary live-runner source was removed after generating the report. Only the requested sanitized JSON result is retained.
+
+## Step 7.5: Provider budget and hybrid reliability
+
+### Controlled live diagnostics
+
+Inspection found `GROQ_MAX_OUTPUT_TOKENS=128` was not merely the default: the request also applied `min(configured_value, 128)`, making a larger setting ineffective. SDK was Groq 1.7.0; configured model remained `openai/gpt-oss-20b`; strict structured output and the 436-byte one-property schema were retained. The request had no temperature override; timeout was 20 seconds. Official Groq documentation supports `max_completion_tokens` and `reasoning_effort` values `low`, `medium`, and `high` for GPT-OSS 20B. The SDK's automatic retries and application retry loop were both disabled for this four-call experiment.
+
+| Experiment | Parameters | HTTP | Structured result | Intent | Prompt/completion tokens | Finish | Latency |
+|---|---|---:|---|---|---:|---|---:|
+| Original Hinglish failure | 1024 tokens | 200 | valid | provide_information | 396 / 163 | stop | 699 ms |
+| Previous English failure | 1024 tokens | 200 | valid | education_financial_assistance | 385 / 98 | stop | 533 ms |
+| Previous Hindi failure | 1024 tokens | 200 | valid | provide_information | 389 / 166 | stop | 711 ms |
+| Original Hinglish, low effort | 1024 tokens, reasoning_effort=low | 200 | valid | provide_information | 348 / 38 | stop | 511 ms |
+
+All four requests succeeded; `json_validate_failed` did not recur. The original Hinglish input used 163 completion tokens in one run, above the prior hard 128 cap, which supports insufficient budget as a plausible contributor. It does not prove causality: failed requests previously did not provide a safe truncation indicator, and generation varies. Four calls were made, zero retries; known usage was 1,518 prompt + 465 completion = 1,983 tokens. No hidden reasoning or raw response content was retained. Three prior Step 7.4 failures (Hinglish, English, Hindi) were re-tested successfully; the second distinct Hinglish failure was not retested.
+
+### Implementation changes
+
+- Replaced the ineffective 128-token ceiling with configurable `GROQ_MAX_COMPLETION_TOKENS` (default 1024). Added `GROQ_REASONING_EFFORT` (default `low`, allowed values low/medium/high; sent only for a GPT-OSS model). Updated `.env.example`; real `.env` remains ignored and credentials were not inspected or changed.
+- Separated entity extraction from intent decisions. Local classification now requires explicit, high-precision patterns for reports/updates, document questions, education hardship/support, corrections, or authority/policy boundaries; unresolved semantics can use Groq rather than being forced to `provide_information` because an entity was found.
+- Added internal per-document state values: available, missing, expired, pending, unknown. Negation is scoped by document and clause, with temporal “had but no longer have” handling and multiple-document coordination.
+- Expanded explicit income and marks correction parsing; kept historical year-over-year changes distinct from corrections where phrasing supports that distinction. Previous/current evidence, corrected field, owner and period are preserved when explicit.
+- Added one `ResponseDecision` for intent, validated facts, clarification state/reason/question, response type, processing route and reply text. Confirmation, clarification, refusal, acknowledgement, service guidance and technical fallback are distinct. Citizen API fields remain unchanged.
+- Provider failure preserves extracted facts and is marked as deterministic fallback, not a successful AI response. No model switch, retry expansion or provider-mode downgrade occurred.
+
+### Fresh offline evaluation
+
+Gold expectations were authored in `evaluation/step7_5_fresh_cases.json` before the rule changes. The 36 manually authored synthetic cases were evaluated offline, with zero live calls, in `evaluation/step7_5_reliability_results.json`. Fresh-set results are separate from Step 7.4 live benchmark and earlier offline reports.
+
+| Metric | Result |
+|---|---:|
+| Deterministic intent accuracy | 32/36 (88.89%) |
+| Entity precision | 64/75 (85.33%) |
+| Entity recall | 64/70 (91.43%) |
+| Entity F1 | 88.28% |
+| Numeric extraction | 9/9 (100%) |
+| Correction accuracy | 6/6 (100%) |
+| Document-state accuracy | 17/18 (94.44%) |
+| Clarification metadata consistency | 36/36 (100%; same-decision structural check) |
+| Unsupported positive claims detected | 0 |
+| Deterministic local / provider-required route | 35/36 / 1/36 |
+
+Fresh-set misses included beneficiary extraction in two non-English hardship statements, punctuation in one previous amount, an ambiguous multi-amount case, uncertain document validity, an education-fee phrase classified as unsupported, a pending-document route, and a document possession update classified as a correction. These findings were recorded, not tuned against. The small manually authored synthetic set does not represent production language distribution, dialects, transcription errors, or service-specific context. Model-generated synthetic cases would add prompt and label bias.
+
+### Regression and remaining work
+
+New tests cover completion configuration, strict schema request setup, provider validation failure, deterministic fallback fact retention, multilingual document state/negation, income and academic correction, high-precision routing, and response/clarification consistency. Final backend, dependency, frontend build and lint results are recorded in the verification section below. No speech recognition/synthesis, model change, LangGraph, knowledge graph, RAG, or database work was added. Speech integration remains not recommended until remaining semantic and document-state misses are independently evaluated and addressed.
+
+### Step 7.5 verification
+
+- `backend/.venv/Scripts/python.exe -m pytest -v` — **112 passed, 0 failed**. `GROQ_API_KEY` was blank for the test process; provider interactions were mocked and made no live requests.
+- `backend/.venv/Scripts/python.exe -m pip check` — no broken requirements.
+- Frontend `npm run build` — passed.
+- Frontend `npm run lint` — passed.
+- Offline evaluator — 36 fresh cases, **0 live requests**; detailed outcomes are in `evaluation/step7_5_reliability_results.json`.
+- Live diagnostic count — **4 outbound requests**, **0 retries**, all HTTP 200 and schema-valid.
+- Sensitive artifacts and local environment files are not included in the benchmark output or intended commit.

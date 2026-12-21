@@ -50,11 +50,11 @@ def test_supported_languages_endpoint() -> None:
 @pytest.mark.parametrize(
     ("language", "message", "expected_response"),
     [
-        ("en", "Hello JanSathi", "Hello! I’m JanSathi. What would you like help understanding?"),
+        ("en", "Hello JanSathi", "Hello! I’m JanSathi, ready to listen."),
         (
             "hi",
             "नमस्ते जनसाथी",
-            "नमस्ते! मैं जनसाथी हूँ। आप क्या समझना चाहते हैं?",
+            "नमस्ते! मैं जनसाथी हूँ और आपकी बात सुनने के लिए तैयार हूँ।",
         ),
         (
             "hinglish",

@@ -38,6 +38,7 @@ def _payload(**updates: Any) -> dict[str, Any]:
         "income_approximate": None,
         "available_documents": [],
         "missing_documents": [],
+        "document_states": {},
         "correction_detected": False,
         "corrected_field": None,
         "previous_value": None,
@@ -357,7 +358,8 @@ def test_mocked_structured_groq_response(language: str, message: str, monkeypatc
     call = completions.calls[0]
     assert "temperature" not in call
     assert "top_p" not in call
-    assert call["max_completion_tokens"] == 128
+    assert call["max_completion_tokens"] == 1024
+    assert call["reasoning_effort"] == "low"
     assert call["response_format"]["json_schema"]["strict"] is True
     assert set(call["response_format"]["json_schema"]["schema"]["properties"]) == {"intent"}
 

@@ -36,4 +36,6 @@ def _positive_int(name: str, default: int) -> int:
 
 
 GROQ_TIMEOUT_SECONDS = _positive_float("GROQ_TIMEOUT_SECONDS", 20.0)
-GROQ_MAX_OUTPUT_TOKENS = _positive_int("GROQ_MAX_OUTPUT_TOKENS", 128)
+GROQ_MAX_COMPLETION_TOKENS = _positive_int("GROQ_MAX_COMPLETION_TOKENS", 1024)
+_reasoning_effort = os.getenv("GROQ_REASONING_EFFORT", "low").strip().casefold()
+GROQ_REASONING_EFFORT = _reasoning_effort if _reasoning_effort in {"low", "medium", "high"} else None

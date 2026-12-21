@@ -30,8 +30,12 @@ _CORRECTION_PATTERNS = (
 
 _EDUCATION_SUPPORT = re.compile(
     r"scholarship|financial assistance|financial help|education support|student aid|"
-    r"छात्रवृत्ति|शिक्षा.{0,18}(?:आर्थिक सहायता|मदद)|पढ़ाई.{0,18}मदद|"
-    r"padhai.{0,18}(?:madad|help)|education.{0,18}(?:madad|help)",
+    r"(?:struggling|unable|hard|difficult|difficulty|cannot|can't|can’t).{0,45}(?:afford|pay|manage).{0,45}(?:education|school|child|tuition|fees?)|"
+    r"(?:education|school|child|tuition|fees?).{0,45}(?:cost|expense|fee|kharcha).{0,45}(?:difficult|hard|mushkil|manage)|"
+    r"(?:looking for|need|want).{0,30}(?:help|support|assistance).{0,30}(?:education|school|tuition|expenses)|"
+    r"छात्रवृत्ति|शिक्षा.{0,24}(?:आर्थिक सहायता|मदद|खर्च)|पढ़ाई.{0,28}(?:मदद|खर्च|मुश्किल)|"
+    r"स्कूल.{0,18}फीस.{0,30}(?:मुश्किल|कठिन|मदद)|"
+    r"(?:padhai|school|bachche|beta|beti).{0,40}(?:kharcha|fees?|madad|help|support).{0,35}(?:mushkil|manage|nahi ho raha|chahiye|mile)",
     re.IGNORECASE,
 )
 _REQUEST_CUE = re.compile(
@@ -40,10 +44,12 @@ _REQUEST_CUE = re.compile(
     re.IGNORECASE,
 )
 _DOCUMENT_QUESTION = re.compile(
-    r"which documents?|what documents?|documents? (?:do i|are) need|"
-    r"kaun se (?:documents?|dastavez|kagaz)|kya (?:documents?|dastavez|kagaz)|"
-    r"कौन से (?:दस्तावेज़|दस्तावेज|कागज़)|कौन-कौन से (?:दस्तावेज़|कागज़)|"
-    r"क्या-क्या (?:दस्तावेज़|कागज़)",
+    r"(?:which|what|which all) (?:documents?|papers?|certificates?)|"
+    r"(?:documents?|papers?|certificates?) (?:do i|are|will i) (?:need|required)|"
+    r"kaun se (?:documents?|dastavez|kagaz|papers?)|kya (?:documents?|dastavez|kagaz|papers?)|"
+    r"kaun se.{0,30}(?:papers?|documents?|kagaz).{0,35}(?:lagenge|chahiye|lagte)|"
+    r"(?:दस्तावेज़|दस्तावेज|कागज़|प्रमाणपत्र).{0,35}(?:चाहिए|लगेंगे|कौन)|"
+    r"कौन से (?:दस्तावेज़|दस्तावेज|कागज़)|कौन-कौन से (?:दस्तावेज़|कागज़)|क्या-क्या (?:दस्तावेज़|कागज़)",
     re.IGNORECASE,
 )
 _SERVICE_QUESTION = re.compile(
@@ -74,6 +80,26 @@ _FACT_CUES = re.compile(
     r"\b(?:i have|i do not have|my son|my daughter|my child|my income|my salary|family income|household income|class|grade|marks|income)\b|"
     r"मेरा|मेरी|मेरे|परिवार|कक्षा|अंक|आय|मेरे पास|नहीं है|"
     r"\b(?:mera|meri|mere|parivar|aamdani|class|marks|income)\b",
+    re.IGNORECASE,
+)
+_FACT_REPORT = re.compile(
+    r"\b(?:my|our|family)\s+(?:income|salary|marks?)\b.{0,50}\b(?:is|are|was|were|amounts? to)\b|"
+    r"\b(?:my son|my daughter|my child|my beta|my beti)\b.{0,50}\b(?:studies|is in|goes to|class|grade)\b|"
+    r"\b(?:i|we)\s+(?:have|do not have|don't have|scored|got|completed)\b|"
+    r"\b(?:my|mere|meri)\b.{0,30}\bmarks?\b.{0,45}\b(?:is|are|was|were|the|aaye|hai|hain|the)\b|"
+    r"\b(?:class|grade)\s*\d{1,2}\b.{0,45}\b(?:is|studies|and|marks?)\b|"
+    r"(?:मेरे परिवार की|परिवार की|मेरी आय|मेरे पास|मेरा बेटा|मेरी बेटी).{0,55}(?:है|हैं|पढ़ता|पढ़ती|नहीं है)|"
+    r"\b(?:mera beta|meri beti|mere paas|meri income|parivar ki income)\b.{0,55}\b(?:hai|hain|nahi|padhta|padhti)\b",
+    re.IGNORECASE,
+)
+_DOCUMENT_STATE_REPORT = re.compile(
+    r"(?:certificate|document|papers?|mark\s*sheet|marksheet|प्रमाणपत्र|दस्तावेज़|दस्तावेज़|मार्कशीट|कागज़)"
+    r".{0,55}(?:have|don't|do not|no longer|expired|applied|pending|being made|in process|नहीं है|अब नहीं|बन रहा|बन रही|आवेदन किया|है)|"
+    r"(?:mere paas|hamare paas|income certificate|mark\s*sheet|marksheet).{0,50}(?:hai|nahi|ban raha|ban rahi|expire|apply kiya)",
+    re.IGNORECASE,
+)
+_EDUCATION_CONTEXT = re.compile(
+    r"education|school|student|child|son|daughter|tuition|school fees|scholarship|छात्रवृत्ति|पढ़ाई|बच्चे|बेटा|बेटी|स्कूल|शिक्षा|padhai|beta|beti",
     re.IGNORECASE,
 )
 
@@ -119,14 +145,16 @@ def classify_intent(
         return IntentDecision("document_inquiry", True, "explicit document question")
     if _INFORMATION_UPDATE.search(message):
         return IntentDecision("provide_information", True, "reporting or updating existing information")
-    if _EDUCATION_SUPPORT.search(message) and _REQUEST_CUE.search(message):
+    if _EDUCATION_CONTEXT.search(message) and _EDUCATION_SUPPORT.search(message):
         return IntentDecision("education_financial_assistance", True, "explicit education support topic")
+    if _DOCUMENT_QUESTION.search(message):
+        return IntentDecision("document_inquiry", True, "asks which documents are needed")
     if _SERVICE_QUESTION.search(message) and _REQUEST_CUE.search(message):
         return IntentDecision("service_inquiry", True, "explicit service or help request")
     if _CLARIFICATION.search(message):
         return IntentDecision("clarification", True, "explicit request to clarify")
     if _GREETING.fullmatch(message):
         return IntentDecision("greeting", True, "greeting only")
-    if facts_present or _FACT_CUES.search(message):
+    if _FACT_REPORT.search(message) or (facts_present and _DOCUMENT_STATE_REPORT.search(message)):
         return IntentDecision("provide_information", True, "explicit facts without an explicit service request")
     return IntentDecision("unknown", False, None)

@@ -25,7 +25,7 @@ from backend.api.schemas import LanguageId
 from backend.intelligence.deterministic_extraction import extract_deterministic_facts
 from backend.intelligence.fact_merger import MergedFacts, merge_facts, values_from_merged
 from backend.intelligence.prompts import build_system_prompt, build_user_prompt
-from backend.intelligence.response_templates import build_safe_response
+from backend.intelligence.response_templates import ResponseDecision, build_response_decision
 from backend.intelligence.schemas import ProviderSemanticReply, StructuredReply, strict_json_schema
 
 logger = logging.getLogger("jansathi.llm")
@@ -138,6 +138,7 @@ def safe_provider_diagnostic(
 @dataclass(frozen=True)
 class GenerationResult:
     analysis: StructuredReply
+    response_decision: ResponseDecision
     model: str | None
     latency_ms: int
     prompt_tokens: int | None
@@ -220,10 +221,12 @@ async def generate_reply(
             logger.warning("Groq semantic inference unavailable; deterministic fallback used (kind=%s)", error.kind)
 
     merged = merge_facts(deterministic, semantic_intent)
-    analysis = _to_structured_reply(merged, language)
     stage = "conversation" if provider_used else "deterministic_fallback" if provider_error_kind else "deterministic"
+    processing_route = "groq_semantic_intent" if provider_used else stage
+    analysis, response_decision = _to_structured_reply(merged, language, processing_route)
     return GenerationResult(
         analysis=analysis,
+        response_decision=response_decision,
         model=model,
         latency_ms=latency_ms,
         prompt_tokens=prompt_tokens,
@@ -248,13 +251,13 @@ async def _infer_semantics(
     attempts = 2 if retry_transient else 1
     for attempt in range(attempts):
         try:
-            response = await client.chat.completions.create(
-                model=config.GROQ_MODEL,
-                messages=[
+            request_parameters: dict[str, object] = {
+                "model": config.GROQ_MODEL,
+                "messages": [
                     {"role": "system", "content": build_system_prompt(language)},
                     {"role": "user", "content": build_user_prompt(message)},
                 ],
-                response_format={
+                "response_format": {
                     "type": "json_schema",
                     "json_schema": {
                         "name": "jansathi_semantic_intent",
@@ -262,7 +265,12 @@ async def _infer_semantics(
                         "schema": strict_json_schema(),
                     },
                 },
-                max_completion_tokens=min(config.GROQ_MAX_OUTPUT_TOKENS, 128),
+                "max_completion_tokens": config.GROQ_MAX_COMPLETION_TOKENS,
+            }
+            if config.GROQ_REASONING_EFFORT and "gpt-oss" in config.GROQ_MODEL.casefold():
+                request_parameters["reasoning_effort"] = config.GROQ_REASONING_EFFORT
+            response = await client.chat.completions.create(
+                **request_parameters,  # type: ignore[arg-type]
             )
             break
         except APITimeoutError:
@@ -324,9 +332,13 @@ async def _infer_semantics(
     return semantic, latency_ms, usage
 
 
-def _to_structured_reply(merged: MergedFacts, language: LanguageId) -> StructuredReply:
+def _to_structured_reply(
+    merged: MergedFacts,
+    language: LanguageId,
+    processing_route: str,
+) -> tuple[StructuredReply, ResponseDecision]:
     values = values_from_merged(merged)
-    response = build_safe_response(merged, language)
+    decision = build_response_decision(merged, language, processing_route)
     payload: dict[str, object] = {
         "intent": values.get("intent", "unknown"),
         "detected_language": values.get("detected_language", language),
@@ -341,12 +353,13 @@ def _to_structured_reply(merged: MergedFacts, language: LanguageId) -> Structure
         "income_approximate": values.get("income_approximate"),
         "available_documents": values.get("available_documents", []),
         "missing_documents": values.get("missing_documents", []),
+        "document_states": values.get("document_states", {}),
         "correction_detected": values.get("correction_detected", False),
         "corrected_field": values.get("corrected_field"),
         "previous_value": values.get("previous_value"),
         "corrected_value": values.get("corrected_value"),
-        "clarification_required": merged.clarification_required,
-        "clarification_question": response if merged.clarification_required else None,
-        "citizen_response": response,
+        "clarification_required": decision.clarification_required,
+        "clarification_question": decision.clarification_question,
+        "citizen_response": decision.response,
     }
-    return StructuredReply.model_validate(payload)
+    return StructuredReply.model_validate(payload), decision

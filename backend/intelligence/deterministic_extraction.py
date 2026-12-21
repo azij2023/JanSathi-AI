@@ -11,6 +11,7 @@ from backend.intelligence.intent_rules import IntentDecision, classify_intent, d
 from backend.intelligence.normalization import (
     NumericMention,
     find_numeric_mentions,
+    has_correction_cue,
     income_amount_mentions,
     normalize_income_details,
 )
@@ -63,18 +64,35 @@ _DOCUMENTS = (
     ("bank passbook", re.compile(r"bank passbook|बैंक पासबुक", re.IGNORECASE)),
     ("school ID", re.compile(r"school\s*(?:id|identity)(?:\s+card)?|विद्यालय पहचान पत्र", re.IGNORECASE)),
     ("residence certificate", re.compile(r"residence certificate|निवास प्रमाणपत्र", re.IGNORECASE)),
+    ("certificate", re.compile(r"\bcertificate\b|प्रमाणपत्र", re.IGNORECASE)),
 )
 _DOCUMENT_CLAUSE_BOUNDARY = re.compile(
-    r"[.!?;]|\b(?:but|however|whereas)\b|लेकिन|परंतु|मगर",
+    r"[.!?;]|\b(?:but|however|whereas|and|lekin|aur)\b|लेकिन|परंतु|मगर|और",
     re.IGNORECASE,
 )
 _DOCUMENT_NEGATION = re.compile(
-    r"\b(?:do not have|don't have|dont have|does not have|without|no|no longer have)\b|"
-    r"नहीं है|नहीं है मेरे पास|nahi hai|nahin hai",
+    r"\b(?:do not have|don't have|dont have|does not have|not have|not available|without|no|no longer have|no longer keep)\b|"
+    r"नहीं है|नहीं है मेरे पास|अब मेरे पास नहीं|अब नहीं|nahi hai|nahin hai|nahi raha|nahi rahi|ab nahi",
     re.IGNORECASE,
 )
 _DOCUMENT_POSSESSION = re.compile(
     r"\b(?:i have|we have|have)\b|मेरे पास|हमारे पास|पास है|\b(?:mere paas|hamare paas)\b",
+    re.IGNORECASE,
+)
+_DOCUMENT_EXPIRED = re.compile(
+    r"\b(?:expired|has expired|out of date|no longer valid)\b|expire(?:d)? ho (?:gaya|gayi|chuka|chuki)|"
+    r"अवधि समाप्त|समाप्त हो गया|समाप्त हो गई|वैध नहीं",
+    re.IGNORECASE,
+)
+_DOCUMENT_PENDING = re.compile(
+    r"\b(?:applied for|application.{0,25}(?:pending|submitted)|being (?:made|processed)|in process|under process|pending)\b|"
+    r"\bneed to (?:get|apply for).{0,25}(?:certificate|document)\b|"
+    r"(?:abhi|filhaal).{0,25}ban raha|ban rahi|apply kiya|आवेदन किया|बन रहा|बन रही|बनवाने के लिए दिया",
+    re.IGNORECASE,
+)
+_DOCUMENT_UNCERTAIN = re.compile(
+    r"\b(?:not sure|don't know|do not know|uncertain|whether).{0,45}(?:valid|expired|certificate|document)\b|"
+    r"\bnot sure whether.{0,45}\b(?:valid|still valid)\b|पता नहीं.{0,35}(?:सही|वैध)|यकीन नहीं.{0,35}(?:वैध|सही)",
     re.IGNORECASE,
 )
 
@@ -149,10 +167,21 @@ def extract_deterministic_facts(message: str) -> DeterministicExtraction:
     _add_single_or_conflict(fields, conflicts, "beneficiary", beneficiary_matches)
 
     percentages = [item for item in find_numeric_mentions(message) if item.unit == "percent"]
-    _add_single_or_conflict(fields, conflicts, "marks_percentage", [
-        FieldEvidence(item.value, "deterministic", item.original_text, len(percentages) > 1)
-        for item in percentages
-    ])
+    marks_correction = len(percentages) == 2 and has_correction_cue(message)
+    if marks_correction:
+        previous_mark, current_mark = percentages
+        fields["marks_percentage"] = FieldEvidence(current_mark.value, "deterministic", current_mark.original_text)
+        fields.update({
+            "correction_detected": FieldEvidence(True, "deterministic", current_mark.original_text),
+            "corrected_field": FieldEvidence("marks_percentage", "deterministic", current_mark.original_text),
+            "previous_value": FieldEvidence(previous_mark.original_text, "deterministic", previous_mark.original_text),
+            "corrected_value": FieldEvidence(current_mark.original_text, "deterministic", current_mark.original_text),
+        })
+    else:
+        _add_single_or_conflict(fields, conflicts, "marks_percentage", [
+            FieldEvidence(item.value, "deterministic", item.original_text, len(percentages) > 1)
+            for item in percentages
+        ])
 
     current, completed = _education_levels(message)
     _add_single_or_conflict(fields, conflicts, "education_level", [
@@ -177,10 +206,13 @@ def extract_deterministic_facts(message: str) -> DeterministicExtraction:
             "income_approximate": FieldEvidence(income.approximate, "deterministic", evidence) if income.approximate is not None else None,
         })
         fields = {key: value for key, value in fields.items() if value is not None}
-        if income.correction_detected:
+        if income.previous_value_text and income.corrected_value_text:
+            if income.correction_detected:
+                fields.update({
+                    "correction_detected": FieldEvidence(True, "deterministic", income.corrected_value_text),
+                    "corrected_field": FieldEvidence("income_amount", "deterministic", income.corrected_value_text),
+                })
             fields.update({
-                "correction_detected": FieldEvidence(True, "deterministic", income.corrected_value_text),
-                "corrected_field": FieldEvidence("income_amount", "deterministic", income.corrected_value_text),
                 "previous_value": FieldEvidence(income.previous_value_text, "deterministic", income.previous_value_text),
                 "corrected_value": FieldEvidence(income.corrected_value_text, "deterministic", income.corrected_value_text),
             })
@@ -190,55 +222,99 @@ def extract_deterministic_facts(message: str) -> DeterministicExtraction:
             for item in income_mentions
         )
 
-    document_available: list[FieldEvidence] = []
-    document_missing: list[FieldEvidence] = []
+    document_matches: list[tuple[str, re.Match[str]]] = []
+    specific_spans = [
+        match.span()
+        for canonical, pattern in _DOCUMENTS if canonical != "certificate"
+        for match in pattern.finditer(message)
+    ]
     for canonical, pattern in _DOCUMENTS:
         for match in pattern.finditer(message):
-            # Scope possession/negation cues to this document's clause. A
-            # later "but no income certificate" must not negate an earlier
-            # "I have a marksheet and admission certificate".
-            preceding = message[:match.start()]
-            boundaries = list(_DOCUMENT_CLAUSE_BOUNDARY.finditer(preceding))
-            clause_start = boundaries[-1].end() if boundaries else 0
-            following = message[match.end():]
-            next_boundary = _DOCUMENT_CLAUSE_BOUNDARY.search(following)
-            clause_end = match.end() + next_boundary.start() if next_boundary else len(message)
-            clause = message[clause_start:clause_end]
+            if canonical == "certificate" and any(
+                match.start() < end and start < match.end() for start, end in specific_spans
+            ):
+                continue
+            document_matches.append((canonical, match))
+    document_matches.sort(key=lambda item: item[1].start())
+    document_states: dict[str, str] = {}
+    uncertain_documents: list[FieldEvidence] = []
+    for canonical, match in document_matches:
+        preceding = message[:match.start()]
+        boundaries = list(_DOCUMENT_CLAUSE_BOUNDARY.finditer(preceding))
+        clause_start = boundaries[-1].end() if boundaries else 0
+        following = message[match.end():]
+        next_boundary = _DOCUMENT_CLAUSE_BOUNDARY.search(following)
+        clause_end = match.end() + next_boundary.start() if next_boundary else len(message)
+        clause = message[clause_start:clause_end]
+        nearby = message[max(0, match.start() - 70):min(len(message), match.end() + 70)]
+        historical_loss = bool(
+            re.search(r"\bhad\b|\bused to have\b|पहले.{0,30}(?:था|थी)", preceding[-65:], re.IGNORECASE)
+            and re.search(r"no longer|अब नहीं|nahi raha|nahi rahi|अब मेरे पास नहीं", message[match.end():match.end() + 70], re.IGNORECASE)
+        )
+        uncertain = bool(_DOCUMENT_UNCERTAIN.search(nearby))
+        if uncertain:
+            state = "unknown"
+            uncertain_documents.append(FieldEvidence(canonical, "deterministic", nearby, True))
+        elif historical_loss:
+            state = "missing"
+        elif _DOCUMENT_EXPIRED.search(clause):
+            state = "expired"
+        elif _DOCUMENT_PENDING.search(clause) or _DOCUMENT_PENDING.search(nearby):
+            state = "pending"
+        else:
             local_document_start = match.start() - clause_start
 
             def cue_distance(cue: re.Match[str]) -> int:
-                return min(
-                    abs(cue.start() - local_document_start),
-                    abs(cue.end() - local_document_start),
-                )
+                return min(abs(cue.start() - local_document_start), abs(cue.end() - local_document_start))
 
             negative_cues = list(_DOCUMENT_NEGATION.finditer(clause))
             positive_cues = list(_DOCUMENT_POSSESSION.finditer(clause))
             nearest_negative = min(negative_cues, key=cue_distance, default=None)
             nearest_positive = min(positive_cues, key=cue_distance, default=None)
-            missing = nearest_negative is not None and (
-                nearest_positive is None or cue_distance(nearest_negative) <= cue_distance(nearest_positive)
+            negative_after_document = nearest_negative is not None and (
+                nearest_negative.start() >= local_document_start
+                and nearest_negative.start() - local_document_start <= 45
+                and not any(
+                    other_match.start() > match.start()
+                    and other_match.start() < clause_start + nearest_negative.start()
+                    for other_name, other_match in document_matches
+                    if other_name != canonical or other_match.start() != match.start()
+                )
             )
-            has_explicit_possession = nearest_positive is not None and (
-                nearest_negative is None or cue_distance(nearest_positive) < cue_distance(nearest_negative)
-            )
-            evidence = FieldEvidence(canonical, "deterministic", match.group(0))
-            if missing:
-                document_missing.append(evidence)
-            elif has_explicit_possession:
-                document_available.append(evidence)
+            if nearest_negative is not None and (
+                nearest_positive is None
+                or negative_after_document
+                or cue_distance(nearest_negative) <= cue_distance(nearest_positive)
+            ):
+                state = "missing"
+            elif nearest_positive is not None:
+                state = "available"
+            elif re.search(r"\band\s*$|और\s*$", message[:clause_start], re.IGNORECASE) and _DOCUMENT_POSSESSION.search(
+                message[max(0, clause_start - 45):clause_start]
+            ):
+                state = "available"
+            else:
+                state = "unknown"
+        # Later explicit statements replace earlier states for the same item.
+        document_states[canonical] = state
+    document_available = [name for name, state in document_states.items() if state == "available"]
+    document_missing = [name for name, state in document_states.items() if state == "missing"]
+    if document_states:
+        fields["document_states"] = FieldEvidence(document_states, "deterministic", message[:200])
     if document_available:
         fields["available_documents"] = FieldEvidence(
-            list(dict.fromkeys(item.value for item in document_available)),
+            document_available,
             "deterministic",
-            "; ".join(item.expression or "" for item in document_available),
+            message[:200],
         )
     if document_missing:
         fields["missing_documents"] = FieldEvidence(
-            list(dict.fromkeys(item.value for item in document_missing)),
+            document_missing,
             "deterministic",
-            "; ".join(item.expression or "" for item in document_missing),
+            message[:200],
         )
+    if uncertain_documents:
+        conflicts["document_states"] = tuple(uncertain_documents)
 
     requested_service = None
     if re.search(r"scholarship|छात्रवृत्ति", message, re.IGNORECASE):

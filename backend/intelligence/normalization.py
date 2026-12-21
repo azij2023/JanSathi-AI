@@ -185,6 +185,23 @@ def income_amount_mentions(text: str) -> list[NumericMention]:
         ))
 
     mentions = _deduplicate_mentions(mentions)
+    correction_cue = _CORRECTION_CUE.search(source)
+    historical_change = re.search(
+        r"\b(?:last year|previous year|this year|in the current year)\b|पिछले साल|इस साल|पिछले वर्ष|इस वर्ष",
+        source,
+        flags=re.IGNORECASE,
+    )
+    if (correction_cue or historical_change) and _INCOME_ANCHOR.search(source):
+        for match in re.finditer(r"(?<!\w)(?P<number>\d{4,7})(?!\w)", source):
+            if any(match.start() >= item.start and match.end() <= item.end for item in mentions):
+                continue
+            mentions.append(NumericMention(
+                _number_value(match.group("number")), "rupees", match.start(), match.end(),
+                text[match.start():match.end()],
+            ))
+        mentions = _deduplicate_mentions(mentions)
+        if len(mentions) == 2:
+            return mentions
     contextual: list[NumericMention] = []
     for mention in mentions:
         window_start = max(0, mention.start - 80)
@@ -203,7 +220,8 @@ def income_amount_mentions(text: str) -> list[NumericMention]:
 
 
 _CORRECTION_CUE = re.compile(
-    r"\b(?:sorry|correction|corrected|instead|actually|i meant|nahi|nahin|nhi|rather)\b|नहीं|गलत|सुधार",
+    r"\b(?:sorry|correction|corrected|instead|actually|i meant|nahi|nahin|nhi|rather|previously|earlier i said|the correct amount|actual income)\b|"
+    r"नहीं|गलत|सुधार|पहले.{0,55}(?:लेकिन|परंतु).{0,35}(?:सही|वास्तविक)|पहले.{0,35}बताया.{0,55}लेकिन",
     flags=re.IGNORECASE,
 )
 
@@ -214,10 +232,21 @@ def normalize_income_details(text: str) -> NormalizedIncome | None:
     source = _canonical_digits(text)
     values = income_amount_mentions(text)
     correction = _CORRECTION_CUE.search(source)
+    historical_change = bool(re.search(
+        r"\b(?:last year|previous year|this year|in the current year)\b|पिछले साल|इस साल|पिछले वर्ष|इस वर्ष",
+        source,
+        flags=re.IGNORECASE,
+    ))
     if len(values) == 2 and correction:
         previous, corrected = values
         amount = corrected.value
         correction_detected = True
+        previous_text = previous.original_text
+        corrected_text = corrected.original_text
+    elif len(values) == 2 and historical_change:
+        previous, corrected = values
+        amount = corrected.value
+        correction_detected = False
         previous_text = previous.original_text
         corrected_text = corrected.original_text
     elif len(values) == 1:
@@ -229,19 +258,19 @@ def normalize_income_details(text: str) -> NormalizedIncome | None:
         return None
 
     monthly = bool(re.search(
-        r"monthly|per month|each month|a month|per month|मासिक|प्रतिमाह|हर महीने|महीने की|mahine ka|mahine ki|prati mahina",
+        r"monthly|per month|each month|a month|मासिक|प्रतिमाह|हर महीने|महीने की|mahine ka|mahine ki|prati mahina",
         source,
         flags=re.IGNORECASE,
     ))
     annual = bool(re.search(
-        r"annual|annually|yearly|per year|a year|सालाना|वार्षिक|साल की|हर साल|saalana|prati varsh|per annum",
+        r"annual|annually|yearly|per year|a year|last year|this year|previous year|सालाना|वार्षिक|साल की|हर साल|पिछले साल|इस साल|पिछले वर्ष|इस वर्ष|saalana|prati varsh|per annum",
         source,
         flags=re.IGNORECASE,
     ))
     period = "monthly" if monthly and not annual else "annual" if annual and not monthly else None
 
     family = bool(re.search(
-        r"family|household|परिवार|घर की|parivar|ghar ki",
+        r"family|household|परिवार|पारिवारिक|घर की|parivar|ghar ki",
         source,
         flags=re.IGNORECASE,
     ))
@@ -252,7 +281,7 @@ def normalize_income_details(text: str) -> NormalizedIncome | None:
         flags=re.IGNORECASE,
     ))
     personal = bool(re.search(
-        r"\bmy\s+(?:personal\s+)?(?:income|salary|earnings)\b|\bi\s+(?:earn|make|receive|get)\b|personal income|मेरी (?:आय|कमाई|सैलरी|salary)|meri (?:aay|salary|income)",
+        r"\bmy\s+(?:(?:personal|annual|monthly|yearly)\s+)?(?:income|salary|earnings)\b|\bi\s+(?:earn|make|receive|get)\b|personal income|मेरी (?:आय|कमाई|सैलरी|salary)|meri (?:(?:annual|monthly|yearly) )?(?:aay|salary|income)",
         source,
         flags=re.IGNORECASE,
     ))
@@ -272,3 +301,9 @@ def normalize_income_details(text: str) -> NormalizedIncome | None:
         previous_value_text=previous_text,
         corrected_value_text=corrected_text,
     )
+
+
+def has_correction_cue(text: str) -> bool:
+    """Return whether wording explicitly signals a correction, not just a past change."""
+
+    return bool(_CORRECTION_CUE.search(_canonical_digits(text)))

@@ -34,7 +34,7 @@ To enable Groq locally, copy `backend/.env.example` to `backend/.env`, then set 
 
 ## Development progress
 
-Current status: **Step 7.4 — controlled live verification completed, reliability not established**. The hybrid pipeline resolves most sample requests locally, but strict Groq classification returned HTTP 400 for four of five forced tests. Two earlier Hinglish failures recurred. No approved service information pack is connected, so responses are not official service guidance or eligibility decisions.
+Current status: **Step 7.5 — provider budget and multilingual reliability improvements verified; broader readiness not established**. Four controlled Groq requests with a 1,024-token completion budget returned valid strict output. The offline 36-case synthetic evaluation found remaining intent, entity and document-state errors. No approved service information pack is connected, so responses are not official service guidance or eligibility decisions.
 
 ## Start the backend
 
@@ -263,3 +263,15 @@ Normal hybrid processing invoked Groq for **1/5 (20%)** requests and resolved **
 Step 7.2 reported 3/5 successful full-application structured responses and 1,092 ms mean successful inference latency with the previous 20-property, 2,641-byte schema. Step 7.4’s forced direct test used a different five-input set and isolated intent-only classification; it achieved 1/5 with the 436-byte schema. These are not like-for-like accuracy estimates, so no causal improvement or regression is attributed to schema size. The repeated `json_validate_failed` responses show that the earlier issue remains.
 
 The detailed sanitized results, including per-case extraction, responses, latencies, token metadata and safe provider diagnostics, are in [evaluation/step7_4_live_results.json](./evaluation/step7_4_live_results.json). Given the provider errors and hybrid intent/entity misses, **speech integration is not recommended yet**; resolve provider reliability and improve offline intent/document/correction coverage first.
+
+## Step 7.5: Reliability update
+
+Groq completion settings are configurable in `backend/.env`: `GROQ_MAX_COMPLETION_TOKENS` defaults to `1024` and `GROQ_REASONING_EFFORT` defaults to `low` for GPT-OSS. The previous application code capped completions at 128 tokens even when configuration requested more. Four controlled calls using the existing strict 436-byte schema all returned valid JSON (0/4 HTTP 400); the original failing Hinglish request used 163 completion tokens in one successful run. This supports—but does not prove—the token-budget hypothesis.
+
+Rules now route only explicit, high-precision intents locally; extracting an entity alone is not enough. Document status is tracked separately as available, missing, expired, pending, or unknown. Contextual corrections preserve previous/current values and ownership/period where stated. A single internal response decision produces both the reply and clarification metadata. These changes do not connect approved service information or make eligibility decisions.
+
+The predeclared, manually authored synthetic offline set contains 36 additional examples. Deterministic intent accuracy was 32/36 (88.89%); entity precision 64/75 (85.33%), recall 64/70 (91.43%), F1 88.28%; numeric extraction 9/9; correction accuracy 6/6; document-state accuracy 17/18; clarification metadata consistency 36/36; unsupported positive claims detected 0. These small synthetic metrics are not representative production accuracy. The detailed per-case report and live checks are in [evaluation/step7_5_reliability_results.json](./evaluation/step7_5_reliability_results.json); the predeclared cases are in [evaluation/step7_5_fresh_cases.json](./evaluation/step7_5_fresh_cases.json).
+
+The three Step 7.4 failures repeated in this step (original Hinglish, English, Hindi) succeeded at 1,024 tokens. The separate second Hinglish failure was not retested. Speech integration is still **not recommended** until the remaining semantic and document-state misses are addressed and evaluated on independently collected, consented, representative data.
+
+Verification: **112 backend tests passed**, `pip check` is clean, and frontend build and lint passed. Regression tests use mocked provider responses; the fresh offline evaluator made no network calls.
