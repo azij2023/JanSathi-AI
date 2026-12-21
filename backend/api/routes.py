@@ -15,16 +15,9 @@ from backend.api.schemas import (
 )
 from backend.config import APP_NAME, APP_VERSION
 from backend.intelligence.extraction import authority_boundary_response, is_official_approval_request
-from backend.intelligence.llm import LLMServiceError, generate_reply, has_groq_credentials
+from backend.intelligence.llm import LLMServiceError, generate_reply
 
 router = APIRouter()
-
-MOCK_RESPONSES = {
-    "hi": "नमस्ते! मैं जनसाथी हूँ। कृपया बताइए कि मैं आपकी किस प्रकार सहायता कर सकता हूँ?",
-    "en": "Hello! I am JanSathi. How can I assist you today?",
-    "hinglish": "Namaste! Main JanSathi hoon. Bataiye, main aapki kaise help kar sakta hoon?",
-}
-
 
 @router.get(
     "/",
@@ -113,7 +106,8 @@ def _safe_ai_error(language: str, kind: str) -> tuple[int, str]:
     tags=["Conversation"],
     summary="Send a multilingual citizen chat message",
     description=(
-        "Uses a short, structured Groq response when a backend key is configured; otherwise returns the existing labelled mock greeting. "
+        "Uses deterministic fact extraction first and a compact strict Groq intent classifier only when meaning remains ambiguous. "
+        "If the provider is unavailable, a deterministic fallback is labelled as non-AI. "
         "No approved government information pack is connected, so specific service guidance and eligibility advice are not provided."
     ),
     responses={
@@ -135,17 +129,6 @@ async def chat(request: ChatRequest) -> ChatResponse:
             timestamp=datetime.now(timezone.utc),
         )
 
-    if not has_groq_credentials():
-        return ChatResponse(
-            success=True,
-            session_id=request.session_id or uuid4(),
-            language=request.language,
-            response=MOCK_RESPONSES[request.language],
-            current_stage="mock",
-            is_mock=True,
-            timestamp=datetime.now(timezone.utc),
-        )
-
     try:
         generated = await generate_reply(request.message, request.language)
     except LLMServiceError as error:
@@ -157,7 +140,7 @@ async def chat(request: ChatRequest) -> ChatResponse:
         session_id=request.session_id or uuid4(),
         language=request.language,
         response=generated.analysis.citizen_response,
-        current_stage="conversation",
-        is_mock=False,
+        current_stage=generated.current_stage,
+        is_mock=generated.is_mock,
         timestamp=datetime.now(timezone.utc),
     )

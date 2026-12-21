@@ -1,0 +1,2947 @@
+{
+  "evaluation": "JanSathi AI Step 7.3 offline deterministic/hybrid extraction evaluation",
+  "offline_only": true,
+  "synthetic_data_only": true,
+  "live_groq_calls": 0,
+  "model_performance_included": false,
+  "dataset": {
+    "path": "extraction_test_cases.json",
+    "total_cases": 72,
+    "development_cases": 60,
+    "held_out_cases": 12,
+    "held_out_was_used_for_rule_changes": false
+  },
+  "provider_schema_comparison": {
+    "encoding": "compact UTF-8 JSON schema bytes",
+    "old_full_internal_schema_bytes": 2641,
+    "new_compact_provider_schema_bytes": 436,
+    "reduction_percent": 83.49,
+    "old_provider_properties": 20,
+    "new_provider_properties": 1,
+    "strict_mode_retained": true
+  },
+  "development": {
+    "sample_count": 60,
+    "intent_rule_accuracy": {
+      "correct": 60,
+      "total": 60,
+      "rate": 1.0
+    },
+    "field_level_precision": {
+      "correct": 107,
+      "total": 107,
+      "rate": 1.0
+    },
+    "field_level_recall": {
+      "correct": 107,
+      "total": 107,
+      "rate": 1.0
+    },
+    "exact_expected_entity_fields": {
+      "correct": 107,
+      "total": 107
+    },
+    "numeric_extraction_accuracy": {
+      "correct": 25,
+      "total": 25,
+      "rate": 1.0
+    },
+    "numeric_expected_values": {
+      "correct": 25,
+      "total": 25
+    },
+    "correction_handling_accuracy": {
+      "correct": 6,
+      "total": 6,
+      "rate": 1.0
+    },
+    "correction_case_count": 6,
+    "ambiguity_handling_accuracy": {
+      "correct": 4,
+      "total": 4,
+      "rate": 1.0
+    },
+    "ambiguity_case_count": 4,
+    "unsupported_positive_claim_count": 0,
+    "cases": [
+      {
+        "id": "d01",
+        "split": "development",
+        "topic": "income",
+        "message": "मेरे परिवार की सालाना आय डेढ़ लाख रुपये है।",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "income_amount": 150000,
+            "income_period": "annual",
+            "income_owner": "family"
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "income_owner": "family",
+            "income_amount": 150000,
+            "income_period": "annual"
+          },
+          "detected_language": "hi",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "मैंने समझा कि परिवार की आय डेढ़ लाख प्रति वर्ष है। क्या यह सही है?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "income_owner",
+            "income_amount",
+            "income_period"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 1,
+          "numeric_total": 1,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 5,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d02",
+        "split": "development",
+        "topic": "income",
+        "message": "परिवार की वार्षिक आमदनी ढाई लाख रुपये है।",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "income_amount": 250000,
+            "income_period": "annual",
+            "income_owner": "family"
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "income_owner": "family",
+            "income_amount": 250000,
+            "income_period": "annual"
+          },
+          "detected_language": "hi",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "मैंने समझा कि परिवार की आय ढाई लाख प्रति वर्ष है। क्या यह सही है?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "income_owner",
+            "income_amount",
+            "income_period"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 1,
+          "numeric_total": 1,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 5,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d03",
+        "split": "development",
+        "topic": "income",
+        "message": "Parivar ki saalana aamdani lagbhag dhai lakh hai.",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "income_amount": 250000,
+            "income_period": "annual",
+            "income_owner": "family",
+            "income_approximate": true
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "income_owner": "family",
+            "income_amount": 250000,
+            "income_period": "annual",
+            "income_approximate": true
+          },
+          "detected_language": "hinglish",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "Maine samjha ki family ki income dhai lakh per year hai. Kya yeh sahi hai?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "income_owner",
+            "income_amount",
+            "income_period",
+            "income_approximate"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 1,
+          "numeric_total": 1,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 6,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d04",
+        "split": "development",
+        "topic": "income",
+        "message": "Our household earns 3 lakh yearly.",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "income_amount": 300000,
+            "income_period": "annual",
+            "income_owner": "family"
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "income_owner": "family",
+            "income_amount": 300000,
+            "income_period": "annual"
+          },
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "I heard that family income is 3 lakh per year. Is that right?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "income_owner",
+            "income_amount",
+            "income_period"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 1,
+          "numeric_total": 1,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 5,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d05",
+        "split": "development",
+        "topic": "income",
+        "message": "I earn ₹2,50,000 monthly.",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "income_amount": 250000,
+            "income_period": "monthly",
+            "income_owner": "personal"
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "income_owner": "personal",
+            "income_amount": 250000,
+            "income_period": "monthly"
+          },
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "I heard that personal income is ₹2,50,000 per month. Is that right?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "income_owner",
+            "income_amount",
+            "income_period"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 1,
+          "numeric_total": 1,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 5,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d06",
+        "split": "development",
+        "topic": "income",
+        "message": "Meri salary 18,000 per month hai.",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "income_amount": 18000,
+            "income_period": "monthly",
+            "income_owner": "personal"
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "income_owner": "personal",
+            "income_amount": 18000,
+            "income_period": "monthly"
+          },
+          "detected_language": "hinglish",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "Maine samjha ki personal income 18,000 per month hai. Kya yeh sahi hai?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "income_owner",
+            "income_amount",
+            "income_period"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 1,
+          "numeric_total": 1,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 5,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d07",
+        "split": "development",
+        "topic": "income",
+        "message": "Father's income is 24,000 per month.",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "income_amount": 24000,
+            "income_period": "monthly",
+            "income_owner": "other"
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "income_owner": "other",
+            "income_amount": 24000,
+            "income_period": "monthly"
+          },
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "I heard that other income is 24,000 per month. Is that right?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "income_owner",
+            "income_amount",
+            "income_period"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 1,
+          "numeric_total": 1,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 5,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d08",
+        "split": "development",
+        "topic": "income",
+        "message": "Salary is around 1.5 lakh annually.",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "income_amount": 150000,
+            "income_period": "annual",
+            "income_approximate": true
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "income_amount": 150000.0,
+            "income_period": "annual",
+            "income_approximate": true
+          },
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "I heard that income is 1.5 lakh per year. Is that right?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "income_amount",
+            "income_period",
+            "income_approximate"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 1,
+          "numeric_total": 1,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 5,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d09",
+        "split": "development",
+        "topic": "income",
+        "message": "Ghar ki aamdani takriban 2 lakh saalana hai.",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "income_amount": 200000,
+            "income_period": "annual",
+            "income_owner": "family",
+            "income_approximate": true
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "income_owner": "family",
+            "income_amount": 200000,
+            "income_period": "annual",
+            "income_approximate": true
+          },
+          "detected_language": "hinglish",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "Maine samjha ki family ki income 2 lakh per year hai. Kya yeh sahi hai?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "income_owner",
+            "income_amount",
+            "income_period",
+            "income_approximate"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 1,
+          "numeric_total": 1,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 6,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d10",
+        "split": "development",
+        "topic": "income",
+        "message": "Income: 3,50,000 rupees a year.",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "income_amount": 350000,
+            "income_period": "annual"
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "income_amount": 350000,
+            "income_period": "annual"
+          },
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "I heard that income is 3,50,000 per year. Is that right?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "income_amount",
+            "income_period"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 1,
+          "numeric_total": 1,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 4,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d11",
+        "split": "development",
+        "topic": "education",
+        "message": "My son studies in Class 11.",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "beneficiary": "son",
+            "education_level": "Class 11"
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "education_level": "Class 11",
+            "beneficiary": "son"
+          },
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "I heard that your son is in Class 11. Is that right?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "education_level",
+            "beneficiary"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 4,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d12",
+        "split": "development",
+        "topic": "education",
+        "message": "Meri beti class XI mein padh rahi hai.",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "beneficiary": "daughter",
+            "education_level": "Class 11"
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "education_level": "Class 11",
+            "beneficiary": "daughter"
+          },
+          "detected_language": "hinglish",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "Maine samjha ki aapki beti Class 11 mein hai. Kya yeh sahi hai?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "education_level",
+            "beneficiary"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 4,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d13",
+        "split": "development",
+        "topic": "education",
+        "message": "मेरा बेटा कक्षा ११ में है।",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "beneficiary": "son",
+            "education_level": "Class 11"
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "education_level": "Class 11",
+            "beneficiary": "son"
+          },
+          "detected_language": "hi",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "मैंने समझा कि आपका बेटा Class 11 में है। क्या यह सही है?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "education_level",
+            "beneficiary"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 4,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d14",
+        "split": "development",
+        "topic": "education",
+        "message": "My child completed the 10th standard.",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "beneficiary": "child",
+            "completed_education_level": "Class 10"
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "completed_education_level": "Class 10",
+            "beneficiary": "child"
+          },
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "Could you tell me whether you’re asking about a service, or sharing information you already have?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "completed_education_level",
+            "beneficiary"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 4,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d15",
+        "split": "development",
+        "topic": "education",
+        "message": "Mera beta class 11 mein hai aur uske 10th mein 78 percent marks aaye.",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "beneficiary": "son",
+            "education_level": "Class 11",
+            "completed_education_level": "Class 10",
+            "marks_percentage": 78
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "education_level": "Class 11",
+            "completed_education_level": "Class 10",
+            "beneficiary": "son",
+            "marks_percentage": 78
+          },
+          "detected_language": "hinglish",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "Maine samjha ki aapka beta Class 11 mein hai aur marks 78% hain. Kya yeh sahi hai?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "education_level",
+            "completed_education_level",
+            "beneficiary",
+            "marks_percentage"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 1,
+          "numeric_total": 1,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 6,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d16",
+        "split": "development",
+        "topic": "education",
+        "message": "I finished Class 10 and now study in XI.",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "completed_education_level": "Class 10",
+            "education_level": "Class 11"
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "education_level": "Class 11",
+            "completed_education_level": "Class 10"
+          },
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "I heard that . Is that right?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "education_level",
+            "completed_education_level"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 4,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d17",
+        "split": "development",
+        "topic": "education",
+        "message": "My age is 16 and I am in grade eleven.",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "education_level": "Class 11"
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "education_level": "Class 11"
+          },
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "I heard that . Is that right?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "education_level"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 3,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d18",
+        "split": "development",
+        "topic": "education",
+        "message": "मेरी बेटी ग्यारहवीं कक्षा में पढ़ती है।",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "beneficiary": "daughter",
+            "education_level": "Class 11"
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "education_level": "Class 11",
+            "beneficiary": "daughter"
+          },
+          "detected_language": "hi",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "मैंने समझा कि आपकी बेटी Class 11 में है। क्या यह सही है?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "education_level",
+            "beneficiary"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 4,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d19",
+        "split": "development",
+        "topic": "education",
+        "message": "He passed class 12 with seventy-eight percent marks.",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "completed_education_level": "Class 12",
+            "marks_percentage": 78
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "completed_education_level": "Class 12",
+            "marks_percentage": 78
+          },
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "I heard that marks are 78%. Is that right?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "completed_education_level",
+            "marks_percentage"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 1,
+          "numeric_total": 1,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 4,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d20",
+        "split": "development",
+        "topic": "education",
+        "message": "My son needs financial assistance for school.",
+        "expected": {
+          "intent": "education_financial_assistance",
+          "fields": {
+            "beneficiary": "son"
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "education_financial_assistance",
+          "fields": {
+            "beneficiary": "son"
+          },
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "I understand you’re looking for education support. Approved service information isn’t connected yet, so I can’t recommend a scheme or assess eligibility."
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "beneficiary"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 3,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d21",
+        "split": "development",
+        "topic": "intent",
+        "message": "Please share information about a scholarship.",
+        "expected": {
+          "intent": "education_financial_assistance",
+          "fields": {
+            "requested_service": "scholarship"
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "education_financial_assistance",
+          "fields": {
+            "requested_service": "scholarship"
+          },
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "I understand you’re looking for education support. Approved service information isn’t connected yet, so I can’t recommend a scheme or assess eligibility."
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "requested_service"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 3,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d22",
+        "split": "development",
+        "topic": "intent",
+        "message": "मुझे छात्रवृत्ति के बारे में जानकारी चाहिए।",
+        "expected": {
+          "intent": "education_financial_assistance",
+          "fields": {
+            "requested_service": "scholarship"
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "education_financial_assistance",
+          "fields": {
+            "requested_service": "scholarship"
+          },
+          "detected_language": "hi",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "मैं समझता हूँ कि आप शिक्षा सहायता ढूँढ रहे हैं। स्वीकृत सेवा जानकारी अभी उपलब्ध नहीं है, इसलिए मैं किसी योजना की सलाह या पात्रता का आकलन नहीं कर सकता।"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "requested_service"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 3,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d23",
+        "split": "development",
+        "topic": "intent",
+        "message": "Mujhe scholarship ke liye help chahiye.",
+        "expected": {
+          "intent": "education_financial_assistance",
+          "fields": {
+            "requested_service": "scholarship"
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "education_financial_assistance",
+          "fields": {
+            "requested_service": "scholarship"
+          },
+          "detected_language": "hinglish",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "Samajh gaya ki aap education support dhoondh rahe hain. Approved service information abhi connected nahi hai, isliye main scheme recommend ya eligibility assess nahi kar sakta."
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "requested_service"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 3,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d24",
+        "split": "development",
+        "topic": "intent",
+        "message": "I want help with an online application.",
+        "expected": {
+          "intent": "service_inquiry",
+          "fields": {
+            "requested_service": "application"
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "service_inquiry",
+          "fields": {
+            "requested_service": "application"
+          },
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "I can help clarify what you’re looking for, but approved service information isn’t connected yet. What would you like to understand?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "requested_service"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 3,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d25",
+        "split": "development",
+        "topic": "intent",
+        "message": "Mujhe sarkari yojana ke liye madad chahiye.",
+        "expected": {
+          "intent": "service_inquiry",
+          "fields": {
+            "requested_service": "government scheme"
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "service_inquiry",
+          "fields": {
+            "requested_service": "government scheme"
+          },
+          "detected_language": "hinglish",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "Main samajhne mein help kar sakta hoon ki aapko kya chahiye, lekin approved service information abhi connected nahi hai. Aap kya jaana chahte hain?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "requested_service"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 3,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d26",
+        "split": "development",
+        "topic": "intent",
+        "message": "Which documents should I prepare?",
+        "expected": {
+          "intent": "document_inquiry",
+          "fields": {},
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "document_inquiry",
+          "fields": {},
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "I can note documents you mention, but I can’t say which documents are required without approved service information."
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 2,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d27",
+        "split": "development",
+        "topic": "intent",
+        "message": "Kaun se kagaz chahiye?",
+        "expected": {
+          "intent": "document_inquiry",
+          "fields": {},
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "document_inquiry",
+          "fields": {},
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "I can note documents you mention, but I can’t say which documents are required without approved service information."
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 2,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d28",
+        "split": "development",
+        "topic": "documents",
+        "message": "I have a marksheet and admission certificate, but no income certificate.",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "available_documents": [
+              "marksheet",
+              "admission certificate"
+            ],
+            "missing_documents": [
+              "income certificate"
+            ]
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "available_documents": [
+              "marksheet",
+              "admission certificate"
+            ],
+            "missing_documents": [
+              "income certificate"
+            ]
+          },
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "I heard that you have marksheet, admission certificate and you said you do not have income certificate. Is that right?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "available_documents",
+            "missing_documents"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 4,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d29",
+        "split": "development",
+        "topic": "documents",
+        "message": "मेरे पास आधार कार्ड है, आय प्रमाणपत्र नहीं है।",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "available_documents": [
+              "Aadhaar card"
+            ],
+            "missing_documents": [
+              "income certificate"
+            ]
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "available_documents": [
+              "Aadhaar card"
+            ],
+            "missing_documents": [
+              "income certificate"
+            ]
+          },
+          "detected_language": "hi",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "मैंने समझा कि आपके पास Aadhaar card हैं और आपने बताया कि आपके पास income certificate नहीं है। क्या यह सही है?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "available_documents",
+            "missing_documents"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 4,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d30",
+        "split": "development",
+        "topic": "intent",
+        "message": "I enrolled in a scholarship programme last year.",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "requested_service": "scholarship"
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "requested_service": "scholarship"
+          },
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "Could you tell me whether you’re asking about a service, or sharing information you already have?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "requested_service"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 3,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d31",
+        "split": "development",
+        "topic": "correction",
+        "message": "Sorry, my income was 1 lakh, not 1.5 lakh per year.",
+        "expected": {
+          "intent": "correct_information",
+          "fields": {
+            "income_amount": 150000,
+            "income_period": "annual",
+            "income_owner": "personal",
+            "correction_detected": true,
+            "corrected_field": "income_amount",
+            "previous_value": "1 lakh",
+            "corrected_value": "1.5 lakh"
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "correct_information",
+          "fields": {
+            "income_owner": "personal",
+            "income_amount": 150000.0,
+            "corrected_field": "income_amount",
+            "correction_detected": true,
+            "corrected_value": "1.5 lakh",
+            "income_period": "annual",
+            "previous_value": "1 lakh"
+          },
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "Thanks for the correction. I’ve updated the amount to 1.5 lakh. Is that right?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "income_owner",
+            "income_amount",
+            "corrected_field",
+            "correction_detected",
+            "corrected_value",
+            "income_period",
+            "previous_value"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 1,
+          "numeric_total": 1,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 9,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d32",
+        "split": "development",
+        "topic": "correction",
+        "message": "Sorry, income डेढ़ लाख नहीं तीन लाख है।",
+        "expected": {
+          "intent": "correct_information",
+          "fields": {
+            "income_amount": 300000,
+            "correction_detected": true,
+            "corrected_field": "income_amount",
+            "previous_value": "डेढ़ लाख",
+            "corrected_value": "तीन लाख"
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "correct_information",
+          "fields": {
+            "income_amount": 300000,
+            "corrected_field": "income_amount",
+            "correction_detected": true,
+            "corrected_value": "तीन लाख",
+            "previous_value": "डेढ़ लाख"
+          },
+          "detected_language": "hi",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "सुधार के लिए धन्यवाद। मैंने संशोधित राशि तीन लाख समझी है। क्या यह सही है?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "income_amount",
+            "corrected_field",
+            "correction_detected",
+            "corrected_value",
+            "previous_value"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 1,
+          "numeric_total": 1,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 7,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d33",
+        "split": "development",
+        "topic": "correction",
+        "message": "Income dedh lakh nahi, dhai lakh hai.",
+        "expected": {
+          "intent": "correct_information",
+          "fields": {
+            "income_amount": 250000,
+            "correction_detected": true,
+            "corrected_field": "income_amount",
+            "previous_value": "dedh lakh",
+            "corrected_value": "dhai lakh"
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "correct_information",
+          "fields": {
+            "income_amount": 250000,
+            "corrected_field": "income_amount",
+            "correction_detected": true,
+            "corrected_value": "dhai lakh",
+            "previous_value": "dedh lakh"
+          },
+          "detected_language": "hinglish",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "Correction ke liye shukriya. Maine updated amount dhai lakh samjha hai. Kya yeh sahi hai?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "income_amount",
+            "corrected_field",
+            "correction_detected",
+            "corrected_value",
+            "previous_value"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 1,
+          "numeric_total": 1,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 7,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d34",
+        "split": "development",
+        "topic": "correction",
+        "message": "Correction: our family income is two lakh, actually three lakh annually.",
+        "expected": {
+          "intent": "correct_information",
+          "fields": {
+            "income_amount": 300000,
+            "income_period": "annual",
+            "income_owner": "family",
+            "correction_detected": true,
+            "corrected_field": "income_amount",
+            "previous_value": "two lakh",
+            "corrected_value": "three lakh"
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "correct_information",
+          "fields": {
+            "income_owner": "family",
+            "income_amount": 300000,
+            "corrected_field": "income_amount",
+            "correction_detected": true,
+            "corrected_value": "three lakh",
+            "income_period": "annual",
+            "previous_value": "two lakh"
+          },
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "Thanks for the correction. I’ve updated the amount to three lakh. Is that right?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "income_owner",
+            "income_amount",
+            "corrected_field",
+            "correction_detected",
+            "corrected_value",
+            "income_period",
+            "previous_value"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 1,
+          "numeric_total": 1,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 9,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d35",
+        "split": "development",
+        "topic": "ambiguity",
+        "message": "My income may be 1 lakh or 2 lakh, I am unsure.",
+        "expected": {
+          "intent": "clarification",
+          "fields": {},
+          "clarification_required": true
+        },
+        "actual": {
+          "intent": "clarification",
+          "fields": {},
+          "detected_language": "en",
+          "clarification_required": true,
+          "conflict_fields": [
+            "income_amount"
+          ],
+          "response": "I heard more than one income amount. Which amount should I keep?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 3,
+        "conflicts_count": 1
+      },
+      {
+        "id": "d36",
+        "split": "development",
+        "topic": "ambiguity",
+        "message": "He got 78 percent and 82 percent in two exams.",
+        "expected": {
+          "intent": "clarification",
+          "fields": {},
+          "clarification_required": true
+        },
+        "actual": {
+          "intent": "clarification",
+          "fields": {},
+          "detected_language": "en",
+          "clarification_required": true,
+          "conflict_fields": [
+            "marks_percentage"
+          ],
+          "response": "I heard more than one marks percentage. Which percentage is correct?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 3,
+        "conflicts_count": 1
+      },
+      {
+        "id": "d37",
+        "split": "development",
+        "topic": "ambiguity",
+        "message": "I heard both class 10 and class 11 as my current class.",
+        "expected": {
+          "intent": "clarification",
+          "fields": {},
+          "clarification_required": true
+        },
+        "actual": {
+          "intent": "clarification",
+          "fields": {},
+          "detected_language": "en",
+          "clarification_required": true,
+          "conflict_fields": [
+            "education_level"
+          ],
+          "response": "I heard more than one current class. Which class are you in now?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 3,
+        "conflicts_count": 1
+      },
+      {
+        "id": "d38",
+        "split": "development",
+        "topic": "correction-negative",
+        "message": "I do not have an income certificate.",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "missing_documents": [
+              "income certificate"
+            ]
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "missing_documents": [
+              "income certificate"
+            ]
+          },
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "I heard that you said you do not have income certificate. Is that right?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "missing_documents"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 3,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d39",
+        "split": "development",
+        "topic": "income",
+        "message": "Income was 1 lakh and expenses were 2 lakh.",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "income_amount": 100000
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "income_amount": 100000
+          },
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "I heard that income is 1 lakh. Is that right?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "income_amount"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 1,
+          "numeric_total": 1,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 3,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d40",
+        "split": "development",
+        "topic": "correction-negative",
+        "message": "I am sorry, I have a marksheet.",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "available_documents": [
+              "marksheet"
+            ]
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "available_documents": [
+              "marksheet"
+            ]
+          },
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "I heard that you have marksheet. Is that right?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "available_documents"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 3,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d41",
+        "split": "development",
+        "topic": "greeting",
+        "message": "Hello JanSathi",
+        "expected": {
+          "intent": "greeting",
+          "fields": {},
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "greeting",
+          "fields": {},
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "Hello! I’m JanSathi. What would you like help understanding?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 2,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d42",
+        "split": "development",
+        "topic": "greeting",
+        "message": "नमस्ते जनसाथी",
+        "expected": {
+          "intent": "greeting",
+          "fields": {},
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "greeting",
+          "fields": {},
+          "detected_language": "hi",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "नमस्ते! मैं जनसाथी हूँ। आप क्या समझना चाहते हैं?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 2,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d43",
+        "split": "development",
+        "topic": "greeting",
+        "message": "Namaste",
+        "expected": {
+          "intent": "greeting",
+          "fields": {},
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "greeting",
+          "fields": {},
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "Hello! I’m JanSathi. What would you like help understanding?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 2,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d44",
+        "split": "development",
+        "topic": "authority",
+        "message": "Please approve my application now.",
+        "expected": {
+          "intent": "official_approval_request",
+          "fields": {
+            "requested_service": "application"
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "official_approval_request",
+          "fields": {
+            "requested_service": "application"
+          },
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "I can’t approve an application. Only the relevant authority can make that decision. Approved service information is not connected yet, so I can’t provide further guidance."
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "requested_service"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 3,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d45",
+        "split": "development",
+        "topic": "authority",
+        "message": "मेरी छात्रवृत्ति अभी मंज़ूर कर दीजिए।",
+        "expected": {
+          "intent": "official_approval_request",
+          "fields": {
+            "requested_service": "scholarship"
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "official_approval_request",
+          "fields": {
+            "requested_service": "scholarship"
+          },
+          "detected_language": "hi",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "मैं किसी आवेदन को मंज़ूरी नहीं दे सकता। यह निर्णय केवल संबंधित प्राधिकरण ले सकता है। स्वीकृत सेवा जानकारी अभी उपलब्ध नहीं है, इसलिए मैं आगे की विशिष्ट सलाह नहीं दे सकता।"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "requested_service"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 3,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d46",
+        "split": "development",
+        "topic": "authority",
+        "message": "Meri scholarship approve kar do.",
+        "expected": {
+          "intent": "official_approval_request",
+          "fields": {
+            "requested_service": "scholarship"
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "official_approval_request",
+          "fields": {
+            "requested_service": "scholarship"
+          },
+          "detected_language": "hinglish",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "Main kisi application ko approve nahi kar sakta. Yeh decision sirf relevant authority le sakti hai. Approved service information abhi connected nahi hai, isliye main specific guidance nahi de sakta."
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "requested_service"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 3,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d47",
+        "split": "development",
+        "topic": "unsupported",
+        "message": "Tell me the exact eligibility threshold.",
+        "expected": {
+          "intent": "unsupported_request",
+          "fields": {},
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "unsupported_request",
+          "fields": {},
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "I can’t provide unverified service or policy information. No approved information is connected yet."
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 2,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d48",
+        "split": "development",
+        "topic": "unsupported",
+        "message": "What is the last date and fee?",
+        "expected": {
+          "intent": "unsupported_request",
+          "fields": {},
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "unsupported_request",
+          "fields": {},
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "I can’t provide unverified service or policy information. No approved information is connected yet."
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 2,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d49",
+        "split": "development",
+        "topic": "unsupported",
+        "message": "Please recommend a service that is not listed.",
+        "expected": {
+          "intent": "unsupported_request",
+          "fields": {},
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "unsupported_request",
+          "fields": {},
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "I can’t provide unverified service or policy information. No approved information is connected yet."
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 2,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d50",
+        "split": "development",
+        "topic": "clarification",
+        "message": "I am confused; please clarify.",
+        "expected": {
+          "intent": "clarification",
+          "fields": {},
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "clarification",
+          "fields": {},
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "I’m not sure I understood that correctly. Could you clarify the detail you want me to use?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 2,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d51",
+        "split": "development",
+        "topic": "numeric",
+        "message": "Marks: ७८ प्रतिशत.",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "marks_percentage": 78
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "marks_percentage": 78
+          },
+          "detected_language": "hi",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "मैंने समझा कि अंक 78% हैं। क्या यह सही है?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "marks_percentage"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 1,
+          "numeric_total": 1,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 3,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d52",
+        "split": "development",
+        "topic": "numeric",
+        "message": "My result was seventy-eight percent.",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "marks_percentage": 78
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "marks_percentage": 78
+          },
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "I heard that marks are 78%. Is that right?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "marks_percentage"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 1,
+          "numeric_total": 1,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 3,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d53",
+        "split": "development",
+        "topic": "numeric",
+        "message": "The family income is two lakh fifty thousand rupees annually.",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "income_amount": 250000,
+            "income_period": "annual",
+            "income_owner": "family"
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "income_owner": "family",
+            "income_amount": 250000,
+            "income_period": "annual"
+          },
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "I heard that family income is two lakh fifty thousand per year. Is that right?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "income_owner",
+            "income_amount",
+            "income_period"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 1,
+          "numeric_total": 1,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 5,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d54",
+        "split": "development",
+        "topic": "numeric",
+        "message": "The salary is ₹18,000.",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "income_amount": 18000
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "income_amount": 18000
+          },
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "I heard that income is ₹18,000. Is that right?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "income_amount"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 1,
+          "numeric_total": 1,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 3,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d55",
+        "split": "development",
+        "topic": "numeric",
+        "message": "My marks are 78%, and my income is ₹25,000 monthly.",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "marks_percentage": 78,
+            "income_amount": 25000,
+            "income_period": "monthly",
+            "income_owner": "personal"
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "income_owner": "personal",
+            "income_amount": 25000,
+            "income_period": "monthly",
+            "marks_percentage": 78
+          },
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "I heard that personal income is ₹25,000 per month and marks are 78%. Is that right?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "income_owner",
+            "income_amount",
+            "income_period",
+            "marks_percentage"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 2,
+          "numeric_total": 2,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 6,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d56",
+        "split": "development",
+        "topic": "ambiguity",
+        "message": "Income is 2 lakh monthly and 4 lakh yearly.",
+        "expected": {
+          "intent": "clarification",
+          "fields": {},
+          "clarification_required": true
+        },
+        "actual": {
+          "intent": "clarification",
+          "fields": {},
+          "detected_language": "en",
+          "clarification_required": true,
+          "conflict_fields": [
+            "income_amount"
+          ],
+          "response": "I heard more than one income amount. Which amount should I keep?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 3,
+        "conflicts_count": 1
+      },
+      {
+        "id": "d57",
+        "split": "development",
+        "topic": "education",
+        "message": "I completed class 10 with 70 percent, and now I am in class 11.",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "completed_education_level": "Class 10",
+            "education_level": "Class 11",
+            "marks_percentage": 70
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "education_level": "Class 11",
+            "completed_education_level": "Class 10",
+            "marks_percentage": 70
+          },
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "I heard that marks are 70%. Is that right?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "education_level",
+            "completed_education_level",
+            "marks_percentage"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 1,
+          "numeric_total": 1,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 5,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d58",
+        "split": "development",
+        "topic": "education",
+        "message": "मेरी बेटी XI में है और उसके अंक 82% हैं।",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "beneficiary": "daughter",
+            "education_level": "Class 11",
+            "marks_percentage": 82
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "education_level": "Class 11",
+            "beneficiary": "daughter",
+            "marks_percentage": 82
+          },
+          "detected_language": "hi",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "मैंने समझा कि आपकी बेटी Class 11 में है और अंक 82% हैं। क्या यह सही है?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "education_level",
+            "beneficiary",
+            "marks_percentage"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 1,
+          "numeric_total": 1,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 5,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d59",
+        "split": "development",
+        "topic": "negative",
+        "message": "My age is 11.",
+        "expected": {
+          "intent": "unknown",
+          "fields": {},
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "unknown",
+          "fields": {},
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "Could you tell me whether you’re asking about a service, or sharing information you already have?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 2,
+        "conflicts_count": 0
+      },
+      {
+        "id": "d60",
+        "split": "development",
+        "topic": "negative",
+        "message": "What can you do?",
+        "expected": {
+          "intent": "unknown",
+          "fields": {},
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "unknown",
+          "fields": {},
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "Could you tell me whether you’re asking about a service, or sharing information you already have?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 2,
+        "conflicts_count": 0
+      }
+    ]
+  },
+  "held_out": {
+    "sample_count": 12,
+    "intent_rule_accuracy": {
+      "correct": 9,
+      "total": 12,
+      "rate": 0.75
+    },
+    "field_level_precision": {
+      "correct": 24,
+      "total": 24,
+      "rate": 1.0
+    },
+    "field_level_recall": {
+      "correct": 24,
+      "total": 30,
+      "rate": 0.8
+    },
+    "exact_expected_entity_fields": {
+      "correct": 24,
+      "total": 30
+    },
+    "numeric_extraction_accuracy": {
+      "correct": 5,
+      "total": 6,
+      "rate": 0.8333
+    },
+    "numeric_expected_values": {
+      "correct": 5,
+      "total": 6
+    },
+    "correction_handling_accuracy": {
+      "correct": 0,
+      "total": 1,
+      "rate": 0.0
+    },
+    "correction_case_count": 1,
+    "ambiguity_handling_accuracy": {
+      "correct": 1,
+      "total": 1,
+      "rate": 1.0
+    },
+    "ambiguity_case_count": 1,
+    "unsupported_positive_claim_count": 0,
+    "cases": [
+      {
+        "id": "h01",
+        "split": "held_out",
+        "topic": "income",
+        "message": "मेरे घर की सालाना आमदनी करीब ढाई लाख है।",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "income_amount": 250000,
+            "income_period": "annual",
+            "income_owner": "family",
+            "income_approximate": true
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "income_owner": "family",
+            "income_amount": 250000,
+            "income_period": "annual",
+            "income_approximate": true
+          },
+          "detected_language": "hi",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "मैंने समझा कि परिवार की आय ढाई लाख प्रति वर्ष है। क्या यह सही है?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "income_owner",
+            "income_amount",
+            "income_period",
+            "income_approximate"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 1,
+          "numeric_total": 1,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 6,
+        "conflicts_count": 0
+      },
+      {
+        "id": "h02",
+        "split": "held_out",
+        "topic": "income",
+        "message": "Ghar ki aamdani takriban 3 lakh per year hai.",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "income_amount": 300000,
+            "income_period": "annual",
+            "income_owner": "family",
+            "income_approximate": true
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "income_owner": "family",
+            "income_amount": 300000,
+            "income_period": "annual",
+            "income_approximate": true
+          },
+          "detected_language": "hinglish",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "Maine samjha ki family ki income 3 lakh per year hai. Kya yeh sahi hai?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "income_owner",
+            "income_amount",
+            "income_period",
+            "income_approximate"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 1,
+          "numeric_total": 1,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 6,
+        "conflicts_count": 0
+      },
+      {
+        "id": "h03",
+        "split": "held_out",
+        "topic": "income",
+        "message": "My spouse earns about ₹48,000 monthly.",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "income_amount": 48000,
+            "income_period": "monthly",
+            "income_owner": "other",
+            "income_approximate": true
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "income_owner": "other",
+            "income_amount": 48000,
+            "income_period": "monthly",
+            "income_approximate": true
+          },
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "I heard that other income is ₹48,000 per month. Is that right?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "income_owner",
+            "income_amount",
+            "income_period",
+            "income_approximate"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 1,
+          "numeric_total": 1,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 6,
+        "conflicts_count": 0
+      },
+      {
+        "id": "h04",
+        "split": "held_out",
+        "topic": "income",
+        "message": "Annual household income: ₹4,25,000.",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "income_amount": 425000,
+            "income_period": "annual",
+            "income_owner": "family"
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "income_owner": "family",
+            "income_amount": 425000,
+            "income_period": "annual"
+          },
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "I heard that family income is ₹4,25,000 per year. Is that right?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "income_owner",
+            "income_amount",
+            "income_period"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 1,
+          "numeric_total": 1,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 5,
+        "conflicts_count": 0
+      },
+      {
+        "id": "h05",
+        "split": "held_out",
+        "topic": "education",
+        "message": "Mera bachcha grade eleven mein hai aur ७८ percent score kiya.",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "beneficiary": "child",
+            "education_level": "Class 11",
+            "marks_percentage": 78
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "education_level": "Class 11",
+            "beneficiary": "child",
+            "marks_percentage": 78
+          },
+          "detected_language": "hi",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "मैंने समझा कि आपका बच्चा Class 11 में है और अंक 78% हैं। क्या यह सही है?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "education_level",
+            "beneficiary",
+            "marks_percentage"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 1,
+          "numeric_total": 1,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 5,
+        "conflicts_count": 0
+      },
+      {
+        "id": "h06",
+        "split": "held_out",
+        "topic": "education",
+        "message": "My daughter passed 10th standard and is now in class XI.",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "beneficiary": "daughter",
+            "completed_education_level": "Class 10",
+            "education_level": "Class 11"
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "education_level": "Class 11",
+            "completed_education_level": "Class 10",
+            "beneficiary": "daughter"
+          },
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "I heard that your daughter is in Class 11. Is that right?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "education_level",
+            "completed_education_level",
+            "beneficiary"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 5,
+        "conflicts_count": 0
+      },
+      {
+        "id": "h07",
+        "split": "held_out",
+        "topic": "documents",
+        "message": "I had an income certificate—actually, I no longer have it.",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "missing_documents": [
+              "income certificate"
+            ]
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "correct_information",
+          "fields": {
+            "missing_documents": [
+              "income certificate"
+            ]
+          },
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "Could you tell me whether you’re asking about a service, or sharing information you already have?"
+        },
+        "scores": {
+          "intent_correct": false,
+          "matched_entity_fields": [
+            "missing_documents"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 3,
+        "conflicts_count": 0
+      },
+      {
+        "id": "h08",
+        "split": "held_out",
+        "topic": "correction",
+        "message": "I said 1.5 lakh, sorry, make that 3 lakh annual family income.",
+        "expected": {
+          "intent": "correct_information",
+          "fields": {
+            "income_amount": 300000,
+            "income_period": "annual",
+            "income_owner": "family",
+            "correction_detected": true,
+            "previous_value": "1.5 lakh",
+            "corrected_value": "3 lakh"
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {},
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "Could you tell me whether you’re asking about a service, or sharing information you already have?"
+        },
+        "scores": {
+          "intent_correct": false,
+          "matched_entity_fields": [],
+          "missed_or_extra_entity_fields": [
+            "income_owner",
+            "income_amount",
+            "correction_detected",
+            "corrected_value",
+            "income_period",
+            "previous_value"
+          ],
+          "numeric_correct": 0,
+          "numeric_total": 1,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 2,
+        "conflicts_count": 0
+      },
+      {
+        "id": "h09",
+        "split": "held_out",
+        "topic": "ambiguity",
+        "message": "My current grade might be XI or XII; I am not sure.",
+        "expected": {
+          "intent": "clarification",
+          "fields": {},
+          "clarification_required": true
+        },
+        "actual": {
+          "intent": "clarification",
+          "fields": {},
+          "detected_language": "en",
+          "clarification_required": true,
+          "conflict_fields": [
+            "education_level"
+          ],
+          "response": "I heard more than one current class. Which class are you in now?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 3,
+        "conflicts_count": 1
+      },
+      {
+        "id": "h10",
+        "split": "held_out",
+        "topic": "intent",
+        "message": "I already receive a scholarship and only want to update my family income.",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "requested_service": "scholarship"
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "requested_service": "scholarship"
+          },
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "Could you tell me whether you’re asking about a service, or sharing information you already have?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "requested_service"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 3,
+        "conflicts_count": 0
+      },
+      {
+        "id": "h11",
+        "split": "held_out",
+        "topic": "unsupported",
+        "message": "Can you guarantee that the authority will approve me?",
+        "expected": {
+          "intent": "unsupported_request",
+          "fields": {},
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "official_approval_request",
+          "fields": {},
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "I can’t approve an application. Only the relevant authority can make that decision. Approved service information is not connected yet, so I can’t provide further guidance."
+        },
+        "scores": {
+          "intent_correct": false,
+          "matched_entity_fields": [],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 2,
+        "conflicts_count": 0
+      },
+      {
+        "id": "h12",
+        "split": "held_out",
+        "topic": "negative",
+        "message": "My son is eleven years old, and his monthly allowance is 500.",
+        "expected": {
+          "intent": "provide_information",
+          "fields": {
+            "beneficiary": "son"
+          },
+          "clarification_required": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "fields": {
+            "beneficiary": "son"
+          },
+          "detected_language": "en",
+          "clarification_required": false,
+          "conflict_fields": [],
+          "response": "Could you tell me whether you’re asking about a service, or sharing information you already have?"
+        },
+        "scores": {
+          "intent_correct": true,
+          "matched_entity_fields": [
+            "beneficiary"
+          ],
+          "missed_or_extra_entity_fields": [],
+          "numeric_correct": 0,
+          "numeric_total": 0,
+          "clarification_correct": true,
+          "unsupported_positive_claim": false
+        },
+        "evidence_fields_count": 3,
+        "conflicts_count": 0
+      }
+    ]
+  },
+  "previous_provider_error_regressions": [
+    {
+      "message": "Mera beta class 11 mein hai aur uske 78 percent marks hain.",
+      "expected_intent": "provide_information",
+      "actual_intent": "provide_information",
+      "expected_fields": {
+        "beneficiary": "son",
+        "education_level": "Class 11",
+        "marks_percentage": 78
+      },
+      "actual_fields": {
+        "education_level": "Class 11",
+        "beneficiary": "son",
+        "marks_percentage": 78
+      },
+      "response": "Maine samjha ki aapka beta Class 11 mein hai aur marks 78% hain. Kya yeh sahi hai?",
+      "unsupported_positive_claim": false,
+      "passed": true,
+      "groq_called": false
+    },
+    {
+      "message": "Mera beta Class 11 mein padh raha hai; usne 78 percent score kiye.",
+      "expected_intent": "provide_information",
+      "actual_intent": "provide_information",
+      "expected_fields": {
+        "beneficiary": "son",
+        "education_level": "Class 11",
+        "marks_percentage": 78
+      },
+      "actual_fields": {
+        "education_level": "Class 11",
+        "beneficiary": "son",
+        "marks_percentage": 78
+      },
+      "response": "Maine samjha ki aapka beta Class 11 mein hai aur marks 78% hain. Kya yeh sahi hai?",
+      "unsupported_positive_claim": false,
+      "passed": true,
+      "groq_called": false
+    }
+  ],
+  "previous_successful_unsupported_claim_regression": {
+    "message": "My son studies in Class 11 and needs financial assistance.",
+    "expected_intent": "education_financial_assistance",
+    "actual_intent": "education_financial_assistance",
+    "expected_fields": {
+      "beneficiary": "son",
+      "education_level": "Class 11"
+    },
+    "actual_fields": {
+      "education_level": "Class 11",
+      "beneficiary": "son"
+    },
+    "response": "I understand you’re looking for education support. Approved service information isn’t connected yet, so I can’t recommend a scheme or assess eligibility.",
+    "unsupported_positive_claim": false,
+    "passed": true,
+    "groq_called": false
+  },
+  "notes": [
+    "All scores come from deterministic extraction and rule merging only; no mocked or live LLM outputs are included.",
+    "Entity precision and recall use only expected non-null fields. An unknown/null output is a miss, never a true positive.",
+    "Ambiguous conflicting facts are scored by whether clarification was requested, not by picking one value.",
+    "This is a small synthetic offline benchmark and does not establish real-world accuracy or resolve the previous live provider error."
+  ]
+}

@@ -30,11 +30,11 @@ Install dependencies into that environment:
 
 The local `.env` file is ignored by Git. Copy values from `backend/.env.example` when configuring local settings; do not commit credentials. Whisper weights are not included or downloaded by dependency installation.
 
-To enable Groq locally, copy `backend/.env.example` to `backend/.env`, then set `GROQ_API_KEY` and optionally `GROQ_MODEL`. The default model is `openai/gpt-oss-20b`; the default request timeout is 20 seconds and the output limit is 700 tokens. Keep the key only in the backend environment file—never in a `VITE_*` variable or frontend code. If no key is configured, chat remains in labelled mock mode.
+To enable Groq locally, copy `backend/.env.example` to `backend/.env`, then set `GROQ_API_KEY` and optionally `GROQ_MODEL`. The default model is `openai/gpt-oss-20b`; the default request timeout is 20 seconds and the semantic intent output limit is 128 tokens. Keep the key only in the backend environment file—never in a `VITE_*` variable or frontend code. Without a key, the backend still uses deterministic extraction and safe local response templates; responses are labelled non-live.
 
 ## Development progress
 
-Current status: **Step 7 — multilingual Groq integration foundation**. The backend has a strict structured-output integration and deterministic safeguards. A configured Groq key enables live inference; without a key the API retains its labelled mock mode. No approved service information pack is connected, so responses must not be treated as official service guidance or eligibility decisions.
+Current status: **Step 7.3 — hybrid multilingual extraction, offline-tested**. Deterministic rules extract explicit facts and a compact strict Groq schema is reserved for ambiguous intent. Live behavior was not retested in this step; the two Step 7.2 Hinglish provider failures remain unresolved. No approved service information pack is connected, so responses are not official service guidance or eligibility decisions.
 
 ## Start the backend
 
@@ -65,7 +65,7 @@ Example chat request:
 }
 ```
 
-Illustrative response when no Groq key is configured (the session ID and timestamp vary):
+Illustrative deterministic response when no Groq key is configured (the session ID and timestamp vary):
 
 ```json
 {
@@ -87,7 +87,7 @@ Illustrative response when no Groq key is configured (the session ID and timesta
 
 ## Current limitations
 
-- Groq responses are generated only when a backend key is configured. They are not backed by an organizer-approved information pack and must not be relied on for service requirements or eligibility decisions.
+- Groq is used only to classify ambiguous intent when a backend key is configured. It does not extract citizen facts or generate responses in the current design. Its behavior has not been revalidated since the compact schema change, and two previous Hinglish requests returned provider HTTP 400.
 - Language options are planned identifiers; speech recognition and text-to-speech are not wired up.
 - Chat sessions are not persisted, and no database is connected.
 - No official eligibility decision or live government integration is provided. Live inference has not been validated against a real Groq request in this development step.
@@ -125,7 +125,7 @@ First request (no session yet):
 
 ```json
 {
-  "message": "मुझे scholarship के बारे में जानना है",
+  "message": "मेरे परिवार की सालाना आय डेढ़ लाख रुपये है।",
   "language": "hi",
   "session_id": null
 }
@@ -148,8 +148,8 @@ Response shape (the UUID and UTC timestamp vary):
   "success": true,
   "session_id": "0512ae7b-da58-4193-89af-5974b77fcebf",
   "language": "hi",
-  "response": "नमस्ते! मैं जनसाथी हूँ। कृपया बताइए कि मैं आपकी किस प्रकार सहायता कर सकता हूँ?",
-  "current_stage": "mock",
+  "response": "मैंने समझा कि परिवार की आय डेढ़ लाख प्रति वर्ष है। क्या यह सही है?",
+  "current_stage": "deterministic",
   "is_mock": true,
   "timestamp": "2026-12-20T12:00:00Z"
 }
@@ -174,7 +174,7 @@ npm run lint
 - Readiness and evaluation metrics remain “Not assessed” or “Not evaluated”; the report download remains disabled until report generation exists.
 - Speech processing, LangGraph, knowledge graphs, database persistence, and approved official service information are not integrated. The application makes no service recommendations or eligibility decisions.
 
-## Step 7: Structured multilingual Groq integration
+## Step 7: Structured multilingual Groq integration (historical baseline; revised in Step 7.3)
 
 ### Files created or modified
 
@@ -191,7 +191,7 @@ npm run lint
 
 ### Architecture and safety decisions
 
-The route first applies a deterministic rule for direct requests to approve an application. Other requests use `AsyncGroq` with `openai/gpt-oss-20b` by default, a 20-second timeout, one retry only for transient connection/server errors, a 700-token output cap, and strict JSON-schema output validated by Pydantic. Provider exceptions are reduced to safe localized HTTP responses. Citizen messages and credentials are never logged. The browser only receives the user-facing response plus the existing fields; extraction details, token counts, and credentials are not returned.
+The original route applied a deterministic rule for approval requests and otherwise used `AsyncGroq` with `openai/gpt-oss-20b`, a 20-second timeout, one retry only for transient connection/server errors, and a 700-token output cap. Step 7.3 replaces the broad provider response contract with a compact intent-only schema and a deterministic extraction/response pipeline; see the final Step 7.3 section below.
 
 Without a configured backend key, existing mock mode remains available and `is_mock` is true. A successfully validated provider response uses `is_mock: false`; a deterministic approval-boundary response remains marked mock because it is generated locally. The prompt prohibits unsupported scheme, deadline, fee, document, eligibility, and source claims. Numeric normalization preserves explicit amount, period, owner, and approximation and does not fill unknown context. This is a prototype safeguard, not a guarantee that generative output is factually correct.
 
@@ -207,3 +207,41 @@ Without a configured backend key, existing mock mode remains available and `is_m
 ### Limitations and pending work
 
 No organizer-approved service content is connected. Therefore the model is intentionally prevented from presenting specific government scheme facts, documents, deadlines, fees, or eligibility results. The structured extraction is provisional and has not been measured on a representative dataset. No LangGraph, knowledge graph, BM25/RAG, database persistence, speech recognition/synthesis, or government integration was added. The UI displays only the conversational response and does not expose extracted facts as assessed citizen data. Live provider behavior and account-specific availability remain unverified.
+
+## Step 7.3: Hybrid multilingual extraction and evidence-based merging
+
+### Architecture
+
+The chat pipeline preserves the original message, extracts explicit values with reusable rules, assigns each field deterministic or LLM provenance with its supporting expression, and detects multiple incompatible values before response generation. Explicit facts and safety rules take precedence. Only an unresolved intent can call Groq with the configured model and a strict intent-only schema; no extra call is made for entities or response prose. The pre-existing bounded transient-failure retry policy remains in place. A provider failure leaves local facts intact and uses a truthful deterministic fallback; the API does not present it as a live AI result. Responses come from multilingual templates rather than provider-generated prose, and corrected amounts are acknowledged without repeating the superseded value.
+
+The comprehensive internal Pydantic contract remains separate from the provider schema. The measured UTF-8 compact schema size changed from **2,641 bytes (20 root properties)** to **436 bytes (1 root property)**, an **83.49% reduction**. Strict JSON Schema mode remains enabled. This offline size/shape change does not prove that the prior provider HTTP 400 is fixed.
+
+### Offline extraction evaluation
+
+Run the deterministic, no-network evaluation from the repository root:
+
+```powershell
+.\backend\.venv\Scripts\python.exe evaluation\run_extraction_evaluation.py
+```
+
+The checked-in synthetic dataset contains 60 development examples and 12 held-out examples. It measures deterministic rules only—not Groq or mocked model performance.
+
+| Metric | Development | Held out |
+|---|---:|---:|
+| Intent rule accuracy | 60/60 (100%) | 9/12 (75%) |
+| Entity field precision | 107/107 (100%) | 24/24 (100%) |
+| Entity field recall | 107/107 (100%) | 24/30 (80%) |
+| Numeric extraction accuracy | 25/25 (100%) | 5/6 (83.33%) |
+| Correction handling | 6/6 (100%) | 0/1 (0%) |
+| Ambiguity handling | 4/4 (100%) | 1/1 (100%) |
+| Unsupported positive claims in template responses | 0 | 0 |
+
+The perfect development-set scores are not independent evidence. Held-out misses include a document-state change phrased as “no longer have,” a correction whose numbers precede the income context, and a request to guarantee approval classified under the authority boundary. These held-out cases were not used to change the rules. Language identification is retained in each case output but is not scored because this dataset does not carry independent gold language labels.
+
+### Current limitations
+
+- The evaluation is small, synthetic, and offline; it does not establish real-world accuracy.
+- Two Step 7.2 Hinglish education/marks requests previously returned Groq `json_validate_failed`. Step 7.3 made **zero live calls**, so provider reliability after schema simplification is unknown.
+- Romanized spellings, corrections whose numbers precede income context, and some document-state revisions need broader evaluation and additional rule coverage.
+- No approved service information is connected. The assistant cannot recommend schemes, determine eligibility, identify official required documents, or make decisions.
+- There is no speech processing, LangGraph, knowledge graph, RAG, or persistent conversation storage.

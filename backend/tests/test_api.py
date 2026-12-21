@@ -50,16 +50,16 @@ def test_supported_languages_endpoint() -> None:
 @pytest.mark.parametrize(
     ("language", "message", "expected_response"),
     [
-        ("en", "Hello JanSathi", "Hello! I am JanSathi. How can I assist you today?"),
+        ("en", "Hello JanSathi", "Hello! I’m JanSathi. What would you like help understanding?"),
         (
             "hi",
             "नमस्ते जनसाथी",
-            "नमस्ते! मैं जनसाथी हूँ। कृपया बताइए कि मैं आपकी किस प्रकार सहायता कर सकता हूँ?",
+            "नमस्ते! मैं जनसाथी हूँ। आप क्या समझना चाहते हैं?",
         ),
         (
             "hinglish",
             "Namaste, mujhe help chahiye",
-            "Namaste! Main JanSathi hoon. Bataiye, main aapki kaise help kar sakta hoon?",
+            "Main samajhne mein help kar sakta hoon ki aapko kya chahiye, lekin approved service information abhi connected nahi hai. Aap kya jaana chahte hain?",
         ),
     ],
 )
@@ -70,7 +70,7 @@ def test_chat_returns_mock_response(language: str, message: str, expected_respon
     assert body["success"] is True
     assert body["language"] == language
     assert body["is_mock"] is True
-    assert body["current_stage"] == "mock"
+    assert body["current_stage"] == "deterministic"
     assert body["response"] == expected_response
     assert UUID(body["session_id"])
 

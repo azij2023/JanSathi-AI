@@ -174,6 +174,50 @@ Prompt rules forbid invented service facts, scheme details, document requirement
 - Windows PowerShell 5.1’s console encoding could not print Hindi from the first report output and raised a local `UnicodeEncodeError` after the UTF-8 report had been written. The report’s synthetic source strings were corrected/verified as UTF-8 and the report was reserialized using ASCII-safe console output. This did not send another Groq request.
 - No implementation change was made because the sanitized 400 does not identify a specific code defect and a duplicate live request was avoided. The Step 7 offline suite remained at **67 passing tests**; the benchmark artifact is explicitly marked preliminary and incomplete.
 
+## Step 7.3: Hybrid multilingual entity extraction and evidence-based merging
+
+### Files created or modified
+
+- `backend/intelligence/deterministic_extraction.py` — reusable explicit-fact patterns for beneficiary, current/completed education, marks, income, corrections, and documents; records source and supporting expression.
+- `backend/intelligence/intent_rules.py` — ordered multilingual intent and authority-boundary rules; education facts alone do not become a scholarship request.
+- `backend/intelligence/fact_merger.py` — deterministic-first field merge; incompatible explicit values are preserved as conflicts and produce a clarification rather than a guess.
+- `backend/intelligence/normalization.py` — Hindi/English/Romanized numeric and income normalization, contextual filters, owner/period/approximation, and correction values.
+- `backend/intelligence/response_templates.py` — local English/Hindi/Hinglish acknowledgements, clarification and authority responses; it does not make service/eligibility claims or repeat a superseded correction value.
+- `backend/intelligence/schemas.py`, `prompts.py`, and `llm.py` — provider-facing strict schema reduced to intent only, retaining the larger internal Pydantic contract; the LLM is used only for unresolved semantic intent and may not replace decisive explicit facts.
+- `backend/intelligence/extraction.py`, `backend/api/routes.py`, and `backend/config.py` — compatibility layer and API integration, with deterministic fallback remaining clearly labelled and the semantic output cap set to 128 tokens.
+- `backend/tests/test_hybrid_extraction.py` — evidence, numeric, conflict, correction, safe-response, prior failed Hinglish-case, schema and authority-boundary regression tests.
+- `evaluation/extraction_test_cases.json` — 60 development and 12 held-out synthetic cases with expected intents and facts.
+- `evaluation/run_extraction_evaluation.py` and `evaluation/step7_3_offline_results.json` — reproducible offline-only scoring and sanitized outputs. No provider client is imported by the runner.
+- `README.md`, `backend/.env.example`, and this log — current settings and Step 7.3 architecture/results.
+
+### Architecture and schema change
+
+The backend preserves citizen text, extracts explicit evidence deterministically, applies intent rules, merges fields, and asks for clarification when explicit values conflict. Each internal fact retains a deterministic/LLM source, a supporting expression where available, and whether confirmation is needed. Clear deterministic facts are not overwritten by provider intent. Only an unresolved intent can use strict structured Groq inference; no extra LLM call is made for entities or response prose. The pre-existing bounded transient-failure retry policy remains in place. If inference fails, extracted facts remain available and a safe deterministic template is used with `is_mock: true`/`deterministic_fallback`; provider failure is not represented as model success. Public API fields remain unchanged.
+
+The previous 20-property internal contract measured 2,641 UTF-8 bytes; the strict provider schema now has one intent property and measures 436 bytes (83.49% smaller). Internal field validation stays in Pydantic. This is an offline schema-size/shape result only and does not establish that the prior provider-side `json_validate_failed` was fixed.
+
+### Offline evaluation and previous failure regressions
+
+- Development split (60 cases): intent **60/60 (100%)**; field precision **107/107 (100%)**; field recall **107/107 (100%)**; numeric **25/25 (100%)**; correction **6/6 (100%)**; ambiguity **4/4 (100%)**; unsupported positive template claims **0**.
+- Held-out split (12 cases): intent **9/12 (75%)**; field precision **24/24 (100%)**; field recall **24/30 (80%)**; numeric **5/6 (83.33%)**; correction **0/1 (0%)**; ambiguity **1/1 (100%)**; unsupported positive template claims **0**.
+- Development-perfect results are not independent evidence. Held-out failures remain visible: a document state change phrased as “no longer have” was classified as a correction and its missing-document field was missed; a correction with both amounts before its income anchor was not parsed; and “guarantee approval” is classified under the official-authority boundary instead of the benchmark's generic unsupported-request label. No rule was tuned using held-out cases.
+- Both exact Hinglish education/marks inputs that previously caused Groq HTTP 400 were run through deterministic offline regressions and extracted `son`, `Class 11`, and `78%` correctly. The previously successful English education case with an unsupported “we can help” style risk now uses a local template that explicitly says approved service information is not connected.
+- Language detection is retained in case output but not scored because the dataset has no independent gold language annotations. Entity scores count only expected non-null fields; null/unknown values do not count as successes.
+
+### Verification
+
+- Project venv: Python 3.11.9.
+- `backend/.venv/Scripts/python.exe -m pytest -v` — **86 passed, 0 failed**.
+- `backend/.venv/Scripts/python.exe -m pip check` — no broken requirements.
+- `evaluation/run_extraction_evaluation.py` — completed offline and wrote the metrics above.
+- Frontend `npm run build` — passed; `npm run lint` — passed.
+- **Live Groq calls in Step 7.3: 0.** Existing Step 7.1 and Step 7.2 reports were preserved; no live reliability claim is made for the changed schema.
+- Credentials and citizen inputs were not logged or exposed; the evaluation data is synthetic. No frontend/API contract change was made.
+
+### Remaining limitations
+
+The data is small and synthetic, and the held-out scores show real gaps. Correction language with unusual ordering, changing document possession, Hinglish spelling variation, and semantic intent labels need broader independently annotated testing. The prior provider 400 remains unresolved until separately authorized live verification. No approved service data, eligibility decision, speech, LangGraph, knowledge graph, RAG, or persistence was added.
+
 
 ## Step 7.2: Groq structured inference diagnostics and correction hardening
 

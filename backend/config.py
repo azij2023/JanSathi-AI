@@ -36,4 +36,4 @@ def _positive_int(name: str, default: int) -> int:
 
 
 GROQ_TIMEOUT_SECONDS = _positive_float("GROQ_TIMEOUT_SECONDS", 20.0)
-GROQ_MAX_OUTPUT_TOKENS = _positive_int("GROQ_MAX_OUTPUT_TOKENS", 700)
+GROQ_MAX_OUTPUT_TOKENS = _positive_int("GROQ_MAX_OUTPUT_TOKENS", 128)

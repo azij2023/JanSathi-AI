@@ -22,7 +22,7 @@ IncomeOwner = Literal["personal", "family", "other"]
 
 
 class StructuredReply(BaseModel):
-    """Every property is required; nullable scalars represent unknown facts."""
+    """Comprehensive internal contract; this full model is not sent to Groq."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -48,12 +48,30 @@ class StructuredReply(BaseModel):
     citizen_response: str = Field(description="Short user-facing answer in the selected language.")
 
 
-def strict_json_schema() -> dict[str, object]:
-    """Return a strict JSON Schema compatible with Groq structured outputs."""
+class ProviderSemanticReply(BaseModel):
+    """Compact semantic-only schema sent to the provider."""
 
-    schema = StructuredReply.model_json_schema()
+    model_config = ConfigDict(extra="forbid")
+
+    intent: Intent
+
+
+def _closed_required_schema(model: type[BaseModel]) -> dict[str, object]:
+    schema = model.model_json_schema()
     schema["additionalProperties"] = False
     properties = schema.get("properties", {})
     if isinstance(properties, dict):
         schema["required"] = list(properties)
     return schema
+
+
+def strict_json_schema() -> dict[str, object]:
+    """Return the compact strict provider schema, not the full internal model."""
+
+    return _closed_required_schema(ProviderSemanticReply)
+
+
+def internal_structured_schema() -> dict[str, object]:
+    """Return the comprehensive schema used only for internal contract metrics."""
+
+    return _closed_required_schema(StructuredReply)
