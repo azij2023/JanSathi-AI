@@ -90,3 +90,10 @@ graph_exports/
 *graph*.json
 evaluation/exports/
 !evaluation/step11_demo_graph.json
+embedding_cache/
+*.npy
+*.npz
+*.safetensors
+*.pt
+*.pth
+retrieval_indexes/

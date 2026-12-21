@@ -1,0 +1,5254 @@
+{
+  "fictional": true,
+  "model": "intfloat/multilingual-e5-small",
+  "methods": {
+    "lexical": {
+      "overall": {
+        "hit1": [
+          31,
+          34,
+          0.91176
+        ],
+        "hit3": [
+          34,
+          34,
+          1.0
+        ],
+        "precision3": [
+          42,
+          102,
+          0.41176
+        ],
+        "recall3": [
+          34.0,
+          34,
+          1.0
+        ],
+        "mrr": [
+          32.5,
+          34,
+          0.95588
+        ],
+        "rejection": [
+          12,
+          12,
+          1.0
+        ],
+        "contamination": [
+          0,
+          70,
+          0.0
+        ],
+        "integrity": [
+          79,
+          79,
+          1.0
+        ],
+        "latency_ms": [
+          0.3196,
+          0.3166,
+          0.405
+        ],
+        "n": 46
+      },
+      "groups": {
+        "development": {
+          "hit1": [
+            14,
+            16,
+            0.875
+          ],
+          "hit3": [
+            16,
+            16,
+            1.0
+          ],
+          "precision3": [
+            19,
+            48,
+            0.39583
+          ],
+          "recall3": [
+            16.0,
+            16,
+            1.0
+          ],
+          "mrr": [
+            15.0,
+            16,
+            0.9375
+          ],
+          "rejection": [
+            4,
+            4,
+            1.0
+          ],
+          "contamination": [
+            0,
+            33,
+            0.0
+          ],
+          "integrity": [
+            39,
+            39,
+            1.0
+          ],
+          "latency_ms": [
+            0.3134,
+            0.3186,
+            0.354
+          ],
+          "n": 20
+        },
+        "held_out": {
+          "hit1": [
+            17,
+            18,
+            0.94444
+          ],
+          "hit3": [
+            18,
+            18,
+            1.0
+          ],
+          "precision3": [
+            23,
+            54,
+            0.42593
+          ],
+          "recall3": [
+            18.0,
+            18,
+            1.0
+          ],
+          "mrr": [
+            17.5,
+            18,
+            0.97222
+          ],
+          "rejection": [
+            8,
+            8,
+            1.0
+          ],
+          "contamination": [
+            0,
+            37,
+            0.0
+          ],
+          "integrity": [
+            40,
+            40,
+            1.0
+          ],
+          "latency_ms": [
+            0.3245,
+            0.3133,
+            0.4406
+          ],
+          "n": 26
+        },
+        "en": {
+          "hit1": [
+            10,
+            12,
+            0.83333
+          ],
+          "hit3": [
+            12,
+            12,
+            1.0
+          ],
+          "precision3": [
+            16,
+            36,
+            0.44444
+          ],
+          "recall3": [
+            12.0,
+            12,
+            1.0
+          ],
+          "mrr": [
+            11.0,
+            12,
+            0.91667
+          ],
+          "rejection": [
+            6,
+            6,
+            1.0
+          ],
+          "contamination": [
+            0,
+            22,
+            0.0
+          ],
+          "integrity": [
+            28,
+            28,
+            1.0
+          ],
+          "latency_ms": [
+            0.3097,
+            0.3201,
+            0.3508
+          ],
+          "n": 18
+        },
+        "hi": {
+          "hit1": [
+            10,
+            11,
+            0.90909
+          ],
+          "hit3": [
+            11,
+            11,
+            1.0
+          ],
+          "precision3": [
+            13,
+            33,
+            0.39394
+          ],
+          "recall3": [
+            11.0,
+            11,
+            1.0
+          ],
+          "mrr": [
+            10.5,
+            11,
+            0.95455
+          ],
+          "rejection": [
+            3,
+            3,
+            1.0
+          ],
+          "contamination": [
+            0,
+            20,
+            0.0
+          ],
+          "integrity": [
+            23,
+            23,
+            1.0
+          ],
+          "latency_ms": [
+            0.3275,
+            0.3124,
+            0.4156
+          ],
+          "n": 14
+        },
+        "mix": {
+          "hit1": [
+            11,
+            11,
+            1.0
+          ],
+          "hit3": [
+            11,
+            11,
+            1.0
+          ],
+          "precision3": [
+            13,
+            33,
+            0.39394
+          ],
+          "recall3": [
+            11.0,
+            11,
+            1.0
+          ],
+          "mrr": [
+            11.0,
+            11,
+            1.0
+          ],
+          "rejection": [
+            3,
+            3,
+            1.0
+          ],
+          "contamination": [
+            0,
+            28,
+            0.0
+          ],
+          "integrity": [
+            28,
+            28,
+            1.0
+          ],
+          "latency_ms": [
+            0.3246,
+            0.3138,
+            0.4113
+          ],
+          "n": 14
+        }
+      },
+      "cases": [
+        {
+          "id": 1,
+          "split": "development",
+          "language": "en",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-actions",
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 0.3407
+        },
+        {
+          "id": 2,
+          "split": "development",
+          "language": "hi",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents",
+            "src-actions",
+            "src-rule-b",
+            "src-facts"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 0.3639
+        },
+        {
+          "id": 3,
+          "split": "development",
+          "language": "mix",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents",
+            "src-actions",
+            "src-rule-a",
+            "src-facts"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 0.321
+        },
+        {
+          "id": 4,
+          "split": "development",
+          "language": "en",
+          "expected": [
+            "src-rule-a"
+          ],
+          "ids": [
+            "src-rule-a",
+            "src-facts"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 0.3232
+        },
+        {
+          "id": 5,
+          "split": "development",
+          "language": "hi",
+          "expected": [
+            "src-rule-b"
+          ],
+          "ids": [
+            "src-rule-b",
+            "src-facts",
+            "src-documents",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 0.3387
+        },
+        {
+          "id": 6,
+          "split": "development",
+          "language": "mix",
+          "expected": [
+            "src-rule-a"
+          ],
+          "ids": [
+            "src-rule-a",
+            "src-facts",
+            "src-actions",
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 0.3315
+        },
+        {
+          "id": 7,
+          "split": "development",
+          "language": "en",
+          "expected": [
+            "src-exception",
+            "src-actions"
+          ],
+          "ids": [
+            "src-exception",
+            "src-actions",
+            "src-facts",
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 0.3159
+        },
+        {
+          "id": 8,
+          "split": "development",
+          "language": "hi",
+          "expected": [
+            "src-exception",
+            "src-documents"
+          ],
+          "ids": [
+            "src-exception",
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 0.3202
+        },
+        {
+          "id": 9,
+          "split": "development",
+          "language": "mix",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents",
+            "src-exception",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 0.3535
+        },
+        {
+          "id": 10,
+          "split": "development",
+          "language": "en",
+          "expected": [
+            "src-actions"
+          ],
+          "ids": [
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 1,
+          "outside": 0,
+          "scoped": 1,
+          "ms": 0.2895
+        },
+        {
+          "id": 11,
+          "split": "development",
+          "language": "hi",
+          "expected": [
+            "src-actions"
+          ],
+          "ids": [
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 1,
+          "outside": 0,
+          "scoped": 1,
+          "ms": 0.3038
+        },
+        {
+          "id": 12,
+          "split": "development",
+          "language": "mix",
+          "expected": [
+            "src-facts",
+            "src-actions"
+          ],
+          "ids": [
+            "src-facts",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 0.3084
+        },
+        {
+          "id": 13,
+          "split": "development",
+          "language": "en",
+          "expected": [
+            "src-facts"
+          ],
+          "ids": [
+            "src-overview",
+            "src-facts",
+            "src-exception",
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.317
+        },
+        {
+          "id": 14,
+          "split": "development",
+          "language": "hi",
+          "expected": [
+            "src-facts"
+          ],
+          "ids": [
+            "src-facts",
+            "src-actions",
+            "src-documents",
+            "src-overview",
+            "src-exception"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.3264
+        },
+        {
+          "id": 15,
+          "split": "development",
+          "language": "mix",
+          "expected": [
+            "src-rule-b"
+          ],
+          "ids": [
+            "src-rule-b",
+            "src-facts"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 0.3077
+        },
+        {
+          "id": 16,
+          "split": "development",
+          "language": "en",
+          "expected": [
+            "src-rule-a"
+          ],
+          "ids": [
+            "src-rule-a",
+            "src-facts",
+            "src-documents",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 0.3384
+        },
+        {
+          "id": 17,
+          "split": "development",
+          "language": "en",
+          "expected": [],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.2655
+        },
+        {
+          "id": 18,
+          "split": "development",
+          "language": "hi",
+          "expected": [],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.2855
+        },
+        {
+          "id": 19,
+          "split": "development",
+          "language": "mix",
+          "expected": [],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.2702
+        },
+        {
+          "id": 20,
+          "split": "development",
+          "language": "en",
+          "expected": [],
+          "ids": [],
+          "status": "unsupported_request",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.2462
+        },
+        {
+          "id": 21,
+          "split": "held_out",
+          "language": "en",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 1,
+          "outside": 0,
+          "scoped": 1,
+          "ms": 0.2922
+        },
+        {
+          "id": 22,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 1,
+          "outside": 0,
+          "scoped": 1,
+          "ms": 0.3084
+        },
+        {
+          "id": 23,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents",
+            "src-actions",
+            "src-rule-b",
+            "src-facts"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 0.3173
+        },
+        {
+          "id": 24,
+          "split": "held_out",
+          "language": "en",
+          "expected": [
+            "src-exception",
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents",
+            "src-exception"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 0.3327
+        },
+        {
+          "id": 25,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [
+            "src-exception",
+            "src-actions"
+          ],
+          "ids": [
+            "src-exception",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 0.3077
+        },
+        {
+          "id": 26,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [
+            "src-documents",
+            "src-exception"
+          ],
+          "ids": [
+            "src-exception",
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 0.3029
+        },
+        {
+          "id": 27,
+          "split": "held_out",
+          "language": "en",
+          "expected": [
+            "src-rule-b"
+          ],
+          "ids": [
+            "src-rule-b",
+            "src-facts",
+            "src-actions",
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 0.3392
+        },
+        {
+          "id": 28,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [
+            "src-rule-a"
+          ],
+          "ids": [
+            "src-rule-a",
+            "src-facts"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 0.304
+        },
+        {
+          "id": 29,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [
+            "src-rule-b"
+          ],
+          "ids": [
+            "src-rule-b",
+            "src-facts"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 0.3282
+        },
+        {
+          "id": 30,
+          "split": "held_out",
+          "language": "en",
+          "expected": [
+            "src-actions",
+            "src-facts"
+          ],
+          "ids": [
+            "src-facts",
+            "src-actions",
+            "src-exception"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 0.3256
+        },
+        {
+          "id": 31,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [
+            "src-actions"
+          ],
+          "ids": [
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 1,
+          "outside": 0,
+          "scoped": 1,
+          "ms": 0.3163
+        },
+        {
+          "id": 32,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 0.3103
+        },
+        {
+          "id": 33,
+          "split": "held_out",
+          "language": "en",
+          "expected": [
+            "src-overview"
+          ],
+          "ids": [
+            "src-overview",
+            "src-exception",
+            "src-rule-a",
+            "src-rule-b",
+            "src-facts",
+            "src-documents",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.3317
+        },
+        {
+          "id": 34,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [
+            "src-rule-a"
+          ],
+          "ids": [
+            "src-rule-a",
+            "src-facts",
+            "src-documents",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 0.4515
+        },
+        {
+          "id": 35,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents",
+            "src-exception",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 0.4733
+        },
+        {
+          "id": 36,
+          "split": "held_out",
+          "language": "en",
+          "expected": [
+            "src-actions",
+            "src-exception"
+          ],
+          "ids": [
+            "src-actions",
+            "src-exception"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 0.4079
+        },
+        {
+          "id": 37,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-exception",
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 0.3963
+        },
+        {
+          "id": 38,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [
+            "src-rule-b"
+          ],
+          "ids": [
+            "src-rule-b",
+            "src-facts",
+            "src-documents",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 0.3779
+        },
+        {
+          "id": 39,
+          "split": "held_out",
+          "language": "en",
+          "expected": [],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.3253
+        },
+        {
+          "id": 40,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.3018
+        },
+        {
+          "id": 41,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.2964
+        },
+        {
+          "id": 42,
+          "split": "held_out",
+          "language": "en",
+          "expected": [],
+          "ids": [],
+          "status": "clarification_required",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.2585
+        },
+        {
+          "id": 43,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [],
+          "ids": [],
+          "status": "unsupported_request",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.2605
+        },
+        {
+          "id": 44,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [],
+          "ids": [],
+          "status": "clarification_required",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.2459
+        },
+        {
+          "id": 45,
+          "split": "held_out",
+          "language": "en",
+          "expected": [],
+          "ids": [],
+          "status": "unsupported_request",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.259
+        },
+        {
+          "id": 46,
+          "split": "held_out",
+          "language": "en",
+          "expected": [],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.2653
+        }
+      ]
+    },
+    "semantic": {
+      "overall": {
+        "hit1": [
+          32,
+          34,
+          0.94118
+        ],
+        "hit3": [
+          34,
+          34,
+          1.0
+        ],
+        "precision3": [
+          42,
+          102,
+          0.41176
+        ],
+        "recall3": [
+          34.0,
+          34,
+          1.0
+        ],
+        "mrr": [
+          33.0,
+          34,
+          0.97059
+        ],
+        "rejection": [
+          12,
+          12,
+          1.0
+        ],
+        "contamination": [
+          0,
+          70,
+          0.0
+        ],
+        "integrity": [
+          79,
+          79,
+          1.0
+        ],
+        "latency_ms": [
+          8.4292,
+          8.7437,
+          12.015
+        ],
+        "n": 46
+      },
+      "groups": {
+        "development": {
+          "hit1": [
+            15,
+            16,
+            0.9375
+          ],
+          "hit3": [
+            16,
+            16,
+            1.0
+          ],
+          "precision3": [
+            19,
+            48,
+            0.39583
+          ],
+          "recall3": [
+            16.0,
+            16,
+            1.0
+          ],
+          "mrr": [
+            15.5,
+            16,
+            0.96875
+          ],
+          "rejection": [
+            4,
+            4,
+            1.0
+          ],
+          "contamination": [
+            0,
+            33,
+            0.0
+          ],
+          "integrity": [
+            39,
+            39,
+            1.0
+          ],
+          "latency_ms": [
+            9.2582,
+            9.1532,
+            12.4113
+          ],
+          "n": 20
+        },
+        "held_out": {
+          "hit1": [
+            17,
+            18,
+            0.94444
+          ],
+          "hit3": [
+            18,
+            18,
+            1.0
+          ],
+          "precision3": [
+            23,
+            54,
+            0.42593
+          ],
+          "recall3": [
+            18.0,
+            18,
+            1.0
+          ],
+          "mrr": [
+            17.5,
+            18,
+            0.97222
+          ],
+          "rejection": [
+            8,
+            8,
+            1.0
+          ],
+          "contamination": [
+            0,
+            37,
+            0.0
+          ],
+          "integrity": [
+            40,
+            40,
+            1.0
+          ],
+          "latency_ms": [
+            7.7916,
+            8.4332,
+            10.4507
+          ],
+          "n": 26
+        },
+        "en": {
+          "hit1": [
+            11,
+            12,
+            0.91667
+          ],
+          "hit3": [
+            12,
+            12,
+            1.0
+          ],
+          "precision3": [
+            16,
+            36,
+            0.44444
+          ],
+          "recall3": [
+            12.0,
+            12,
+            1.0
+          ],
+          "mrr": [
+            11.5,
+            12,
+            0.95833
+          ],
+          "rejection": [
+            6,
+            6,
+            1.0
+          ],
+          "contamination": [
+            0,
+            22,
+            0.0
+          ],
+          "integrity": [
+            28,
+            28,
+            1.0
+          ],
+          "latency_ms": [
+            8.2894,
+            9.2053,
+            12.7555
+          ],
+          "n": 18
+        },
+        "hi": {
+          "hit1": [
+            10,
+            11,
+            0.90909
+          ],
+          "hit3": [
+            11,
+            11,
+            1.0
+          ],
+          "precision3": [
+            13,
+            33,
+            0.39394
+          ],
+          "recall3": [
+            11.0,
+            11,
+            1.0
+          ],
+          "mrr": [
+            10.5,
+            11,
+            0.95455
+          ],
+          "rejection": [
+            3,
+            3,
+            1.0
+          ],
+          "contamination": [
+            0,
+            20,
+            0.0
+          ],
+          "integrity": [
+            23,
+            23,
+            1.0
+          ],
+          "latency_ms": [
+            8.4581,
+            8.5259,
+            10.5065
+          ],
+          "n": 14
+        },
+        "mix": {
+          "hit1": [
+            11,
+            11,
+            1.0
+          ],
+          "hit3": [
+            11,
+            11,
+            1.0
+          ],
+          "precision3": [
+            13,
+            33,
+            0.39394
+          ],
+          "recall3": [
+            11.0,
+            11,
+            1.0
+          ],
+          "mrr": [
+            11.0,
+            11,
+            1.0
+          ],
+          "rejection": [
+            3,
+            3,
+            1.0
+          ],
+          "contamination": [
+            0,
+            28,
+            0.0
+          ],
+          "integrity": [
+            28,
+            28,
+            1.0
+          ],
+          "latency_ms": [
+            8.5801,
+            8.5255,
+            11.405
+          ],
+          "n": 14
+        }
+      },
+      "cases": [
+        {
+          "id": 1,
+          "split": "development",
+          "language": "en",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 10.6286
+        },
+        {
+          "id": 2,
+          "split": "development",
+          "language": "hi",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents",
+            "src-rule-b",
+            "src-facts",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 10.5335
+        },
+        {
+          "id": 3,
+          "split": "development",
+          "language": "mix",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents",
+            "src-rule-a",
+            "src-facts",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 9.9283
+        },
+        {
+          "id": 4,
+          "split": "development",
+          "language": "en",
+          "expected": [
+            "src-rule-a"
+          ],
+          "ids": [
+            "src-rule-a",
+            "src-facts"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 9.9354
+        },
+        {
+          "id": 5,
+          "split": "development",
+          "language": "hi",
+          "expected": [
+            "src-rule-b"
+          ],
+          "ids": [
+            "src-rule-b",
+            "src-documents",
+            "src-facts",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 9.2605
+        },
+        {
+          "id": 6,
+          "split": "development",
+          "language": "mix",
+          "expected": [
+            "src-rule-a"
+          ],
+          "ids": [
+            "src-rule-a",
+            "src-documents",
+            "src-facts",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 12.3963
+        },
+        {
+          "id": 7,
+          "split": "development",
+          "language": "en",
+          "expected": [
+            "src-exception",
+            "src-actions"
+          ],
+          "ids": [
+            "src-exception",
+            "src-facts",
+            "src-actions",
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 10.1689
+        },
+        {
+          "id": 8,
+          "split": "development",
+          "language": "hi",
+          "expected": [
+            "src-exception",
+            "src-documents"
+          ],
+          "ids": [
+            "src-exception",
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 8.4306
+        },
+        {
+          "id": 9,
+          "split": "development",
+          "language": "mix",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents",
+            "src-exception",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 8.7326
+        },
+        {
+          "id": 10,
+          "split": "development",
+          "language": "en",
+          "expected": [
+            "src-actions"
+          ],
+          "ids": [
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 1,
+          "outside": 0,
+          "scoped": 1,
+          "ms": 12.6957
+        },
+        {
+          "id": 11,
+          "split": "development",
+          "language": "hi",
+          "expected": [
+            "src-actions"
+          ],
+          "ids": [
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 1,
+          "outside": 0,
+          "scoped": 1,
+          "ms": 10.3421
+        },
+        {
+          "id": 12,
+          "split": "development",
+          "language": "mix",
+          "expected": [
+            "src-facts",
+            "src-actions"
+          ],
+          "ids": [
+            "src-facts",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 8.4313
+        },
+        {
+          "id": 13,
+          "split": "development",
+          "language": "en",
+          "expected": [
+            "src-facts"
+          ],
+          "ids": [
+            "src-documents",
+            "src-facts",
+            "src-exception",
+            "src-overview"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 8.9914
+        },
+        {
+          "id": 14,
+          "split": "development",
+          "language": "hi",
+          "expected": [
+            "src-facts"
+          ],
+          "ids": [
+            "src-facts",
+            "src-overview",
+            "src-documents",
+            "src-actions",
+            "src-exception"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 8.7548
+        },
+        {
+          "id": 15,
+          "split": "development",
+          "language": "mix",
+          "expected": [
+            "src-rule-b"
+          ],
+          "ids": [
+            "src-rule-b",
+            "src-facts"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 8.3566
+        },
+        {
+          "id": 16,
+          "split": "development",
+          "language": "en",
+          "expected": [
+            "src-rule-a"
+          ],
+          "ids": [
+            "src-rule-a",
+            "src-documents",
+            "src-facts",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 8.7975
+        },
+        {
+          "id": 17,
+          "split": "development",
+          "language": "en",
+          "expected": [],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 9.0458
+        },
+        {
+          "id": 18,
+          "split": "development",
+          "language": "hi",
+          "expected": [],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 8.4527
+        },
+        {
+          "id": 19,
+          "split": "development",
+          "language": "mix",
+          "expected": [],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 10.8712
+        },
+        {
+          "id": 20,
+          "split": "development",
+          "language": "en",
+          "expected": [],
+          "ids": [],
+          "status": "unsupported_request",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.4093
+        },
+        {
+          "id": 21,
+          "split": "held_out",
+          "language": "en",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 1,
+          "outside": 0,
+          "scoped": 1,
+          "ms": 10.2842
+        },
+        {
+          "id": 22,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 1,
+          "outside": 0,
+          "scoped": 1,
+          "ms": 8.3695
+        },
+        {
+          "id": 23,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents",
+            "src-rule-b",
+            "src-facts",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 8.018
+        },
+        {
+          "id": 24,
+          "split": "held_out",
+          "language": "en",
+          "expected": [
+            "src-exception",
+            "src-documents"
+          ],
+          "ids": [
+            "src-exception",
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 9.3649
+        },
+        {
+          "id": 25,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [
+            "src-exception",
+            "src-actions"
+          ],
+          "ids": [
+            "src-exception",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 8.3152
+        },
+        {
+          "id": 26,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [
+            "src-documents",
+            "src-exception"
+          ],
+          "ids": [
+            "src-exception",
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 8.1011
+        },
+        {
+          "id": 27,
+          "split": "held_out",
+          "language": "en",
+          "expected": [
+            "src-rule-b"
+          ],
+          "ids": [
+            "src-rule-b",
+            "src-documents",
+            "src-facts",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 8.3065
+        },
+        {
+          "id": 28,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [
+            "src-rule-a"
+          ],
+          "ids": [
+            "src-rule-a",
+            "src-facts"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 8.1457
+        },
+        {
+          "id": 29,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [
+            "src-rule-b"
+          ],
+          "ids": [
+            "src-rule-b",
+            "src-facts"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 8.2226
+        },
+        {
+          "id": 30,
+          "split": "held_out",
+          "language": "en",
+          "expected": [
+            "src-actions",
+            "src-facts"
+          ],
+          "ids": [
+            "src-facts",
+            "src-actions",
+            "src-exception"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 8.712
+        },
+        {
+          "id": 31,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [
+            "src-actions"
+          ],
+          "ids": [
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 1,
+          "outside": 0,
+          "scoped": 1,
+          "ms": 10.3272
+        },
+        {
+          "id": 32,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 9.9035
+        },
+        {
+          "id": 33,
+          "split": "held_out",
+          "language": "en",
+          "expected": [
+            "src-overview"
+          ],
+          "ids": [
+            "src-overview",
+            "src-actions",
+            "src-facts",
+            "src-exception",
+            "src-documents",
+            "src-rule-a",
+            "src-rule-b"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 8.4021
+        },
+        {
+          "id": 34,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [
+            "src-rule-a"
+          ],
+          "ids": [
+            "src-rule-a",
+            "src-documents",
+            "src-actions",
+            "src-facts"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 8.0353
+        },
+        {
+          "id": 35,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents",
+            "src-exception",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 9.7699
+        },
+        {
+          "id": 36,
+          "split": "held_out",
+          "language": "en",
+          "expected": [
+            "src-actions",
+            "src-exception"
+          ],
+          "ids": [
+            "src-actions",
+            "src-exception"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 9.6892
+        },
+        {
+          "id": 37,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-exception",
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 8.5992
+        },
+        {
+          "id": 38,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [
+            "src-rule-b"
+          ],
+          "ids": [
+            "src-rule-b",
+            "src-documents",
+            "src-facts",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 8.5867
+        },
+        {
+          "id": 39,
+          "split": "held_out",
+          "language": "en",
+          "expected": [],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 13.0943
+        },
+        {
+          "id": 40,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 10.4919
+        },
+        {
+          "id": 41,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 8.4643
+        },
+        {
+          "id": 42,
+          "split": "held_out",
+          "language": "en",
+          "expected": [],
+          "ids": [],
+          "status": "clarification_required",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.4351
+        },
+        {
+          "id": 43,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [],
+          "ids": [],
+          "status": "unsupported_request",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.3553
+        },
+        {
+          "id": 44,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [],
+          "ids": [],
+          "status": "clarification_required",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.3392
+        },
+        {
+          "id": 45,
+          "split": "held_out",
+          "language": "en",
+          "expected": [],
+          "ids": [],
+          "status": "unsupported_request",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.3446
+        },
+        {
+          "id": 46,
+          "split": "held_out",
+          "language": "en",
+          "expected": [],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 9.9039
+        }
+      ]
+    },
+    "graph": {
+      "overall": {
+        "hit1": [
+          29,
+          34,
+          0.85294
+        ],
+        "hit3": [
+          33,
+          34,
+          0.97059
+        ],
+        "precision3": [
+          37,
+          102,
+          0.36275
+        ],
+        "recall3": [
+          31.0,
+          34,
+          0.91176
+        ],
+        "mrr": [
+          31.0,
+          34,
+          0.91176
+        ],
+        "rejection": [
+          12,
+          12,
+          1.0
+        ],
+        "contamination": [
+          0,
+          60,
+          0.0
+        ],
+        "integrity": [
+          66,
+          66,
+          1.0
+        ],
+        "latency_ms": [
+          0.4881,
+          0.465,
+          0.8399
+        ],
+        "n": 46
+      },
+      "groups": {
+        "development": {
+          "hit1": [
+            13,
+            16,
+            0.8125
+          ],
+          "hit3": [
+            16,
+            16,
+            1.0
+          ],
+          "precision3": [
+            17,
+            48,
+            0.35417
+          ],
+          "recall3": [
+            15.0,
+            16,
+            0.9375
+          ],
+          "mrr": [
+            14.5,
+            16,
+            0.90625
+          ],
+          "rejection": [
+            4,
+            4,
+            1.0
+          ],
+          "contamination": [
+            0,
+            29,
+            0.0
+          ],
+          "integrity": [
+            35,
+            35,
+            1.0
+          ],
+          "latency_ms": [
+            0.5159,
+            0.5317,
+            0.7675
+          ],
+          "n": 20
+        },
+        "held_out": {
+          "hit1": [
+            16,
+            18,
+            0.88889
+          ],
+          "hit3": [
+            17,
+            18,
+            0.94444
+          ],
+          "precision3": [
+            20,
+            54,
+            0.37037
+          ],
+          "recall3": [
+            16.0,
+            18,
+            0.88889
+          ],
+          "mrr": [
+            16.5,
+            18,
+            0.91667
+          ],
+          "rejection": [
+            8,
+            8,
+            1.0
+          ],
+          "contamination": [
+            0,
+            31,
+            0.0
+          ],
+          "integrity": [
+            31,
+            31,
+            1.0
+          ],
+          "latency_ms": [
+            0.4667,
+            0.4381,
+            0.8277
+          ],
+          "n": 26
+        },
+        "en": {
+          "hit1": [
+            9,
+            12,
+            0.75
+          ],
+          "hit3": [
+            11,
+            12,
+            0.91667
+          ],
+          "precision3": [
+            13,
+            36,
+            0.36111
+          ],
+          "recall3": [
+            10.0,
+            12,
+            0.83333
+          ],
+          "mrr": [
+            10.0,
+            12,
+            0.83333
+          ],
+          "rejection": [
+            6,
+            6,
+            1.0
+          ],
+          "contamination": [
+            0,
+            19,
+            0.0
+          ],
+          "integrity": [
+            22,
+            22,
+            1.0
+          ],
+          "latency_ms": [
+            0.4474,
+            0.3916,
+            0.7124
+          ],
+          "n": 18
+        },
+        "hi": {
+          "hit1": [
+            10,
+            11,
+            0.90909
+          ],
+          "hit3": [
+            11,
+            11,
+            1.0
+          ],
+          "precision3": [
+            13,
+            33,
+            0.39394
+          ],
+          "recall3": [
+            11.0,
+            11,
+            1.0
+          ],
+          "mrr": [
+            10.5,
+            11,
+            0.95455
+          ],
+          "rejection": [
+            3,
+            3,
+            1.0
+          ],
+          "contamination": [
+            0,
+            19,
+            0.0
+          ],
+          "integrity": [
+            22,
+            22,
+            1.0
+          ],
+          "latency_ms": [
+            0.4771,
+            0.465,
+            0.6843
+          ],
+          "n": 14
+        },
+        "mix": {
+          "hit1": [
+            10,
+            11,
+            0.90909
+          ],
+          "hit3": [
+            11,
+            11,
+            1.0
+          ],
+          "precision3": [
+            11,
+            33,
+            0.33333
+          ],
+          "recall3": [
+            10.0,
+            11,
+            0.90909
+          ],
+          "mrr": [
+            10.5,
+            11,
+            0.95455
+          ],
+          "rejection": [
+            3,
+            3,
+            1.0
+          ],
+          "contamination": [
+            0,
+            22,
+            0.0
+          ],
+          "integrity": [
+            22,
+            22,
+            1.0
+          ],
+          "latency_ms": [
+            0.5513,
+            0.5703,
+            0.8742
+          ],
+          "n": 14
+        }
+      },
+      "cases": [
+        {
+          "id": 1,
+          "split": "development",
+          "language": "en",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-actions",
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 1.1499
+        },
+        {
+          "id": 2,
+          "split": "development",
+          "language": "hi",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents",
+            "src-rule-b",
+            "src-facts"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 0.7474
+        },
+        {
+          "id": 3,
+          "split": "development",
+          "language": "mix",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents",
+            "src-rule-a",
+            "src-facts"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 0.6681
+        },
+        {
+          "id": 4,
+          "split": "development",
+          "language": "en",
+          "expected": [
+            "src-rule-a"
+          ],
+          "ids": [
+            "src-rule-a",
+            "src-facts"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 0.5286
+        },
+        {
+          "id": 5,
+          "split": "development",
+          "language": "hi",
+          "expected": [
+            "src-rule-b"
+          ],
+          "ids": [
+            "src-rule-b",
+            "src-documents",
+            "src-facts"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 0.6504
+        },
+        {
+          "id": 6,
+          "split": "development",
+          "language": "mix",
+          "expected": [
+            "src-rule-a"
+          ],
+          "ids": [
+            "src-rule-a",
+            "src-facts",
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 0.6177
+        },
+        {
+          "id": 7,
+          "split": "development",
+          "language": "en",
+          "expected": [
+            "src-exception",
+            "src-actions"
+          ],
+          "ids": [
+            "src-exception",
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 0.5349
+        },
+        {
+          "id": 8,
+          "split": "development",
+          "language": "hi",
+          "expected": [
+            "src-exception",
+            "src-documents"
+          ],
+          "ids": [
+            "src-exception",
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 0.6347
+        },
+        {
+          "id": 9,
+          "split": "development",
+          "language": "mix",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 1,
+          "outside": 0,
+          "scoped": 1,
+          "ms": 0.591
+        },
+        {
+          "id": 10,
+          "split": "development",
+          "language": "en",
+          "expected": [
+            "src-actions"
+          ],
+          "ids": [
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 1,
+          "outside": 0,
+          "scoped": 1,
+          "ms": 0.3638
+        },
+        {
+          "id": 11,
+          "split": "development",
+          "language": "hi",
+          "expected": [
+            "src-actions"
+          ],
+          "ids": [
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 1,
+          "outside": 0,
+          "scoped": 1,
+          "ms": 0.3536
+        },
+        {
+          "id": 12,
+          "split": "development",
+          "language": "mix",
+          "expected": [
+            "src-facts",
+            "src-actions"
+          ],
+          "ids": [
+            "src-facts"
+          ],
+          "status": "evidence_found",
+          "valid": 1,
+          "outside": 0,
+          "scoped": 1,
+          "ms": 0.3787
+        },
+        {
+          "id": 13,
+          "split": "development",
+          "language": "en",
+          "expected": [
+            "src-facts"
+          ],
+          "ids": [
+            "src-exception",
+            "src-facts",
+            "src-overview"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.3931
+        },
+        {
+          "id": 14,
+          "split": "development",
+          "language": "hi",
+          "expected": [
+            "src-facts"
+          ],
+          "ids": [
+            "src-exception",
+            "src-facts",
+            "src-overview"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.3756
+        },
+        {
+          "id": 15,
+          "split": "development",
+          "language": "mix",
+          "expected": [
+            "src-rule-b"
+          ],
+          "ids": [
+            "src-rule-b",
+            "src-facts"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 0.5429
+        },
+        {
+          "id": 16,
+          "split": "development",
+          "language": "en",
+          "expected": [
+            "src-rule-a"
+          ],
+          "ids": [
+            "src-rule-a",
+            "src-documents",
+            "src-facts"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 0.6208
+        },
+        {
+          "id": 17,
+          "split": "development",
+          "language": "en",
+          "expected": [],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.3228
+        },
+        {
+          "id": 18,
+          "split": "development",
+          "language": "hi",
+          "expected": [],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.3039
+        },
+        {
+          "id": 19,
+          "split": "development",
+          "language": "mix",
+          "expected": [],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.2947
+        },
+        {
+          "id": 20,
+          "split": "development",
+          "language": "en",
+          "expected": [],
+          "ids": [],
+          "status": "unsupported_request",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.245
+        },
+        {
+          "id": 21,
+          "split": "held_out",
+          "language": "en",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 1,
+          "outside": 0,
+          "scoped": 1,
+          "ms": 0.417
+        },
+        {
+          "id": 22,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 1,
+          "outside": 0,
+          "scoped": 1,
+          "ms": 0.4859
+        },
+        {
+          "id": 23,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents",
+            "src-rule-b",
+            "src-facts"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 0.6983
+        },
+        {
+          "id": 24,
+          "split": "held_out",
+          "language": "en",
+          "expected": [
+            "src-exception",
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents",
+            "src-exception"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 0.6027
+        },
+        {
+          "id": 25,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [
+            "src-exception",
+            "src-actions"
+          ],
+          "ids": [
+            "src-actions",
+            "src-exception"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 0.4441
+        },
+        {
+          "id": 26,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [
+            "src-documents",
+            "src-exception"
+          ],
+          "ids": [
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 1,
+          "outside": 0,
+          "scoped": 1,
+          "ms": 0.486
+        },
+        {
+          "id": 27,
+          "split": "held_out",
+          "language": "en",
+          "expected": [
+            "src-rule-b"
+          ],
+          "ids": [
+            "src-rule-b",
+            "src-facts",
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 0.6352
+        },
+        {
+          "id": 28,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [
+            "src-rule-a"
+          ],
+          "ids": [
+            "src-rule-a",
+            "src-facts"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 0.5435
+        },
+        {
+          "id": 29,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [
+            "src-rule-b"
+          ],
+          "ids": [
+            "src-rule-b",
+            "src-facts"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 0.5496
+        },
+        {
+          "id": 30,
+          "split": "held_out",
+          "language": "en",
+          "expected": [
+            "src-actions",
+            "src-facts"
+          ],
+          "ids": [
+            "src-facts"
+          ],
+          "status": "evidence_found",
+          "valid": 1,
+          "outside": 0,
+          "scoped": 1,
+          "ms": 0.39
+        },
+        {
+          "id": 31,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [
+            "src-actions"
+          ],
+          "ids": [
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 1,
+          "outside": 0,
+          "scoped": 1,
+          "ms": 0.3739
+        },
+        {
+          "id": 32,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-actions",
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 0.8708
+        },
+        {
+          "id": 33,
+          "split": "held_out",
+          "language": "en",
+          "expected": [
+            "src-overview"
+          ],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.3204
+        },
+        {
+          "id": 34,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [
+            "src-rule-a"
+          ],
+          "ids": [
+            "src-rule-a",
+            "src-documents",
+            "src-facts"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 0.6461
+        },
+        {
+          "id": 35,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 1,
+          "outside": 0,
+          "scoped": 1,
+          "ms": 0.6023
+        },
+        {
+          "id": 36,
+          "split": "held_out",
+          "language": "en",
+          "expected": [
+            "src-actions",
+            "src-exception"
+          ],
+          "ids": [
+            "src-actions",
+            "src-exception"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 0.4321
+        },
+        {
+          "id": 37,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 1,
+          "outside": 0,
+          "scoped": 1,
+          "ms": 0.5739
+        },
+        {
+          "id": 38,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [
+            "src-rule-b"
+          ],
+          "ids": [
+            "src-rule-b",
+            "src-documents",
+            "src-facts"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 0.8806
+        },
+        {
+          "id": 39,
+          "split": "held_out",
+          "language": "en",
+          "expected": [],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.3121
+        },
+        {
+          "id": 40,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.3025
+        },
+        {
+          "id": 41,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.3029
+        },
+        {
+          "id": 42,
+          "split": "held_out",
+          "language": "en",
+          "expected": [],
+          "ids": [],
+          "status": "clarification_required",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.2471
+        },
+        {
+          "id": 43,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [],
+          "ids": [],
+          "status": "unsupported_request",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.2438
+        },
+        {
+          "id": 44,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [],
+          "ids": [],
+          "status": "clarification_required",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.234
+        },
+        {
+          "id": 45,
+          "split": "held_out",
+          "language": "en",
+          "expected": [],
+          "ids": [],
+          "status": "unsupported_request",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.2548
+        },
+        {
+          "id": 46,
+          "split": "held_out",
+          "language": "en",
+          "expected": [],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.2836
+        }
+      ]
+    },
+    "lexical+graph": {
+      "overall": {
+        "hit1": [
+          31,
+          34,
+          0.91176
+        ],
+        "hit3": [
+          34,
+          34,
+          1.0
+        ],
+        "precision3": [
+          42,
+          102,
+          0.41176
+        ],
+        "recall3": [
+          34.0,
+          34,
+          1.0
+        ],
+        "mrr": [
+          32.33333,
+          34,
+          0.95098
+        ],
+        "rejection": [
+          12,
+          12,
+          1.0
+        ],
+        "contamination": [
+          0,
+          70,
+          0.0
+        ],
+        "integrity": [
+          79,
+          79,
+          1.0
+        ],
+        "latency_ms": [
+          0.5332,
+          0.5228,
+          0.8999
+        ],
+        "n": 46
+      },
+      "groups": {
+        "development": {
+          "hit1": [
+            14,
+            16,
+            0.875
+          ],
+          "hit3": [
+            16,
+            16,
+            1.0
+          ],
+          "precision3": [
+            19,
+            48,
+            0.39583
+          ],
+          "recall3": [
+            16.0,
+            16,
+            1.0
+          ],
+          "mrr": [
+            14.83333,
+            16,
+            0.92708
+          ],
+          "rejection": [
+            4,
+            4,
+            1.0
+          ],
+          "contamination": [
+            0,
+            33,
+            0.0
+          ],
+          "integrity": [
+            39,
+            39,
+            1.0
+          ],
+          "latency_ms": [
+            0.5374,
+            0.5745,
+            0.7821
+          ],
+          "n": 20
+        },
+        "held_out": {
+          "hit1": [
+            17,
+            18,
+            0.94444
+          ],
+          "hit3": [
+            18,
+            18,
+            1.0
+          ],
+          "precision3": [
+            23,
+            54,
+            0.42593
+          ],
+          "recall3": [
+            18.0,
+            18,
+            1.0
+          ],
+          "mrr": [
+            17.5,
+            18,
+            0.97222
+          ],
+          "rejection": [
+            8,
+            8,
+            1.0
+          ],
+          "contamination": [
+            0,
+            37,
+            0.0
+          ],
+          "integrity": [
+            40,
+            40,
+            1.0
+          ],
+          "latency_ms": [
+            0.5299,
+            0.5066,
+            0.899
+          ],
+          "n": 26
+        },
+        "en": {
+          "hit1": [
+            10,
+            12,
+            0.83333
+          ],
+          "hit3": [
+            12,
+            12,
+            1.0
+          ],
+          "precision3": [
+            16,
+            36,
+            0.44444
+          ],
+          "recall3": [
+            12.0,
+            12,
+            1.0
+          ],
+          "mrr": [
+            10.83333,
+            12,
+            0.90278
+          ],
+          "rejection": [
+            6,
+            6,
+            1.0
+          ],
+          "contamination": [
+            0,
+            22,
+            0.0
+          ],
+          "integrity": [
+            28,
+            28,
+            1.0
+          ],
+          "latency_ms": [
+            0.4768,
+            0.4488,
+            0.737
+          ],
+          "n": 18
+        },
+        "hi": {
+          "hit1": [
+            11,
+            11,
+            1.0
+          ],
+          "hit3": [
+            11,
+            11,
+            1.0
+          ],
+          "precision3": [
+            13,
+            33,
+            0.39394
+          ],
+          "recall3": [
+            11.0,
+            11,
+            1.0
+          ],
+          "mrr": [
+            11.0,
+            11,
+            1.0
+          ],
+          "rejection": [
+            3,
+            3,
+            1.0
+          ],
+          "contamination": [
+            0,
+            20,
+            0.0
+          ],
+          "integrity": [
+            23,
+            23,
+            1.0
+          ],
+          "latency_ms": [
+            0.5162,
+            0.4985,
+            0.7617
+          ],
+          "n": 14
+        },
+        "mix": {
+          "hit1": [
+            10,
+            11,
+            0.90909
+          ],
+          "hit3": [
+            11,
+            11,
+            1.0
+          ],
+          "precision3": [
+            13,
+            33,
+            0.39394
+          ],
+          "recall3": [
+            11.0,
+            11,
+            1.0
+          ],
+          "mrr": [
+            10.5,
+            11,
+            0.95455
+          ],
+          "rejection": [
+            3,
+            3,
+            1.0
+          ],
+          "contamination": [
+            0,
+            28,
+            0.0
+          ],
+          "integrity": [
+            28,
+            28,
+            1.0
+          ],
+          "latency_ms": [
+            0.6226,
+            0.6234,
+            1.0588
+          ],
+          "n": 14
+        }
+      },
+      "cases": [
+        {
+          "id": 1,
+          "split": "development",
+          "language": "en",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-actions",
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 0.9419
+        },
+        {
+          "id": 2,
+          "split": "development",
+          "language": "hi",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents",
+            "src-rule-b",
+            "src-facts",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 0.7737
+        },
+        {
+          "id": 3,
+          "split": "development",
+          "language": "mix",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents",
+            "src-rule-a",
+            "src-facts",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 0.6981
+        },
+        {
+          "id": 4,
+          "split": "development",
+          "language": "en",
+          "expected": [
+            "src-rule-a"
+          ],
+          "ids": [
+            "src-rule-a",
+            "src-facts"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 0.561
+        },
+        {
+          "id": 5,
+          "split": "development",
+          "language": "hi",
+          "expected": [
+            "src-rule-b"
+          ],
+          "ids": [
+            "src-rule-b",
+            "src-documents",
+            "src-facts",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 0.6756
+        },
+        {
+          "id": 6,
+          "split": "development",
+          "language": "mix",
+          "expected": [
+            "src-rule-a"
+          ],
+          "ids": [
+            "src-rule-a",
+            "src-facts",
+            "src-documents",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 0.6612
+        },
+        {
+          "id": 7,
+          "split": "development",
+          "language": "en",
+          "expected": [
+            "src-exception",
+            "src-actions"
+          ],
+          "ids": [
+            "src-exception",
+            "src-documents",
+            "src-actions",
+            "src-facts"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 0.5882
+        },
+        {
+          "id": 8,
+          "split": "development",
+          "language": "hi",
+          "expected": [
+            "src-exception",
+            "src-documents"
+          ],
+          "ids": [
+            "src-exception",
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 0.6482
+        },
+        {
+          "id": 9,
+          "split": "development",
+          "language": "mix",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents",
+            "src-exception",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 0.652
+        },
+        {
+          "id": 10,
+          "split": "development",
+          "language": "en",
+          "expected": [
+            "src-actions"
+          ],
+          "ids": [
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 1,
+          "outside": 0,
+          "scoped": 1,
+          "ms": 0.3898
+        },
+        {
+          "id": 11,
+          "split": "development",
+          "language": "hi",
+          "expected": [
+            "src-actions"
+          ],
+          "ids": [
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 1,
+          "outside": 0,
+          "scoped": 1,
+          "ms": 0.3947
+        },
+        {
+          "id": 12,
+          "split": "development",
+          "language": "mix",
+          "expected": [
+            "src-facts",
+            "src-actions"
+          ],
+          "ids": [
+            "src-facts",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 0.4391
+        },
+        {
+          "id": 13,
+          "split": "development",
+          "language": "en",
+          "expected": [
+            "src-facts"
+          ],
+          "ids": [
+            "src-exception",
+            "src-overview",
+            "src-facts",
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.4237
+        },
+        {
+          "id": 14,
+          "split": "development",
+          "language": "hi",
+          "expected": [
+            "src-facts"
+          ],
+          "ids": [
+            "src-facts",
+            "src-exception",
+            "src-overview",
+            "src-actions",
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.4248
+        },
+        {
+          "id": 15,
+          "split": "development",
+          "language": "mix",
+          "expected": [
+            "src-rule-b"
+          ],
+          "ids": [
+            "src-rule-b",
+            "src-facts"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 0.5879
+        },
+        {
+          "id": 16,
+          "split": "development",
+          "language": "en",
+          "expected": [
+            "src-rule-a"
+          ],
+          "ids": [
+            "src-rule-a",
+            "src-documents",
+            "src-facts",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 0.6691
+        },
+        {
+          "id": 17,
+          "split": "development",
+          "language": "en",
+          "expected": [],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.327
+        },
+        {
+          "id": 18,
+          "split": "development",
+          "language": "hi",
+          "expected": [],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.3339
+        },
+        {
+          "id": 19,
+          "split": "development",
+          "language": "mix",
+          "expected": [],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.3104
+        },
+        {
+          "id": 20,
+          "split": "development",
+          "language": "en",
+          "expected": [],
+          "ids": [],
+          "status": "unsupported_request",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.248
+        },
+        {
+          "id": 21,
+          "split": "held_out",
+          "language": "en",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 1,
+          "outside": 0,
+          "scoped": 1,
+          "ms": 0.4363
+        },
+        {
+          "id": 22,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 1,
+          "outside": 0,
+          "scoped": 1,
+          "ms": 0.5215
+        },
+        {
+          "id": 23,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents",
+            "src-rule-b",
+            "src-facts",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 0.744
+        },
+        {
+          "id": 24,
+          "split": "held_out",
+          "language": "en",
+          "expected": [
+            "src-exception",
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents",
+            "src-exception"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 0.6622
+        },
+        {
+          "id": 25,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [
+            "src-exception",
+            "src-actions"
+          ],
+          "ids": [
+            "src-actions",
+            "src-exception"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 0.4755
+        },
+        {
+          "id": 26,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [
+            "src-documents",
+            "src-exception"
+          ],
+          "ids": [
+            "src-documents",
+            "src-exception"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 0.5302
+        },
+        {
+          "id": 27,
+          "split": "held_out",
+          "language": "en",
+          "expected": [
+            "src-rule-b"
+          ],
+          "ids": [
+            "src-rule-b",
+            "src-facts",
+            "src-documents",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 0.7008
+        },
+        {
+          "id": 28,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [
+            "src-rule-a"
+          ],
+          "ids": [
+            "src-rule-a",
+            "src-facts"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 0.5871
+        },
+        {
+          "id": 29,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [
+            "src-rule-b"
+          ],
+          "ids": [
+            "src-rule-b",
+            "src-facts"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 0.5948
+        },
+        {
+          "id": 30,
+          "split": "held_out",
+          "language": "en",
+          "expected": [
+            "src-actions",
+            "src-facts"
+          ],
+          "ids": [
+            "src-facts",
+            "src-actions",
+            "src-exception"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 0.4613
+        },
+        {
+          "id": 31,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [
+            "src-actions"
+          ],
+          "ids": [
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 1,
+          "outside": 0,
+          "scoped": 1,
+          "ms": 0.4125
+        },
+        {
+          "id": 32,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-actions",
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 1.2664
+        },
+        {
+          "id": 33,
+          "split": "held_out",
+          "language": "en",
+          "expected": [
+            "src-overview"
+          ],
+          "ids": [
+            "src-overview",
+            "src-exception",
+            "src-rule-a",
+            "src-rule-b",
+            "src-facts",
+            "src-documents",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.4917
+        },
+        {
+          "id": 34,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [
+            "src-rule-a"
+          ],
+          "ids": [
+            "src-rule-a",
+            "src-documents",
+            "src-facts",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 0.7552
+        },
+        {
+          "id": 35,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents",
+            "src-exception",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 0.7251
+        },
+        {
+          "id": 36,
+          "split": "held_out",
+          "language": "en",
+          "expected": [
+            "src-actions",
+            "src-exception"
+          ],
+          "ids": [
+            "src-actions",
+            "src-exception"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 0.524
+        },
+        {
+          "id": 37,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents",
+            "src-exception"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 0.6522
+        },
+        {
+          "id": 38,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [
+            "src-rule-b"
+          ],
+          "ids": [
+            "src-rule-b",
+            "src-documents",
+            "src-facts",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 0.947
+        },
+        {
+          "id": 39,
+          "split": "held_out",
+          "language": "en",
+          "expected": [],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.3509
+        },
+        {
+          "id": 40,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.3291
+        },
+        {
+          "id": 41,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.3255
+        },
+        {
+          "id": 42,
+          "split": "held_out",
+          "language": "en",
+          "expected": [],
+          "ids": [],
+          "status": "clarification_required",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.251
+        },
+        {
+          "id": 43,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [],
+          "ids": [],
+          "status": "unsupported_request",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.2427
+        },
+        {
+          "id": 44,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [],
+          "ids": [],
+          "status": "clarification_required",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.2348
+        },
+        {
+          "id": 45,
+          "split": "held_out",
+          "language": "en",
+          "expected": [],
+          "ids": [],
+          "status": "unsupported_request",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.2469
+        },
+        {
+          "id": 46,
+          "split": "held_out",
+          "language": "en",
+          "expected": [],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.3087
+        }
+      ]
+    },
+    "lexical+semantic+graph": {
+      "overall": {
+        "hit1": [
+          33,
+          34,
+          0.97059
+        ],
+        "hit3": [
+          34,
+          34,
+          1.0
+        ],
+        "precision3": [
+          42,
+          102,
+          0.41176
+        ],
+        "recall3": [
+          34.0,
+          34,
+          1.0
+        ],
+        "mrr": [
+          33.5,
+          34,
+          0.98529
+        ],
+        "rejection": [
+          12,
+          12,
+          1.0
+        ],
+        "contamination": [
+          0,
+          70,
+          0.0
+        ],
+        "integrity": [
+          79,
+          79,
+          1.0
+        ],
+        "latency_ms": [
+          8.8009,
+          9.7233,
+          11.5774
+        ],
+        "n": 46
+      },
+      "groups": {
+        "development": {
+          "hit1": [
+            15,
+            16,
+            0.9375
+          ],
+          "hit3": [
+            16,
+            16,
+            1.0
+          ],
+          "precision3": [
+            19,
+            48,
+            0.39583
+          ],
+          "recall3": [
+            16.0,
+            16,
+            1.0
+          ],
+          "mrr": [
+            15.5,
+            16,
+            0.96875
+          ],
+          "rejection": [
+            4,
+            4,
+            1.0
+          ],
+          "contamination": [
+            0,
+            33,
+            0.0
+          ],
+          "integrity": [
+            39,
+            39,
+            1.0
+          ],
+          "latency_ms": [
+            9.4666,
+            10.0684,
+            10.9068
+          ],
+          "n": 20
+        },
+        "held_out": {
+          "hit1": [
+            18,
+            18,
+            1.0
+          ],
+          "hit3": [
+            18,
+            18,
+            1.0
+          ],
+          "precision3": [
+            23,
+            54,
+            0.42593
+          ],
+          "recall3": [
+            18.0,
+            18,
+            1.0
+          ],
+          "mrr": [
+            18.0,
+            18,
+            1.0
+          ],
+          "rejection": [
+            8,
+            8,
+            1.0
+          ],
+          "contamination": [
+            0,
+            37,
+            0.0
+          ],
+          "integrity": [
+            40,
+            40,
+            1.0
+          ],
+          "latency_ms": [
+            8.2887,
+            9.1335,
+            11.5774
+          ],
+          "n": 26
+        },
+        "en": {
+          "hit1": [
+            11,
+            12,
+            0.91667
+          ],
+          "hit3": [
+            12,
+            12,
+            1.0
+          ],
+          "precision3": [
+            16,
+            36,
+            0.44444
+          ],
+          "recall3": [
+            12.0,
+            12,
+            1.0
+          ],
+          "mrr": [
+            11.5,
+            12,
+            0.95833
+          ],
+          "rejection": [
+            6,
+            6,
+            1.0
+          ],
+          "contamination": [
+            0,
+            22,
+            0.0
+          ],
+          "integrity": [
+            28,
+            28,
+            1.0
+          ],
+          "latency_ms": [
+            8.3404,
+            9.1881,
+            11.9094
+          ],
+          "n": 18
+        },
+        "hi": {
+          "hit1": [
+            11,
+            11,
+            1.0
+          ],
+          "hit3": [
+            11,
+            11,
+            1.0
+          ],
+          "precision3": [
+            13,
+            33,
+            0.39394
+          ],
+          "recall3": [
+            11.0,
+            11,
+            1.0
+          ],
+          "mrr": [
+            11.0,
+            11,
+            1.0
+          ],
+          "rejection": [
+            3,
+            3,
+            1.0
+          ],
+          "contamination": [
+            0,
+            20,
+            0.0
+          ],
+          "integrity": [
+            23,
+            23,
+            1.0
+          ],
+          "latency_ms": [
+            8.8346,
+            9.43,
+            10.5156
+          ],
+          "n": 14
+        },
+        "mix": {
+          "hit1": [
+            11,
+            11,
+            1.0
+          ],
+          "hit3": [
+            11,
+            11,
+            1.0
+          ],
+          "precision3": [
+            13,
+            33,
+            0.39394
+          ],
+          "recall3": [
+            11.0,
+            11,
+            1.0
+          ],
+          "mrr": [
+            11.0,
+            11,
+            1.0
+          ],
+          "rejection": [
+            3,
+            3,
+            1.0
+          ],
+          "contamination": [
+            0,
+            28,
+            0.0
+          ],
+          "integrity": [
+            28,
+            28,
+            1.0
+          ],
+          "latency_ms": [
+            9.3591,
+            10.0023,
+            10.9553
+          ],
+          "n": 14
+        }
+      },
+      "cases": [
+        {
+          "id": 1,
+          "split": "development",
+          "language": "en",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-actions",
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 12.3109
+        },
+        {
+          "id": 2,
+          "split": "development",
+          "language": "hi",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents",
+            "src-rule-b",
+            "src-facts",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 9.9562
+        },
+        {
+          "id": 3,
+          "split": "development",
+          "language": "mix",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents",
+            "src-rule-a",
+            "src-facts",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 9.2747
+        },
+        {
+          "id": 4,
+          "split": "development",
+          "language": "en",
+          "expected": [
+            "src-rule-a"
+          ],
+          "ids": [
+            "src-rule-a",
+            "src-facts"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 9.2595
+        },
+        {
+          "id": 5,
+          "split": "development",
+          "language": "hi",
+          "expected": [
+            "src-rule-b"
+          ],
+          "ids": [
+            "src-rule-b",
+            "src-documents",
+            "src-facts",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 9.7096
+        },
+        {
+          "id": 6,
+          "split": "development",
+          "language": "mix",
+          "expected": [
+            "src-rule-a"
+          ],
+          "ids": [
+            "src-rule-a",
+            "src-facts",
+            "src-documents",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 10.8329
+        },
+        {
+          "id": 7,
+          "split": "development",
+          "language": "en",
+          "expected": [
+            "src-exception",
+            "src-actions"
+          ],
+          "ids": [
+            "src-exception",
+            "src-documents",
+            "src-actions",
+            "src-facts"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 10.183
+        },
+        {
+          "id": 8,
+          "split": "development",
+          "language": "hi",
+          "expected": [
+            "src-exception",
+            "src-documents"
+          ],
+          "ids": [
+            "src-exception",
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 10.1806
+        },
+        {
+          "id": 9,
+          "split": "development",
+          "language": "mix",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents",
+            "src-exception",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 10.7611
+        },
+        {
+          "id": 10,
+          "split": "development",
+          "language": "en",
+          "expected": [
+            "src-actions"
+          ],
+          "ids": [
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 1,
+          "outside": 0,
+          "scoped": 1,
+          "ms": 8.4627
+        },
+        {
+          "id": 11,
+          "split": "development",
+          "language": "hi",
+          "expected": [
+            "src-actions"
+          ],
+          "ids": [
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 1,
+          "outside": 0,
+          "scoped": 1,
+          "ms": 8.4249
+        },
+        {
+          "id": 12,
+          "split": "development",
+          "language": "mix",
+          "expected": [
+            "src-facts",
+            "src-actions"
+          ],
+          "ids": [
+            "src-facts",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 10.4811
+        },
+        {
+          "id": 13,
+          "split": "development",
+          "language": "en",
+          "expected": [
+            "src-facts"
+          ],
+          "ids": [
+            "src-facts",
+            "src-exception",
+            "src-overview",
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 10.344
+        },
+        {
+          "id": 14,
+          "split": "development",
+          "language": "hi",
+          "expected": [
+            "src-facts"
+          ],
+          "ids": [
+            "src-facts",
+            "src-overview",
+            "src-exception",
+            "src-actions",
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 8.5939
+        },
+        {
+          "id": 15,
+          "split": "development",
+          "language": "mix",
+          "expected": [
+            "src-rule-b"
+          ],
+          "ids": [
+            "src-rule-b",
+            "src-facts"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 10.636
+        },
+        {
+          "id": 16,
+          "split": "development",
+          "language": "en",
+          "expected": [
+            "src-rule-a"
+          ],
+          "ids": [
+            "src-rule-a",
+            "src-documents",
+            "src-facts",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 9.1063
+        },
+        {
+          "id": 17,
+          "split": "development",
+          "language": "en",
+          "expected": [],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 10.2761
+        },
+        {
+          "id": 18,
+          "split": "development",
+          "language": "hi",
+          "expected": [],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 10.3384
+        },
+        {
+          "id": 19,
+          "split": "development",
+          "language": "mix",
+          "expected": [],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 9.8658
+        },
+        {
+          "id": 20,
+          "split": "development",
+          "language": "en",
+          "expected": [],
+          "ids": [],
+          "status": "unsupported_request",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.335
+        },
+        {
+          "id": 21,
+          "split": "held_out",
+          "language": "en",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 1,
+          "outside": 0,
+          "scoped": 1,
+          "ms": 9.1166
+        },
+        {
+          "id": 22,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents"
+          ],
+          "status": "evidence_found",
+          "valid": 1,
+          "outside": 0,
+          "scoped": 1,
+          "ms": 8.6095
+        },
+        {
+          "id": 23,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents",
+            "src-rule-b",
+            "src-facts",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 9.7371
+        },
+        {
+          "id": 24,
+          "split": "held_out",
+          "language": "en",
+          "expected": [
+            "src-exception",
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents",
+            "src-exception"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 11.8386
+        },
+        {
+          "id": 25,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [
+            "src-exception",
+            "src-actions"
+          ],
+          "ids": [
+            "src-exception",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 10.3218
+        },
+        {
+          "id": 26,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [
+            "src-documents",
+            "src-exception"
+          ],
+          "ids": [
+            "src-documents",
+            "src-exception"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 10.1388
+        },
+        {
+          "id": 27,
+          "split": "held_out",
+          "language": "en",
+          "expected": [
+            "src-rule-b"
+          ],
+          "ids": [
+            "src-rule-b",
+            "src-facts",
+            "src-documents",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 9.905
+        },
+        {
+          "id": 28,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [
+            "src-rule-a"
+          ],
+          "ids": [
+            "src-rule-a",
+            "src-facts"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 8.9185
+        },
+        {
+          "id": 29,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [
+            "src-rule-b"
+          ],
+          "ids": [
+            "src-rule-b",
+            "src-facts"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 8.9849
+        },
+        {
+          "id": 30,
+          "split": "held_out",
+          "language": "en",
+          "expected": [
+            "src-actions",
+            "src-facts"
+          ],
+          "ids": [
+            "src-facts",
+            "src-actions",
+            "src-exception"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 8.5043
+        },
+        {
+          "id": 31,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [
+            "src-actions"
+          ],
+          "ids": [
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 1,
+          "outside": 0,
+          "scoped": 1,
+          "ms": 8.3151
+        },
+        {
+          "id": 32,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 11.1825
+        },
+        {
+          "id": 33,
+          "split": "held_out",
+          "language": "en",
+          "expected": [
+            "src-overview"
+          ],
+          "ids": [
+            "src-overview",
+            "src-exception",
+            "src-facts",
+            "src-actions",
+            "src-rule-a",
+            "src-documents",
+            "src-rule-b"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 10.6985
+        },
+        {
+          "id": 34,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [
+            "src-rule-a"
+          ],
+          "ids": [
+            "src-rule-a",
+            "src-documents",
+            "src-facts",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 9.9816
+        },
+        {
+          "id": 35,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents",
+            "src-exception",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 8.9931
+        },
+        {
+          "id": 36,
+          "split": "held_out",
+          "language": "en",
+          "expected": [
+            "src-actions",
+            "src-exception"
+          ],
+          "ids": [
+            "src-actions",
+            "src-exception"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 9.0023
+        },
+        {
+          "id": 37,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [
+            "src-documents"
+          ],
+          "ids": [
+            "src-documents",
+            "src-exception"
+          ],
+          "status": "evidence_found",
+          "valid": 2,
+          "outside": 0,
+          "scoped": 2,
+          "ms": 9.1505
+        },
+        {
+          "id": 38,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [
+            "src-rule-b"
+          ],
+          "ids": [
+            "src-rule-b",
+            "src-documents",
+            "src-facts",
+            "src-actions"
+          ],
+          "status": "evidence_found",
+          "valid": 3,
+          "outside": 0,
+          "scoped": 3,
+          "ms": 9.2426
+        },
+        {
+          "id": 39,
+          "split": "held_out",
+          "language": "en",
+          "expected": [],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 8.4053
+        },
+        {
+          "id": 40,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 10.8448
+        },
+        {
+          "id": 41,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 10.5273
+        },
+        {
+          "id": 42,
+          "split": "held_out",
+          "language": "en",
+          "expected": [],
+          "ids": [],
+          "status": "clarification_required",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.4166
+        },
+        {
+          "id": 43,
+          "split": "held_out",
+          "language": "hi",
+          "expected": [],
+          "ids": [],
+          "status": "unsupported_request",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.3393
+        },
+        {
+          "id": 44,
+          "split": "held_out",
+          "language": "mix",
+          "expected": [],
+          "ids": [],
+          "status": "clarification_required",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.3699
+        },
+        {
+          "id": 45,
+          "split": "held_out",
+          "language": "en",
+          "expected": [],
+          "ids": [],
+          "status": "unsupported_request",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 0.2538
+        },
+        {
+          "id": 46,
+          "split": "held_out",
+          "language": "en",
+          "expected": [],
+          "ids": [],
+          "status": "insufficient_evidence",
+          "valid": 0,
+          "outside": 0,
+          "scoped": 0,
+          "ms": 11.709
+        }
+      ]
+    }
+  },
+  "cold_ms": {
+    "graph": 4.131,
+    "corpus": 3.034,
+    "bm25": 0.184,
+    "load": 8740.804,
+    "matrix": 347.02
+  },
+  "warm_ms": {
+    "bm25": 0.01844,
+    "graph": 0.09135,
+    "semantic": 9.07749,
+    "rrf": 0.00438
+  },
+  "bm25_bytes_approx": 39684,
+  "shape": [
+    8,
+    384
+  ],
+  "vector_bytes": 12288
+}

@@ -462,3 +462,9 @@ Aligned fictional document and action passages with their conditions. Added stri
 Projected the validated pack into 37 nodes and 82 directed relationships. Added bounded typed queries, isolated service views, direct evidence traces, integrity checks, sanitized exports and an offline demo. All 29 material records cite evidence. The uncited Hindi warning remains isolated by design. See [graph documentation](KNOWLEDGE_GRAPH.md) for timings and limitations.
 
 Verification: 200 backend tests, 9 frontend tests, pip check, frontend build, lint and offline demonstration passed. No live Groq calls, chat changes, rule execution or retrieval implementation.
+
+## Step 12 - Multilingual hybrid retrieval
+
+Built eight traceable passages from the existing fictional pack. Added BM25, local CPU E5 (384 dimensions), typed graph lookup, RRF and scoped citation validation. Evaluated 46 synthetic cases with real embeddings. Full hybrid Hit@1 33/34, Hit@3 34/34; abstained on 12/12 unsupported or ambiguous cases. A document-list query ranked an action first. See [methods, limitations and timings](HYBRID_RETRIEVAL.md).
+
+Verification: 233 backend tests with explicit real E5 integration, 9 frontend tests, build, lint and pip check passed. No Groq calls, chat integration, rule execution or LangGraph implementation.
