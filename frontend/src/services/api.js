@@ -6,11 +6,18 @@ const parsedSpeechTimeout = Number(import.meta.env.VITE_SPEECH_REQUEST_TIMEOUT_M
 const speechTimeout = Number.isFinite(parsedSpeechTimeout) && parsedSpeechTimeout > 0
   ? parsedSpeechTimeout
   : 90_000
-const baseURL = (configuredBaseUrl || fallbackBaseUrl).replace(/\/+$/, '')
+// Same-site cookies need matching loopback names even when the ports differ.
+const endpoint = new URL(configuredBaseUrl || fallbackBaseUrl, window.location.origin)
+const loopback = ['127.0.0.1', 'localhost']
+if (loopback.includes(endpoint.hostname) && loopback.includes(window.location.hostname)) {
+  endpoint.hostname = window.location.hostname
+}
+const baseURL = endpoint.href.replace(/\/+$/, '')
 
 export const apiClient = axios.create({
   baseURL,
   timeout: 30_000,
+  withCredentials: true,
   headers: {
     Accept: 'application/json',
     'Content-Type': 'application/json',
@@ -76,14 +83,31 @@ export async function getSupportedLanguages({ signal } = {}) {
   return data
 }
 
-let browserToken = crypto.randomUUID()
+export function resetChat(sessionId, revision) {
+  return apiClient.post('/api/v1/chat/reset', { session_id: sessionId, revision })
+}
 
-export function resetChat(sessionId) {
-  const oldToken = browserToken
-  browserToken = crypto.randomUUID()
-  return apiClient.post('/api/v1/chat/reset', { session_id: sessionId }, {
-    headers: { Authorization: 'Session ' + oldToken },
-  })
+export async function listSessions(signal) {
+  const { data } = await apiClient.get('/api/v1/sessions', { signal })
+  validateResponse(Array.isArray(data?.sessions) && typeof data.enabled === 'boolean')
+  return data
+}
+
+export async function saveProgress(id, signal) {
+  const { data } = await apiClient.post('/api/v1/sessions/' + id + '/save', { consent: true }, { signal })
+  validateResponse(data?.session_id === id && Number.isInteger(data.revision))
+  return data
+}
+
+export async function resumeSession(id, signal) {
+  const { data } = await apiClient.post('/api/v1/sessions/' + id + '/resume', {}, { signal })
+  validateResponse(data?.session_id === id && Number.isInteger(data.revision) && typeof data.summary === 'string'
+    && ['en', 'hi', 'hinglish'].includes(data.preferred_language))
+  return data
+}
+
+export function deleteSession(id, signal) {
+  return apiClient.delete('/api/v1/sessions/' + id, { signal })
 }
 
 export async function sendChatMessage(request, { signal } = {}) {
@@ -97,11 +121,12 @@ export async function sendChatMessage(request, { signal } = {}) {
     throw apiError('validation')
   }
 
-  const { data } = await apiClient.post('/api/v1/chat', {
+  const { data, headers } = await apiClient.post('/api/v1/chat', {
     message: request.message,
     language: request.language,
     session_id: request.session_id ?? null,
-  }, { signal, headers: { Authorization: 'Session ' + browserToken } })
+    revision: request.revision,
+  }, { signal })
 
   validateResponse(
     data?.success === true
@@ -114,6 +139,11 @@ export async function sendChatMessage(request, { signal } = {}) {
       && typeof data.is_mock === 'boolean'
       && typeof data.timestamp === 'string',
   )
+  if (request.revision != null) {
+    const revision = Number(headers['x-session-revision'])
+    validateResponse(revision === request.revision + 1)
+    return { ...data, revision }
+  }
   return data
 }
 

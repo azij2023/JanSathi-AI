@@ -1,0 +1,14 @@
+.saved-progress { border-block: 1px solid var(--line); padding: 9px 0; margin: 4px 0 12px; }
+.progress-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.progress-actions .button { min-height: 36px; background: #edf7f6; color: #086861; font-size: 12px; }
+.progress-actions .button:hover:not(:disabled) { border-color: currentColor; }
+.progress-actions .button.primary { background: #08756d; color: white; }
+.progress-actions .button.delete { color: #a32a31; background: #fff0f0; }
+.progress-state { margin-top: 6px; color: #536578; font-size: 11px; }
+.saved-progress dialog { margin: auto; padding: 24px; width: min(460px, 94vw); max-height: 85dvh; border: 0; border-radius: 16px; background: white; color: var(--navy); box-shadow: var(--shadow); }
+.saved-progress dialog::backdrop { background: #102a4370; }
+.saved-progress dialog h2 { margin-bottom: 14px; font-size: 19px; font-weight: 700; }
+.saved-progress dialog p, .saved-progress dialog article { font-size: 14px; line-height: 1.55; margin-bottom: 14px; }
+.saved-progress dialog article { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.saved-progress dialog .shared-warning { background: #fff6e3; padding: 12px; border-radius: 8px; color: #795112; }
+.saved-progress dialog [role="alert"] { color: #a32a31; }

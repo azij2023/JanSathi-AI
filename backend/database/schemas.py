@@ -1,0 +1,76 @@
+"""Validated continuation data. Deliberately excludes history and generated text."""
+from dataclasses import dataclass
+from decimal import Decimal
+from typing import Literal
+from uuid import UUID
+
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, AwareDatetime
+
+from backend.workflow.state import Language, Session
+
+WORKFLOW_VERSION = 1
+
+
+class SavedUnavailable(Exception):
+    """Uniform external outcome for nonexistent, expired and foreign records."""
+
+
+class RevisionConflict(Exception):
+    pass
+
+
+class InvalidProgress(Exception):
+    pass
+
+
+class Consent(BaseModel):
+    consent: StrictBool
+
+
+class SessionInfo(BaseModel):
+    session_id: UUID
+    preferred_language: Language
+    updated_at: AwareDatetime
+    expires_at: AwareDatetime
+    revision: int = Field(gt=0)
+
+
+class ResumeInfo(SessionInfo):
+    summary: str
+    question: str
+    reassessed: bool
+    knowledge_unavailable: bool
+
+
+@dataclass
+class Saved:
+    info: SessionInfo
+    state: Session
+
+
+class Record(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True, allow_inf_nan=False)
+
+
+class Context(Record):
+    turn_id: int = Field(ge=0)
+    current_intent: str
+    previous_intent: str
+    confirmation_fields: list[str]
+    uncertain_facts: list[str]
+    deferred_fields: list[str]
+    conflicting_facts: dict[str, dict[str, str | int | float | bool | dict[str, str]]]
+
+
+class Facts(Record):
+    education_level: str | None = Field(default=None, max_length=80)
+    completed_education_level: str | None = Field(default=None, max_length=80)
+    student_status: str | None = Field(default=None, max_length=64)
+    beneficiary: str | None = Field(default=None, max_length=48)
+    academic_record_state: Literal["clear", "ambiguous"] | None = None
+    income_amount: int | float | Decimal | None = None
+    marks_percentage: int | float | Decimal | None = None
+    income_period: Literal["monthly", "annual"] | None = None
+    income_owner: Literal["personal", "family", "other"] | None = None
+    income_approximate: bool | None = None
+    conversion_confirmed: bool | None = None

@@ -2,6 +2,7 @@
 
 import asyncio
 import logging
+import sqlite3
 from contextlib import asynccontextmanager
 from collections.abc import AsyncIterator
 
@@ -10,6 +11,8 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+from backend.database.schemas import InvalidProgress, RevisionConflict, SavedUnavailable
+from backend.database.migrations import MigrationError
 from backend.api.routes import router, workflow
 from backend.config import APP_DESCRIPTION, APP_NAME, APP_VERSION, CORS_ORIGINS
 from backend.intelligence.llm import close_groq_client
@@ -23,6 +26,11 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         while True:
             await asyncio.sleep(min(60, workflow.memory.timeout))
             workflow.memory.expire()
+            if workflow.repository:
+                try:
+                    await asyncio.to_thread(workflow.repository.expire_sessions)
+                except (OSError, sqlite3.Error, MigrationError):
+                    logger.warning("Saved session cleanup unavailable")
 
     sweep = asyncio.create_task(sweep_sessions())
     try:
@@ -44,11 +52,29 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=list(CORS_ORIGINS),
-    allow_credentials=False,
-    allow_methods=["GET", "POST"],
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "DELETE"],
+    expose_headers=["X-Session-Revision"],
     allow_headers=["Content-Type", "Authorization"],
 )
 app.include_router(router)
+
+
+@app.exception_handler(SavedUnavailable)
+async def progress_unavailable(request, exc):
+    return JSONResponse(status_code=404, content={"detail": "Saved application unavailable."})
+
+
+@app.exception_handler(InvalidProgress)
+@app.exception_handler(RevisionConflict)
+async def progress_conflict(request, exc):
+    return JSONResponse(status_code=409, content={"detail": "Progress unavailable or changed. Resume again."})
+
+
+@app.exception_handler(MigrationError)
+@app.exception_handler(sqlite3.Error)
+async def storage_unavailable(request, exc):
+    return JSONResponse(status_code=503, content={"detail": "Storage unavailable."})
 
 
 @app.exception_handler(RequestValidationError)

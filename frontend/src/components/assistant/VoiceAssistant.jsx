@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { AudioLines, Pause, Play, RotateCcw, RotateCw, Settings2, Square, Volume2, X } from 'lucide-react'
+import SavedSessionsPanel from './SavedSessionsPanel'
+import { progressTranslations } from '../../i18n/progress'
 import AudioWaveform from './AudioWaveform'
 import ConversationHistory from './ConversationHistory'
 import MessageInput from './MessageInput'
@@ -20,7 +22,7 @@ function VoiceAssistant({ language, t }) {
   const [pendingTranscript, setPendingTranscript] = useState(null)
   const [showSpeechSettings, setShowSpeechSettings] = useState(false)
   const {
-    messages,
+    messages, saved, progressBusy, sessionId,
     isProcessing,
     errorCode,
     canRetry,
@@ -41,7 +43,9 @@ function VoiceAssistant({ language, t }) {
   const voiceT = voiceTranslations[language] || voiceTranslations.en
   const speechT = speechTranslations[language] || speechTranslations.en
 
+  const progress = progressTranslations[language]
   const errorMessages = {
+    expired: progress.expired, stale: progress.stale,
     empty: t.emptyMessage,
     'too-long': t.tooLong,
     timeout: t.chatTimeoutError,
@@ -76,6 +80,7 @@ function VoiceAssistant({ language, t }) {
     for (const message of messages) {
       if (message.role !== 'assistant' || seenAssistantMessagesRef.current.has(message.id)) continue
       seenAssistantMessagesRef.current.add(message.id)
+      if (message.restored) continue
       if (autoSpeak && !['requesting', 'recording', 'processing'].includes(voice.status)) {
         if (speech.availableVoices.length) speakSpeech(message.text, message.language || language, { messageId: message.id })
         else pendingAutoSpeechRef.current = message
@@ -117,11 +122,15 @@ function VoiceAssistant({ language, t }) {
   }
 
   function restartConversation() {
-    if (messages.length && !window.confirm(t.restartConfirm)) return
+    if (messages.length && !window.confirm(saved ? progress.keep : progress.clear)) return
+    clearConversation()
+    clearWorkspace()
+  }
+
+  function clearWorkspace() {
     speech.stop()
     speech.clearReplayTarget()
     pendingAutoSpeechRef.current = null
-    clearConversation()
     voice.cancelRecording()
     draftRef.current = ''
     setDraft('')
@@ -188,8 +197,9 @@ function VoiceAssistant({ language, t }) {
     <section className="panel assistant-panel" aria-labelledby="voice-title">
       <div className="assistant-topline">
         <StatusBadge tone="teal" dot>{t.prototype}</StatusBadge>
-        <Button className="restart-button" icon={RotateCcw} onClick={restartConversation}>{t.restart}</Button>
+        <Button className="restart-button" icon={RotateCcw} onClick={restartConversation} disabled={progressBusy}>{progress.start}</Button>
       </div>
+      <SavedSessionsPanel key={sessionId || "new"} language={language} onSwitch={clearWorkspace} />
       <div className="voice-welcome">
         <div className="voice-icon" aria-hidden="true"><AudioLines size={22} /></div>
         <h2 id="voice-title">{t.voiceTitle}</h2>

@@ -52,6 +52,7 @@ class ChatRequest(BaseModel):
         }
     )
 
+    revision: int | None = Field(default=None, ge=1, strict=True)
     message: ChatMessage = Field(
         description="Turn text. Structured facts are retained temporarily, not a transcript. Max 2000 characters."
     )

@@ -1,8 +1,10 @@
+import { useChat } from '../hooks/useChat'
 import JourneyProgress from '../components/journey/JourneyProgress'
 import ReadinessPanel from '../components/journey/ReadinessPanel'
 import VoiceAssistant from '../components/assistant/VoiceAssistant'
 
 function AssistantPage({ language, t }) {
+  const { workspaceKey } = useChat()
   return (
     <div className="page-wrap assistant-page" lang={language === 'hi' ? 'hi' : 'en'}>
       <div className="page-intro">
@@ -12,7 +14,7 @@ function AssistantPage({ language, t }) {
       </div>
       <div className="assistant-layout">
         <JourneyProgress t={t} />
-        <VoiceAssistant language={language} t={t} />
+        <VoiceAssistant key={workspaceKey} language={language} t={t} />
         <ReadinessPanel t={t} />
       </div>
     </div>

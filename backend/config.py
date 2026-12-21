@@ -41,7 +41,16 @@ def _positive_int(name: str, default: int) -> int:
 
 
 GROQ_TIMEOUT_SECONDS = _positive_float("GROQ_TIMEOUT_SECONDS", 20.0)
-SESSION_TIMEOUT_SECONDS = _positive_int("SESSION_TIMEOUT_SECONDS", 1800)
+TEMP_SESSION_TIMEOUT_MINUTES = _positive_int("TEMP_SESSION_TIMEOUT_MINUTES", 30)
+SESSION_TIMEOUT_SECONDS = (_positive_int("SESSION_TIMEOUT_SECONDS", 1800)
+                           if not os.getenv("TEMP_SESSION_TIMEOUT_MINUTES") else TEMP_SESSION_TIMEOUT_MINUTES * 60)
+PERSISTENCE_ENABLED = os.getenv("PERSISTENCE_ENABLED", "true").strip().lower() in {"true", "1", "yes"}
+SAVED_SESSION_RETENTION_DAYS = _positive_int("SAVED_SESSION_RETENTION_DAYS", 7)
+DATABASE_BUSY_TIMEOUT_MS = _positive_int("DATABASE_BUSY_TIMEOUT_MS", 5000)
+ROOT = Path(__file__).resolve().parents[1]
+DATABASE_PATH = (ROOT / (os.getenv("DATABASE_PATH", "").strip() or "backend/data/jansathi.db")).resolve()
+if DATABASE_PATH.is_relative_to(ROOT / "frontend"):
+    raise ValueError("Database must be outside the frontend")
 SESSION_MAX_COUNT = _positive_int("SESSION_MAX_COUNT", 256)
 WORKFLOW_TOP_K = _positive_int("WORKFLOW_TOP_K", 3)
 GROQ_MAX_COMPLETION_TOKENS = _positive_int("GROQ_MAX_COMPLETION_TOKENS", 1024)

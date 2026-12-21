@@ -22,11 +22,27 @@ from .state import Turn
 INQUIRIES = {"education_financial_assistance", "service_inquiry", "document_inquiry"}
 
 
+# Reject explicitly labelled identifiers before contextual numeric parsing or inference.
+_PRIVATE_IDENTIFIER = re.compile(
+    r"(?:aadha+r|aadhar|आधार|pan(?: card)?|पैन|(?:bank )?account|खाता|बैंक खाता|"
+    r"(?:income |birth |admission )?certificate|प्रमाण\s*पत्र|identity card|passbook)"
+    r"\s*(?:(?:card|का|mera|ka)\s*)?(?:number|no\.?|id|नंबर|संख्या|क्रमांक|#)?"
+    r"\s*(?:is|hai|है|[:=#-])?\s*[a-z]{0,6}\d{3,}",
+    re.IGNORECASE,
+)
+
+
 def initialize(t: Turn):
     t.turn_id += 1
     t.previous_stage, t.previous_intent = t.current_stage, t.current_intent
     t.current_stage = "deterministic"
     t.knowledge_mode = config.KNOWLEDGE_MODE
+    if _PRIVATE_IDENTIFIER.search(t.current_message):
+        t.current_intent = t.response_type = "unsupported_request"
+        t.assistant_response = local(t, "Please leave out document and account numbers. Only share availability.",
+            "कृपया दस्तावेज़ या खाता नंबर न दें। सिर्फ उपलब्धता बताएं।",
+            "Document aur account numbers share na karein. Sirf availability batayein.")
+        return "finalize"
     if is_official_approval_request(t.current_message):
         t.current_intent = "official_approval_request"
         t.current_stage = t.response_type = "authority_boundary"

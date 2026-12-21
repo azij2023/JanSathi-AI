@@ -46,7 +46,7 @@ function App() {
   }, [language])
 
   return (
-    <ChatProvider>
+    <ChatProvider onLanguageChange={setLanguage}>
       <BrowserRouter>
         <div className="app-shell">
           <Header

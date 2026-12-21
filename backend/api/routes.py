@@ -9,6 +9,8 @@ from fastapi import APIRouter, File, Form, HTTPException, UploadFile, Request, R
 from starlette.concurrency import run_in_threadpool
 
 from backend import config
+from backend.database.session_repository import SQLiteSessions
+from backend.database.schemas import Consent, SessionInfo, ResumeInfo
 from backend.api.schemas import (
     ChatRequest,
     ChatResponse,
@@ -37,15 +39,32 @@ async def _generate(message, language):
     return await generate_reply(message, language)
 
 
-workflow = Workflow(_generate)
+workflow = Workflow(_generate, repository=SQLiteSessions(config.DATABASE_PATH) if config.PERSISTENCE_ENABLED else None)
+
+
+def _cookie(http, response, token, max_age=None):
+    response.set_cookie("jansathi_owner", token, httponly=True, samesite="strict", max_age=max_age,
+                        secure=http.url.scheme == "https")
+
+
+def _store():
+    if not config.PERSISTENCE_ENABLED or not workflow.repository:
+        raise HTTPException(503, "Saving is disabled.")
+    return workflow.repository
 
 
 def _owner(http: Request, response: Response) -> str:
+    origin = http.headers.get("origin")
+    if (origin and origin not in config.CORS_ORIGINS) or http.headers.get("sec-fetch-site") == "cross-site":
+        raise HTTPException(403, "Untrusted request origin.")
     authorization = http.headers.get("authorization", "")
+    if authorization and not authorization.startswith("Session "):
+        raise HTTPException(403, "Invalid session binding.")
     token = authorization[8:] if authorization.startswith("Session ") else http.cookies.get("jansathi_owner")
     if not token:
         token = str(uuid4())
-        response.set_cookie("jansathi_owner", token, httponly=True, samesite="strict", secure=http.url.scheme == "https")
+        if http.url.path == "/api/v1/chat":
+            _cookie(http, response, token)
     try:
         if UUID(token).version != 4:
             raise ValueError
@@ -56,8 +75,43 @@ def _owner(http: Request, response: Response) -> str:
 
 
 @router.post("/api/v1/chat/reset", status_code=204)
-async def reset_chat(http: Request, response: Response, session_id: UUID | None = Body(None, embed=True)):
-    workflow.memory.reset(_owner(http, response), session_id)
+async def reset_chat(http: Request, response: Response, session_id: UUID | None = Body(None, embed=True),
+                     revision: int | None = Body(None, embed=True, ge=1)):
+    await workflow.reset(_owner(http, response), session_id, revision)
+
+
+@router.get("/api/v1/sessions")
+async def list_sessions(http: Request, response: Response):
+    owner = _owner(http, response)
+    if not config.PERSISTENCE_ENABLED or not workflow.repository:
+        return {"enabled": False, "sessions": [], "retention_days": None}
+    store = _store()
+    sessions = await asyncio.to_thread(store.list_owned_sessions, owner)
+    return {"enabled": True, "retention_days": store.days, "sessions": sessions}
+
+
+@router.post("/api/v1/sessions/{session_id}/save", response_model=SessionInfo)
+async def save_progress(session_id: UUID, request: Consent, http: Request, response: Response):
+    owner = _owner(http, response)
+    if not request.consent:
+        raise HTTPException(422, "Explicit consent is required.")
+    store = _store()
+    saved = await workflow.save_progress(owner, session_id, consent=request.consent)
+    if "authorization" not in http.headers:
+        _cookie(http, response, http.cookies["jansathi_owner"], store.days * 86400)
+    return saved
+
+
+@router.post("/api/v1/sessions/{session_id}/resume", response_model=ResumeInfo)
+async def resume_progress(session_id: UUID, http: Request, response: Response):
+    _store()
+    return await workflow.resume(_owner(http, response), session_id)
+
+
+@router.delete("/api/v1/sessions/{session_id}", status_code=204)
+async def delete_progress(session_id: UUID, http: Request, response: Response):
+    _store()
+    await workflow.delete_saved(_owner(http, response), session_id)
 
 
 @router.get(
@@ -160,7 +214,10 @@ def _safe_ai_error(language: str, kind: str) -> tuple[int, str]:
 )
 async def chat(request: ChatRequest, http: Request, response: Response) -> ChatResponse:
     try:
-        turn = await workflow.run(_owner(http, response), request.message, request.language, request.session_id)
+        turn = await workflow.run(_owner(http, response), request.message, request.language, request.session_id,
+                                  revision=request.revision)
+        if turn.saved_revision:
+            response.headers["X-Session-Revision"] = str(turn.saved_revision)
     except SessionUnavailable:
         raise HTTPException(409, "Session unavailable. Restart the conversation.") from None
     except LLMServiceError as error:

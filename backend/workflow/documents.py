@@ -55,6 +55,8 @@ def observe(t, docs):
         t.uncertain_facts.discard("document:" + key)
         t.changed.add("document_statuses")
     t.document_conflicts.update(conflicts)
+    t.document_ids.update({canonical(doc): key for key, doc in docs.items()
+                           if canonical(doc) in states and canonical(doc) in t.document_statuses})
 
 
 def assess_documents(t, report, conflicts):
@@ -63,6 +65,9 @@ def assess_documents(t, report, conflicts):
     observations = []
     for key, doc in docs.items():
         name = canonical(doc)
+        if t.document_ids.get(name, key) != key:
+            # The pack may have reused an old display label for a different proof.
+            continue
         observations.append(DocumentObservation(document_id=key,
             citizen_reported_status=t.document_statuses.get(name, "unknown"),
             conflicting_status=t.document_conflicts.get(name), deferred="document:" + name in t.deferred_fields))

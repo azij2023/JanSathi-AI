@@ -97,3 +97,16 @@ embedding_cache/
 *.pt
 *.pth
 retrieval_indexes/
+
+# Local progress, database backups and session exports
+backend/data/
+*.sqlite*
+*.db-*
+*.db.*
+*.db_*
+*.db3*
+*.bak
+database_backups/
+database_exports/
+session_exports/
+private_sessions/

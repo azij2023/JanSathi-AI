@@ -1,4 +1,5 @@
 """Only Session fields cross the turn boundary."""
+from decimal import Decimal
 from typing import Literal, TypedDict
 from uuid import UUID
 
@@ -7,7 +8,7 @@ from backend.documents.schemas import DocumentChecklist
 from backend.intelligence.schemas import DocumentStatus
 from backend.policy.schemas import EvaluationSummary, RequirementAssessment
 
-Value = str | float | int | bool
+Value = str | float | int | bool | Decimal
 Language = Literal["en", "hi", "hinglish"]
 
 
@@ -33,6 +34,7 @@ class Session(BaseModel):
     pending_question: str = ""
     pending_field: str = ""
     confirmation_fields: list[str] = []
+    document_ids: dict[str, str] = {}
     document_statuses: dict[str, DocumentStatus] = {}
     document_conflicts: dict[str, DocumentStatus] = {}
     document_checklist: DocumentChecklist | None = Field(default=None, repr=False)
@@ -63,6 +65,7 @@ class Session(BaseModel):
 
 
 class Turn(Session):
+    saved_revision: int | None = None
     current_message: str = Field(min_length=1, max_length=2000, repr=False)
     development: bool = False
     clarification_required: bool = False

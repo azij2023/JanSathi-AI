@@ -1,12 +1,15 @@
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ChatContext } from './useChat'
-import { sendChatMessage, resetChat } from '../services/api'
+import { sendChatMessage, resetChat, saveProgress, resumeSession, deleteSession } from '../services/api'
 
 function newMessageId() {
   return crypto.randomUUID()
 }
 
-export function ChatProvider({ children }) {
+export function ChatProvider({ children, onLanguageChange }) {
+  const [workspaceKey, setWorkspaceKey] = useState(0)
+  const [saved, setSaved] = useState(null)
+  const [progressBusy, setProgressBusy] = useState(false)
   const [messages, setMessages] = useState([])
   const [sessionId, setSessionId] = useState(null)
   const [isProcessing, setIsProcessing] = useState(false)
@@ -15,6 +18,38 @@ export function ChatProvider({ children }) {
   const controllerRef = useRef(null)
   const generationRef = useRef(0)
   const processingRef = useRef(false)
+
+  const clearActive = useCallback((reason = null) => {
+    generationRef.current += 1
+    setWorkspaceKey(generationRef.current)
+    controllerRef.current?.abort()
+    controllerRef.current = null
+    processingRef.current = false
+    setIsProcessing(false)
+    setMessages([])
+    setSaved(null)
+    setProgressBusy(false)
+    setSessionId(null)
+    setRetryDraft(null)
+    setErrorCode(reason)
+  }, [])
+
+  useEffect(() => {
+    if (!saved) return
+    let timer
+    function checkExpiry() {
+      clearTimeout(timer)
+      const remaining = Date.parse(saved.expiresAt) - Date.now()
+      if (remaining <= 0) clearActive('expired')
+      else timer = setTimeout(checkExpiry, Math.min(remaining, 2_000_000_000))
+    }
+    checkExpiry()
+    document.addEventListener('visibilitychange', checkExpiry)
+    return () => {
+      clearTimeout(timer)
+      document.removeEventListener('visibilitychange', checkExpiry)
+    }
+  }, [saved, clearActive])
 
   const runRequest = useCallback(async ({ message, language, citizenMessageId }) => {
     const generation = generationRef.current
@@ -29,10 +64,12 @@ export function ChatProvider({ children }) {
         message,
         language,
         session_id: sessionId,
+        revision: saved?.revision,
       }, { signal: controller.signal })
 
       if (generation !== generationRef.current) return
 
+      if (response.revision) setSaved(previous => ({ ...previous, revision: response.revision }))
       setSessionId(response.session_id)
       setMessages((current) => [
         ...current.map((item) => (
@@ -53,7 +90,9 @@ export function ChatProvider({ children }) {
         item.id === citizenMessageId ? { ...item, delivery: 'failed' } : item
       )))
       setRetryDraft({ id: citizenMessageId, message, language })
-      setErrorCode(error.kind || 'unknown')
+      if (saved && [404, 409].includes(error.status)) {
+        clearActive(error.status === 404 ? 'expired' : 'stale')
+      } else setErrorCode(error.kind || 'unknown')
     } finally {
       if (generation === generationRef.current) {
         processingRef.current = false
@@ -61,7 +100,7 @@ export function ChatProvider({ children }) {
         controllerRef.current = null
       }
     }
-  }, [sessionId])
+  }, [sessionId, saved, clearActive])
 
   const sendMessage = useCallback((message, language) => {
     if (processingRef.current) return false
@@ -97,23 +136,52 @@ export function ChatProvider({ children }) {
   }, [retryDraft, runRequest])
 
   const restartConversation = useCallback(() => {
-    generationRef.current += 1
-    controllerRef.current?.abort()
-    void resetChat(sessionId).catch(() => {
-      // The old binding is already invalid locally; offline sessions expire server-side.
+    clearActive()
+    if (sessionId) void resetChat(sessionId, saved?.revision).catch(() => {
+      // An abandoned temporary session expires on the server.
     })
-    controllerRef.current = null
-    processingRef.current = false
-    setIsProcessing(false)
-    setMessages([])
-    setSessionId(null)
-    setRetryDraft(null)
-    setErrorCode(null)
-  }, [sessionId])
+  }, [sessionId, saved, clearActive])
+
+  const changeProgress = useCallback(async (action, id) => {
+    if (processingRef.current) return false
+    const generation = generationRef.current
+    const controller = new AbortController()
+    controllerRef.current = controller
+    processingRef.current = true
+    setProgressBusy(true)
+    try {
+      const operation = { save: saveProgress, resume: resumeSession, delete: deleteSession }[action]
+      const result = await operation(id, controller.signal)
+      if (generation !== generationRef.current) return false
+      if (action === 'delete' && id !== sessionId) return true
+      if (action === 'resume' && sessionId && id !== sessionId) {
+        void resetChat(sessionId, saved?.revision).catch(() => {})
+      }
+      if (action !== 'save') {
+        setErrorCode(null)
+        setRetryDraft(null)
+        setSessionId(result?.session_id ?? null)
+        setMessages(action === 'resume' ? [{
+          id: newMessageId(), role: 'assistant', language: result.preferred_language,
+          text: [result.summary, result.question].filter(Boolean).join(' '), isMock: true, restored: true,
+        }] : [])
+        if (action === 'resume') onLanguageChange(result.preferred_language)
+      }
+      setSaved(action === 'delete' ? null : { revision: result.revision, expiresAt: result.expires_at })
+      return true
+    } finally {
+      if (generation === generationRef.current) {
+        processingRef.current = false
+        controllerRef.current = null
+        setProgressBusy(false)
+      }
+    }
+  }, [sessionId, saved, onLanguageChange])
 
   const clearError = useCallback(() => setErrorCode(null), [])
   const value = useMemo(() => ({
     messages,
+    saved, progressBusy, changeProgress, workspaceKey,
     sessionId,
     isProcessing,
     errorCode,
@@ -122,7 +190,7 @@ export function ChatProvider({ children }) {
     retryMessage,
     restartConversation,
     clearError,
-  }), [messages, sessionId, isProcessing, errorCode, retryDraft, sendMessage, retryMessage, restartConversation, clearError])
+  }), [messages, workspaceKey, saved, progressBusy, changeProgress, sessionId, isProcessing, errorCode, retryDraft, sendMessage, retryMessage, restartConversation, clearError])
 
   return <ChatContext.Provider value={value}>{children}</ChatContext.Provider>
 }

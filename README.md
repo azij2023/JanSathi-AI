@@ -90,7 +90,7 @@ Illustrative deterministic response when no Groq key is configured (the session 
 
 - Groq is used only to classify ambiguous intent when a backend key is configured. It does not extract citizen facts or generate responses in the current design. Step 7.5 rechecked previous schema failures with a larger completion budget, but that remains a small preliminary benchmark.
 - Speech transcription is local, CPU INT8, and limited to Base model quality; Hindi/Hinglish accuracy, real microphones, background noise, accents, and browser/codec combinations need further testing. Text-to-speech uses browser/device voices, whose language coverage, pronunciation, availability, and local-versus-remote behavior vary by platform.
-- Structured conversation memory expires after inactivity (default 30 minutes); no database is connected.
+- Temporary conversations expire after inactivity (default 30 minutes). Explicitly saved progress uses SQLite with a fixed seven-day default lifetime.
 - No official eligibility decision or live government integration is provided. Live inference has not been validated against a real Groq request in this development step.
 
 ## Frontend
@@ -156,7 +156,7 @@ Response shape (the UUID and UTC timestamp vary):
 }
 ```
 
-Restarting the conversation aborts an active request, clears in-memory messages and the session UUID, and makes the next request start with `session_id: null`. Changing language affects the next request without changing old message text. The backend keeps bounded structured facts in RAM, bound to a separate browser token. Restart also requests backend deletion and rotates the token.
+Restarting the conversation aborts an active request, clears in-memory messages and the session UUID, and makes the next request start with `session_id: null`. Changing language affects the next request without changing old message text. Restart clears temporary progress or detaches a saved application. The browser owner cookie remains available for returning to saved applications.
 
 Network, timeout, HTTP 422 validation, server, and unexpected errors are converted into concise English, Hindi, or Hinglish messages. A failed citizen message stays visible and can be retried without adding a duplicate citizen message. No raw server payload or stack trace is shown.
 
@@ -170,13 +170,13 @@ npm run lint
 ### Current frontend functionality and limitations
 
 - Chat uses the FastAPI `/api/v1/chat` endpoint. The backend returns a structured Groq response when configured or a clearly labelled mock response without a key. The assistant supports Enter-to-send, Shift+Enter for a newline, a 2000-character limit, empty-message validation, request loading, retry, and confirmed restart.
-- Messages and the session UUID are held in memory only; they are lost on page reload and are not persisted by the backend.
+- Chat messages stay in memory. Saved applications can be resumed from structured progress using the same authorized browser profile.
 - The microphone asks for permission only after a click, records up to 30 seconds, and sends the audio to local Faster-Whisper. The returned transcript is editable and is not sent to chat automatically. Existing typed drafts are not overwritten without an explicit choice.
 - Assistant responses can be replayed with the speaker button. Automatic speech is off until the citizen enables it. Voice controls include pause, resume, stop, speed, volume, and voice selection; playback stops when recording begins, the conversation restarts, the language changes, or the citizen navigates away.
 - Audio uploads are limited to 5 MB and 30 decoded seconds. Supported inputs depend on the installed PyAV/FFmpeg decoders; the browser selects an available MediaRecorder format.
 - Audio is not saved into project storage or conversation history. FastAPI's multipart upload object is closed after handling; in-memory chat and draft data remain ephemeral. A server process downloads the selected model on first initialization if it is not already in the Hugging Face cache.
 - Readiness and evaluation metrics remain “Not assessed” or “Not evaluated”; the report download remains disabled until report generation exists.
-- Continuous listening, LangGraph, knowledge graphs, database persistence, and approved official service information are not integrated. The application makes no service recommendations or eligibility decisions.
+- Continuous listening and approved official service information remain unavailable. The application makes no service recommendations or eligibility decisions.
 
 ### Speech recognition
 
@@ -298,7 +298,7 @@ The perfect development-set scores are not independent evidence. Held-out misses
 - Four of five forced Step 7.4 provider checks returned HTTP 400 `json_validate_failed`, including both previously failing Hinglish education/marks inputs. The compact schema did not eliminate this behavior in this sample.
 - Romanized spellings, corrections whose numbers precede income context, and some document-state revisions need broader evaluation and additional rule coverage.
 - No approved service information is connected. The assistant cannot recommend schemes, determine eligibility, identify official required documents, or make decisions.
-- There is no speech processing, LangGraph, knowledge graph, RAG, or persistent conversation storage.
+- Step 7 preceded speech, orchestration, knowledge retrieval and opt-in progress storage. See the later implementation sections below.
 
 ## Step 7.4: Controlled live verification
 
@@ -366,3 +366,17 @@ See [hybrid retrieval](docs/HYBRID_RETRIEVAL.md) for CPU-only E5 provisioning, e
 [Document intelligence and readiness](docs/DOCUMENT_INTELLIGENCE.md) explains the four separate indicators, evidence, corrections and provisional counts. Run `python -m evaluation.run_step15_document_demo` for 20 fictional examples and `python -m evaluation.run_step15_evaluation` for 48 labelled offline cases.
 
 For the separate local preview, run `npm run dev -- --host 127.0.0.1` in `frontend` and append `?documents=fictional` to the printed URL. It displays fixed backend-generated synthetic examples. Normal chat has no fictional assessment. All document statuses are self-reported. Organizer-approved information remains unavailable.
+
+## Step 16 — Save and resume application progress
+
+Conversations start in temporary mode. **Save progress** asks before storing structured details on the local server. **Saved applications** lets the same authorized browser profile resume or delete them. Starting a new conversation leaves saved applications intact. The default expiry is seven days from the first save. Avoid saving on a shared browser. Anyone with access to that profile may see saved information.
+
+From the project root in PowerShell, initialize and run the local backend with the existing virtual environment.
+
+```powershell
+$py = ".\backend\.venv\Scripts\python.exe"
+& $py -m backend.database.migrations
+& $py -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --no-access-log
+```
+
+In another terminal, start Vite with `npm.cmd --prefix frontend run dev -- --host 127.0.0.1 --port 5173 --strictPort`. The [database guide](docs/DATABASE_ARCHITECTURE.md) covers ownership, schema, consent, expiry, migrations, configuration and exact test commands. Run `python -m evaluation.run_step16_persistence_demo` and `python -m evaluation.run_step16_evaluation` with the backend environment active for isolated synthetic exercises. They do not use the application database.

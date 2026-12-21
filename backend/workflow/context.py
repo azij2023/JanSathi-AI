@@ -43,6 +43,7 @@ def answer(t: Turn) -> bool:
                 if key == "beneficiary":
                     t.collected_facts.clear()
                     t.document_statuses.clear()
+                    t.document_ids.clear()
                     t.document_conflicts.clear()
                     t.confirmed_facts.clear()
                     t.uncertain_facts.clear()
