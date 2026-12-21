@@ -452,3 +452,7 @@ The available desktop browser exposed three local English voices but no Hindi vo
 ### Limits
 
 There is no organizer-approved information pack. Demo values and rules are fictional examples only and cannot guide citizens. The app chat is not connected to either pack mode. The rule records are not executed; PDF OCR is not implemented; source review/approval remains a human process; NetworkX, BM25, semantic retrieval, and LangGraph remain future steps.
+
+### Step 10 verification follow-up
+
+Aligned fictional document and action passages with their conditions. Added strict boolean and page-number checks and nested comparison validation. Full backend suite: 179 passed; frontend: 9 passed, build and lint passed. No live Groq calls.

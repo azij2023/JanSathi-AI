@@ -193,3 +193,18 @@ def test_invalid_json_is_reported_without_echoing_source_content(tmp_path: Path)
         load_knowledge_pack("approved", tmp_path)
     assert "not readable UTF-8 JSON" in str(captured.value)
     assert "secret-like-source-content" not in str(captured.value)
+
+
+@pytest.mark.parametrize("bounds", [[80, 50], [True, 90], [0, "100"], [0, float("inf")]])
+def test_nested_condition_rejects_invalid_bounds(raw_pack: dict, bounds: list) -> None:
+    raw_pack["documents"][0]["applicable_when"] = {
+        "all": [{"any": [{"field": "previous_marks", "operator": "between", "value": bounds}]}]
+    }
+    with pytest.raises(ValidationError, match="applicable_when"):
+        KnowledgePack.model_validate(raw_pack)
+
+
+def test_approval_boundary_does_not_coerce_strings(raw_pack: dict) -> None:
+    raw_pack["manifest"]["fictional"] = "true"
+    with pytest.raises(ValidationError, match="fictional"):
+        KnowledgePack.model_validate(raw_pack)
