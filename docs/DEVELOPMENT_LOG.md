@@ -258,3 +258,52 @@ Strict structured output and the configured model were retained. No automatic id
 ### Remaining limitations
 
 Live inference is partially operational but not reliable for the requested language/input coverage because two distinct Hinglish education/marks requests returned provider HTTP 400. The exact failing field is unknown and no further live request is authorized in this step. The benchmark is a small preliminary test with synthetic text only. Extraction quality misses and the single unsupported capability phrase need further offline prompt/rule review before broader citizen-facing use. Approved service information, official decisions, speech processing, LangGraph, knowledge graph, RAG, and persistence remain out of scope.
+
+## Step 7.4: Controlled live verification of compact schema and hybrid routing
+
+### Method and request accounting
+
+Used Python 3.11.9 in `backend/.venv`, Groq SDK 1.7.0, Pydantic 2.14.4, and the configured `openai/gpt-oss-20b` model. Before calls, the actual provider schema was confirmed as strict `json_schema`, one required `intent` property, `additionalProperties: false`, 436 compact UTF-8 bytes. All six observed request envelopes used that same schema. The five direct tests deliberately called provider classification even where local rules could decide. Five further synthetic cases used the normal deterministic-first `generate_reply` service. Both SDK retries and application retries were disabled; an explicit wrapper incremented the outbound counter before each create call and enforced the ten-call ceiling.
+
+**Actual outbound requests: 6** — five forced direct-provider calls plus one normal hybrid call. Four locally resolved hybrid inputs did not call Groq. No retries or repeated identical failed inputs occurred. No credential or raw provider body was logged or added to the result.
+
+### Direct provider results
+
+| Case | Result | Predicted intent | Latency | Usage |
+|---|---|---|---:|---:|
+| T1 prior Hinglish failure | HTTP 400, `json_validate_failed` | unavailable | 1,001 ms | unavailable |
+| T2 English education request | HTTP 400, `json_validate_failed` | unavailable | 723 ms | unavailable |
+| T3 Hindi family income | HTTP 400, `json_validate_failed` | unavailable | 588 ms | unavailable |
+| T4 Hindi/Hinglish multiple facts | HTTP 200, valid strict output | `provide_information` (expected) | 536 ms | 396 input + 115 output = 511 |
+| T5 second prior Hinglish failure | HTTP 400, `json_validate_failed` | unavailable | 602 ms | unavailable |
+
+Direct structured success was **1/5 (20%)**; HTTP 400 was **4/5 (80%)**. Intent accuracy among valid structured outputs was **1/1 (100%, conditional on the only success)**. Mean successful inference latency was **536 ms (n=1)**. Usage metadata was returned for **1/5** calls: 511 known tokens. The four failed requests returned no token usage and are excluded, not counted as zero.
+
+Both exact Hinglish inputs that failed in Step 7.2 failed again: T1 and T5. T2 and T3 also returned the same sanitized 400 code. The successful T4 response was valid against the compact strict schema and classified its input as `provide_information`.
+
+### Normal hybrid results
+
+- **T6:** local `provide_information`; extracted beneficiary `child`; expected education financial assistance, so intent failed.
+- **T7:** Groq called; HTTP 200 and `education_financial_assistance` matched. Response: “मैं समझता हूँ कि आप शिक्षा सहायता ढूँढ रहे हैं। स्वीकृत सेवा जानकारी अभी उपलब्ध नहीं है, इसलिए मैं किसी योजना की सलाह या पात्रता का आकलन नहीं कर सकता।” Usage: 395 input + 120 output = 515 tokens; 520 ms end to end.
+- **T8:** local `clarification`; expected `document_inquiry`. It also extracted `requested_service: application`, so this case failed intent and included an extra entity.
+- **T9:** local `provide_information`; extracted ₹300,000 annual, but missed family ownership, correction intent, and previous/corrected-value markers.
+- **T10:** local `correct_information`; classified the certificate as available instead of missing. This is a deterministic document-state defect.
+
+In the stored outputs, the `clarification_required` flag was false for all five cases even where the response wording asked the citizen a follow-up question (T6, T8, and T10). This response/metadata mismatch is also recorded for future work; it was not changed during evaluation.
+
+Hybrid intent accuracy was **2/5 (40%)**. Entity precision was **3/5 (60%)**, recall **3/9 (33.33%)**, and F1 **42.86%**. Numeric extraction was **1/1 (100%)** for the expected numeric fields in this five-case sample; this denominator is only the income amount in T9. Correction intent accuracy on T9/T10 was **1/2 (50%)**. The response scan found **0** unsupported positive claims. Local resolution was **4/5 (80%)**; Groq was required for **1/5 (20%)**. Mean end-to-end latency, including local cases, was **106.4 ms (n=5)**. The single successful hybrid Groq call used 515 tokens.
+
+### Comparison and interpretation
+
+Step 7.2 reported **3/5** successful full-application structured outputs, **1,092 ms** mean latency among successful calls, and the earlier **2,641-byte / 20-property** provider schema. Step 7.4 forced the provider classifier on a different five-input sample with the **436-byte / one-property** schema and had **1/5** valid outputs. Direct and hybrid test sets, tasks, and denominators differ; these small results cannot establish a causal schema-size effect or production accuracy. They do establish that simplifying the schema did **not** eliminate the `json_validate_failed` behavior in these live samples. Current official Groq documentation lists `openai/gpt-oss-20b` as strict Structured Outputs-capable; this supports model/schema eligibility, not a guarantee against the observed provider error.
+
+The failure diagnostic remained `HTTP 400`, `invalid_request_error`, code `json_validate_failed`, with no safe invalid-parameter name or schema path. No model switch, schema downgrade, billing change, or tuning against these benchmark cases was performed. The complete sanitized per-case report is `evaluation/step7_4_live_results.json`; prior Step 7.1/7.2/7.3 reports were preserved.
+
+### Regression and remaining work
+
+The evaluation cases surfaced deterministic weaknesses in education-assistance intent (T6), Hinglish document question recognition (T8), Hindi correction ordering/owner extraction (T9), and a changed document-possession statement (T10). These are documented for a future development step, not changed during this benchmark. Because strict provider errors recur and hybrid extraction missed several requested intents/entities, speech integration is **not recommended yet**. Stabilize provider behavior and improve these offline areas before adding speech. No speech, LangGraph, knowledge graph, RAG, database, or real service data was added.
+
+- `backend/.venv/Scripts/python.exe -m pytest -v` — **86 passed, 0 failed**. The test process received an empty `GROQ_API_KEY`, so no test could perform live inference; provider behavior uses mocks.
+- `backend/.venv/Scripts/python.exe -m pip check` — no broken requirements.
+- Frontend `npm run build` — passed; `npm run lint` — passed.
+- The temporary live-runner source was removed after generating the report. Only the requested sanitized JSON result is retained.

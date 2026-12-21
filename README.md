@@ -34,7 +34,7 @@ To enable Groq locally, copy `backend/.env.example` to `backend/.env`, then set 
 
 ## Development progress
 
-Current status: **Step 7.3 — hybrid multilingual extraction, offline-tested**. Deterministic rules extract explicit facts and a compact strict Groq schema is reserved for ambiguous intent. Live behavior was not retested in this step; the two Step 7.2 Hinglish provider failures remain unresolved. No approved service information pack is connected, so responses are not official service guidance or eligibility decisions.
+Current status: **Step 7.4 — controlled live verification completed, reliability not established**. The hybrid pipeline resolves most sample requests locally, but strict Groq classification returned HTTP 400 for four of five forced tests. Two earlier Hinglish failures recurred. No approved service information pack is connected, so responses are not official service guidance or eligibility decisions.
 
 ## Start the backend
 
@@ -241,7 +241,25 @@ The perfect development-set scores are not independent evidence. Held-out misses
 ### Current limitations
 
 - The evaluation is small, synthetic, and offline; it does not establish real-world accuracy.
-- Two Step 7.2 Hinglish education/marks requests previously returned Groq `json_validate_failed`. Step 7.3 made **zero live calls**, so provider reliability after schema simplification is unknown.
+- Four of five forced Step 7.4 provider checks returned HTTP 400 `json_validate_failed`, including both previously failing Hinglish education/marks inputs. The compact schema did not eliminate this behavior in this sample.
 - Romanized spellings, corrections whose numbers precede income context, and some document-state revisions need broader evaluation and additional rule coverage.
 - No approved service information is connected. The assistant cannot recommend schemes, determine eligibility, identify official required documents, or make decisions.
 - There is no speech processing, LangGraph, knowledge graph, RAG, or persistent conversation storage.
+
+## Step 7.4: Controlled live verification
+
+The benchmark used synthetic input only, the configured `openai/gpt-oss-20b` model, strict one-property schema, and no SDK or application retries. A request counter observed **6 outbound calls**: five forced direct provider classifications and one call through normal hybrid routing. The authorization ceiling was ten.
+
+| Direct provider metric | Result |
+|---|---:|
+| Valid structured output | 1/5 (20%) |
+| HTTP 400 | 4/5 (80%) |
+| Intent accuracy among valid outputs | 1/1 (100%; conditional, very small sample) |
+| Mean latency for valid inference | 536 ms (n=1) |
+| Usage metadata available | 1/5 calls; 511 tokens total |
+
+Normal hybrid processing invoked Groq for **1/5 (20%)** requests and resolved **4/5 (80%)** locally. End-to-end intent accuracy was **2/5 (40%)**; field precision **3/5 (60%)**, recall **3/9 (33.33%)**, and F1 **42.86%**. Numeric extraction was **1/1** for expected numeric fields in this five-case sample. The response scan detected **0 unsupported positive claims**. Mean end-to-end latency, including local cases, was **106.4 ms**. The sole successful hybrid provider call used **515 tokens**; four local cases used no provider tokens.
+
+Step 7.2 reported 3/5 successful full-application structured responses and 1,092 ms mean successful inference latency with the previous 20-property, 2,641-byte schema. Step 7.4’s forced direct test used a different five-input set and isolated intent-only classification; it achieved 1/5 with the 436-byte schema. These are not like-for-like accuracy estimates, so no causal improvement or regression is attributed to schema size. The repeated `json_validate_failed` responses show that the earlier issue remains.
+
+The detailed sanitized results, including per-case extraction, responses, latencies, token metadata and safe provider diagnostics, are in [evaluation/step7_4_live_results.json](./evaluation/step7_4_live_results.json). Given the provider errors and hybrid intent/entity misses, **speech integration is not recommended yet**; resolve provider reliability and improve offline intent/document/correction coverage first.

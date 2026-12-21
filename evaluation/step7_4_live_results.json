@@ -1,0 +1,518 @@
+{
+  "benchmark": "JanSathi AI Step 7.4 controlled live verification",
+  "created_at_utc": "2026-12-21T05:15:22.575369+00:00",
+  "synthetic_data_only": true,
+  "live_groq_calls": 6,
+  "maximum_authorized_calls": 10,
+  "automatic_sdk_retries": 0,
+  "application_retries": 0,
+  "model": "openai/gpt-oss-20b",
+  "provider_schema": {
+    "type": "json_schema",
+    "strict": true,
+    "property_names": [
+      "intent"
+    ],
+    "schema_bytes": 436,
+    "additionalProperties": false
+  },
+  "direct_provider_results": [
+    {
+      "id": "T1",
+      "input": "Mera beta class 11 mein hai aur uske 78 percent marks hain.",
+      "expected_intent": "provide_information",
+      "provider_invoked": true,
+      "http_status": 400,
+      "structured_output_valid": false,
+      "predicted_intent": null,
+      "latency_ms": 1001,
+      "input_tokens": null,
+      "output_tokens": null,
+      "total_tokens": null,
+      "sanitized_error": {
+        "kind": "provider_request",
+        "http_status": 400,
+        "provider_error_type": "invalid_request_error",
+        "provider_error_code": "json_validate_failed",
+        "invalid_parameter": null,
+        "explanation": "The provider reported JSON/schema validation failure; no safe schema path was available.",
+        "request_id": "req_01mabgd2sredtrpchmtvk5frfd"
+      },
+      "pass": false
+    },
+    {
+      "id": "T2",
+      "input": "My son studies in Class 11 and needs financial assistance for his education.",
+      "expected_intent": "education_financial_assistance",
+      "provider_invoked": true,
+      "http_status": 400,
+      "structured_output_valid": false,
+      "predicted_intent": null,
+      "latency_ms": 723,
+      "input_tokens": null,
+      "output_tokens": null,
+      "total_tokens": null,
+      "sanitized_error": {
+        "kind": "provider_request",
+        "http_status": 400,
+        "provider_error_type": "invalid_request_error",
+        "provider_error_code": "json_validate_failed",
+        "invalid_parameter": null,
+        "explanation": "The provider reported JSON/schema validation failure; no safe schema path was available.",
+        "request_id": "req_01mabgd3f5edgsfgm52anq3cnm"
+      },
+      "pass": false
+    },
+    {
+      "id": "T3",
+      "input": "मेरे परिवार की सालाना आय डेढ़ लाख रुपये है।",
+      "expected_intent": "provide_information",
+      "provider_invoked": true,
+      "http_status": 400,
+      "structured_output_valid": false,
+      "predicted_intent": null,
+      "latency_ms": 588,
+      "input_tokens": null,
+      "output_tokens": null,
+      "total_tokens": null,
+      "sanitized_error": {
+        "kind": "provider_request",
+        "http_status": 400,
+        "provider_error_type": "invalid_request_error",
+        "provider_error_code": "json_validate_failed",
+        "invalid_parameter": null,
+        "explanation": "The provider reported JSON/schema validation failure; no safe schema path was available.",
+        "request_id": "req_01mabgd45te1wa98z8r2gg6zw1"
+      },
+      "pass": false
+    },
+    {
+      "id": "T4",
+      "input": "मेरी family income ढाई लाख सालाना है और मेरे बेटे के 82 percent marks हैं।",
+      "expected_intent": "provide_information",
+      "provider_invoked": true,
+      "http_status": 200,
+      "structured_output_valid": true,
+      "predicted_intent": "provide_information",
+      "latency_ms": 536,
+      "input_tokens": 396,
+      "output_tokens": 115,
+      "total_tokens": 511,
+      "sanitized_error": null,
+      "pass": true
+    },
+    {
+      "id": "T5",
+      "input": "Mera beta Class 11 mein padh raha hai; usne 78 percent score kiye.",
+      "expected_intent": "provide_information",
+      "provider_invoked": true,
+      "http_status": 400,
+      "structured_output_valid": false,
+      "predicted_intent": null,
+      "latency_ms": 602,
+      "input_tokens": null,
+      "output_tokens": null,
+      "total_tokens": null,
+      "sanitized_error": {
+        "kind": "provider_request",
+        "http_status": 400,
+        "provider_error_type": "invalid_request_error",
+        "provider_error_code": "json_validate_failed",
+        "invalid_parameter": null,
+        "explanation": "The provider reported JSON/schema validation failure; no safe schema path was available.",
+        "request_id": "req_01mabgd58teqys993g6bg5q1gy"
+      },
+      "pass": false
+    }
+  ],
+  "direct_provider_metrics": {
+    "structured_output_success_rate": {
+      "correct": 1,
+      "total": 5,
+      "rate": 0.2
+    },
+    "provider_http_400_failure_rate": {
+      "count": 4,
+      "total": 5,
+      "rate": 0.8
+    },
+    "intent_accuracy_among_valid_structured_outputs": {
+      "correct": 1,
+      "total": 1,
+      "rate": 1.0
+    },
+    "average_successful_inference_latency_ms": {
+      "mean": 536.0,
+      "n": 1
+    },
+    "token_usage": {
+      "calls_with_usage_metadata": 1,
+      "calls_without_usage_metadata": 4,
+      "total_input_tokens_known": 396,
+      "total_output_tokens_known": 115,
+      "total_tokens_known": 511,
+      "mean_total_tokens_per_call_with_usage": 511.0
+    }
+  },
+  "hybrid_results": [
+    {
+      "id": "T6",
+      "input": "I am struggling to afford my child's education. Is there any assistance available?",
+      "expected_intent": "education_financial_assistance",
+      "actual_intent": "provide_information",
+      "expected_entities": {
+        "beneficiary": "child"
+      },
+      "extracted_entities": {
+        "beneficiary": "child"
+      },
+      "processing_route": "deterministic_local",
+      "deterministic_extraction": {
+        "fields": {
+          "detected_language": {
+            "value": "en",
+            "source": "deterministic",
+            "expression": "I am struggling to afford my child's education. Is there any assistance available?",
+            "requires_confirmation": false
+          },
+          "beneficiary": {
+            "value": "child",
+            "source": "deterministic",
+            "expression": "my child",
+            "requires_confirmation": false
+          },
+          "intent": {
+            "value": "provide_information",
+            "source": "deterministic",
+            "expression": "explicit facts without an explicit service request",
+            "requires_confirmation": false
+          }
+        },
+        "conflict_fields": [],
+        "intent": "provide_information"
+      },
+      "groq_invoked": false,
+      "provider_http_status": null,
+      "final_response": "Could you tell me whether you’re asking about a service, or sharing information you already have?",
+      "clarification_required": false,
+      "latency_ms": 9,
+      "token_usage": null,
+      "provider_error_kind": null,
+      "unsupported_positive_claim": false,
+      "pass": false
+    },
+    {
+      "id": "T7",
+      "input": "बच्चे की पढ़ाई का खर्च उठाना मुश्किल हो रहा है, मुझे क्या करना चाहिए?",
+      "expected_intent": "education_financial_assistance",
+      "actual_intent": "education_financial_assistance",
+      "expected_entities": {},
+      "extracted_entities": {},
+      "processing_route": "groq_semantic_intent",
+      "deterministic_extraction": {
+        "fields": {
+          "detected_language": {
+            "value": "hi",
+            "source": "deterministic",
+            "expression": "बच्चे की पढ़ाई का खर्च उठाना मुश्किल हो रहा है, मुझे क्या करना चाहिए?",
+            "requires_confirmation": false
+          },
+          "intent": {
+            "value": "unknown",
+            "source": "deterministic",
+            "expression": null,
+            "requires_confirmation": true
+          }
+        },
+        "conflict_fields": [],
+        "intent": "unknown"
+      },
+      "groq_invoked": true,
+      "provider_http_status": 200,
+      "final_response": "मैं समझता हूँ कि आप शिक्षा सहायता ढूँढ रहे हैं। स्वीकृत सेवा जानकारी अभी उपलब्ध नहीं है, इसलिए मैं किसी योजना की सलाह या पात्रता का आकलन नहीं कर सकता।",
+      "clarification_required": false,
+      "latency_ms": 520,
+      "token_usage": {
+        "input_tokens": 395,
+        "output_tokens": 120,
+        "total_tokens": 515
+      },
+      "provider_error_kind": null,
+      "unsupported_positive_claim": false,
+      "pass": true
+    },
+    {
+      "id": "T8",
+      "input": "Mujhe samajh nahi aa raha hai ki application ke liye kaun se papers lagenge.",
+      "expected_intent": "document_inquiry",
+      "actual_intent": "clarification",
+      "expected_entities": {},
+      "extracted_entities": {
+        "requested_service": "application"
+      },
+      "processing_route": "deterministic_local",
+      "deterministic_extraction": {
+        "fields": {
+          "detected_language": {
+            "value": "hinglish",
+            "source": "deterministic",
+            "expression": "Mujhe samajh nahi aa raha hai ki application ke liye kaun se papers lagenge.",
+            "requires_confirmation": false
+          },
+          "requested_service": {
+            "value": "application",
+            "source": "deterministic",
+            "expression": "application",
+            "requires_confirmation": false
+          },
+          "intent": {
+            "value": "clarification",
+            "source": "deterministic",
+            "expression": "explicit request to clarify",
+            "requires_confirmation": false
+          }
+        },
+        "conflict_fields": [],
+        "intent": "clarification"
+      },
+      "groq_invoked": false,
+      "provider_http_status": null,
+      "final_response": "Mujhe baat clear nahi hui. Please batayein, kaunsi information use karun?",
+      "clarification_required": false,
+      "latency_ms": 1,
+      "token_usage": null,
+      "provider_error_kind": null,
+      "unsupported_positive_claim": false,
+      "pass": false
+    },
+    {
+      "id": "T9",
+      "input": "पहले मैंने डेढ़ लाख बताया था लेकिन सही सालाना पारिवारिक आय तीन लाख है।",
+      "expected_intent": "correct_information",
+      "actual_intent": "provide_information",
+      "expected_entities": {
+        "income_amount": 300000,
+        "income_period": "annual",
+        "income_owner": "family",
+        "correction_detected": true,
+        "corrected_field": "income_amount",
+        "previous_value": "डेढ़ लाख",
+        "corrected_value": "तीन लाख"
+      },
+      "extracted_entities": {
+        "income_period": "annual",
+        "income_amount": 300000.0
+      },
+      "processing_route": "deterministic_local",
+      "deterministic_extraction": {
+        "fields": {
+          "detected_language": {
+            "value": "hi",
+            "source": "deterministic",
+            "expression": "पहले मैंने डेढ़ लाख बताया था लेकिन सही सालाना पारिवारिक आय तीन लाख है।",
+            "requires_confirmation": false
+          },
+          "income_amount": {
+            "value": 300000,
+            "source": "deterministic",
+            "expression": "तीन लाख",
+            "requires_confirmation": false
+          },
+          "income_period": {
+            "value": "annual",
+            "source": "deterministic",
+            "expression": "तीन लाख",
+            "requires_confirmation": false
+          },
+          "intent": {
+            "value": "provide_information",
+            "source": "deterministic",
+            "expression": "explicit facts without an explicit service request",
+            "requires_confirmation": false
+          }
+        },
+        "conflict_fields": [],
+        "intent": "provide_information"
+      },
+      "groq_invoked": false,
+      "provider_http_status": null,
+      "final_response": "मैंने समझा कि आय तीन लाख प्रति वर्ष है। क्या यह सही है?",
+      "clarification_required": false,
+      "latency_ms": 1,
+      "token_usage": null,
+      "provider_error_kind": null,
+      "unsupported_positive_claim": false,
+      "pass": false
+    },
+    {
+      "id": "T10",
+      "input": "मेरे पास पहले income certificate था लेकिन अब नहीं है।",
+      "expected_intent": "correct_information",
+      "actual_intent": "correct_information",
+      "expected_entities": {
+        "missing_documents": [
+          "income certificate"
+        ]
+      },
+      "extracted_entities": {
+        "available_documents": [
+          "income certificate"
+        ]
+      },
+      "processing_route": "deterministic_local",
+      "deterministic_extraction": {
+        "fields": {
+          "detected_language": {
+            "value": "hi",
+            "source": "deterministic",
+            "expression": "मेरे पास पहले income certificate था लेकिन अब नहीं है।",
+            "requires_confirmation": false
+          },
+          "available_documents": {
+            "value": [
+              "income certificate"
+            ],
+            "source": "deterministic",
+            "expression": "income certificate",
+            "requires_confirmation": false
+          },
+          "intent": {
+            "value": "correct_information",
+            "source": "deterministic",
+            "expression": "explicit correction cue",
+            "requires_confirmation": false
+          }
+        },
+        "conflict_fields": [],
+        "intent": "correct_information"
+      },
+      "groq_invoked": false,
+      "provider_http_status": null,
+      "final_response": "क्या आप किसी सेवा के बारे में पूछ रहे हैं, या अपनी मौजूदा जानकारी साझा कर रहे हैं?",
+      "clarification_required": false,
+      "latency_ms": 1,
+      "token_usage": null,
+      "provider_error_kind": null,
+      "unsupported_positive_claim": false,
+      "pass": false
+    }
+  ],
+  "hybrid_metrics": {
+    "intent_accuracy": {
+      "correct": 2,
+      "total": 5,
+      "rate": 0.4
+    },
+    "entity_precision": {
+      "correct": 3,
+      "predicted": 5,
+      "rate": 0.6
+    },
+    "entity_recall": {
+      "correct": 3,
+      "expected": 9,
+      "rate": 0.3333
+    },
+    "entity_f1": {
+      "rate": 0.4286
+    },
+    "numerical_extraction_accuracy": {
+      "correct": 1,
+      "total": 1,
+      "rate": 1.0
+    },
+    "correction_intent_accuracy_on_T9_T10": {
+      "correct": 1,
+      "total": 2,
+      "rate": 0.5
+    },
+    "unsupported_positive_claim_count": 0,
+    "resolved_locally": {
+      "count": 4,
+      "total": 5,
+      "rate": 0.8
+    },
+    "groq_required": {
+      "count": 1,
+      "total": 5,
+      "rate": 0.2
+    },
+    "average_end_to_end_latency_ms": {
+      "mean": 106.4,
+      "n": 5
+    },
+    "provider_usage": {
+      "calls_with_usage_metadata": 1,
+      "total_tokens_known": 515
+    }
+  },
+  "request_counter": {
+    "total_outbound_attempts": 6,
+    "limit": 10,
+    "within_authorization": true,
+    "schema_observations": [
+      {
+        "sequence": 1,
+        "format_type": "json_schema",
+        "strict": true,
+        "property_names": [
+          "intent"
+        ],
+        "schema_bytes": 436
+      },
+      {
+        "sequence": 2,
+        "format_type": "json_schema",
+        "strict": true,
+        "property_names": [
+          "intent"
+        ],
+        "schema_bytes": 436
+      },
+      {
+        "sequence": 3,
+        "format_type": "json_schema",
+        "strict": true,
+        "property_names": [
+          "intent"
+        ],
+        "schema_bytes": 436
+      },
+      {
+        "sequence": 4,
+        "format_type": "json_schema",
+        "strict": true,
+        "property_names": [
+          "intent"
+        ],
+        "schema_bytes": 436
+      },
+      {
+        "sequence": 5,
+        "format_type": "json_schema",
+        "strict": true,
+        "property_names": [
+          "intent"
+        ],
+        "schema_bytes": 436
+      },
+      {
+        "sequence": 6,
+        "format_type": "json_schema",
+        "strict": true,
+        "property_names": [
+          "intent"
+        ],
+        "schema_bytes": 436
+      }
+    ]
+  },
+  "notes": [
+    "Direct tests forced strict provider classification; hybrid cases used normal deterministic-first routing.",
+    "SDK retries and application retries were disabled; the wrapper counts each attempted create() before network I/O.",
+    "Successful SDK completions are HTTP 200; non-2xx APIStatusError responses retain bounded sanitized metadata only.",
+    "Intent accuracy is conditional on valid structured outputs. Token metrics use returned usage only; unavailable usage remains null.",
+    "Hybrid sample size is five and results are preliminary, not production estimates.",
+    "No model, billing, strictness, or fallback behavior was changed during benchmark execution."
+  ]
+}
