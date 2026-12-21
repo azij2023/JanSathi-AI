@@ -34,7 +34,7 @@ To enable Groq locally, copy `backend/.env.example` to `backend/.env`, then set 
 
 ## Development progress
 
-Current status: **Step 10 — validated knowledge-pack infrastructure implemented**. Faster-Whisper Base on CPU INT8 puts transcription in an editable draft; browser speech synthesis uses installed voices. A source-traceable knowledge loader and fictional-only demonstration pack are available for development, but the pack is not connected to chat. No organizer-approved information pack is connected, so responses are not official service guidance or eligibility decisions.
+Current status: **Step 11 — offline NetworkX knowledge graph implemented**. Faster-Whisper Base on CPU INT8 puts transcription in an editable draft; browser speech synthesis uses installed voices. A source-traceable knowledge loader and fictional-only demonstration pack are available for development, but the pack is not connected to chat. No organizer-approved information pack is connected, so responses are not official service guidance or eligibility decisions.
 
 ## Start the backend
 
@@ -344,3 +344,7 @@ KNOWLEDGE_PACK_PATH=
 ```
 
 See [docs/KNOWLEDGE_ARCHITECTURE.md](./docs/KNOWLEDGE_ARCHITECTURE.md) for record relationships, validation, private pack replacement guidance, and future NetworkX/RAG integration boundaries. The fictional dataset is under `backend/knowledge/demo/`; confidential or organizer-approved source files must remain in a private local directory.
+
+## Step 11: Offline knowledge graph
+
+See [knowledge graph documentation](docs/KNOWLEDGE_GRAPH.md) for typed relationships, bounded traversal and evidence tracing. Run `python -m evaluation.run_step11_graph_demo` in demo mode. The fictional graph is not connected to chat and does not evaluate rules.

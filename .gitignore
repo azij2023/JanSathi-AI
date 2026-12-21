@@ -86,3 +86,7 @@ backend/knowledge/extracted/
 *.extracted.txt
 *.extracted.json
 *.ocr.txt
+graph_exports/
+*graph*.json
+evaluation/exports/
+!evaluation/step11_demo_graph.json

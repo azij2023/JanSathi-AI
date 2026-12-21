@@ -1,0 +1,2780 @@
+{
+  "metadata": {
+    "knowledge_pack_id": "jansathi-demo-education-v1",
+    "knowledge_version": "1.0.0",
+    "knowledge_mode": "demo",
+    "fictional": true,
+    "approval_status": "demo_only"
+  },
+  "nodes": [
+    {
+      "id": "action:action-a-collect",
+      "label": "collect_information",
+      "type": "action",
+      "metadata": {
+        "node_id": "action:action-a-collect",
+        "original_record_id": "action-a-collect",
+        "node_type": "action",
+        "action_id": "action-a-collect",
+        "service_id": "demo-student-support-a",
+        "action_type": "collect_information",
+        "applicable_when": {
+          "field": "education_level",
+          "operator": "exists",
+          "value": false
+        },
+        "description": {
+          "en": "Collect missing student information for this fictional demonstration.",
+          "hi": "इस काल्पनिक प्रदर्शन के लिए विद्यार्थी की छूटी हुई जानकारी लें।"
+        },
+        "next_step": {
+          "en": "Ask which class the student is in.",
+          "hi": "पूछें कि विद्यार्थी किस कक्षा में है।"
+        },
+        "source_ids": [
+          "src-actions"
+        ],
+        "display_name": "collect_information",
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo",
+        "fictional": true,
+        "approval_status": "demo_only"
+      }
+    },
+    {
+      "id": "action:action-a-obtain",
+      "label": "obtain_document",
+      "type": "action",
+      "metadata": {
+        "node_id": "action:action-a-obtain",
+        "original_record_id": "action-a-obtain",
+        "node_type": "action",
+        "action_id": "action-a-obtain",
+        "service_id": "demo-student-support-a",
+        "action_type": "obtain_document",
+        "applicable_when": {
+          "field": "doc-income",
+          "operator": "eq",
+          "value": "missing"
+        },
+        "description": {
+          "en": "Show a synthetic document follow-up without asserting official policy.",
+          "hi": "आधिकारिक नीति का दावा किए बिना काल्पनिक दस्तावेज़ संबंधी अगला कदम दिखाएँ।"
+        },
+        "next_step": {
+          "en": "Record the document state and ask whether a permitted demo alternative exists.",
+          "hi": "दस्तावेज़ की स्थिति दर्ज करें और पूछें कि क्या डेमो विकल्प उपलब्ध है।"
+        },
+        "source_ids": [
+          "src-actions"
+        ],
+        "display_name": "obtain_document",
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo",
+        "fictional": true,
+        "approval_status": "demo_only"
+      }
+    },
+    {
+      "id": "action:action-b-confirm",
+      "label": "confirm_information",
+      "type": "action",
+      "metadata": {
+        "node_id": "action:action-b-confirm",
+        "original_record_id": "action-b-confirm",
+        "node_type": "action",
+        "action_id": "action-b-confirm",
+        "service_id": "demo-student-support-b",
+        "action_type": "confirm_information",
+        "applicable_when": {
+          "field": "annual_family_income",
+          "operator": "exists",
+          "value": true
+        },
+        "description": {
+          "en": "Confirm that the supplied synthetic income value is understood.",
+          "hi": "पुष्टि करें कि दी गई काल्पनिक आय राशि सही समझी गई है।"
+        },
+        "next_step": {
+          "en": "Ask the citizen to confirm the amount and period.",
+          "hi": "नागरिक से राशि और अवधि की पुष्टि करें।"
+        },
+        "source_ids": [
+          "src-actions"
+        ],
+        "display_name": "confirm_information",
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo",
+        "fictional": true,
+        "approval_status": "demo_only"
+      }
+    },
+    {
+      "id": "action:action-b-mock",
+      "label": "prepare_mock_application",
+      "type": "action",
+      "metadata": {
+        "node_id": "action:action-b-mock",
+        "original_record_id": "action-b-mock",
+        "node_type": "action",
+        "action_id": "action-b-mock",
+        "service_id": "demo-student-support-b",
+        "action_type": "prepare_mock_application",
+        "description": {
+          "en": "Prepare a non-submittable mock application preview.",
+          "hi": "जमा न किए जा सकने वाले नमूना आवेदन का पूर्वावलोकन तैयार करें।"
+        },
+        "next_step": {
+          "en": "Clearly label the preview as fictional and not for submission.",
+          "hi": "पूर्वावलोकन को स्पष्ट रूप से काल्पनिक और जमा न करने योग्य बताएं।"
+        },
+        "source_ids": [
+          "src-actions"
+        ],
+        "display_name": "prepare_mock_application",
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo",
+        "fictional": true,
+        "approval_status": "demo_only"
+      }
+    },
+    {
+      "id": "action:action-b-referral",
+      "label": "referral",
+      "type": "action",
+      "metadata": {
+        "node_id": "action:action-b-referral",
+        "original_record_id": "action-b-referral",
+        "node_type": "action",
+        "action_id": "action-b-referral",
+        "service_id": "demo-student-support-b",
+        "action_type": "referral",
+        "applicable_when": {
+          "field": "human_review_required",
+          "operator": "eq",
+          "value": true
+        },
+        "description": {
+          "en": "Show a generic fictional referral action for cases needing human review.",
+          "hi": "मानव समीक्षा वाले मामलों के लिए सामान्य काल्पनिक रेफ़रल कार्रवाई दिखाएँ।"
+        },
+        "next_step": {
+          "en": "Direct the scenario to a designated human reviewer; no real contact is provided.",
+          "hi": "परिदृश्य को निर्धारित मानव समीक्षक के पास भेजें; कोई वास्तविक संपर्क नहीं दिया गया है।"
+        },
+        "source_ids": [
+          "src-actions"
+        ],
+        "display_name": "referral",
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo",
+        "fictional": true,
+        "approval_status": "demo_only"
+      }
+    },
+    {
+      "id": "action:action-b-review",
+      "label": "request_human_review",
+      "type": "action",
+      "metadata": {
+        "node_id": "action:action-b-review",
+        "original_record_id": "action-b-review",
+        "node_type": "action",
+        "action_id": "action-b-review",
+        "service_id": "demo-student-support-b",
+        "action_type": "request_human_review",
+        "applicable_when": {
+          "field": "academic_record_state",
+          "operator": "eq",
+          "value": "ambiguous"
+        },
+        "description": {
+          "en": "Route unclear synthetic records to a reviewer.",
+          "hi": "अस्पष्ट काल्पनिक रिकॉर्ड को समीक्षक के पास भेजें।"
+        },
+        "next_step": {
+          "en": "Do not infer a result; request human review.",
+          "hi": "नतीजा न मानें; मानव समीक्षा का अनुरोध करें।"
+        },
+        "source_ids": [
+          "src-actions"
+        ],
+        "display_name": "request_human_review",
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo",
+        "fictional": true,
+        "approval_status": "demo_only"
+      }
+    },
+    {
+      "id": "document:doc-admission",
+      "label": "Admission certificate",
+      "type": "document",
+      "metadata": {
+        "node_id": "document:doc-admission",
+        "original_record_id": "doc-admission",
+        "node_type": "document",
+        "document_id": "doc-admission",
+        "document_name": {
+          "en": "Admission certificate",
+          "hi": "प्रवेश प्रमाण पत्र"
+        },
+        "description": {
+          "en": "A fictional enrollment document; a fictional school letter is listed as an alternative.",
+          "hi": "काल्पनिक नामांकन दस्तावेज़; वैकल्पिक रूप में काल्पनिक स्कूल पत्र दिया गया है।"
+        },
+        "aliases": {
+          "en": [
+            "admission certificate",
+            "enrollment proof"
+          ],
+          "hi": [
+            "प्रवेश प्रमाण पत्र",
+            "नामांकन प्रमाण"
+          ],
+          "hinglish": [
+            "admission certificate",
+            "enrollment proof"
+          ]
+        },
+        "associated_requirement_ids": [
+          "req-a-status",
+          "req-b-status"
+        ],
+        "mandatory": true,
+        "applicable_when": {
+          "field": "student_status",
+          "operator": "eq",
+          "value": "enrolled"
+        },
+        "alternative_document_ids": [
+          "doc-enrollment-letter"
+        ],
+        "supported_citizen_states": [
+          "available",
+          "missing",
+          "expired",
+          "pending",
+          "unknown"
+        ],
+        "source_ids": [
+          "src-documents"
+        ],
+        "display_name": {
+          "en": "Admission certificate",
+          "hi": "प्रवेश प्रमाण पत्र"
+        },
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo",
+        "fictional": true,
+        "approval_status": "demo_only"
+      }
+    },
+    {
+      "id": "document:doc-bank",
+      "label": "Bank account proof",
+      "type": "document",
+      "metadata": {
+        "node_id": "document:doc-bank",
+        "original_record_id": "doc-bank",
+        "node_type": "document",
+        "document_id": "doc-bank",
+        "document_name": {
+          "en": "Bank account proof",
+          "hi": "बैंक खाते का प्रमाण"
+        },
+        "description": {
+          "en": "A fictional account document; guardian-held proof may be used only in the demo exception.",
+          "hi": "काल्पनिक खाता दस्तावेज़; डेमो अपवाद में अभिभावक के खाते का प्रमाण उपयोग हो सकता है।"
+        },
+        "aliases": {
+          "en": [
+            "bank proof",
+            "bank passbook"
+          ],
+          "hi": [
+            "बैंक प्रमाण",
+            "बैंक पासबुक"
+          ],
+          "hinglish": [
+            "bank proof",
+            "passbook"
+          ]
+        },
+        "associated_requirement_ids": [],
+        "mandatory": true,
+        "alternative_document_ids": [
+          "doc-guardian-bank"
+        ],
+        "supported_citizen_states": [
+          "available",
+          "missing",
+          "expired",
+          "pending",
+          "unknown"
+        ],
+        "source_ids": [
+          "src-documents"
+        ],
+        "display_name": {
+          "en": "Bank account proof",
+          "hi": "बैंक खाते का प्रमाण"
+        },
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo",
+        "fictional": true,
+        "approval_status": "demo_only"
+      }
+    },
+    {
+      "id": "document:doc-enrollment-letter",
+      "label": "School enrollment letter",
+      "type": "document",
+      "metadata": {
+        "node_id": "document:doc-enrollment-letter",
+        "original_record_id": "doc-enrollment-letter",
+        "node_type": "document",
+        "document_id": "doc-enrollment-letter",
+        "document_name": {
+          "en": "School enrollment letter",
+          "hi": "विद्यालय नामांकन पत्र"
+        },
+        "description": {
+          "en": "A fictional alternative to the fictional admission certificate.",
+          "hi": "काल्पनिक प्रवेश प्रमाण पत्र का काल्पनिक विकल्प।"
+        },
+        "aliases": {
+          "en": [
+            "school letter",
+            "enrollment letter"
+          ],
+          "hi": [
+            "स्कूल पत्र",
+            "नामांकन पत्र"
+          ],
+          "hinglish": [
+            "school letter",
+            "enrollment letter"
+          ]
+        },
+        "associated_requirement_ids": [
+          "req-a-status",
+          "req-b-status"
+        ],
+        "mandatory": false,
+        "alternative_document_ids": [],
+        "supported_citizen_states": [
+          "available",
+          "missing",
+          "expired",
+          "pending",
+          "unknown"
+        ],
+        "source_ids": [
+          "src-documents"
+        ],
+        "display_name": {
+          "en": "School enrollment letter",
+          "hi": "विद्यालय नामांकन पत्र"
+        },
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo",
+        "fictional": true,
+        "approval_status": "demo_only"
+      }
+    },
+    {
+      "id": "document:doc-guardian-bank",
+      "label": "Guardian account proof",
+      "type": "document",
+      "metadata": {
+        "node_id": "document:doc-guardian-bank",
+        "original_record_id": "doc-guardian-bank",
+        "node_type": "document",
+        "document_id": "doc-guardian-bank",
+        "document_name": {
+          "en": "Guardian account proof",
+          "hi": "अभिभावक के खाते का प्रमाण"
+        },
+        "description": {
+          "en": "A fictional alternative document for a fictional minor-student exception.",
+          "hi": "काल्पनिक नाबालिग विद्यार्थी अपवाद के लिए काल्पनिक वैकल्पिक दस्तावेज़।"
+        },
+        "aliases": {
+          "en": [
+            "guardian bank proof"
+          ],
+          "hi": [
+            "अभिभावक बैंक प्रमाण"
+          ],
+          "hinglish": [
+            "guardian bank proof"
+          ]
+        },
+        "associated_requirement_ids": [],
+        "mandatory": false,
+        "applicable_when": {
+          "field": "student_status",
+          "operator": "eq",
+          "value": "minor"
+        },
+        "alternative_document_ids": [],
+        "supported_citizen_states": [
+          "available",
+          "missing",
+          "expired",
+          "pending",
+          "unknown"
+        ],
+        "source_ids": [
+          "src-documents"
+        ],
+        "display_name": {
+          "en": "Guardian account proof",
+          "hi": "अभिभावक के खाते का प्रमाण"
+        },
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo",
+        "fictional": true,
+        "approval_status": "demo_only"
+      }
+    },
+    {
+      "id": "document:doc-identity",
+      "label": "Identity proof",
+      "type": "document",
+      "metadata": {
+        "node_id": "document:doc-identity",
+        "original_record_id": "doc-identity",
+        "node_type": "document",
+        "document_id": "doc-identity",
+        "document_name": {
+          "en": "Identity proof",
+          "hi": "पहचान का प्रमाण"
+        },
+        "description": {
+          "en": "Any identity record stated in the synthetic development guide.",
+          "hi": "काल्पनिक विकास मार्गदर्शिका में बताया गया कोई पहचान रिकॉर्ड।"
+        },
+        "aliases": {
+          "en": [
+            "identity card",
+            "identity proof"
+          ],
+          "hi": [
+            "पहचान प्रमाण",
+            "पहचान पत्र"
+          ],
+          "hinglish": [
+            "ID proof",
+            "identity proof"
+          ]
+        },
+        "associated_requirement_ids": [],
+        "mandatory": true,
+        "alternative_document_ids": [],
+        "supported_citizen_states": [
+          "available",
+          "missing",
+          "expired",
+          "pending",
+          "unknown"
+        ],
+        "source_ids": [
+          "src-documents"
+        ],
+        "display_name": {
+          "en": "Identity proof",
+          "hi": "पहचान का प्रमाण"
+        },
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo",
+        "fictional": true,
+        "approval_status": "demo_only"
+      }
+    },
+    {
+      "id": "document:doc-income",
+      "label": "Income certificate",
+      "type": "document",
+      "metadata": {
+        "node_id": "document:doc-income",
+        "original_record_id": "doc-income",
+        "node_type": "document",
+        "document_id": "doc-income",
+        "document_name": {
+          "en": "Income certificate",
+          "hi": "आय प्रमाण पत्र"
+        },
+        "description": {
+          "en": "A fictional document item shown when annual income information is supplied.",
+          "hi": "वार्षिक आय की जानकारी देने पर दिखाई जाने वाली काल्पनिक दस्तावेज़ मद।"
+        },
+        "aliases": {
+          "en": [
+            "income certificate"
+          ],
+          "hi": [
+            "आय प्रमाण पत्र"
+          ],
+          "hinglish": [
+            "income certificate"
+          ]
+        },
+        "associated_requirement_ids": [
+          "req-a-income",
+          "req-b-income"
+        ],
+        "mandatory": true,
+        "applicable_when": {
+          "all": [
+            {
+              "field": "annual_family_income",
+              "operator": "exists",
+              "value": true
+            },
+            {
+              "field": "student_status",
+              "operator": "exists",
+              "value": true
+            }
+          ]
+        },
+        "alternative_document_ids": [],
+        "supported_citizen_states": [
+          "available",
+          "missing",
+          "expired",
+          "pending",
+          "unknown"
+        ],
+        "source_ids": [
+          "src-documents"
+        ],
+        "display_name": {
+          "en": "Income certificate",
+          "hi": "आय प्रमाण पत्र"
+        },
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo",
+        "fictional": true,
+        "approval_status": "demo_only"
+      }
+    },
+    {
+      "id": "document:doc-marksheet",
+      "label": "Academic marksheet",
+      "type": "document",
+      "metadata": {
+        "node_id": "document:doc-marksheet",
+        "original_record_id": "doc-marksheet",
+        "node_type": "document",
+        "document_id": "doc-marksheet",
+        "document_name": {
+          "en": "Academic marksheet",
+          "hi": "शैक्षणिक अंकपत्र"
+        },
+        "description": {
+          "en": "A fictional academic record used in the demonstration only.",
+          "hi": "केवल प्रदर्शन में उपयोग किया गया काल्पनिक शैक्षणिक रिकॉर्ड।"
+        },
+        "aliases": {
+          "en": [
+            "marksheet",
+            "grade report"
+          ],
+          "hi": [
+            "अंकपत्र",
+            "मार्कशीट"
+          ],
+          "hinglish": [
+            "marksheet",
+            "result sheet"
+          ]
+        },
+        "associated_requirement_ids": [
+          "req-a-marks",
+          "req-b-marks"
+        ],
+        "mandatory": true,
+        "alternative_document_ids": [],
+        "supported_citizen_states": [
+          "available",
+          "missing",
+          "expired",
+          "pending",
+          "unknown"
+        ],
+        "source_ids": [
+          "src-documents"
+        ],
+        "display_name": {
+          "en": "Academic marksheet",
+          "hi": "शैक्षणिक अंकपत्र"
+        },
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo",
+        "fictional": true,
+        "approval_status": "demo_only"
+      }
+    },
+    {
+      "id": "exception:exception-minor-bank-proof",
+      "label": "exception-minor-bank-proof",
+      "type": "exception",
+      "metadata": {
+        "node_id": "exception:exception-minor-bank-proof",
+        "original_record_id": "exception-minor-bank-proof",
+        "node_type": "exception",
+        "exception_id": "exception-minor-bank-proof",
+        "service_id": "demo-student-support-a",
+        "affected_requirement_ids": [
+          "req-a-status"
+        ],
+        "affected_document_ids": [
+          "doc-bank"
+        ],
+        "condition": {
+          "field": "student_status",
+          "operator": "eq",
+          "value": "minor"
+        },
+        "alternative_document_ids": [
+          "doc-guardian-bank"
+        ],
+        "explanation": {
+          "en": "Fictional demo exception: a guardian account record is shown as an alternative for a minor. It is not policy.",
+          "hi": "काल्पनिक डेमो अपवाद: नाबालिग के लिए अभिभावक खाते का रिकॉर्ड विकल्प के रूप में दिखाया गया है। यह नीति नहीं है।"
+        },
+        "source_ids": [
+          "src-exception"
+        ],
+        "display_name": "exception-minor-bank-proof",
+        "description": {
+          "en": "Fictional demo exception: a guardian account record is shown as an alternative for a minor. It is not policy.",
+          "hi": "काल्पनिक डेमो अपवाद: नाबालिग के लिए अभिभावक खाते का रिकॉर्ड विकल्प के रूप में दिखाया गया है। यह नीति नहीं है।"
+        },
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo",
+        "fictional": true,
+        "approval_status": "demo_only"
+      }
+    },
+    {
+      "id": "exception:exception-unclear-record",
+      "label": "exception-unclear-record",
+      "type": "exception",
+      "metadata": {
+        "node_id": "exception:exception-unclear-record",
+        "original_record_id": "exception-unclear-record",
+        "node_type": "exception",
+        "exception_id": "exception-unclear-record",
+        "service_id": "demo-student-support-b",
+        "affected_requirement_ids": [
+          "req-b-marks"
+        ],
+        "affected_document_ids": [
+          "doc-marksheet"
+        ],
+        "condition": {
+          "field": "academic_record_state",
+          "operator": "eq",
+          "value": "ambiguous"
+        },
+        "alternative_document_ids": [],
+        "explanation": {
+          "en": "The fictional example cannot resolve unclear academic records automatically and requires human review.",
+          "hi": "काल्पनिक उदाहरण अस्पष्ट शैक्षणिक रिकॉर्ड का स्वतः समाधान नहीं करता; मानव समीक्षा आवश्यक है।"
+        },
+        "source_ids": [
+          "src-exception"
+        ],
+        "display_name": "exception-unclear-record",
+        "description": {
+          "en": "The fictional example cannot resolve unclear academic records automatically and requires human review.",
+          "hi": "काल्पनिक उदाहरण अस्पष्ट शैक्षणिक रिकॉर्ड का स्वतः समाधान नहीं करता; मानव समीक्षा आवश्यक है।"
+        },
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo",
+        "fictional": true,
+        "approval_status": "demo_only"
+      }
+    },
+    {
+      "id": "requirement:req-a-education",
+      "label": "Education level",
+      "type": "requirement",
+      "metadata": {
+        "node_id": "requirement:req-a-education",
+        "original_record_id": "req-a-education",
+        "node_type": "requirement",
+        "requirement_id": "req-a-education",
+        "service_id": "demo-student-support-a",
+        "field_name": "education_level",
+        "display_name": {
+          "en": "Education level",
+          "hi": "शिक्षा का स्तर"
+        },
+        "description": {
+          "en": "The student's current class or level in this fictional example.",
+          "hi": "इस काल्पनिक उदाहरण में विद्यार्थी की वर्तमान कक्षा या स्तर।"
+        },
+        "data_type": "categorical",
+        "mandatory": true,
+        "clarification_question": {
+          "en": "Which class or education level is the student currently in?",
+          "hi": "विद्यार्थी अभी किस कक्षा या शिक्षा स्तर में है?"
+        },
+        "source_ids": [
+          "src-facts"
+        ],
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo",
+        "fictional": true,
+        "approval_status": "demo_only"
+      }
+    },
+    {
+      "id": "requirement:req-a-income",
+      "label": "Annual family income",
+      "type": "requirement",
+      "metadata": {
+        "node_id": "requirement:req-a-income",
+        "original_record_id": "req-a-income",
+        "node_type": "requirement",
+        "requirement_id": "req-a-income",
+        "service_id": "demo-student-support-a",
+        "field_name": "annual_family_income",
+        "display_name": {
+          "en": "Annual family income",
+          "hi": "परिवार की वार्षिक आय"
+        },
+        "description": {
+          "en": "A synthetic annual household amount used only by this fictional pathway.",
+          "hi": "इस काल्पनिक मार्ग में केवल उदाहरण के लिए उपयोग की गई वार्षिक घरेलू राशि।"
+        },
+        "data_type": "numeric",
+        "mandatory": true,
+        "clarification_question": {
+          "en": "What is the approximate annual family income?",
+          "hi": "परिवार की लगभग वार्षिक आय कितनी है?"
+        },
+        "source_ids": [
+          "src-facts"
+        ],
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo",
+        "fictional": true,
+        "approval_status": "demo_only"
+      }
+    },
+    {
+      "id": "requirement:req-a-marks",
+      "label": "Previous examination marks",
+      "type": "requirement",
+      "metadata": {
+        "node_id": "requirement:req-a-marks",
+        "original_record_id": "req-a-marks",
+        "node_type": "requirement",
+        "requirement_id": "req-a-marks",
+        "service_id": "demo-student-support-a",
+        "field_name": "previous_marks",
+        "display_name": {
+          "en": "Previous examination marks",
+          "hi": "पिछली परीक्षा के अंक"
+        },
+        "description": {
+          "en": "The prior examination percentage in the synthetic example.",
+          "hi": "काल्पनिक उदाहरण में पिछली परीक्षा का प्रतिशत।"
+        },
+        "data_type": "numeric",
+        "mandatory": true,
+        "clarification_question": {
+          "en": "What percentage did the student score in the previous examination?",
+          "hi": "विद्यार्थी ने पिछली परीक्षा में कितने प्रतिशत अंक प्राप्त किए?"
+        },
+        "source_ids": [
+          "src-facts"
+        ],
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo",
+        "fictional": true,
+        "approval_status": "demo_only"
+      }
+    },
+    {
+      "id": "requirement:req-a-status",
+      "label": "Student status",
+      "type": "requirement",
+      "metadata": {
+        "node_id": "requirement:req-a-status",
+        "original_record_id": "req-a-status",
+        "node_type": "requirement",
+        "requirement_id": "req-a-status",
+        "service_id": "demo-student-support-a",
+        "field_name": "student_status",
+        "display_name": {
+          "en": "Student status",
+          "hi": "विद्यार्थी की स्थिति"
+        },
+        "description": {
+          "en": "Whether the student is currently enrolled, applying, or a minor for the demo.",
+          "hi": "डेमो के लिए विद्यार्थी वर्तमान में पढ़ रहा है, आवेदन कर रहा है या नाबालिग है।"
+        },
+        "data_type": "categorical",
+        "mandatory": true,
+        "clarification_question": {
+          "en": "Is the student currently enrolled, applying, or under a guardian's care?",
+          "hi": "क्या विद्यार्थी अभी पढ़ रहा है, आवेदन कर रहा है या अभिभावक की देखरेख में है?"
+        },
+        "source_ids": [
+          "src-facts"
+        ],
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo",
+        "fictional": true,
+        "approval_status": "demo_only"
+      }
+    },
+    {
+      "id": "requirement:req-b-education",
+      "label": "Education level",
+      "type": "requirement",
+      "metadata": {
+        "node_id": "requirement:req-b-education",
+        "original_record_id": "req-b-education",
+        "node_type": "requirement",
+        "requirement_id": "req-b-education",
+        "service_id": "demo-student-support-b",
+        "field_name": "education_level",
+        "display_name": {
+          "en": "Education level",
+          "hi": "शिक्षा का स्तर"
+        },
+        "description": {
+          "en": "The student's current class or level in this fictional example.",
+          "hi": "इस काल्पनिक उदाहरण में विद्यार्थी की वर्तमान कक्षा या स्तर।"
+        },
+        "data_type": "categorical",
+        "mandatory": true,
+        "clarification_question": {
+          "en": "Which class or education level is the student currently in?",
+          "hi": "विद्यार्थी अभी किस कक्षा या शिक्षा स्तर में है?"
+        },
+        "source_ids": [
+          "src-facts"
+        ],
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo",
+        "fictional": true,
+        "approval_status": "demo_only"
+      }
+    },
+    {
+      "id": "requirement:req-b-income",
+      "label": "Annual family income",
+      "type": "requirement",
+      "metadata": {
+        "node_id": "requirement:req-b-income",
+        "original_record_id": "req-b-income",
+        "node_type": "requirement",
+        "requirement_id": "req-b-income",
+        "service_id": "demo-student-support-b",
+        "field_name": "annual_family_income",
+        "display_name": {
+          "en": "Annual family income",
+          "hi": "परिवार की वार्षिक आय"
+        },
+        "description": {
+          "en": "A synthetic annual household amount used only by this fictional pathway.",
+          "hi": "इस काल्पनिक मार्ग में केवल उदाहरण के लिए उपयोग की गई वार्षिक घरेलू राशि।"
+        },
+        "data_type": "numeric",
+        "mandatory": true,
+        "clarification_question": {
+          "en": "What is the approximate annual family income?",
+          "hi": "परिवार की लगभग वार्षिक आय कितनी है?"
+        },
+        "source_ids": [
+          "src-facts"
+        ],
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo",
+        "fictional": true,
+        "approval_status": "demo_only"
+      }
+    },
+    {
+      "id": "requirement:req-b-marks",
+      "label": "Previous examination marks",
+      "type": "requirement",
+      "metadata": {
+        "node_id": "requirement:req-b-marks",
+        "original_record_id": "req-b-marks",
+        "node_type": "requirement",
+        "requirement_id": "req-b-marks",
+        "service_id": "demo-student-support-b",
+        "field_name": "previous_marks",
+        "display_name": {
+          "en": "Previous examination marks",
+          "hi": "पिछली परीक्षा के अंक"
+        },
+        "description": {
+          "en": "The prior examination percentage in the synthetic example.",
+          "hi": "काल्पनिक उदाहरण में पिछली परीक्षा का प्रतिशत।"
+        },
+        "data_type": "numeric",
+        "mandatory": true,
+        "clarification_question": {
+          "en": "What percentage did the student score in the previous examination?",
+          "hi": "विद्यार्थी ने पिछली परीक्षा में कितने प्रतिशत अंक प्राप्त किए?"
+        },
+        "source_ids": [
+          "src-facts"
+        ],
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo",
+        "fictional": true,
+        "approval_status": "demo_only"
+      }
+    },
+    {
+      "id": "requirement:req-b-status",
+      "label": "Student status",
+      "type": "requirement",
+      "metadata": {
+        "node_id": "requirement:req-b-status",
+        "original_record_id": "req-b-status",
+        "node_type": "requirement",
+        "requirement_id": "req-b-status",
+        "service_id": "demo-student-support-b",
+        "field_name": "student_status",
+        "display_name": {
+          "en": "Student status",
+          "hi": "विद्यार्थी की स्थिति"
+        },
+        "description": {
+          "en": "Whether the student is currently enrolled, applying, or a minor for the demo.",
+          "hi": "डेमो के लिए विद्यार्थी वर्तमान में पढ़ रहा है, आवेदन कर रहा है या नाबालिग है।"
+        },
+        "data_type": "categorical",
+        "mandatory": true,
+        "clarification_question": {
+          "en": "Is the student currently enrolled, applying, or under a guardian's care?",
+          "hi": "क्या विद्यार्थी अभी पढ़ रहा है, आवेदन कर रहा है या अभिभावक की देखरेख में है?"
+        },
+        "source_ids": [
+          "src-facts"
+        ],
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo",
+        "fictional": true,
+        "approval_status": "demo_only"
+      }
+    },
+    {
+      "id": "rule:rule-a-income-band",
+      "label": "rule-a-income-band",
+      "type": "rule",
+      "metadata": {
+        "node_id": "rule:rule-a-income-band",
+        "original_record_id": "rule-a-income-band",
+        "node_type": "rule",
+        "rule_id": "rule-a-income-band",
+        "service_id": "demo-student-support-a",
+        "requirement_id": "req-a-income",
+        "field": "annual_family_income",
+        "operator": "between",
+        "expected_value": [
+          0,
+          300000
+        ],
+        "unit": "INR_per_year",
+        "description": "Fictional numeric example only; no real eligibility meaning.",
+        "source_ids": [
+          "src-rule-a"
+        ],
+        "display_name": "rule-a-income-band",
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo",
+        "fictional": true,
+        "approval_status": "demo_only"
+      }
+    },
+    {
+      "id": "rule:rule-a-marks-floor",
+      "label": "rule-a-marks-floor",
+      "type": "rule",
+      "metadata": {
+        "node_id": "rule:rule-a-marks-floor",
+        "original_record_id": "rule-a-marks-floor",
+        "node_type": "rule",
+        "rule_id": "rule-a-marks-floor",
+        "service_id": "demo-student-support-a",
+        "requirement_id": "req-a-marks",
+        "field": "previous_marks",
+        "operator": "gte",
+        "expected_value": 70,
+        "unit": "percent",
+        "description": "Fictional numeric example only; no real eligibility meaning.",
+        "source_ids": [
+          "src-rule-a"
+        ],
+        "display_name": "rule-a-marks-floor",
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo",
+        "fictional": true,
+        "approval_status": "demo_only"
+      }
+    },
+    {
+      "id": "rule:rule-b-income-band",
+      "label": "rule-b-income-band",
+      "type": "rule",
+      "metadata": {
+        "node_id": "rule:rule-b-income-band",
+        "original_record_id": "rule-b-income-band",
+        "node_type": "rule",
+        "rule_id": "rule-b-income-band",
+        "service_id": "demo-student-support-b",
+        "requirement_id": "req-b-income",
+        "field": "annual_family_income",
+        "operator": "between",
+        "expected_value": [
+          300001,
+          500000
+        ],
+        "unit": "INR_per_year",
+        "description": "Fictional numeric example only; no real eligibility meaning.",
+        "source_ids": [
+          "src-rule-b"
+        ],
+        "display_name": "rule-b-income-band",
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo",
+        "fictional": true,
+        "approval_status": "demo_only"
+      }
+    },
+    {
+      "id": "rule:rule-b-marks-floor",
+      "label": "rule-b-marks-floor",
+      "type": "rule",
+      "metadata": {
+        "node_id": "rule:rule-b-marks-floor",
+        "original_record_id": "rule-b-marks-floor",
+        "node_type": "rule",
+        "rule_id": "rule-b-marks-floor",
+        "service_id": "demo-student-support-b",
+        "requirement_id": "req-b-marks",
+        "field": "previous_marks",
+        "operator": "gte",
+        "expected_value": 65,
+        "unit": "percent",
+        "description": "Fictional numeric example only; no real eligibility meaning.",
+        "source_ids": [
+          "src-rule-b"
+        ],
+        "display_name": "rule-b-marks-floor",
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo",
+        "fictional": true,
+        "approval_status": "demo_only"
+      }
+    },
+    {
+      "id": "service:demo-student-support-a",
+      "label": "Demo Student Support Pathway A",
+      "type": "service",
+      "metadata": {
+        "node_id": "service:demo-student-support-a",
+        "original_record_id": "demo-student-support-a",
+        "node_type": "service",
+        "service_id": "demo-student-support-a",
+        "service_name": {
+          "en": "Demo Student Support Pathway A",
+          "hi": "डेमो विद्यार्थी सहायता मार्ग A"
+        },
+        "service_category": "fictional_education_assistance",
+        "description": {
+          "en": "Fictional development pathway A; not a real scheme or official service.",
+          "hi": "काल्पनिक विकास मार्ग A; यह वास्तविक योजना या आधिकारिक सेवा नहीं है।"
+        },
+        "supported_intents": [
+          "education_financial_assistance",
+          "document_inquiry",
+          "provide_information"
+        ],
+        "required_fact_ids": [
+          "education_level",
+          "annual_family_income",
+          "previous_marks",
+          "student_status"
+        ],
+        "requirement_ids": [
+          "req-a-education",
+          "req-a-income",
+          "req-a-marks",
+          "req-a-status"
+        ],
+        "document_ids": [
+          "doc-identity",
+          "doc-income",
+          "doc-marksheet",
+          "doc-admission",
+          "doc-bank",
+          "doc-enrollment-letter",
+          "doc-guardian-bank"
+        ],
+        "exception_ids": [
+          "exception-minor-bank-proof"
+        ],
+        "action_ids": [
+          "action-a-collect",
+          "action-a-obtain"
+        ],
+        "source_ids": [
+          "src-overview"
+        ],
+        "active_status": "active",
+        "display_name": {
+          "en": "Demo Student Support Pathway A",
+          "hi": "डेमो विद्यार्थी सहायता मार्ग A"
+        },
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo",
+        "fictional": true,
+        "approval_status": "demo_only"
+      }
+    },
+    {
+      "id": "service:demo-student-support-b",
+      "label": "Demo Student Support Pathway B",
+      "type": "service",
+      "metadata": {
+        "node_id": "service:demo-student-support-b",
+        "original_record_id": "demo-student-support-b",
+        "node_type": "service",
+        "service_id": "demo-student-support-b",
+        "service_name": {
+          "en": "Demo Student Support Pathway B",
+          "hi": "डेमो विद्यार्थी सहायता मार्ग B"
+        },
+        "service_category": "fictional_education_assistance",
+        "description": {
+          "en": "Fictional development pathway B; not a real scheme or official service.",
+          "hi": "काल्पनिक विकास मार्ग B; यह वास्तविक योजना या आधिकारिक सेवा नहीं है।"
+        },
+        "supported_intents": [
+          "education_financial_assistance",
+          "document_inquiry",
+          "provide_information"
+        ],
+        "required_fact_ids": [
+          "education_level",
+          "annual_family_income",
+          "previous_marks",
+          "student_status"
+        ],
+        "requirement_ids": [
+          "req-b-education",
+          "req-b-income",
+          "req-b-marks",
+          "req-b-status"
+        ],
+        "document_ids": [
+          "doc-identity",
+          "doc-income",
+          "doc-marksheet",
+          "doc-admission",
+          "doc-bank",
+          "doc-enrollment-letter",
+          "doc-guardian-bank"
+        ],
+        "exception_ids": [
+          "exception-unclear-record"
+        ],
+        "action_ids": [
+          "action-b-confirm",
+          "action-b-mock",
+          "action-b-referral",
+          "action-b-review"
+        ],
+        "source_ids": [
+          "src-overview"
+        ],
+        "active_status": "active",
+        "display_name": {
+          "en": "Demo Student Support Pathway B",
+          "hi": "डेमो विद्यार्थी सहायता मार्ग B"
+        },
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo",
+        "fictional": true,
+        "approval_status": "demo_only"
+      }
+    },
+    {
+      "id": "source:src-actions",
+      "label": "Invented software actions",
+      "type": "source",
+      "metadata": {
+        "node_id": "source:src-actions",
+        "original_record_id": "src-actions",
+        "node_type": "source",
+        "source_id": "src-actions",
+        "document_id": "demo-fictional-development-guide",
+        "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+        "document_version": "1.0.0",
+        "page_number": 7,
+        "section_id": "actions",
+        "section_title": "Invented software actions",
+        "language": "en",
+        "fictional": true,
+        "approval_status": "demo_only",
+        "display_name": "Invented software actions",
+        "description": "Invented software actions",
+        "source_ids": [],
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo"
+      }
+    },
+    {
+      "id": "source:src-documents",
+      "label": "Synthetic document examples",
+      "type": "source",
+      "metadata": {
+        "node_id": "source:src-documents",
+        "original_record_id": "src-documents",
+        "node_type": "source",
+        "source_id": "src-documents",
+        "document_id": "demo-fictional-development-guide",
+        "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+        "document_version": "1.0.0",
+        "page_number": 3,
+        "section_id": "documents",
+        "section_title": "Synthetic document examples",
+        "language": "en",
+        "fictional": true,
+        "approval_status": "demo_only",
+        "display_name": "Synthetic document examples",
+        "description": "Synthetic document examples",
+        "source_ids": [],
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo"
+      }
+    },
+    {
+      "id": "source:src-exception",
+      "label": "Invented exceptions and uncertainty",
+      "type": "source",
+      "metadata": {
+        "node_id": "source:src-exception",
+        "original_record_id": "src-exception",
+        "node_type": "source",
+        "source_id": "src-exception",
+        "document_id": "demo-fictional-development-guide",
+        "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+        "document_version": "1.0.0",
+        "page_number": 6,
+        "section_id": "exceptions",
+        "section_title": "Invented exceptions and uncertainty",
+        "language": "en",
+        "fictional": true,
+        "approval_status": "demo_only",
+        "display_name": "Invented exceptions and uncertainty",
+        "description": "Invented exceptions and uncertainty",
+        "source_ids": [],
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo"
+      }
+    },
+    {
+      "id": "source:src-facts",
+      "label": "Synthetic information fields",
+      "type": "source",
+      "metadata": {
+        "node_id": "source:src-facts",
+        "original_record_id": "src-facts",
+        "node_type": "source",
+        "source_id": "src-facts",
+        "document_id": "demo-fictional-development-guide",
+        "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+        "document_version": "1.0.0",
+        "page_number": 2,
+        "section_id": "student-facts",
+        "section_title": "Synthetic information fields",
+        "language": "en",
+        "fictional": true,
+        "approval_status": "demo_only",
+        "display_name": "Synthetic information fields",
+        "description": "Synthetic information fields",
+        "source_ids": [],
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo"
+      }
+    },
+    {
+      "id": "source:src-hindi-warning",
+      "label": "Hindi synthetic disclaimer",
+      "type": "source",
+      "metadata": {
+        "node_id": "source:src-hindi-warning",
+        "original_record_id": "src-hindi-warning",
+        "node_type": "source",
+        "source_id": "src-hindi-warning",
+        "document_id": "demo-fictional-development-guide",
+        "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+        "document_version": "1.0.0",
+        "page_number": 8,
+        "section_id": "hindi-warning",
+        "section_title": "Hindi synthetic disclaimer",
+        "language": "hi",
+        "fictional": true,
+        "approval_status": "demo_only",
+        "display_name": "Hindi synthetic disclaimer",
+        "description": "Hindi synthetic disclaimer",
+        "source_ids": [],
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo"
+      }
+    },
+    {
+      "id": "source:src-overview",
+      "label": "Fictional demo scope",
+      "type": "source",
+      "metadata": {
+        "node_id": "source:src-overview",
+        "original_record_id": "src-overview",
+        "node_type": "source",
+        "source_id": "src-overview",
+        "document_id": "demo-fictional-development-guide",
+        "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+        "document_version": "1.0.0",
+        "page_number": 1,
+        "section_id": "overview",
+        "section_title": "Fictional demo scope",
+        "language": "en",
+        "fictional": true,
+        "approval_status": "demo_only",
+        "display_name": "Fictional demo scope",
+        "description": "Fictional demo scope",
+        "source_ids": [],
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo"
+      }
+    },
+    {
+      "id": "source:src-rule-a",
+      "label": "Invented pathway A values",
+      "type": "source",
+      "metadata": {
+        "node_id": "source:src-rule-a",
+        "original_record_id": "src-rule-a",
+        "node_type": "source",
+        "source_id": "src-rule-a",
+        "document_id": "demo-fictional-development-guide",
+        "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+        "document_version": "1.0.0",
+        "page_number": 4,
+        "section_id": "pathway-a-values",
+        "section_title": "Invented pathway A values",
+        "language": "en",
+        "fictional": true,
+        "approval_status": "demo_only",
+        "display_name": "Invented pathway A values",
+        "description": "Invented pathway A values",
+        "source_ids": [],
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo"
+      }
+    },
+    {
+      "id": "source:src-rule-b",
+      "label": "Invented pathway B values",
+      "type": "source",
+      "metadata": {
+        "node_id": "source:src-rule-b",
+        "original_record_id": "src-rule-b",
+        "node_type": "source",
+        "source_id": "src-rule-b",
+        "document_id": "demo-fictional-development-guide",
+        "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+        "document_version": "1.0.0",
+        "page_number": 5,
+        "section_id": "pathway-b-values",
+        "section_title": "Invented pathway B values",
+        "language": "en",
+        "fictional": true,
+        "approval_status": "demo_only",
+        "display_name": "Invented pathway B values",
+        "description": "Invented pathway B values",
+        "source_ids": [],
+        "knowledge_pack_id": "jansathi-demo-education-v1",
+        "knowledge_version": "1.0.0",
+        "knowledge_mode": "demo"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "[\"action:action-a-collect\",\"SUPPORTED_BY\",\"source:src-actions\"]",
+      "source": "action:action-a-collect",
+      "target": "source:src-actions",
+      "label": "SUPPORTED_BY",
+      "relationship": "SUPPORTED_BY",
+      "reference_field": "source_ids",
+      "derived": false,
+      "source_ids": [
+        "src-actions"
+      ],
+      "conditional": true,
+      "applicable_when": {
+        "field": "education_level",
+        "operator": "exists",
+        "value": false
+      }
+    },
+    {
+      "id": "[\"action:action-a-obtain\",\"SUPPORTED_BY\",\"source:src-actions\"]",
+      "source": "action:action-a-obtain",
+      "target": "source:src-actions",
+      "label": "SUPPORTED_BY",
+      "relationship": "SUPPORTED_BY",
+      "reference_field": "source_ids",
+      "derived": false,
+      "source_ids": [
+        "src-actions"
+      ],
+      "conditional": true,
+      "applicable_when": {
+        "field": "doc-income",
+        "operator": "eq",
+        "value": "missing"
+      }
+    },
+    {
+      "id": "[\"action:action-b-confirm\",\"SUPPORTED_BY\",\"source:src-actions\"]",
+      "source": "action:action-b-confirm",
+      "target": "source:src-actions",
+      "label": "SUPPORTED_BY",
+      "relationship": "SUPPORTED_BY",
+      "reference_field": "source_ids",
+      "derived": false,
+      "source_ids": [
+        "src-actions"
+      ],
+      "conditional": true,
+      "applicable_when": {
+        "field": "annual_family_income",
+        "operator": "exists",
+        "value": true
+      }
+    },
+    {
+      "id": "[\"action:action-b-mock\",\"SUPPORTED_BY\",\"source:src-actions\"]",
+      "source": "action:action-b-mock",
+      "target": "source:src-actions",
+      "label": "SUPPORTED_BY",
+      "relationship": "SUPPORTED_BY",
+      "reference_field": "source_ids",
+      "derived": false,
+      "source_ids": [
+        "src-actions"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "[\"action:action-b-referral\",\"SUPPORTED_BY\",\"source:src-actions\"]",
+      "source": "action:action-b-referral",
+      "target": "source:src-actions",
+      "label": "SUPPORTED_BY",
+      "relationship": "SUPPORTED_BY",
+      "reference_field": "source_ids",
+      "derived": false,
+      "source_ids": [
+        "src-actions"
+      ],
+      "conditional": true,
+      "applicable_when": {
+        "field": "human_review_required",
+        "operator": "eq",
+        "value": true
+      }
+    },
+    {
+      "id": "[\"action:action-b-review\",\"SUPPORTED_BY\",\"source:src-actions\"]",
+      "source": "action:action-b-review",
+      "target": "source:src-actions",
+      "label": "SUPPORTED_BY",
+      "relationship": "SUPPORTED_BY",
+      "reference_field": "source_ids",
+      "derived": false,
+      "source_ids": [
+        "src-actions"
+      ],
+      "conditional": true,
+      "applicable_when": {
+        "field": "academic_record_state",
+        "operator": "eq",
+        "value": "ambiguous"
+      }
+    },
+    {
+      "id": "[\"document:doc-admission\",\"HAS_ALTERNATIVE\",\"document:doc-enrollment-letter\"]",
+      "source": "document:doc-admission",
+      "target": "document:doc-enrollment-letter",
+      "label": "HAS_ALTERNATIVE",
+      "relationship": "HAS_ALTERNATIVE",
+      "reference_field": "alternative_document_ids",
+      "derived": false,
+      "source_ids": [
+        "src-documents"
+      ],
+      "conditional": false,
+      "mandatory": false
+    },
+    {
+      "id": "[\"document:doc-admission\",\"SUPPORTED_BY\",\"source:src-documents\"]",
+      "source": "document:doc-admission",
+      "target": "source:src-documents",
+      "label": "SUPPORTED_BY",
+      "relationship": "SUPPORTED_BY",
+      "reference_field": "source_ids",
+      "derived": false,
+      "source_ids": [
+        "src-documents"
+      ],
+      "conditional": true,
+      "applicable_when": {
+        "field": "student_status",
+        "operator": "eq",
+        "value": "enrolled"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "[\"document:doc-bank\",\"HAS_ALTERNATIVE\",\"document:doc-guardian-bank\"]",
+      "source": "document:doc-bank",
+      "target": "document:doc-guardian-bank",
+      "label": "HAS_ALTERNATIVE",
+      "relationship": "HAS_ALTERNATIVE",
+      "reference_field": "alternative_document_ids",
+      "derived": false,
+      "source_ids": [
+        "src-documents"
+      ],
+      "conditional": true,
+      "applicable_when": {
+        "field": "student_status",
+        "operator": "eq",
+        "value": "minor"
+      },
+      "mandatory": false
+    },
+    {
+      "id": "[\"document:doc-bank\",\"SUPPORTED_BY\",\"source:src-documents\"]",
+      "source": "document:doc-bank",
+      "target": "source:src-documents",
+      "label": "SUPPORTED_BY",
+      "relationship": "SUPPORTED_BY",
+      "reference_field": "source_ids",
+      "derived": false,
+      "source_ids": [
+        "src-documents"
+      ],
+      "conditional": false,
+      "mandatory": true
+    },
+    {
+      "id": "[\"document:doc-enrollment-letter\",\"SUPPORTED_BY\",\"source:src-documents\"]",
+      "source": "document:doc-enrollment-letter",
+      "target": "source:src-documents",
+      "label": "SUPPORTED_BY",
+      "relationship": "SUPPORTED_BY",
+      "reference_field": "source_ids",
+      "derived": false,
+      "source_ids": [
+        "src-documents"
+      ],
+      "conditional": false,
+      "mandatory": false
+    },
+    {
+      "id": "[\"document:doc-guardian-bank\",\"SUPPORTED_BY\",\"source:src-documents\"]",
+      "source": "document:doc-guardian-bank",
+      "target": "source:src-documents",
+      "label": "SUPPORTED_BY",
+      "relationship": "SUPPORTED_BY",
+      "reference_field": "source_ids",
+      "derived": false,
+      "source_ids": [
+        "src-documents"
+      ],
+      "conditional": true,
+      "applicable_when": {
+        "field": "student_status",
+        "operator": "eq",
+        "value": "minor"
+      },
+      "mandatory": false
+    },
+    {
+      "id": "[\"document:doc-identity\",\"SUPPORTED_BY\",\"source:src-documents\"]",
+      "source": "document:doc-identity",
+      "target": "source:src-documents",
+      "label": "SUPPORTED_BY",
+      "relationship": "SUPPORTED_BY",
+      "reference_field": "source_ids",
+      "derived": false,
+      "source_ids": [
+        "src-documents"
+      ],
+      "conditional": false,
+      "mandatory": true
+    },
+    {
+      "id": "[\"document:doc-income\",\"SUPPORTED_BY\",\"source:src-documents\"]",
+      "source": "document:doc-income",
+      "target": "source:src-documents",
+      "label": "SUPPORTED_BY",
+      "relationship": "SUPPORTED_BY",
+      "reference_field": "source_ids",
+      "derived": false,
+      "source_ids": [
+        "src-documents"
+      ],
+      "conditional": true,
+      "applicable_when": {
+        "all": [
+          {
+            "field": "annual_family_income",
+            "operator": "exists",
+            "value": true
+          },
+          {
+            "field": "student_status",
+            "operator": "exists",
+            "value": true
+          }
+        ]
+      },
+      "mandatory": true
+    },
+    {
+      "id": "[\"document:doc-marksheet\",\"SUPPORTED_BY\",\"source:src-documents\"]",
+      "source": "document:doc-marksheet",
+      "target": "source:src-documents",
+      "label": "SUPPORTED_BY",
+      "relationship": "SUPPORTED_BY",
+      "reference_field": "source_ids",
+      "derived": false,
+      "source_ids": [
+        "src-documents"
+      ],
+      "conditional": false,
+      "mandatory": true
+    },
+    {
+      "id": "[\"exception:exception-minor-bank-proof\",\"AFFECTS_DOCUMENT\",\"document:doc-bank\"]",
+      "source": "exception:exception-minor-bank-proof",
+      "target": "document:doc-bank",
+      "label": "AFFECTS_DOCUMENT",
+      "relationship": "AFFECTS_DOCUMENT",
+      "reference_field": "affected_document_ids",
+      "derived": false,
+      "source_ids": [
+        "src-exception"
+      ],
+      "conditional": true,
+      "condition": {
+        "field": "student_status",
+        "operator": "eq",
+        "value": "minor"
+      }
+    },
+    {
+      "id": "[\"exception:exception-minor-bank-proof\",\"PERMITS_ALTERNATIVE\",\"document:doc-guardian-bank\"]",
+      "source": "exception:exception-minor-bank-proof",
+      "target": "document:doc-guardian-bank",
+      "label": "PERMITS_ALTERNATIVE",
+      "relationship": "PERMITS_ALTERNATIVE",
+      "reference_field": "alternative_document_ids",
+      "derived": false,
+      "source_ids": [
+        "src-exception"
+      ],
+      "conditional": true,
+      "condition": {
+        "field": "student_status",
+        "operator": "eq",
+        "value": "minor"
+      }
+    },
+    {
+      "id": "[\"exception:exception-minor-bank-proof\",\"AFFECTS_REQUIREMENT\",\"requirement:req-a-status\"]",
+      "source": "exception:exception-minor-bank-proof",
+      "target": "requirement:req-a-status",
+      "label": "AFFECTS_REQUIREMENT",
+      "relationship": "AFFECTS_REQUIREMENT",
+      "reference_field": "affected_requirement_ids",
+      "derived": false,
+      "source_ids": [
+        "src-exception"
+      ],
+      "conditional": true,
+      "condition": {
+        "field": "student_status",
+        "operator": "eq",
+        "value": "minor"
+      }
+    },
+    {
+      "id": "[\"exception:exception-minor-bank-proof\",\"SUPPORTED_BY\",\"source:src-exception\"]",
+      "source": "exception:exception-minor-bank-proof",
+      "target": "source:src-exception",
+      "label": "SUPPORTED_BY",
+      "relationship": "SUPPORTED_BY",
+      "reference_field": "source_ids",
+      "derived": false,
+      "source_ids": [
+        "src-exception"
+      ],
+      "conditional": true,
+      "condition": {
+        "field": "student_status",
+        "operator": "eq",
+        "value": "minor"
+      }
+    },
+    {
+      "id": "[\"exception:exception-unclear-record\",\"AFFECTS_DOCUMENT\",\"document:doc-marksheet\"]",
+      "source": "exception:exception-unclear-record",
+      "target": "document:doc-marksheet",
+      "label": "AFFECTS_DOCUMENT",
+      "relationship": "AFFECTS_DOCUMENT",
+      "reference_field": "affected_document_ids",
+      "derived": false,
+      "source_ids": [
+        "src-exception"
+      ],
+      "conditional": true,
+      "condition": {
+        "field": "academic_record_state",
+        "operator": "eq",
+        "value": "ambiguous"
+      }
+    },
+    {
+      "id": "[\"exception:exception-unclear-record\",\"AFFECTS_REQUIREMENT\",\"requirement:req-b-marks\"]",
+      "source": "exception:exception-unclear-record",
+      "target": "requirement:req-b-marks",
+      "label": "AFFECTS_REQUIREMENT",
+      "relationship": "AFFECTS_REQUIREMENT",
+      "reference_field": "affected_requirement_ids",
+      "derived": false,
+      "source_ids": [
+        "src-exception"
+      ],
+      "conditional": true,
+      "condition": {
+        "field": "academic_record_state",
+        "operator": "eq",
+        "value": "ambiguous"
+      }
+    },
+    {
+      "id": "[\"exception:exception-unclear-record\",\"SUPPORTED_BY\",\"source:src-exception\"]",
+      "source": "exception:exception-unclear-record",
+      "target": "source:src-exception",
+      "label": "SUPPORTED_BY",
+      "relationship": "SUPPORTED_BY",
+      "reference_field": "source_ids",
+      "derived": false,
+      "source_ids": [
+        "src-exception"
+      ],
+      "conditional": true,
+      "condition": {
+        "field": "academic_record_state",
+        "operator": "eq",
+        "value": "ambiguous"
+      }
+    },
+    {
+      "id": "[\"requirement:req-a-education\",\"SUPPORTED_BY\",\"source:src-facts\"]",
+      "source": "requirement:req-a-education",
+      "target": "source:src-facts",
+      "label": "SUPPORTED_BY",
+      "relationship": "SUPPORTED_BY",
+      "reference_field": "source_ids",
+      "derived": false,
+      "source_ids": [
+        "src-facts"
+      ],
+      "conditional": false,
+      "mandatory": true
+    },
+    {
+      "id": "[\"requirement:req-a-income\",\"VERIFIED_BY\",\"document:doc-income\"]",
+      "source": "requirement:req-a-income",
+      "target": "document:doc-income",
+      "label": "VERIFIED_BY",
+      "relationship": "VERIFIED_BY",
+      "reference_field": "associated_requirement_ids",
+      "derived": true,
+      "source_ids": [
+        "src-documents"
+      ],
+      "conditional": true,
+      "applicable_when": {
+        "all": [
+          {
+            "field": "annual_family_income",
+            "operator": "exists",
+            "value": true
+          },
+          {
+            "field": "student_status",
+            "operator": "exists",
+            "value": true
+          }
+        ]
+      },
+      "mandatory": true
+    },
+    {
+      "id": "[\"requirement:req-a-income\",\"GOVERNED_BY\",\"rule:rule-a-income-band\"]",
+      "source": "requirement:req-a-income",
+      "target": "rule:rule-a-income-band",
+      "label": "GOVERNED_BY",
+      "relationship": "GOVERNED_BY",
+      "reference_field": "requirement_id",
+      "derived": true,
+      "source_ids": [
+        "src-rule-a"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "[\"requirement:req-a-income\",\"SUPPORTED_BY\",\"source:src-facts\"]",
+      "source": "requirement:req-a-income",
+      "target": "source:src-facts",
+      "label": "SUPPORTED_BY",
+      "relationship": "SUPPORTED_BY",
+      "reference_field": "source_ids",
+      "derived": false,
+      "source_ids": [
+        "src-facts"
+      ],
+      "conditional": false,
+      "mandatory": true
+    },
+    {
+      "id": "[\"requirement:req-a-marks\",\"VERIFIED_BY\",\"document:doc-marksheet\"]",
+      "source": "requirement:req-a-marks",
+      "target": "document:doc-marksheet",
+      "label": "VERIFIED_BY",
+      "relationship": "VERIFIED_BY",
+      "reference_field": "associated_requirement_ids",
+      "derived": true,
+      "source_ids": [
+        "src-documents"
+      ],
+      "conditional": false,
+      "mandatory": true
+    },
+    {
+      "id": "[\"requirement:req-a-marks\",\"GOVERNED_BY\",\"rule:rule-a-marks-floor\"]",
+      "source": "requirement:req-a-marks",
+      "target": "rule:rule-a-marks-floor",
+      "label": "GOVERNED_BY",
+      "relationship": "GOVERNED_BY",
+      "reference_field": "requirement_id",
+      "derived": true,
+      "source_ids": [
+        "src-rule-a"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "[\"requirement:req-a-marks\",\"SUPPORTED_BY\",\"source:src-facts\"]",
+      "source": "requirement:req-a-marks",
+      "target": "source:src-facts",
+      "label": "SUPPORTED_BY",
+      "relationship": "SUPPORTED_BY",
+      "reference_field": "source_ids",
+      "derived": false,
+      "source_ids": [
+        "src-facts"
+      ],
+      "conditional": false,
+      "mandatory": true
+    },
+    {
+      "id": "[\"requirement:req-a-status\",\"VERIFIED_BY\",\"document:doc-admission\"]",
+      "source": "requirement:req-a-status",
+      "target": "document:doc-admission",
+      "label": "VERIFIED_BY",
+      "relationship": "VERIFIED_BY",
+      "reference_field": "associated_requirement_ids",
+      "derived": true,
+      "source_ids": [
+        "src-documents"
+      ],
+      "conditional": true,
+      "applicable_when": {
+        "field": "student_status",
+        "operator": "eq",
+        "value": "enrolled"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "[\"requirement:req-a-status\",\"VERIFIED_BY\",\"document:doc-enrollment-letter\"]",
+      "source": "requirement:req-a-status",
+      "target": "document:doc-enrollment-letter",
+      "label": "VERIFIED_BY",
+      "relationship": "VERIFIED_BY",
+      "reference_field": "associated_requirement_ids",
+      "derived": true,
+      "source_ids": [
+        "src-documents"
+      ],
+      "conditional": false,
+      "mandatory": false
+    },
+    {
+      "id": "[\"requirement:req-a-status\",\"SUPPORTED_BY\",\"source:src-facts\"]",
+      "source": "requirement:req-a-status",
+      "target": "source:src-facts",
+      "label": "SUPPORTED_BY",
+      "relationship": "SUPPORTED_BY",
+      "reference_field": "source_ids",
+      "derived": false,
+      "source_ids": [
+        "src-facts"
+      ],
+      "conditional": false,
+      "mandatory": true
+    },
+    {
+      "id": "[\"requirement:req-b-education\",\"SUPPORTED_BY\",\"source:src-facts\"]",
+      "source": "requirement:req-b-education",
+      "target": "source:src-facts",
+      "label": "SUPPORTED_BY",
+      "relationship": "SUPPORTED_BY",
+      "reference_field": "source_ids",
+      "derived": false,
+      "source_ids": [
+        "src-facts"
+      ],
+      "conditional": false,
+      "mandatory": true
+    },
+    {
+      "id": "[\"requirement:req-b-income\",\"VERIFIED_BY\",\"document:doc-income\"]",
+      "source": "requirement:req-b-income",
+      "target": "document:doc-income",
+      "label": "VERIFIED_BY",
+      "relationship": "VERIFIED_BY",
+      "reference_field": "associated_requirement_ids",
+      "derived": true,
+      "source_ids": [
+        "src-documents"
+      ],
+      "conditional": true,
+      "applicable_when": {
+        "all": [
+          {
+            "field": "annual_family_income",
+            "operator": "exists",
+            "value": true
+          },
+          {
+            "field": "student_status",
+            "operator": "exists",
+            "value": true
+          }
+        ]
+      },
+      "mandatory": true
+    },
+    {
+      "id": "[\"requirement:req-b-income\",\"GOVERNED_BY\",\"rule:rule-b-income-band\"]",
+      "source": "requirement:req-b-income",
+      "target": "rule:rule-b-income-band",
+      "label": "GOVERNED_BY",
+      "relationship": "GOVERNED_BY",
+      "reference_field": "requirement_id",
+      "derived": true,
+      "source_ids": [
+        "src-rule-b"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "[\"requirement:req-b-income\",\"SUPPORTED_BY\",\"source:src-facts\"]",
+      "source": "requirement:req-b-income",
+      "target": "source:src-facts",
+      "label": "SUPPORTED_BY",
+      "relationship": "SUPPORTED_BY",
+      "reference_field": "source_ids",
+      "derived": false,
+      "source_ids": [
+        "src-facts"
+      ],
+      "conditional": false,
+      "mandatory": true
+    },
+    {
+      "id": "[\"requirement:req-b-marks\",\"VERIFIED_BY\",\"document:doc-marksheet\"]",
+      "source": "requirement:req-b-marks",
+      "target": "document:doc-marksheet",
+      "label": "VERIFIED_BY",
+      "relationship": "VERIFIED_BY",
+      "reference_field": "associated_requirement_ids",
+      "derived": true,
+      "source_ids": [
+        "src-documents"
+      ],
+      "conditional": false,
+      "mandatory": true
+    },
+    {
+      "id": "[\"requirement:req-b-marks\",\"GOVERNED_BY\",\"rule:rule-b-marks-floor\"]",
+      "source": "requirement:req-b-marks",
+      "target": "rule:rule-b-marks-floor",
+      "label": "GOVERNED_BY",
+      "relationship": "GOVERNED_BY",
+      "reference_field": "requirement_id",
+      "derived": true,
+      "source_ids": [
+        "src-rule-b"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "[\"requirement:req-b-marks\",\"SUPPORTED_BY\",\"source:src-facts\"]",
+      "source": "requirement:req-b-marks",
+      "target": "source:src-facts",
+      "label": "SUPPORTED_BY",
+      "relationship": "SUPPORTED_BY",
+      "reference_field": "source_ids",
+      "derived": false,
+      "source_ids": [
+        "src-facts"
+      ],
+      "conditional": false,
+      "mandatory": true
+    },
+    {
+      "id": "[\"requirement:req-b-status\",\"VERIFIED_BY\",\"document:doc-admission\"]",
+      "source": "requirement:req-b-status",
+      "target": "document:doc-admission",
+      "label": "VERIFIED_BY",
+      "relationship": "VERIFIED_BY",
+      "reference_field": "associated_requirement_ids",
+      "derived": true,
+      "source_ids": [
+        "src-documents"
+      ],
+      "conditional": true,
+      "applicable_when": {
+        "field": "student_status",
+        "operator": "eq",
+        "value": "enrolled"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "[\"requirement:req-b-status\",\"VERIFIED_BY\",\"document:doc-enrollment-letter\"]",
+      "source": "requirement:req-b-status",
+      "target": "document:doc-enrollment-letter",
+      "label": "VERIFIED_BY",
+      "relationship": "VERIFIED_BY",
+      "reference_field": "associated_requirement_ids",
+      "derived": true,
+      "source_ids": [
+        "src-documents"
+      ],
+      "conditional": false,
+      "mandatory": false
+    },
+    {
+      "id": "[\"requirement:req-b-status\",\"SUPPORTED_BY\",\"source:src-facts\"]",
+      "source": "requirement:req-b-status",
+      "target": "source:src-facts",
+      "label": "SUPPORTED_BY",
+      "relationship": "SUPPORTED_BY",
+      "reference_field": "source_ids",
+      "derived": false,
+      "source_ids": [
+        "src-facts"
+      ],
+      "conditional": false,
+      "mandatory": true
+    },
+    {
+      "id": "[\"rule:rule-a-income-band\",\"SUPPORTED_BY\",\"source:src-rule-a\"]",
+      "source": "rule:rule-a-income-band",
+      "target": "source:src-rule-a",
+      "label": "SUPPORTED_BY",
+      "relationship": "SUPPORTED_BY",
+      "reference_field": "source_ids",
+      "derived": false,
+      "source_ids": [
+        "src-rule-a"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "[\"rule:rule-a-marks-floor\",\"SUPPORTED_BY\",\"source:src-rule-a\"]",
+      "source": "rule:rule-a-marks-floor",
+      "target": "source:src-rule-a",
+      "label": "SUPPORTED_BY",
+      "relationship": "SUPPORTED_BY",
+      "reference_field": "source_ids",
+      "derived": false,
+      "source_ids": [
+        "src-rule-a"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "[\"rule:rule-b-income-band\",\"SUPPORTED_BY\",\"source:src-rule-b\"]",
+      "source": "rule:rule-b-income-band",
+      "target": "source:src-rule-b",
+      "label": "SUPPORTED_BY",
+      "relationship": "SUPPORTED_BY",
+      "reference_field": "source_ids",
+      "derived": false,
+      "source_ids": [
+        "src-rule-b"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "[\"rule:rule-b-marks-floor\",\"SUPPORTED_BY\",\"source:src-rule-b\"]",
+      "source": "rule:rule-b-marks-floor",
+      "target": "source:src-rule-b",
+      "label": "SUPPORTED_BY",
+      "relationship": "SUPPORTED_BY",
+      "reference_field": "source_ids",
+      "derived": false,
+      "source_ids": [
+        "src-rule-b"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "[\"service:demo-student-support-a\",\"HAS_ACTION\",\"action:action-a-collect\"]",
+      "source": "service:demo-student-support-a",
+      "target": "action:action-a-collect",
+      "label": "HAS_ACTION",
+      "relationship": "HAS_ACTION",
+      "reference_field": "action_ids",
+      "derived": false,
+      "source_ids": [
+        "src-overview"
+      ],
+      "conditional": true,
+      "applicable_when": {
+        "field": "education_level",
+        "operator": "exists",
+        "value": false
+      }
+    },
+    {
+      "id": "[\"service:demo-student-support-a\",\"HAS_ACTION\",\"action:action-a-obtain\"]",
+      "source": "service:demo-student-support-a",
+      "target": "action:action-a-obtain",
+      "label": "HAS_ACTION",
+      "relationship": "HAS_ACTION",
+      "reference_field": "action_ids",
+      "derived": false,
+      "source_ids": [
+        "src-overview"
+      ],
+      "conditional": true,
+      "applicable_when": {
+        "field": "doc-income",
+        "operator": "eq",
+        "value": "missing"
+      }
+    },
+    {
+      "id": "[\"service:demo-student-support-a\",\"NEEDS_DOCUMENT\",\"document:doc-admission\"]",
+      "source": "service:demo-student-support-a",
+      "target": "document:doc-admission",
+      "label": "NEEDS_DOCUMENT",
+      "relationship": "NEEDS_DOCUMENT",
+      "reference_field": "document_ids",
+      "derived": false,
+      "source_ids": [
+        "src-overview"
+      ],
+      "conditional": true,
+      "applicable_when": {
+        "field": "student_status",
+        "operator": "eq",
+        "value": "enrolled"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "[\"service:demo-student-support-a\",\"NEEDS_DOCUMENT\",\"document:doc-bank\"]",
+      "source": "service:demo-student-support-a",
+      "target": "document:doc-bank",
+      "label": "NEEDS_DOCUMENT",
+      "relationship": "NEEDS_DOCUMENT",
+      "reference_field": "document_ids",
+      "derived": false,
+      "source_ids": [
+        "src-overview"
+      ],
+      "conditional": false,
+      "mandatory": true
+    },
+    {
+      "id": "[\"service:demo-student-support-a\",\"NEEDS_DOCUMENT\",\"document:doc-enrollment-letter\"]",
+      "source": "service:demo-student-support-a",
+      "target": "document:doc-enrollment-letter",
+      "label": "NEEDS_DOCUMENT",
+      "relationship": "NEEDS_DOCUMENT",
+      "reference_field": "document_ids",
+      "derived": false,
+      "source_ids": [
+        "src-overview"
+      ],
+      "conditional": false,
+      "mandatory": false
+    },
+    {
+      "id": "[\"service:demo-student-support-a\",\"NEEDS_DOCUMENT\",\"document:doc-guardian-bank\"]",
+      "source": "service:demo-student-support-a",
+      "target": "document:doc-guardian-bank",
+      "label": "NEEDS_DOCUMENT",
+      "relationship": "NEEDS_DOCUMENT",
+      "reference_field": "document_ids",
+      "derived": false,
+      "source_ids": [
+        "src-overview"
+      ],
+      "conditional": true,
+      "applicable_when": {
+        "field": "student_status",
+        "operator": "eq",
+        "value": "minor"
+      },
+      "mandatory": false
+    },
+    {
+      "id": "[\"service:demo-student-support-a\",\"NEEDS_DOCUMENT\",\"document:doc-identity\"]",
+      "source": "service:demo-student-support-a",
+      "target": "document:doc-identity",
+      "label": "NEEDS_DOCUMENT",
+      "relationship": "NEEDS_DOCUMENT",
+      "reference_field": "document_ids",
+      "derived": false,
+      "source_ids": [
+        "src-overview"
+      ],
+      "conditional": false,
+      "mandatory": true
+    },
+    {
+      "id": "[\"service:demo-student-support-a\",\"NEEDS_DOCUMENT\",\"document:doc-income\"]",
+      "source": "service:demo-student-support-a",
+      "target": "document:doc-income",
+      "label": "NEEDS_DOCUMENT",
+      "relationship": "NEEDS_DOCUMENT",
+      "reference_field": "document_ids",
+      "derived": false,
+      "source_ids": [
+        "src-overview"
+      ],
+      "conditional": true,
+      "applicable_when": {
+        "all": [
+          {
+            "field": "annual_family_income",
+            "operator": "exists",
+            "value": true
+          },
+          {
+            "field": "student_status",
+            "operator": "exists",
+            "value": true
+          }
+        ]
+      },
+      "mandatory": true
+    },
+    {
+      "id": "[\"service:demo-student-support-a\",\"NEEDS_DOCUMENT\",\"document:doc-marksheet\"]",
+      "source": "service:demo-student-support-a",
+      "target": "document:doc-marksheet",
+      "label": "NEEDS_DOCUMENT",
+      "relationship": "NEEDS_DOCUMENT",
+      "reference_field": "document_ids",
+      "derived": false,
+      "source_ids": [
+        "src-overview"
+      ],
+      "conditional": false,
+      "mandatory": true
+    },
+    {
+      "id": "[\"service:demo-student-support-a\",\"HAS_EXCEPTION\",\"exception:exception-minor-bank-proof\"]",
+      "source": "service:demo-student-support-a",
+      "target": "exception:exception-minor-bank-proof",
+      "label": "HAS_EXCEPTION",
+      "relationship": "HAS_EXCEPTION",
+      "reference_field": "exception_ids",
+      "derived": false,
+      "source_ids": [
+        "src-overview"
+      ],
+      "conditional": true,
+      "condition": {
+        "field": "student_status",
+        "operator": "eq",
+        "value": "minor"
+      }
+    },
+    {
+      "id": "[\"service:demo-student-support-a\",\"REQUIRES\",\"requirement:req-a-education\"]",
+      "source": "service:demo-student-support-a",
+      "target": "requirement:req-a-education",
+      "label": "REQUIRES",
+      "relationship": "REQUIRES",
+      "reference_field": "requirement_ids",
+      "derived": false,
+      "source_ids": [
+        "src-overview"
+      ],
+      "conditional": false,
+      "mandatory": true
+    },
+    {
+      "id": "[\"service:demo-student-support-a\",\"REQUIRES\",\"requirement:req-a-income\"]",
+      "source": "service:demo-student-support-a",
+      "target": "requirement:req-a-income",
+      "label": "REQUIRES",
+      "relationship": "REQUIRES",
+      "reference_field": "requirement_ids",
+      "derived": false,
+      "source_ids": [
+        "src-overview"
+      ],
+      "conditional": false,
+      "mandatory": true
+    },
+    {
+      "id": "[\"service:demo-student-support-a\",\"REQUIRES\",\"requirement:req-a-marks\"]",
+      "source": "service:demo-student-support-a",
+      "target": "requirement:req-a-marks",
+      "label": "REQUIRES",
+      "relationship": "REQUIRES",
+      "reference_field": "requirement_ids",
+      "derived": false,
+      "source_ids": [
+        "src-overview"
+      ],
+      "conditional": false,
+      "mandatory": true
+    },
+    {
+      "id": "[\"service:demo-student-support-a\",\"REQUIRES\",\"requirement:req-a-status\"]",
+      "source": "service:demo-student-support-a",
+      "target": "requirement:req-a-status",
+      "label": "REQUIRES",
+      "relationship": "REQUIRES",
+      "reference_field": "requirement_ids",
+      "derived": false,
+      "source_ids": [
+        "src-overview"
+      ],
+      "conditional": false,
+      "mandatory": true
+    },
+    {
+      "id": "[\"service:demo-student-support-a\",\"HAS_RULE\",\"rule:rule-a-income-band\"]",
+      "source": "service:demo-student-support-a",
+      "target": "rule:rule-a-income-band",
+      "label": "HAS_RULE",
+      "relationship": "HAS_RULE",
+      "reference_field": "service_id",
+      "derived": true,
+      "source_ids": [
+        "src-rule-a"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "[\"service:demo-student-support-a\",\"HAS_RULE\",\"rule:rule-a-marks-floor\"]",
+      "source": "service:demo-student-support-a",
+      "target": "rule:rule-a-marks-floor",
+      "label": "HAS_RULE",
+      "relationship": "HAS_RULE",
+      "reference_field": "service_id",
+      "derived": true,
+      "source_ids": [
+        "src-rule-a"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "[\"service:demo-student-support-a\",\"SUPPORTED_BY\",\"source:src-overview\"]",
+      "source": "service:demo-student-support-a",
+      "target": "source:src-overview",
+      "label": "SUPPORTED_BY",
+      "relationship": "SUPPORTED_BY",
+      "reference_field": "source_ids",
+      "derived": false,
+      "source_ids": [
+        "src-overview"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "[\"service:demo-student-support-b\",\"HAS_ACTION\",\"action:action-b-confirm\"]",
+      "source": "service:demo-student-support-b",
+      "target": "action:action-b-confirm",
+      "label": "HAS_ACTION",
+      "relationship": "HAS_ACTION",
+      "reference_field": "action_ids",
+      "derived": false,
+      "source_ids": [
+        "src-overview"
+      ],
+      "conditional": true,
+      "applicable_when": {
+        "field": "annual_family_income",
+        "operator": "exists",
+        "value": true
+      }
+    },
+    {
+      "id": "[\"service:demo-student-support-b\",\"HAS_ACTION\",\"action:action-b-mock\"]",
+      "source": "service:demo-student-support-b",
+      "target": "action:action-b-mock",
+      "label": "HAS_ACTION",
+      "relationship": "HAS_ACTION",
+      "reference_field": "action_ids",
+      "derived": false,
+      "source_ids": [
+        "src-overview"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "[\"service:demo-student-support-b\",\"HAS_ACTION\",\"action:action-b-referral\"]",
+      "source": "service:demo-student-support-b",
+      "target": "action:action-b-referral",
+      "label": "HAS_ACTION",
+      "relationship": "HAS_ACTION",
+      "reference_field": "action_ids",
+      "derived": false,
+      "source_ids": [
+        "src-overview"
+      ],
+      "conditional": true,
+      "applicable_when": {
+        "field": "human_review_required",
+        "operator": "eq",
+        "value": true
+      }
+    },
+    {
+      "id": "[\"service:demo-student-support-b\",\"HAS_ACTION\",\"action:action-b-review\"]",
+      "source": "service:demo-student-support-b",
+      "target": "action:action-b-review",
+      "label": "HAS_ACTION",
+      "relationship": "HAS_ACTION",
+      "reference_field": "action_ids",
+      "derived": false,
+      "source_ids": [
+        "src-overview"
+      ],
+      "conditional": true,
+      "applicable_when": {
+        "field": "academic_record_state",
+        "operator": "eq",
+        "value": "ambiguous"
+      }
+    },
+    {
+      "id": "[\"service:demo-student-support-b\",\"NEEDS_DOCUMENT\",\"document:doc-admission\"]",
+      "source": "service:demo-student-support-b",
+      "target": "document:doc-admission",
+      "label": "NEEDS_DOCUMENT",
+      "relationship": "NEEDS_DOCUMENT",
+      "reference_field": "document_ids",
+      "derived": false,
+      "source_ids": [
+        "src-overview"
+      ],
+      "conditional": true,
+      "applicable_when": {
+        "field": "student_status",
+        "operator": "eq",
+        "value": "enrolled"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "[\"service:demo-student-support-b\",\"NEEDS_DOCUMENT\",\"document:doc-bank\"]",
+      "source": "service:demo-student-support-b",
+      "target": "document:doc-bank",
+      "label": "NEEDS_DOCUMENT",
+      "relationship": "NEEDS_DOCUMENT",
+      "reference_field": "document_ids",
+      "derived": false,
+      "source_ids": [
+        "src-overview"
+      ],
+      "conditional": false,
+      "mandatory": true
+    },
+    {
+      "id": "[\"service:demo-student-support-b\",\"NEEDS_DOCUMENT\",\"document:doc-enrollment-letter\"]",
+      "source": "service:demo-student-support-b",
+      "target": "document:doc-enrollment-letter",
+      "label": "NEEDS_DOCUMENT",
+      "relationship": "NEEDS_DOCUMENT",
+      "reference_field": "document_ids",
+      "derived": false,
+      "source_ids": [
+        "src-overview"
+      ],
+      "conditional": false,
+      "mandatory": false
+    },
+    {
+      "id": "[\"service:demo-student-support-b\",\"NEEDS_DOCUMENT\",\"document:doc-guardian-bank\"]",
+      "source": "service:demo-student-support-b",
+      "target": "document:doc-guardian-bank",
+      "label": "NEEDS_DOCUMENT",
+      "relationship": "NEEDS_DOCUMENT",
+      "reference_field": "document_ids",
+      "derived": false,
+      "source_ids": [
+        "src-overview"
+      ],
+      "conditional": true,
+      "applicable_when": {
+        "field": "student_status",
+        "operator": "eq",
+        "value": "minor"
+      },
+      "mandatory": false
+    },
+    {
+      "id": "[\"service:demo-student-support-b\",\"NEEDS_DOCUMENT\",\"document:doc-identity\"]",
+      "source": "service:demo-student-support-b",
+      "target": "document:doc-identity",
+      "label": "NEEDS_DOCUMENT",
+      "relationship": "NEEDS_DOCUMENT",
+      "reference_field": "document_ids",
+      "derived": false,
+      "source_ids": [
+        "src-overview"
+      ],
+      "conditional": false,
+      "mandatory": true
+    },
+    {
+      "id": "[\"service:demo-student-support-b\",\"NEEDS_DOCUMENT\",\"document:doc-income\"]",
+      "source": "service:demo-student-support-b",
+      "target": "document:doc-income",
+      "label": "NEEDS_DOCUMENT",
+      "relationship": "NEEDS_DOCUMENT",
+      "reference_field": "document_ids",
+      "derived": false,
+      "source_ids": [
+        "src-overview"
+      ],
+      "conditional": true,
+      "applicable_when": {
+        "all": [
+          {
+            "field": "annual_family_income",
+            "operator": "exists",
+            "value": true
+          },
+          {
+            "field": "student_status",
+            "operator": "exists",
+            "value": true
+          }
+        ]
+      },
+      "mandatory": true
+    },
+    {
+      "id": "[\"service:demo-student-support-b\",\"NEEDS_DOCUMENT\",\"document:doc-marksheet\"]",
+      "source": "service:demo-student-support-b",
+      "target": "document:doc-marksheet",
+      "label": "NEEDS_DOCUMENT",
+      "relationship": "NEEDS_DOCUMENT",
+      "reference_field": "document_ids",
+      "derived": false,
+      "source_ids": [
+        "src-overview"
+      ],
+      "conditional": false,
+      "mandatory": true
+    },
+    {
+      "id": "[\"service:demo-student-support-b\",\"HAS_EXCEPTION\",\"exception:exception-unclear-record\"]",
+      "source": "service:demo-student-support-b",
+      "target": "exception:exception-unclear-record",
+      "label": "HAS_EXCEPTION",
+      "relationship": "HAS_EXCEPTION",
+      "reference_field": "exception_ids",
+      "derived": false,
+      "source_ids": [
+        "src-overview"
+      ],
+      "conditional": true,
+      "condition": {
+        "field": "academic_record_state",
+        "operator": "eq",
+        "value": "ambiguous"
+      }
+    },
+    {
+      "id": "[\"service:demo-student-support-b\",\"REQUIRES\",\"requirement:req-b-education\"]",
+      "source": "service:demo-student-support-b",
+      "target": "requirement:req-b-education",
+      "label": "REQUIRES",
+      "relationship": "REQUIRES",
+      "reference_field": "requirement_ids",
+      "derived": false,
+      "source_ids": [
+        "src-overview"
+      ],
+      "conditional": false,
+      "mandatory": true
+    },
+    {
+      "id": "[\"service:demo-student-support-b\",\"REQUIRES\",\"requirement:req-b-income\"]",
+      "source": "service:demo-student-support-b",
+      "target": "requirement:req-b-income",
+      "label": "REQUIRES",
+      "relationship": "REQUIRES",
+      "reference_field": "requirement_ids",
+      "derived": false,
+      "source_ids": [
+        "src-overview"
+      ],
+      "conditional": false,
+      "mandatory": true
+    },
+    {
+      "id": "[\"service:demo-student-support-b\",\"REQUIRES\",\"requirement:req-b-marks\"]",
+      "source": "service:demo-student-support-b",
+      "target": "requirement:req-b-marks",
+      "label": "REQUIRES",
+      "relationship": "REQUIRES",
+      "reference_field": "requirement_ids",
+      "derived": false,
+      "source_ids": [
+        "src-overview"
+      ],
+      "conditional": false,
+      "mandatory": true
+    },
+    {
+      "id": "[\"service:demo-student-support-b\",\"REQUIRES\",\"requirement:req-b-status\"]",
+      "source": "service:demo-student-support-b",
+      "target": "requirement:req-b-status",
+      "label": "REQUIRES",
+      "relationship": "REQUIRES",
+      "reference_field": "requirement_ids",
+      "derived": false,
+      "source_ids": [
+        "src-overview"
+      ],
+      "conditional": false,
+      "mandatory": true
+    },
+    {
+      "id": "[\"service:demo-student-support-b\",\"HAS_RULE\",\"rule:rule-b-income-band\"]",
+      "source": "service:demo-student-support-b",
+      "target": "rule:rule-b-income-band",
+      "label": "HAS_RULE",
+      "relationship": "HAS_RULE",
+      "reference_field": "service_id",
+      "derived": true,
+      "source_ids": [
+        "src-rule-b"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "[\"service:demo-student-support-b\",\"HAS_RULE\",\"rule:rule-b-marks-floor\"]",
+      "source": "service:demo-student-support-b",
+      "target": "rule:rule-b-marks-floor",
+      "label": "HAS_RULE",
+      "relationship": "HAS_RULE",
+      "reference_field": "service_id",
+      "derived": true,
+      "source_ids": [
+        "src-rule-b"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "[\"service:demo-student-support-b\",\"SUPPORTED_BY\",\"source:src-overview\"]",
+      "source": "service:demo-student-support-b",
+      "target": "source:src-overview",
+      "label": "SUPPORTED_BY",
+      "relationship": "SUPPORTED_BY",
+      "reference_field": "source_ids",
+      "derived": false,
+      "source_ids": [
+        "src-overview"
+      ],
+      "conditional": false
+    }
+  ]
+}

@@ -456,3 +456,9 @@ There is no organizer-approved information pack. Demo values and rules are ficti
 ### Step 10 verification follow-up
 
 Aligned fictional document and action passages with their conditions. Added strict boolean and page-number checks and nested comparison validation. Full backend suite: 179 passed; frontend: 9 passed, build and lint passed. No live Groq calls.
+
+## Step 11 - Offline NetworkX knowledge graph
+
+Projected the validated pack into 37 nodes and 82 directed relationships. Added bounded typed queries, isolated service views, direct evidence traces, integrity checks, sanitized exports and an offline demo. All 29 material records cite evidence. The uncited Hindi warning remains isolated by design. See [graph documentation](KNOWLEDGE_GRAPH.md) for timings and limitations.
+
+Verification: 200 backend tests, 9 frontend tests, pip check, frontend build, lint and offline demonstration passed. No live Groq calls, chat changes, rule execution or retrieval implementation.
