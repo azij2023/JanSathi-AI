@@ -34,7 +34,7 @@ To enable Groq locally, copy `backend/.env.example` to `backend/.env`, then set 
 
 ## Development progress
 
-Current status: **Step 13 — stateful LangGraph workflow implemented**. Faster-Whisper Base on CPU INT8 puts transcription in an editable draft; browser speech synthesis uses installed voices. A source-traceable knowledge loader and fictional-only demonstration pack are available for development, but the pack is not connected to chat. No organizer-approved information pack is connected, so responses are not official service guidance or eligibility decisions.
+Current status: **Step 14 — deterministic requirement assessment implemented**. Faster-Whisper Base on CPU INT8 puts transcription in an editable draft; browser speech synthesis uses installed voices. A source-traceable knowledge loader and fictional-only demonstration pack are available for development, but the pack is not connected to chat. No organizer-approved information pack is connected, so responses are not official service guidance or eligibility decisions.
 
 ## Start the backend
 
@@ -356,3 +356,7 @@ See [hybrid retrieval](docs/HYBRID_RETRIEVAL.md) for CPU-only E5 provisioning, e
 ## Step 13: Stateful LangGraph workflow
 
 [Workflow architecture, session privacy and measurements](docs/LANGGRAPH_WORKFLOW.md). Normal chat supports contextual replies and corrections but cannot use fictional service guidance. Keep the owner cookie or frontend session binding when reusing a UUID. Restart calls POST /api/v1/chat/reset. Run `python -m evaluation.run_step13_workflow_demo` for the isolated fictional evaluation only.
+
+## Step 14: Provisional requirement assessments
+
+[Policy evaluation](docs/POLICY_EVALUATION.md) explains exact comparisons, three-valued conditions, evidence checks and workflow integration. Run `python -m evaluation.run_step14_policy_demo` and `python -m evaluation.run_step14_evaluation` for the isolated synthetic examples. No official decisions or fictional guidance in public chat.

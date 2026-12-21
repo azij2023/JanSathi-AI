@@ -8,7 +8,8 @@ ROUTES = {
     "initialize": ["extract", "merge", "respond", "finalize"],
     "extract": ["merge", "finalize"],
     "merge": ["knowledge", "respond", "finalize"],
-    "knowledge": ["retrieve", "question", "finalize"],
+    "knowledge": ["assess", "finalize"],
+    "assess": ["retrieve", "question", "finalize"],
     "retrieve": ["question", "finalize"],
     "question": ["finalize"], "respond": ["finalize"], "finalize": ["end"],
 }

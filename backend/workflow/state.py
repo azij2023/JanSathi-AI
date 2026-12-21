@@ -4,6 +4,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, Field
 from backend.intelligence.schemas import DocumentStatus
+from backend.policy.schemas import EvaluationSummary, RequirementAssessment
 
 Value = str | float | int | bool
 Language = Literal["en", "hi", "hinglish"]
@@ -39,6 +40,22 @@ class Session(BaseModel):
     knowledge_pack_id: str = ""
     completed_stages: set[str] = set()
     workflow_status: str = "active"
+    requirement_assessments: list[RequirementAssessment] = Field(default_factory=list, repr=False)
+    policy_missing_fields: list[str] = []
+    unresolved_requirements: list[str] = []
+    applicable_exceptions: list[str] = []
+    assessed_knowledge_version: str = ""
+    assessment_status_summary: EvaluationSummary | None = None
+    assessment_evidence_ids: list[str] = []
+
+    def invalidate_assessments(self):
+        self.requirement_assessments = []
+        self.policy_missing_fields = []
+        self.unresolved_requirements = []
+        self.applicable_exceptions = []
+        self.assessed_knowledge_version = ""
+        self.assessment_status_summary = None
+        self.assessment_evidence_ids = []
 
 
 class Turn(Session):

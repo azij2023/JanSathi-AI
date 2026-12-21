@@ -26,7 +26,7 @@ def _check_value_type(value: Any, data_type: str) -> bool:
             return False
         if data_type == "date":
             try:
-                date.fromisoformat(value)
+                return date.fromisoformat(value).isoformat() == value
             except ValueError:
                 return False
         return True
@@ -158,6 +158,18 @@ def validate_knowledge_pack(
             ids["document"],
         )
         refs(f"Exception {exception.exception_id} sources", exception.source_ids, ids["source"])
+        alternatives = exception.alternative_requirement_ids or []
+        refs(f"Exception {exception.exception_id} alternative requirements", alternatives, ids["requirement"])
+        if any(key in requirement_by_id and requirement_by_id[key].service_id != exception.service_id
+               for key in alternatives):
+            errors.append("Alternative requirement belongs to a different service.")
+        if exception.effect == "alternative_requirement" and not alternatives:
+            errors.append("Alternative requirement effect needs a target.")
+        if exception.effect == "alternative_document" and not exception.alternative_document_ids:
+            errors.append("Alternative document effect needs a target.")
+        if exception.effect == "exempt" and (not exception.affected_requirement_ids or alternatives
+                                              or exception.alternative_document_ids):
+            errors.append("Exemption needs explicit affected requirements and no ambiguous alternatives.")
         for requirement_id in exception.affected_requirement_ids:
             requirement = requirement_by_id.get(requirement_id)
             if requirement is not None and requirement.service_id != exception.service_id:
@@ -204,6 +216,11 @@ def _validate_rule_value(rule: Any, requirement: RequirementRecord, errors: list
             errors.append(f"Rule {rule.rule_id!r} exists operator accepts only a boolean or null expected_value.")
         return
     if rule.operator == "between":
+        if data_type == "date":
+            if (not isinstance(value, list) or len(value) != 2 or
+                    not all(_check_value_type(x, "date") for x in value) or value[0] > value[1]):
+                errors.append(f"Rule {rule.rule_id!r} requires ordered ISO date bounds.")
+            return
         if data_type != "numeric" or not isinstance(value, list) or len(value) != 2:
             errors.append(f"Rule {rule.rule_id!r} between requires two numeric bounds.")
             return
@@ -218,7 +235,7 @@ def _validate_rule_value(rule: Any, requirement: RequirementRecord, errors: list
         elif any(not _check_value_type(item, data_type) for item in value):
             errors.append(f"Rule {rule.rule_id!r} has values incompatible with requirement data_type {data_type!r}.")
         return
-    if rule.operator in _NUMERIC_OPERATORS and data_type != "numeric":
+    if rule.operator in _NUMERIC_OPERATORS and data_type not in {"numeric", "date"}:
         errors.append(f"Rule {rule.rule_id!r} operator {rule.operator!r} requires a numeric requirement.")
     elif not _check_value_type(value, data_type):
         errors.append(f"Rule {rule.rule_id!r} expected_value is incompatible with requirement data_type {data_type!r}.")

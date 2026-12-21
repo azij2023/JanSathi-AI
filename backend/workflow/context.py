@@ -52,11 +52,19 @@ def answer(t: Turn) -> bool:
                 t.incoming = proposed
                 t.correction = True
             t.operation = "resolve"
+        elif key == "academic_record_state":
+            t.incoming[key] = "ambiguous" if yes else "clear"
+            t.operation = "record_state"
         elif key.startswith("document:"):
             t.documents[key[9:]] = "available" if yes else "missing"
             t.operation = "document"
         elif t.confirmation_fields:
-            if key == "income_amount" and key in t.uncertain_facts and t.selected_service_id:
+            if t.confirmation_fields == ["conversion_confirmed"]:
+                if yes:
+                    t.incoming["conversion_confirmed"] = True
+                else:
+                    t.deferred_fields.add(key)
+            elif key == "income_amount" and key in t.uncertain_facts and t.selected_service_id:
                 if yes:
                     t.incoming = {"income_owner": "family", "income_period": "annual"}
                     t.correction = True
@@ -89,6 +97,9 @@ def answer(t: Turn) -> bool:
             return True
         if key == "income_amount" and number.unit != "percent":
             t.incoming = {key: number.value}
+            if t.collected_facts.get("income_approximate"):
+                t.incoming["income_approximate"] = False
+                t.correction = True
             if t.selected_service_id and not t.confirmation_fields and key not in t.conflicting_facts:
                 t.incoming.update(income_owner="family", income_period="annual")
         elif key == "marks_percentage" and number.unit != "rupees" and 0 <= number.value <= 100:
@@ -101,7 +112,7 @@ def answer(t: Turn) -> bool:
             t.operation = "ambiguous"
             return True
         t.operation = "number"
-        t.correction = key in t.conflicting_facts
+        t.correction = t.correction or key in t.conflicting_facts
     t.pending_field = t.pending_question = ""
     t.confirmation_fields = []
     return True
@@ -129,10 +140,20 @@ def merge(t: Turn):
         t.uncertain_facts.discard(key)
         t.conflicting_facts.pop(key, None)
     if "income_amount" in old and new.keys() & INCOME:
+        if t.correction and "income_amount" in t.changed and "income_approximate" not in new:
+            old.pop("income_approximate", None)
+            t.fact_provenance.pop("income_approximate", None)
+            t.confirmed_facts.discard("income_approximate")
+        if t.changed & INCOME:
+            old.pop("conversion_confirmed", None)
+            t.confirmed_facts.discard("conversion_confirmed")
+            t.fact_provenance.pop("conversion_confirmed", None)
         if old.get("income_owner") != "family" or old.get("income_period") != "annual":
             t.uncertain_facts.add("income_amount")
         else:
             t.uncertain_facts.discard("income_amount")
+    if new.get("conversion_confirmed"):
+        t.uncertain_facts.discard("income_amount")
     for doc, status in t.documents.items():
         if status != "unknown" or doc not in t.document_statuses:
             t.document_statuses[doc] = status

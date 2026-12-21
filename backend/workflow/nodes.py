@@ -10,6 +10,10 @@ from backend.knowledge.graph_queries import get_service_documents, get_service_r
 from backend.knowledge.loader import KnowledgeUnavailableError
 from backend.retrieval.hybrid import retrieve_evidence
 from backend.retrieval.normalization import clean
+from backend.policy.evaluator import evaluate_service_requirements, get_missing_policy_facts, get_unresolved_requirements
+from backend.policy.explanations import render
+from backend.policy.schemas import Status
+from backend.knowledge.graph_queries import get_service_requirements
 from .context import answer, merge
 from .questions import FIELD, LABELS, ask, clarify, describe, local, select
 from .state import Turn
@@ -84,6 +88,8 @@ async def extract(t, generator):
 
 def merge_turn(t):
     merge(t)
+    if t.changed or t.conflicting_facts or t.operation:
+        t.invalidate_assessments()
     if t.correction and t.changed and t.selected_service_id and t.knowledge_pack_id:
         # Policy citations remain valid; only invalidate links tied to the corrected fields.
         affected = {sid for rule in get_service_rules(t.selected_service_id)
@@ -146,6 +152,28 @@ def knowledge(t):
         names = " / ".join(d["display_name"]["hi" if t.preferred_language == "hi" else "en"] for d in services)
         ask(t, "service", local(t, "Which service? ", "कौन सी सेवा? ", "Kaunsi service? ") + names, "select_service")
         return "finalize"
+    return "assess"
+
+
+def assess(t):
+    t.invalidate_assessments()
+    try:
+        report = evaluate_service_requirements(t.selected_service_id, t.collected_facts,
+            conflicts=set(t.conflicting_facts) | (t.uncertain_facts - t.deferred_fields),
+            development=t.development)
+    except (KnowledgeUnavailableError, ValueError, OSError):
+        return unavailable(t)
+    if any(r.knowledge_version != t.knowledge_pack_version or r.knowledge_pack_id != t.knowledge_pack_id
+           for r in report.requirements):
+        return unavailable(t)
+    t.requirement_assessments = report.requirements
+    t.policy_missing_fields = get_missing_policy_facts(report)
+    t.unresolved_requirements = get_unresolved_requirements(report)
+    t.applicable_exceptions = report.summary.applicable_exceptions
+    t.assessed_knowledge_version = t.knowledge_pack_version
+    t.assessment_status_summary = report.summary
+    t.assessment_evidence_ids = report.summary.supporting_source_ids
+    text = t.current_message.casefold()
     if not t.operation and "?" in text and any(
         clean(alias) in clean(text) for d in get_service_documents(t.selected_service_id)
         for names in d["aliases"].values() for alias in names
@@ -216,6 +244,12 @@ async def retrieve(t):
 def question(t):
     t.confirmation_fields = []
     select(t)
+    if t.response_type == "information_summary" and t.requirement_assessments:
+        t.assistant_response += " " + render(t.requirement_assessments,
+            get_service_requirements(t.selected_service_id), t.preferred_language)
+        if any(r.assessment_status == Status.HUMAN_REVIEW for r in t.requirement_assessments):
+            t.escalation_required = True
+            t.escalation_reason = "policy_review"
     return "finalize"
 
 

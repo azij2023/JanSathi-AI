@@ -474,3 +474,9 @@ Verification: 233 backend tests with explicit real E5 integration, 9 frontend te
 Added eight bounded workflow nodes, contextual answers, fact corrections, adaptive graph-based questions, scoped retrieval, browser-bound in-memory sessions and reset protection. Public chat cannot enable the fictional workflow. See [workflow notes](LANGGRAPH_WORKFLOW.md).
 
 Offline verification: 25 turns in 12 synthetic conversations, 7/7 fact-retention checks, 4/4 contextual replies, 0/8 unnecessary repeats on designated transitions. Median 2.785 ms; first local semantic call dominated the mean. 267 backend tests including real local E5, 9 frontend tests, build, lint and pip check passed. Provider tests were mocked; no live Groq calls. No policy execution or persistence.
+
+## Step 14 - Deterministic provisional requirement evaluation
+
+Implemented typed comparisons, nested three-valued logic, applicability, explicit exception effects, scoped graph evidence, multilingual explanations and full reassessment after corrections. LangGraph now assesses permitted selected services before questions or retrieval. No canonical demo records changed. No official decision, readiness score, persistence or public fictional policy guidance.
+
+Verification: 330 backend tests with the local E5 integration, 9 frontend tests, production build, lint, pip check and the 15-scenario demonstration passed. The [benchmark](../evaluation/step14_policy_results.json) matched 54/54 predefined outcomes (48 canonical, six isolated fixtures); no unsupported positive results or approval wording detected. No live Groq requests. See [policy evaluation](POLICY_EVALUATION.md) for limits and timings.

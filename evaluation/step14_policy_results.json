@@ -1,0 +1,504 @@
+{
+  "fictional": true,
+  "metrics": {
+    "evidence_coverage": [
+      48,
+      48
+    ],
+    "unsupported_positive": [
+      0,
+      16
+    ],
+    "unauthorized_approval": [
+      0,
+      144
+    ],
+    "overall": [
+      54,
+      54
+    ],
+    "boundary": [
+      21,
+      21
+    ],
+    "canonical": [
+      48,
+      48
+    ],
+    "invalid": [
+      4,
+      4
+    ],
+    "missing": [
+      5,
+      5
+    ],
+    "exception": [
+      9,
+      9
+    ],
+    "applicability": [
+      3,
+      3
+    ],
+    "correction": [
+      4,
+      4
+    ],
+    "scope": [
+      5,
+      5
+    ],
+    "conflict": [
+      2,
+      2
+    ],
+    "review": [
+      1,
+      1
+    ]
+  },
+  "latency_ms": {
+    "rule": 0.1015,
+    "service": 2.3715,
+    "exception": 0.1,
+    "reassessment": 3.6658,
+    "workflow_median": 23.8265,
+    "workflow_turns": 8
+  },
+  "failures": [],
+  "cases": [
+    {
+      "id": 1,
+      "actual": "APPEARS_SATISFIED",
+      "expected": "APPEARS_SATISFIED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 2,
+      "actual": "APPEARS_SATISFIED",
+      "expected": "APPEARS_SATISFIED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 3,
+      "actual": "APPEARS_SATISFIED",
+      "expected": "APPEARS_SATISFIED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 4,
+      "actual": "APPEARS_SATISFIED",
+      "expected": "APPEARS_SATISFIED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 5,
+      "actual": "APPEARS_UNSATISFIED",
+      "expected": "APPEARS_UNSATISFIED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 6,
+      "actual": "APPEARS_UNSATISFIED",
+      "expected": "APPEARS_UNSATISFIED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 7,
+      "actual": "CLARIFICATION_REQUIRED",
+      "expected": "CLARIFICATION_REQUIRED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 8,
+      "actual": "INFORMATION_MISSING",
+      "expected": "INFORMATION_MISSING",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 9,
+      "actual": "CLARIFICATION_REQUIRED",
+      "expected": "CLARIFICATION_REQUIRED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 10,
+      "actual": "APPEARS_UNSATISFIED",
+      "expected": "APPEARS_UNSATISFIED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 11,
+      "actual": "APPEARS_UNSATISFIED",
+      "expected": "APPEARS_UNSATISFIED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 12,
+      "actual": "APPEARS_UNSATISFIED",
+      "expected": "APPEARS_UNSATISFIED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 13,
+      "actual": "APPEARS_SATISFIED",
+      "expected": "APPEARS_SATISFIED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 14,
+      "actual": "APPEARS_SATISFIED",
+      "expected": "APPEARS_SATISFIED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 15,
+      "actual": "APPEARS_SATISFIED",
+      "expected": "APPEARS_SATISFIED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 16,
+      "actual": "APPEARS_UNSATISFIED",
+      "expected": "APPEARS_UNSATISFIED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 17,
+      "actual": "INFORMATION_MISSING",
+      "expected": "INFORMATION_MISSING",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 18,
+      "actual": "APPEARS_UNSATISFIED",
+      "expected": "APPEARS_UNSATISFIED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 19,
+      "actual": "APPEARS_UNSATISFIED",
+      "expected": "APPEARS_UNSATISFIED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 20,
+      "actual": "APPEARS_SATISFIED",
+      "expected": "APPEARS_SATISFIED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 21,
+      "actual": "APPEARS_SATISFIED",
+      "expected": "APPEARS_SATISFIED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 22,
+      "actual": "APPEARS_SATISFIED",
+      "expected": "APPEARS_SATISFIED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 23,
+      "actual": "CLARIFICATION_REQUIRED",
+      "expected": "CLARIFICATION_REQUIRED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 24,
+      "actual": "CLARIFICATION_REQUIRED",
+      "expected": "CLARIFICATION_REQUIRED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 25,
+      "actual": "INFORMATION_MISSING",
+      "expected": "INFORMATION_MISSING",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 26,
+      "actual": "APPEARS_UNSATISFIED",
+      "expected": "APPEARS_UNSATISFIED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": "FALSE"
+    },
+    {
+      "id": 27,
+      "actual": "APPEARS_SATISFIED",
+      "expected": "APPEARS_SATISFIED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": "FALSE"
+    },
+    {
+      "id": 28,
+      "actual": "APPEARS_SATISFIED",
+      "expected": "APPEARS_SATISFIED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": "FALSE"
+    },
+    {
+      "id": 29,
+      "actual": "INFORMATION_MISSING",
+      "expected": "INFORMATION_MISSING",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": "FALSE"
+    },
+    {
+      "id": 30,
+      "actual": "APPEARS_SATISFIED",
+      "expected": "APPEARS_SATISFIED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": "FALSE"
+    },
+    {
+      "id": 31,
+      "actual": "HUMAN_REVIEW",
+      "expected": "HUMAN_REVIEW",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": "TRUE"
+    },
+    {
+      "id": 32,
+      "actual": "INFORMATION_MISSING",
+      "expected": "INFORMATION_MISSING",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": "UNKNOWN"
+    },
+    {
+      "id": 33,
+      "actual": "HUMAN_REVIEW",
+      "expected": "HUMAN_REVIEW",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": "TRUE"
+    },
+    {
+      "id": 34,
+      "actual": "HUMAN_REVIEW",
+      "expected": "HUMAN_REVIEW",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": "FALSE"
+    },
+    {
+      "id": 35,
+      "actual": "INFORMATION_MISSING",
+      "expected": "INFORMATION_MISSING",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": "UNKNOWN"
+    },
+    {
+      "id": 36,
+      "actual": "APPEARS_SATISFIED",
+      "expected": "APPEARS_SATISFIED",
+      "passed": true,
+      "fixture": "conditional",
+      "exception_or_applicability": "TRUE"
+    },
+    {
+      "id": 37,
+      "actual": "NOT_APPLICABLE",
+      "expected": "NOT_APPLICABLE",
+      "passed": true,
+      "fixture": "conditional",
+      "exception_or_applicability": "FALSE"
+    },
+    {
+      "id": 38,
+      "actual": "INFORMATION_MISSING",
+      "expected": "INFORMATION_MISSING",
+      "passed": true,
+      "fixture": "conditional",
+      "exception_or_applicability": "UNKNOWN"
+    },
+    {
+      "id": 39,
+      "actual": "NOT_APPLICABLE",
+      "expected": "NOT_APPLICABLE",
+      "passed": true,
+      "fixture": "exemption",
+      "exception_or_applicability": "TRUE"
+    },
+    {
+      "id": 40,
+      "actual": "APPEARS_UNSATISFIED",
+      "expected": "APPEARS_UNSATISFIED",
+      "passed": true,
+      "fixture": "exemption",
+      "exception_or_applicability": "FALSE"
+    },
+    {
+      "id": 41,
+      "actual": "INFORMATION_MISSING",
+      "expected": "INFORMATION_MISSING",
+      "passed": true,
+      "fixture": "exemption",
+      "exception_or_applicability": "UNKNOWN"
+    },
+    {
+      "id": 42,
+      "actual": "APPEARS_SATISFIED",
+      "expected": "APPEARS_SATISFIED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 43,
+      "actual": "APPEARS_UNSATISFIED",
+      "expected": "APPEARS_UNSATISFIED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 44,
+      "actual": "APPEARS_SATISFIED",
+      "expected": "APPEARS_SATISFIED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 45,
+      "actual": "APPEARS_UNSATISFIED",
+      "expected": "APPEARS_UNSATISFIED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 46,
+      "actual": "CLARIFICATION_REQUIRED",
+      "expected": "CLARIFICATION_REQUIRED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 47,
+      "actual": "CLARIFICATION_REQUIRED",
+      "expected": "CLARIFICATION_REQUIRED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 48,
+      "actual": "CLARIFICATION_REQUIRED",
+      "expected": "CLARIFICATION_REQUIRED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 49,
+      "actual": "CLARIFICATION_REQUIRED",
+      "expected": "CLARIFICATION_REQUIRED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 50,
+      "actual": "APPEARS_SATISFIED",
+      "expected": "APPEARS_SATISFIED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 51,
+      "actual": "CLARIFICATION_REQUIRED",
+      "expected": "CLARIFICATION_REQUIRED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 52,
+      "actual": "CLARIFICATION_REQUIRED",
+      "expected": "CLARIFICATION_REQUIRED",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 53,
+      "actual": "HUMAN_REVIEW",
+      "expected": "HUMAN_REVIEW",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    },
+    {
+      "id": 54,
+      "actual": "INFORMATION_MISSING",
+      "expected": "INFORMATION_MISSING",
+      "passed": true,
+      "fixture": null,
+      "exception_or_applicability": null
+    }
+  ]
+}

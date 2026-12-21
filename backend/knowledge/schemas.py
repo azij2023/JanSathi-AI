@@ -111,6 +111,7 @@ class ServiceRecord(StrictModel):
 
 
 class RequirementRecord(StrictModel):
+    rule_combination: Literal["all", "any"] | None = None
     requirement_id: str = Field(min_length=1)
     service_id: str = Field(min_length=1)
     field_name: str = Field(min_length=1)
@@ -153,6 +154,8 @@ class RuleRecord(StrictModel):
 
 
 class ExceptionRecord(StrictModel):
+    effect: Literal["exempt", "review", "alternative_document", "alternative_requirement"] | None = None
+    alternative_requirement_ids: list[str] | None = None
     exception_id: str = Field(min_length=1)
     service_id: str = Field(min_length=1)
     affected_requirement_ids: list[str] = Field(default_factory=list)

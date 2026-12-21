@@ -2,7 +2,8 @@
 from backend.knowledge.graph_queries import get_service_requirements, get_supporting_sources
 from .state import Turn
 
-FIELD = {"annual_family_income": "income_amount", "previous_marks": "marks_percentage"}
+from backend.policy.conditions import FIELD
+from backend.policy.schemas import Status, Truth
 LABELS = {
     "education_level": ("education level", "शिक्षा स्तर", "class"),
     "student_status": ("student status", "विद्यार्थी की स्थिति", "student status"),
@@ -59,15 +60,19 @@ def select(t: Turn):
     t.required_fields, t.missing_fields = [], []
     questions = {}
     identifiers = {}
+    assessments = {a.requirement_id: a for a in t.requirement_assessments}
     for r in requirements:
         key = FIELD.get(r["field_name"], r["field_name"])
-        if r.get("condition") or r.get("applicable_when"):
-            t.deferred_fields.add(key)
+        assessed = assessments.get(r["requirement_id"])
+        if assessed and (assessed.applicability_status != Truth.TRUE or
+                         assessed.assessment_status == Status.NOT_APPLICABLE):
             continue
         if not r["mandatory"]:
             continue
         t.required_fields.append(key)
-        if key not in t.collected_facts or key in t.uncertain_facts:
+        if key not in t.collected_facts or key in t.uncertain_facts or (
+            assessed and assessed.assessment_status == Status.CLARIFICATION_REQUIRED
+        ):
             t.missing_fields.append(key)
         q = r["clarification_question"]
         questions[key] = local(t, q["en"], q["hi"], HINGLISH.get(key, q["en"]))
@@ -81,15 +86,31 @@ def select(t: Turn):
                 if s["source_id"] not in t.retrieved_source_ids:
                     t.retrieved_source_ids.append(s["source_id"])
                     t.evidence_references.append((s["source_id"], s["page_number"], s["section_id"]))
-            if key == "income_amount" and key in t.collected_facts:
+            if key == "income_amount" and t.collected_facts.get("income_approximate"):
+                ask(t, key, local(t, "What is the exact annual family income?",
+                                  "परिवार की सही सालाना आय कितनी है?", "Exact annual family income kitni hai?"),
+                    "exact_income")
+            elif key == "income_amount" and t.collected_facts.get("income_period") == "monthly" and (
+                t.collected_facts.get("income_owner") == "family"
+            ):
+                ask(t, key, local(t, "May I multiply the monthly family income by twelve for a full year?",
+                                  "क्या पूरे साल के लिए मासिक पारिवारिक आय को बारह से गुणा करूँ?",
+                                  "Saal bhar ke liye monthly family income ko twelve se multiply karun?"),
+                    "confirm_conversion")
+                t.confirmation_fields = ["conversion_confirmed"]
+            elif key == "income_amount" and key in t.collected_facts:
                 ask(t, key, local(t, "Is this annual family income?", "क्या यह परिवार की सालाना आय है?",
                                   "Kya yeh family ki saalana income hai?"), "income_scope")
                 t.confirmation_fields = ["income_amount"]
             else:
                 ask(t, key, questions[key])
             return
+    if "academic_record_state" in t.policy_missing_fields and "academic_record_state" not in t.deferred_fields:
+        ask(t, "academic_record_state", local(t, "Is the academic record unclear?",
+            "क्या शैक्षणिक रिकॉर्ड अस्पष्ट है?", "Kya academic record unclear hai?"), "record_state")
+        return
     t.pending_question = t.pending_field = ""
-    t.workflow_status = "incomplete" if t.missing_fields or t.deferred_fields else "information_collected"
+    t.workflow_status = "incomplete" if t.missing_fields or t.deferred_fields or t.policy_missing_fields else "information_collected"
     t.response_type = "information_summary"
     t.assistant_response = local(t, "Information noted (not an assessment): ",
                                  "दर्ज जानकारी (आकलन नहीं): ", "Details note ki hain (assessment nahi): ")
