@@ -1,10 +1,13 @@
 """HTTP route handlers for JanSathi AI."""
 
+import asyncio
 from datetime import datetime, timezone
 from uuid import uuid4
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, File, Form, HTTPException, UploadFile
+from starlette.concurrency import run_in_threadpool
 
+from backend import config
 from backend.api.schemas import (
     ChatRequest,
     ChatResponse,
@@ -12,12 +15,17 @@ from backend.api.schemas import (
     LanguageOption,
     LanguagesResponse,
     RootResponse,
+    TranscriptionLanguage,
+    TranscriptionResponse,
 )
 from backend.config import APP_NAME, APP_VERSION
 from backend.intelligence.extraction import authority_boundary_response, is_official_approval_request
 from backend.intelligence.llm import LLMServiceError, generate_reply
+from backend.voice.audio_validation import AudioValidationError, decode_audio
+from backend.voice.transcription import TranscriptionServiceError, transcribe_audio
 
 router = APIRouter()
+
 
 @router.get(
     "/",
@@ -50,8 +58,8 @@ def read_health() -> HealthResponse:
     "/api/v1/languages",
     response_model=LanguagesResponse,
     tags=["Conversation"],
-    summary="List planned conversation languages",
-    description="Lists planned language identifiers only. Speech recognition and synthesis integration are not operational yet.",
+    summary="List multilingual conversation languages",
+    description="Lists conversation identifiers and their language metadata. Local speech transcription is available; speech synthesis is not implemented.",
 )
 def read_languages() -> LanguagesResponse:
     return LanguagesResponse(
@@ -65,8 +73,8 @@ def read_languages() -> LanguagesResponse:
                 note="Internal application identifier; not a standard browser speech locale.",
             ),
         ],
-        speech_processing_status="not_operational",
-        description="These are planned conversation options; speech processing is not yet available.",
+        speech_processing_status="local_transcription_available",
+        description="Conversation language options are planned. Short speech recordings can be transcribed locally; text-to-speech is not available.",
     )
 
 
@@ -144,3 +152,110 @@ async def chat(request: ChatRequest) -> ChatResponse:
         is_mock=generated.is_mock,
         timestamp=datetime.now(timezone.utc),
     )
+
+
+def _transcription_http_error(kind: str, language: str) -> tuple[int, str]:
+    messages = {
+        "en": {
+            "empty": (400, "The audio upload is empty."),
+            "invalid": (400, "The audio could not be decoded. Please record it again."),
+            "unsupported": (415, "This file does not contain a supported audio track."),
+            "too_long": (413, "The recording is longer than the 30-second limit."),
+            "too_large": (413, "The audio file is larger than the 5 MB limit."),
+            "model_unavailable": (503, "Local speech recognition is temporarily unavailable."),
+            "transcription_failed": (500, "The audio could not be transcribed. Please try again."),
+            "timeout": (504, "Speech transcription took too long. Please try again."),
+        },
+        "hi": {
+            "empty": (400, "ऑडियो फ़ाइल खाली है।"),
+            "invalid": (400, "ऑडियो पढ़ा नहीं जा सका। कृपया फिर से रिकॉर्ड करें।"),
+            "unsupported": (415, "इस फ़ाइल में समर्थित ऑडियो ट्रैक नहीं है।"),
+            "too_long": (413, "रिकॉर्डिंग 30 सेकंड की सीमा से लंबी है।"),
+            "too_large": (413, "ऑडियो फ़ाइल 5 MB की सीमा से बड़ी है।"),
+            "model_unavailable": (503, "स्थानीय वॉइस पहचान अभी उपलब्ध नहीं है।"),
+            "transcription_failed": (500, "ऑडियो को टेक्स्ट में नहीं बदला जा सका। कृपया फिर कोशिश करें।"),
+            "timeout": (504, "वॉइस प्रोसेसिंग में अधिक समय लगा। कृपया फिर कोशिश करें।"),
+        },
+        "hinglish": {
+            "empty": (400, "Audio file khaali hai."),
+            "invalid": (400, "Audio read nahi ho saka. Please dobara record karein."),
+            "unsupported": (415, "Is file mein supported audio track nahi hai."),
+            "too_long": (413, "Recording 30-second limit se lambi hai."),
+            "too_large": (413, "Audio file 5 MB limit se badi hai."),
+            "model_unavailable": (503, "Local speech recognition abhi available nahi hai."),
+            "transcription_failed": (500, "Audio transcribe nahi ho saka. Please dobara try karein."),
+            "timeout": (504, "Speech processing mein zyada waqt laga. Please dobara try karein."),
+        },
+        "auto": {
+            "empty": (400, "The audio upload is empty."),
+            "invalid": (400, "The audio could not be decoded. Please record it again."),
+            "unsupported": (415, "This file does not contain a supported audio track."),
+            "too_long": (413, "The recording is longer than the 30-second limit."),
+            "too_large": (413, "The audio file is larger than the 5 MB limit."),
+            "model_unavailable": (503, "Local speech recognition is temporarily unavailable."),
+            "transcription_failed": (500, "The audio could not be transcribed. Please try again."),
+            "timeout": (504, "Speech transcription took too long. Please try again."),
+        },
+    }
+    return messages[language].get(kind, messages[language]["transcription_failed"])
+
+
+@router.post(
+    "/api/v1/transcribe",
+    response_model=TranscriptionResponse,
+    tags=["Speech"],
+    summary="Transcribe a short audio recording locally",
+    description=(
+        "Accepts a decoded audio upload up to 5 MB and 30 seconds, then runs the multilingual Faster-Whisper model "
+        "locally on CPU INT8. This endpoint transcribes speech without translating it and does not call Groq. "
+        "The model is loaded lazily on the first request."
+    ),
+    responses={
+        400: {"description": "Empty or undecodable audio."},
+        413: {"description": "Upload or decoded duration limit exceeded."},
+        415: {"description": "No supported audio track was found."},
+        422: {"description": "Missing upload or invalid language."},
+        503: {"description": "Local speech model unavailable."},
+        504: {"description": "Local transcription timed out."},
+    },
+)
+async def transcribe(
+    audio: UploadFile = File(..., description="Browser-recorded audio; decoder verifies the actual contents."),
+    language: TranscriptionLanguage = Form("auto", description="Optional language hint: hi, en, hinglish, or auto."),
+) -> TranscriptionResponse:
+    try:
+        payload = await audio.read(config.WHISPER_MAX_FILE_BYTES + 1)
+        if len(payload) > config.WHISPER_MAX_FILE_BYTES:
+            status_code, detail = _transcription_http_error("too_large", language)
+            raise HTTPException(status_code=status_code, detail=detail)
+        try:
+            decoded = await run_in_threadpool(decode_audio, payload)
+        except AudioValidationError as error:
+            status_code, detail = _transcription_http_error(error.kind, language)
+            raise HTTPException(status_code=status_code, detail=detail) from None
+
+        try:
+            result = await asyncio.wait_for(
+                transcribe_audio(decoded, language),
+                timeout=config.WHISPER_TIMEOUT_SECONDS,
+            )
+        except asyncio.TimeoutError:
+            status_code, detail = _transcription_http_error("timeout", language)
+            raise HTTPException(status_code=status_code, detail=detail) from None
+        except TranscriptionServiceError as error:
+            status_code, detail = _transcription_http_error(error.kind, language)
+            raise HTTPException(status_code=status_code, detail=detail) from None
+
+        return TranscriptionResponse(
+            success=True,
+            transcript=result.transcript,
+            detected_language=result.detected_language,
+            requested_language=language,
+            audio_duration_seconds=result.audio_duration_seconds,
+            processing_time_ms=result.processing_time_ms,
+            speech_detected=result.speech_detected,
+            model=result.model,
+            language_probability=result.language_probability,
+        )
+    finally:
+        await audio.close()

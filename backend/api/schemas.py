@@ -7,6 +7,7 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
 
 LanguageId = Literal["hi", "en", "hinglish"]
+TranscriptionLanguage = Literal["hi", "en", "hinglish", "auto"]
 ChatMessage = Annotated[str, StringConstraints(min_length=1, max_length=2000)]
 
 
@@ -34,7 +35,7 @@ class LanguageOption(BaseModel):
 
 class LanguagesResponse(BaseModel):
     languages: list[LanguageOption]
-    speech_processing_status: Literal["not_operational"]
+    speech_processing_status: Literal["local_transcription_available"]
     description: str
 
 
@@ -73,3 +74,20 @@ class ChatResponse(BaseModel):
     current_stage: str
     is_mock: bool
     timestamp: datetime
+
+
+class TranscriptionResponse(BaseModel):
+    success: Literal[True]
+    transcript: str
+    detected_language: str | None
+    requested_language: TranscriptionLanguage
+    audio_duration_seconds: float = Field(ge=0)
+    processing_time_ms: int = Field(ge=0)
+    speech_detected: bool
+    model: str
+    language_probability: float | None = Field(
+        default=None,
+        ge=0,
+        le=1,
+        description="Whisper language-identification probability, not transcription accuracy.",
+    )

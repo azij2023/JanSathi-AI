@@ -364,3 +364,35 @@ New tests cover completion configuration, strict schema request setup, provider 
 - Offline evaluator — 36 fresh cases, **0 live requests**; detailed outcomes are in `evaluation/step7_5_reliability_results.json`.
 - Live diagnostic count — **4 outbound requests**, **0 retries**, all HTTP 200 and schema-valid.
 - Sensitive artifacts and local environment files are not included in the benchmark output or intended commit.
+
+## Step 8: Local Faster-Whisper speech recognition
+
+### Implementation
+
+- Added `backend/voice/audio_validation.py` to decode uploads with PyAV, verify real audio content, enforce the 5 MB / 30-second limits while decoding, resample to mono 16 kHz, and keep application processing in memory.
+- Added `backend/voice/transcription.py` with lazy per-process model initialization, a thread-safe singleton, configurable CPU thread count, CPU INT8 inference, one bounded inference slot, VAD filtering, original-language transcription, and safe model/inference error categories. Segment generators are fully consumed before returning.
+- Added `POST /api/v1/transcribe` and a response schema containing transcript, detected/requested language, duration, processing time, speech-detected flag, model, and explicitly labelled language-identification probability. The endpoint does not call Groq. FastAPI upload objects are closed in a `finally` block.
+- Updated language metadata to report local transcription availability while keeping Hinglish as an internal identifier rather than a Whisper speech-language code. Text-to-speech remains unavailable.
+- Added a separate Axios multipart client with a configurable 90-second timeout. The new `useVoiceRecorder` hook asks for microphone access only after an explicit click, selects a supported browser recording type, limits recording to 30 seconds, samples actual Web Audio input for the waveform, releases tracks, supports cancellation, and discards stale responses after restart/unmount.
+- Recognized text enters the existing editable draft and is not automatically sent. If a typed draft already exists, the citizen explicitly chooses whether to replace it or keep the current draft. Chat session state and navigation behavior remain unchanged.
+- Added centralized English, Hindi, and Hinglish voice states/errors, `frontend/.env.example`, endpoint/setup/privacy documentation, and offline tests. No TTS, continuous listening, database persistence, or Groq inference was added.
+
+### Model and local smoke verification
+
+The installed packages were Faster-Whisper **1.2.1**, CTranslate2 **4.9.4**, and PyAV **18.1.1** in the project's Python 3.11.9 virtual environment. The official multilingual `base` model was downloaded to the user-level Hugging Face cache and successfully initialized using CPU INT8 and four threads. First initialization including the download took **78.21 seconds**; a later warm initialization in a new process took **1,142 ms**. One inference slot is configured to limit concurrent CPU/RAM demand.
+
+A temporary English synthetic speech clip generated with the Windows speech test utility was removed after each smoke test. Direct service transcription returned `Jens Ather Local Speech Test` for the spoken “JanSathi local speech test.” A second clip through the actual local HTTP endpoint returned `Jansath a local end point speech test.`; API response fields included detected language `en`, 3.119 seconds audio, 692 ms processing, and language probability 1.0. This exposed a proper-name recognition weakness and is only a wiring smoke test, not an accuracy benchmark. No citizen recording was made, and no Hindi/Hinglish speech accuracy was measured.
+
+The live local endpoint check returned HTTP 200 for `/`, `/health`, `/api/v1/languages`, and `/api/v1/transcribe`. Browser automation used a **mocked microphone stream** for UI checks: permission-denied message, recording/stop state, transcript population, preservation of an existing typed draft until an explicit replace action, and no auto-send. It also verified cancel and navigation track cleanup, restart aborting a delayed transcription without showing a stale transcript, language switching without deleting prior chat, and mobile input/mic visibility. For the real browser-to-backend path, a synthetic silent WAV sent from the Vite origin passed CORS and the real endpoint returned the localized no-speech message. The actual physical microphone was not opened; manually grant permission and test a real device using the README instructions.
+
+### Regression results
+
+- `backend/.venv/Scripts/python.exe -m pytest -v` — **136 passed, 0 failed**. The process had an empty `GROQ_API_KEY`; tests used mocked transcription and did not make Groq calls or initialize the speech model.
+- `backend/.venv/Scripts/python.exe -m pip check` — no broken requirements.
+- Frontend `npm run build` — passed.
+- Frontend `npm run lint` — passed.
+- A direct synthetic local-model inference and one real local HTTP transcription were performed; these used no external speech API and no Groq request.
+
+### Remaining limitations
+
+Base is a compact multilingual model, so proper names, accents, code-switching, noisy environments, and short/quiet speech may be misrecognized. Browser codec support depends on `MediaRecorder` and the installed PyAV/FFmpeg decoders. The permission and audio stream were mocked in browser automation; actual hardware, permission settings, and human Hindi/Hinglish recognition remain unverified. The server's first model load needs network access if the public weights are not cached. Windows Hugging Face cache emitted a symlink warning, so it stores files without symlink deduplication; no system setting was changed. Speech synthesis is intentionally deferred to Step 9.

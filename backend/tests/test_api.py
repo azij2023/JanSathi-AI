@@ -44,7 +44,7 @@ def test_supported_languages_endpoint() -> None:
     body = response.json()
     assert [language["id"] for language in body["languages"]] == ["hi", "en", "hinglish"]
     assert body["languages"][2]["browser_speech_locale"] is None
-    assert body["speech_processing_status"] == "not_operational"
+    assert body["speech_processing_status"] == "local_transcription_available"
 
 
 @pytest.mark.parametrize(

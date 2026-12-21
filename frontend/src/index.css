@@ -101,14 +101,23 @@ button:focus-visible, a:focus-visible, select:focus-visible, textarea:focus-visi
 .microphone-wrap { position: relative; width: 88px; height: 88px; display: grid; place-items: center; }
 .microphone-button { width: 76px; height: 76px; display: grid; place-items: center; padding: 0; color: #fff; background: var(--navy); border: 0; border-radius: 50%; box-shadow: 0 8px 16px rgba(16, 42, 67, 0.16), 0 0 0 8px #f0f5f7; cursor: pointer; transition: transform 130ms ease, box-shadow 130ms ease; }
 .microphone-button:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(16, 42, 67, 0.2), 0 0 0 8px #e9f2f3; }
+.microphone-button:disabled { cursor: wait; opacity: 0.75; }
+.microphone-button.is-recording { background: #a83b3b; box-shadow: 0 0 0 8px #faeded; }
+.microphone-button.is-recording .microphone-inner { background: #c44e4e; }
+.microphone-button.is-recording { animation: microphone-recording-pulse 1.4s ease-in-out infinite; }
+@keyframes microphone-recording-pulse { 50% { box-shadow: 0 0 0 12px #faeded; } }
 .microphone-inner { width: 44px; height: 44px; display: grid; place-items: center; color: #fff; background: var(--teal); border-radius: 50%; }
 .mic-corner { position: absolute; z-index: -1; width: 20px; height: 20px; border-color: #c9dedb; border-style: solid; }
 .mic-corner-one { top: 0; left: 0; border-width: 1px 0 0 1px; border-radius: 10px 0 0; }.mic-corner-two { right: 0; bottom: 0; border-width: 0 1px 1px 0; border-radius: 0 0 10px; }
 .waveform { height: 24px; display: flex; align-items: center; justify-content: center; gap: 4px; margin: 9px 0 3px; }
-.waveform i { width: 3px; height: var(--bar-height); max-height: 22px; background: #b6d6d1; border-radius: 5px; }
+.waveform i { width: 3px; height: var(--bar-height); max-height: 22px; background: #b6d6d1; border-radius: 5px; transition: height 90ms linear; }
+.waveform.is-active i { background: #5aa69b; }
 .voice-status { display: inline-flex; align-items: center; gap: 7px; color: #718193; font-size: 9px; font-weight: 650; }
 .voice-status-dot { width: 6px; height: 6px; background: #dda914; border-radius: 50%; }
+.voice-status--recording .voice-status-dot { background: #c44e4e; }.voice-status--processing .voice-status-dot { background: #488fbd; }.voice-status--error { color: #9b403d; }.voice-status--error .voice-status-dot { background: #c44e4e; }.voice-status--transcribed .voice-status-dot { background: #19826f; }
 .voice-notice { margin: 8px 12px 0; padding: 8px 11px; color: #6a5310; background: #fff8df; border: 1px solid #f2e3ad; border-radius: 8px; font-size: 10px; line-height: 1.45; text-align: center; }
+.voice-notice p { margin: 0; }.voice-notice blockquote { margin: 7px 0; color: #344f5d; font-weight: 650; }.transcript-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 7px; }.transcript-actions .button { min-height: 34px; padding: 0 9px; font-size: 9px; }
+.voice-cancel-button, .voice-retry-button { min-height: 34px; margin-top: 5px; padding: 0 9px; font-size: 9px; }
 .conversation-section { padding-top: 15px; border-top: 1px solid #edf1f4; }
 .conversation-heading-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .conversation-heading-row h3 { margin: 0; color: var(--navy); font-size: 12px; font-weight: 750; }

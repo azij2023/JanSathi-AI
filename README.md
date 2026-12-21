@@ -30,11 +30,11 @@ Install dependencies into that environment:
 
 The local `.env` file is ignored by Git. Copy values from `backend/.env.example` when configuring local settings; do not commit credentials. Whisper weights are not included or downloaded by dependency installation.
 
-To enable Groq locally, copy `backend/.env.example` to `backend/.env`, then set `GROQ_API_KEY` and optionally `GROQ_MODEL`. The default model is `openai/gpt-oss-20b`; the default request timeout is 20 seconds and the semantic intent output limit is 128 tokens. Keep the key only in the backend environment file—never in a `VITE_*` variable or frontend code. Without a key, the backend still uses deterministic extraction and safe local response templates; responses are labelled non-live.
+To enable Groq locally, copy `backend/.env.example` to `backend/.env`, then set `GROQ_API_KEY` and optionally `GROQ_MODEL`. The default model is `openai/gpt-oss-20b`; the default request timeout is 20 seconds and the configurable completion budget is 1,024 tokens with low reasoning effort. Keep the key only in the backend environment file—never in a `VITE_*` variable or frontend code. Without a key, the backend still uses deterministic extraction and safe local response templates; responses are labelled non-live.
 
 ## Development progress
 
-Current status: **Step 7.5 — provider budget and multilingual reliability improvements verified; broader readiness not established**. Four controlled Groq requests with a 1,024-token completion budget returned valid strict output. The offline 36-case synthetic evaluation found remaining intent, entity and document-state errors. No approved service information pack is connected, so responses are not official service guidance or eligibility decisions.
+Current status: **Step 8 — local multilingual speech-to-text integrated and smoke-tested**. The app uses Faster-Whisper Base on CPU INT8 and places transcription in an editable draft; it does not send the transcript until the citizen presses Send. A short synthetic English speech sample was transcribed locally. Real microphone/device behavior and Hindi/Hinglish speech accuracy still require manual testing. No approved service information pack is connected, so responses are not official service guidance or eligibility decisions.
 
 ## Start the backend
 
@@ -52,8 +52,9 @@ Interactive Swagger UI: <http://127.0.0.1:8000/docs>
 |---|---|---|
 | GET | `/` | Application name, version, running status, and documentation path |
 | GET | `/health` | Local availability, version, and UTC timestamp; no external checks |
-| GET | `/api/v1/languages` | Planned Hindi (`hi`), English (`en`), and Hinglish (`hinglish`) choices |
+| GET | `/api/v1/languages` | Hindi (`hi`), English (`en`), and Hinglish (`hinglish`) choices and language metadata |
 | POST | `/api/v1/chat` | Structured multilingual response when Groq is configured; labelled mock mode otherwise; no approved service recommendations |
+| POST | `/api/v1/transcribe` | Locally transcribes a short uploaded recording using Faster-Whisper; does not call Groq |
 
 Example chat request:
 
@@ -87,8 +88,8 @@ Illustrative deterministic response when no Groq key is configured (the session 
 
 ## Current limitations
 
-- Groq is used only to classify ambiguous intent when a backend key is configured. It does not extract citizen facts or generate responses in the current design. Its behavior has not been revalidated since the compact schema change, and two previous Hinglish requests returned provider HTTP 400.
-- Language options are planned identifiers; speech recognition and text-to-speech are not wired up.
+- Groq is used only to classify ambiguous intent when a backend key is configured. It does not extract citizen facts or generate responses in the current design. Step 7.5 rechecked previous schema failures with a larger completion budget, but that remains a small preliminary benchmark.
+- Speech transcription is local, CPU INT8, and limited to Base model quality; Hindi/Hinglish accuracy, real microphones, background noise, accents, and browser/codec combinations need further testing. Text-to-speech is not implemented.
 - Chat sessions are not persisted, and no database is connected.
 - No official eligibility decision or live government integration is provided. Live inference has not been validated against a real Groq request in this development step.
 
@@ -109,7 +110,7 @@ Copy-Item .env.example .env.local
 npm run dev -- --host 127.0.0.1
 ```
 
-`frontend/.env.example` sets `VITE_API_BASE_URL=http://127.0.0.1:8000`. The client also has that safe local fallback if the variable is absent. Local `.env.local` files are ignored by Git; the example is trackable. Never put backend credentials or the Groq key in Vite variables because `VITE_*` values are exposed to the browser.
+`frontend/.env.example` sets `VITE_API_BASE_URL=http://127.0.0.1:8000` and a separate 90-second transcription request timeout. The client also has that safe local fallback if the variable is absent. Local `.env.local` files are ignored by Git; the example is trackable. Never put backend credentials or the Groq key in Vite variables because `VITE_*` values are exposed to the browser.
 
 Start the backend separately from the repository root:
 
@@ -170,9 +171,42 @@ npm run lint
 
 - Chat uses the FastAPI `/api/v1/chat` endpoint. The backend returns a structured Groq response when configured or a clearly labelled mock response without a key. The assistant supports Enter-to-send, Shift+Enter for a newline, a 2000-character limit, empty-message validation, request loading, retry, and confirmed restart.
 - Messages and the session UUID are held in memory only; they are lost on page reload and are not persisted by the backend.
-- The microphone control explains that voice integration is pending; it does not request microphone permission or record audio.
+- The microphone asks for permission only after a click, records up to 30 seconds, and sends the audio to local Faster-Whisper. The returned transcript is editable and is not sent to chat automatically. Existing typed drafts are not overwritten without an explicit choice.
+- Audio uploads are limited to 5 MB and 30 decoded seconds. Supported inputs depend on the installed PyAV/FFmpeg decoders; the browser selects an available MediaRecorder format.
+- Audio is not saved into project storage or conversation history. FastAPI's multipart upload object is closed after handling; in-memory chat and draft data remain ephemeral. A server process downloads the selected model on first initialization if it is not already in the Hugging Face cache.
 - Readiness and evaluation metrics remain “Not assessed” or “Not evaluated”; the report download remains disabled until report generation exists.
-- Speech processing, LangGraph, knowledge graphs, database persistence, and approved official service information are not integrated. The application makes no service recommendations or eligibility decisions.
+- Text-to-speech, continuous listening, LangGraph, knowledge graphs, database persistence, and approved official service information are not integrated. The application makes no service recommendations or eligibility decisions.
+
+### Speech recognition
+
+The backend lazily loads the multilingual `base` model with `device=cpu`, `compute_type=int8`, four CPU threads by default, and one concurrent inference slot. Public model files are fetched into the user-level Hugging Face cache, not the repository. Model choice (`tiny`, `base`, or `small`), upload size, decoded duration, CPU threads, and inference timeout are configured in `backend/.env.example`. Audio is decoded and resampled to mono 16 kHz in memory, then transcribed in the original language with voice-activity filtering; Hinglish is treated as multilingual audio rather than passed as a Whisper language code.
+
+To manually test voice input, start both servers, select Hindi, English, or Hinglish, click **Tap to speak**, grant microphone access in the browser, speak for up to 30 seconds, then click **Stop recording**. Review and edit the inserted draft before pressing **Send**. Use **Cancel recording** to discard it. The first transcription may take longer while model weights are downloaded and initialized. The endpoint is `POST /api/v1/transcribe` with multipart fields `audio` and optional `language`; a silence response has `speech_detected: false` and is never automatically submitted to chat.
+
+Example response (measured fields vary):
+
+```json
+{
+  "success": true,
+  "transcript": "Jansath a local end point speech test.",
+  "detected_language": "en",
+  "requested_language": "en",
+  "audio_duration_seconds": 3.119,
+  "processing_time_ms": 692,
+  "speech_detected": true,
+  "model": "base",
+  "language_probability": 1.0
+}
+```
+
+`language_probability` is Whisper's language-identification probability, not transcription accuracy. This synthetic Windows speech sample was only a local wiring smoke test and misrecognized the proper name; it is not an accuracy benchmark.
+
+### Step 8 verification
+
+- Installed Faster-Whisper: 1.2.1; CTranslate2: 4.9.4; PyAV: 18.1.1.
+- Multilingual Base model: downloaded and loaded successfully on CPU INT8. Initial load including download took about 78.2 seconds; a later warm local initialization took about 1.14 seconds.
+- A synthetic English speech clip was transcribed by the service and through the live local HTTP endpoint. Browser automation used a mocked microphone stream to validate permission messaging, recording controls, draft insertion/replacement, cancellation, restart-stale-response protection, language switching, and mobile layout. The browser also sent synthetic silent WAV through real CORS/API handling and received the localized no-speech result.
+- Full backend tests, dependency check, frontend build, and lint results are recorded in `docs/DEVELOPMENT_LOG.md`.
 
 ## Step 7: Structured multilingual Groq integration (historical baseline; revised in Step 7.3)
 

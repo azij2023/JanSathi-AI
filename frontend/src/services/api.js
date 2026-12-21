@@ -2,14 +2,25 @@ import axios from 'axios'
 
 const fallbackBaseUrl = 'http://127.0.0.1:8000'
 const configuredBaseUrl = import.meta.env.VITE_API_BASE_URL?.trim()
+const parsedSpeechTimeout = Number(import.meta.env.VITE_SPEECH_REQUEST_TIMEOUT_MS)
+const speechTimeout = Number.isFinite(parsedSpeechTimeout) && parsedSpeechTimeout > 0
+  ? parsedSpeechTimeout
+  : 90_000
+const baseURL = (configuredBaseUrl || fallbackBaseUrl).replace(/\/+$/, '')
 
 export const apiClient = axios.create({
-  baseURL: (configuredBaseUrl || fallbackBaseUrl).replace(/\/+$/, ''),
+  baseURL,
   timeout: 30_000,
   headers: {
     Accept: 'application/json',
     'Content-Type': 'application/json',
   },
+})
+
+const speechClient = axios.create({
+  baseURL,
+  timeout: speechTimeout,
+  headers: { Accept: 'application/json' },
 })
 
 function apiError(kind, status) {
@@ -33,6 +44,11 @@ function normalizeAxiosError(error) {
 }
 
 apiClient.interceptors.response.use(
+  (response) => response,
+  (error) => Promise.reject(normalizeAxiosError(error)),
+)
+
+speechClient.interceptors.response.use(
   (response) => response,
   (error) => Promise.reject(normalizeAxiosError(error)),
 )
@@ -87,6 +103,38 @@ export async function sendChatMessage(request, { signal } = {}) {
       && typeof data.current_stage === 'string'
       && typeof data.is_mock === 'boolean'
       && typeof data.timestamp === 'string',
+  )
+  return data
+}
+
+export async function transcribeAudio(audioBlob, language = 'auto', signal) {
+  const supportedIds = ['en', 'hi', 'hinglish', 'auto']
+  if (!(audioBlob instanceof Blob) || audioBlob.size === 0 || !supportedIds.includes(language)) {
+    throw apiError('validation')
+  }
+
+  const extension = audioBlob.type.includes('webm')
+    ? 'webm'
+    : audioBlob.type.includes('ogg')
+      ? 'ogg'
+      : audioBlob.type.includes('mp4')
+        ? 'm4a'
+        : 'wav'
+  const body = new FormData()
+  body.append('audio', audioBlob, `recording.${extension}`)
+  body.append('language', language)
+
+  const { data } = await speechClient.post('/api/v1/transcribe', body, { signal })
+  validateResponse(
+    data?.success === true
+      && typeof data.transcript === 'string'
+      && (data.detected_language === null || typeof data.detected_language === 'string')
+      && data.requested_language === language
+      && Number.isFinite(data.audio_duration_seconds)
+      && Number.isFinite(data.processing_time_ms)
+      && typeof data.speech_detected === 'boolean'
+      && typeof data.model === 'string'
+      && (data.language_probability === null || Number.isFinite(data.language_probability)),
   )
   return data
 }

@@ -39,3 +39,14 @@ GROQ_TIMEOUT_SECONDS = _positive_float("GROQ_TIMEOUT_SECONDS", 20.0)
 GROQ_MAX_COMPLETION_TOKENS = _positive_int("GROQ_MAX_COMPLETION_TOKENS", 1024)
 _reasoning_effort = os.getenv("GROQ_REASONING_EFFORT", "low").strip().casefold()
 GROQ_REASONING_EFFORT = _reasoning_effort if _reasoning_effort in {"low", "medium", "high"} else None
+
+_whisper_model = os.getenv("WHISPER_MODEL", "base").strip().casefold()
+WHISPER_MODEL = _whisper_model if _whisper_model in {"tiny", "base", "small"} else "base"
+WHISPER_DEVICE = "cpu"
+WHISPER_COMPUTE_TYPE = "int8"
+WHISPER_MAX_AUDIO_SECONDS = _positive_float("WHISPER_MAX_AUDIO_SECONDS", 30.0)
+WHISPER_MAX_FILE_MB = _positive_float("WHISPER_MAX_FILE_MB", 5.0)
+WHISPER_MAX_FILE_BYTES = int(WHISPER_MAX_FILE_MB * 1024 * 1024)
+WHISPER_CPU_THREADS = min(_positive_int("WHISPER_CPU_THREADS", 4), os.cpu_count() or 4)
+WHISPER_MAX_CONCURRENT = _positive_int("WHISPER_MAX_CONCURRENT", 1)
+WHISPER_TIMEOUT_SECONDS = _positive_float("WHISPER_TIMEOUT_SECONDS", 90.0)
