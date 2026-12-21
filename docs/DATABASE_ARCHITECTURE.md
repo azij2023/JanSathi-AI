@@ -200,4 +200,4 @@ Initialization over 20 new files took 31.1394 / 43.4846 ms (median / p95).
 
 A PostgreSQL adapter can implement the [repository protocol](../backend/database/repository.py) with pooled connections, native typed columns, versioned migrations and the same owner, expiry and revision predicates. The workflow can retain its validation and consent behavior. SQLite remains suitable for this single-server prototype. It has no distributed locking strategy across application hosts, account recovery or managed backup service.
 
-A future authorized report reader should load a specific owned, unexpired session, restore compatible fields and observations, check the current knowledge pack, recalculate requirements and readiness and resolve permitted evidence references. It must honor the same access and deletion rules. No report generation or PDF endpoint is implemented here.
+The [Step 17 report reader](CASE_FILE_GENERATION.md) loads owned, unexpired structured progress and checks the revision again before returning a report. The browser handles PDF printing. The database stores no PDF or case file.

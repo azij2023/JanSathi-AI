@@ -1,6 +1,6 @@
-export function previewEnabled(dev, location) {
+export function previewEnabled(dev, location, key = 'documents') {
   return dev && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
-    && new URLSearchParams(location.search).get('documents') === 'fictional'
+    && new URLSearchParams(location.search).get(key) === 'fictional'
 }
 
 export function selectExample(examples, index) {

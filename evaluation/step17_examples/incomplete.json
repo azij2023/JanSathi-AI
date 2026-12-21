@@ -1,0 +1,440 @@
+{
+  "metadata": {
+    "report_id": "JS-EB69-3D90-EE82-6-6-en",
+    "case_reference": "JS-EB69-3D90-EE82",
+    "report_schema_version": "1.0",
+    "generated_at": "2026-12-21T09:00:00Z",
+    "preferred_language": "en",
+    "service_id": "demo-student-support-a",
+    "service_name": "Demo Student Support Pathway A",
+    "service_sources": [
+      "S4"
+    ],
+    "knowledge_pack_id": "jansathi-demo-education-v1",
+    "knowledge_version": "1.0.0",
+    "knowledge_mode": "demo",
+    "fictional": true,
+    "warning": "DEMONSTRATION ONLY — FICTIONAL SERVICE",
+    "source_session_revision": 6,
+    "report_revision": 6,
+    "assessment_status": "provisional",
+    "report_status": "referral"
+  },
+  "citizen_information": [
+    {
+      "field": "education_level",
+      "label": "education level",
+      "value": "Class 11",
+      "status": "confirmed",
+      "proposed": null,
+      "approximate": false
+    },
+    {
+      "field": "student_status",
+      "label": "student status",
+      "value": null,
+      "status": "missing",
+      "proposed": null,
+      "approximate": false
+    },
+    {
+      "field": "marks_percentage",
+      "label": "marks (%)",
+      "value": null,
+      "status": "missing",
+      "proposed": null,
+      "approximate": false
+    },
+    {
+      "field": "income_amount",
+      "label": "income",
+      "value": 150000,
+      "status": "confirmed",
+      "proposed": null,
+      "approximate": false
+    },
+    {
+      "field": "income_period",
+      "label": "income period",
+      "value": "annual",
+      "status": "confirmed",
+      "proposed": null,
+      "approximate": false
+    },
+    {
+      "field": "income_owner",
+      "label": "income owner",
+      "value": "family",
+      "status": "confirmed",
+      "proposed": null,
+      "approximate": false
+    },
+    {
+      "field": "beneficiary",
+      "label": "beneficiary",
+      "value": "son",
+      "status": "confirmed",
+      "proposed": null,
+      "approximate": false
+    }
+  ],
+  "missing_information": [
+    "student_status",
+    "marks_percentage"
+  ],
+  "conflicting_information": [],
+  "observations": [],
+  "requirements": [
+    {
+      "sources": [
+        "S3"
+      ],
+      "requirement_id": "req-a-education",
+      "name": "Education level",
+      "field": "education_level",
+      "citizen_value": "Class 11",
+      "normalized_value": null,
+      "condition": "No automatic rule",
+      "applicable_when": null,
+      "unit": null,
+      "assessment_status": "HUMAN_REVIEW",
+      "explanation": "needs human review",
+      "exception_ids": []
+    },
+    {
+      "sources": [
+        "S3",
+        "S5"
+      ],
+      "requirement_id": "req-a-income",
+      "name": "Annual family income",
+      "field": "income_amount",
+      "citizen_value": 150000,
+      "normalized_value": "150000",
+      "condition": "₹0 – ₹3,00,000 per year",
+      "applicable_when": null,
+      "unit": "INR_per_year",
+      "assessment_status": "APPEARS_SATISFIED",
+      "explanation": "appears satisfied",
+      "exception_ids": []
+    },
+    {
+      "sources": [
+        "S3",
+        "S5"
+      ],
+      "requirement_id": "req-a-marks",
+      "name": "Previous examination marks",
+      "field": "marks_percentage",
+      "citizen_value": null,
+      "normalized_value": null,
+      "condition": "≥ 70%",
+      "applicable_when": null,
+      "unit": "percent",
+      "assessment_status": "INFORMATION_MISSING",
+      "explanation": "information is missing",
+      "exception_ids": []
+    },
+    {
+      "sources": [
+        "S2",
+        "S3"
+      ],
+      "requirement_id": "req-a-status",
+      "name": "Student status",
+      "field": "student_status",
+      "citizen_value": null,
+      "normalized_value": null,
+      "condition": "No automatic rule",
+      "applicable_when": null,
+      "unit": null,
+      "assessment_status": "INFORMATION_MISSING",
+      "explanation": "information is missing",
+      "exception_ids": []
+    }
+  ],
+  "applicable_exceptions": [],
+  "checklist": [
+    {
+      "sources": [
+        "S1",
+        "S3"
+      ],
+      "name": "Admission certificate",
+      "citizen_reported_status": "available",
+      "conflicting_status": null,
+      "document_id": "doc-admission",
+      "applicability_status": "UNKNOWN",
+      "human_review_required": false,
+      "obligation_id": "demo-student-support-a:doc-admission",
+      "mandatory": true,
+      "fulfilment_status": "CLARIFICATION_REQUIRED",
+      "reason": "Student status",
+      "alternatives": [
+        {
+          "sources": [
+            "S1"
+          ],
+          "name": "School enrollment letter",
+          "citizen_reported_status": "unknown",
+          "conflicting_status": null,
+          "document_id": "doc-enrollment-letter",
+          "applicability_status": "TRUE",
+          "human_review_required": false
+        }
+      ],
+      "accepted_alternative_id": null,
+      "exception_ids": [],
+      "recommended_action": {
+        "sources": [
+          "S1",
+          "S3"
+        ],
+        "code": "collect",
+        "label": "Clarify applicability · student status",
+        "document_id": "doc-admission",
+        "action_id": null,
+        "field": "student_status"
+      }
+    },
+    {
+      "sources": [
+        "S1",
+        "S2"
+      ],
+      "name": "Bank account proof",
+      "citizen_reported_status": "available",
+      "conflicting_status": null,
+      "document_id": "doc-bank",
+      "applicability_status": "TRUE",
+      "human_review_required": false,
+      "obligation_id": "demo-student-support-a:doc-bank",
+      "mandatory": true,
+      "fulfilment_status": "SATISFIED_DIRECTLY",
+      "reason": "Service requirement",
+      "alternatives": [
+        {
+          "sources": [
+            "S1"
+          ],
+          "name": "Guardian account proof",
+          "citizen_reported_status": "unknown",
+          "conflicting_status": null,
+          "document_id": "doc-guardian-bank",
+          "applicability_status": "UNKNOWN",
+          "human_review_required": false
+        }
+      ],
+      "accepted_alternative_id": null,
+      "exception_ids": [],
+      "recommended_action": null
+    },
+    {
+      "sources": [
+        "S1"
+      ],
+      "name": "Identity proof",
+      "citizen_reported_status": "available",
+      "conflicting_status": null,
+      "document_id": "doc-identity",
+      "applicability_status": "TRUE",
+      "human_review_required": false,
+      "obligation_id": "demo-student-support-a:doc-identity",
+      "mandatory": true,
+      "fulfilment_status": "SATISFIED_DIRECTLY",
+      "reason": "Service requirement",
+      "alternatives": [],
+      "accepted_alternative_id": null,
+      "exception_ids": [],
+      "recommended_action": null
+    },
+    {
+      "sources": [
+        "S1",
+        "S3"
+      ],
+      "name": "Income certificate",
+      "citizen_reported_status": "available",
+      "conflicting_status": null,
+      "document_id": "doc-income",
+      "applicability_status": "UNKNOWN",
+      "human_review_required": false,
+      "obligation_id": "demo-student-support-a:doc-income",
+      "mandatory": true,
+      "fulfilment_status": "CLARIFICATION_REQUIRED",
+      "reason": "Annual family income",
+      "alternatives": [],
+      "accepted_alternative_id": null,
+      "exception_ids": [],
+      "recommended_action": {
+        "sources": [
+          "S1",
+          "S3"
+        ],
+        "code": "collect",
+        "label": "Clarify applicability · student status",
+        "document_id": "doc-income",
+        "action_id": null,
+        "field": "student_status"
+      }
+    },
+    {
+      "sources": [
+        "S1",
+        "S3"
+      ],
+      "name": "Academic marksheet",
+      "citizen_reported_status": "available",
+      "conflicting_status": null,
+      "document_id": "doc-marksheet",
+      "applicability_status": "TRUE",
+      "human_review_required": false,
+      "obligation_id": "demo-student-support-a:doc-marksheet",
+      "mandatory": true,
+      "fulfilment_status": "SATISFIED_DIRECTLY",
+      "reason": "Previous examination marks",
+      "alternatives": [],
+      "accepted_alternative_id": null,
+      "exception_ids": [],
+      "recommended_action": null
+    }
+  ],
+  "readiness": {
+    "information_completeness": {
+      "numerator": 2,
+      "denominator": 4,
+      "unresolved": 0,
+      "percentage": 50.0,
+      "status": "assessed"
+    },
+    "document_readiness": {
+      "numerator": 3,
+      "denominator": 3,
+      "unresolved": 2,
+      "percentage": null,
+      "status": "provisional"
+    },
+    "evidence_coverage": {
+      "numerator": 3,
+      "denominator": 3,
+      "unresolved": 2,
+      "percentage": null,
+      "status": "provisional"
+    },
+    "document_status_completeness": {
+      "numerator": 3,
+      "denominator": 3,
+      "unresolved": 2,
+      "percentage": null,
+      "status": "provisional"
+    },
+    "mandatory_counts": {
+      "SATISFIED_DIRECTLY": 3,
+      "SATISFIED_BY_ALTERNATIVE": 0,
+      "PENDING": 0,
+      "MISSING": 0,
+      "EXPIRED": 0,
+      "UNKNOWN": 0,
+      "CLARIFICATION_REQUIRED": 0,
+      "HUMAN_REVIEW": 0
+    },
+    "optional_count": 0,
+    "exempt_count": 0,
+    "review_count": 0
+  },
+  "primary_action": {
+    "sources": [
+      "S3",
+      "S5"
+    ],
+    "code": "collect",
+    "label": "Provide the missing information · Previous examination marks",
+    "document_id": null,
+    "action_id": null,
+    "field": "marks_percentage"
+  },
+  "remaining_actions": [
+    {
+      "sources": [
+        "S1",
+        "S3"
+      ],
+      "code": "collect",
+      "label": "Clarify applicability · student status",
+      "document_id": "doc-admission",
+      "action_id": null,
+      "field": "student_status"
+    }
+  ],
+  "mock_application": null,
+  "referral": {
+    "sources": [
+      "S3"
+    ],
+    "reasons": [
+      "Education level"
+    ],
+    "limitation": "No authorized referral destination is available.",
+    "destination": null
+  },
+  "evidence": [
+    {
+      "reference": "S1",
+      "source_id": "src-documents",
+      "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+      "page_number": 3,
+      "section_id": "documents",
+      "original_text": "FICTIONAL DEMONSTRATION ONLY — The invented document list contains identity proof, income certificate, academic marksheet, admission certificate, and bank account proof. Identity proof, marksheet and bank proof are required. Income certification is required when both annual family income and student status are supplied. Admission certification is required for enrolled students. For minors, guardian account proof exempts the student from providing their own bank proof. An invented school enrollment letter may stand in for the invented admission certificate in this demonstration.",
+      "document_version": "1.0.0",
+      "language": "en",
+      "fictional": true
+    },
+    {
+      "reference": "S2",
+      "source_id": "src-exception",
+      "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+      "page_number": 6,
+      "section_id": "exceptions",
+      "original_text": "FICTIONAL DEMONSTRATION ONLY — For an invented minor-student scenario, guardian account proof is an alternative to the fictional bank proof. If an academic record is ambiguous, the software must not decide automatically and must request human review.",
+      "document_version": "1.0.0",
+      "language": "en",
+      "fictional": true
+    },
+    {
+      "reference": "S3",
+      "source_id": "src-facts",
+      "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+      "page_number": 2,
+      "section_id": "student-facts",
+      "original_text": "FICTIONAL DEMONSTRATION ONLY — For both invented pathways, the demo record may contain education level, annual family income, previous examination marks, and student status. Missing values remain unknown and must be requested rather than guessed.",
+      "document_version": "1.0.0",
+      "language": "en",
+      "fictional": true
+    },
+    {
+      "reference": "S4",
+      "source_id": "src-overview",
+      "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+      "page_number": 1,
+      "section_id": "overview",
+      "original_text": "FICTIONAL DEMONSTRATION ONLY — This invented development guide describes two invented student-support pathways for software testing. It is not issued by an authority and is not government policy.",
+      "document_version": "1.0.0",
+      "language": "en",
+      "fictional": true
+    },
+    {
+      "reference": "S5",
+      "source_id": "src-rule-a",
+      "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+      "page_number": 4,
+      "section_id": "pathway-a-values",
+      "original_text": "FICTIONAL DEMONSTRATION ONLY — Pathway A uses an invented annual family income range from 0 through 300000 synthetic rupees and an invented previous-marks minimum of 70 percent. These values are for validation tests only and have no official or eligibility meaning.",
+      "document_version": "1.0.0",
+      "language": "en",
+      "fictional": true
+    }
+  ],
+  "limitation": null,
+  "authority_disclaimer": "Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide.",
+  "spoken_summary": "DEMONSTRATION ONLY — FICTIONAL SERVICE. Demo Student Support Pathway A. Needs attention — Education level, Previous examination marks, Student status. Provide the missing information · Previous examination marks. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+}

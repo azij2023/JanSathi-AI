@@ -23,6 +23,9 @@ from backend.api.schemas import (
 )
 from backend.config import APP_NAME, APP_VERSION
 from backend.intelligence.llm import LLMServiceError, generate_reply as classify
+from backend.reports.schemas import CaseFile
+from backend.reports.service import get_case_report
+from backend.workflow.state import Language
 from backend.workflow.service import Workflow
 from backend.workflow.memory import SessionUnavailable
 from backend.voice.audio_validation import AudioValidationError, decode_audio
@@ -88,6 +91,15 @@ async def list_sessions(http: Request, response: Response):
     store = _store()
     sessions = await asyncio.to_thread(store.list_owned_sessions, owner)
     return {"enabled": True, "retention_days": store.days, "sessions": sessions}
+
+
+@router.get("/api/v1/sessions/{session_id}/report", response_model=CaseFile)
+async def session_report(session_id: UUID, http: Request, response: Response, language: Language | None = None):
+    owner = _owner(http, response)
+    if workflow.development:
+        raise HTTPException(404, "Report unavailable.")
+    response.headers["Cache-Control"] = "private, no-store"
+    return await get_case_report(workflow, owner, session_id, language)
 
 
 @router.post("/api/v1/sessions/{session_id}/save", response_model=SessionInfo)

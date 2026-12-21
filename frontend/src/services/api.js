@@ -178,3 +178,14 @@ export async function transcribeAudio(audioBlob, language = 'auto', signal) {
   )
   return data
 }
+
+export async function getCaseReport(id, language, signal) {
+  const { data } = await apiClient.get('/api/v1/sessions/' + encodeURIComponent(id) + '/report', {
+    params: { language }, signal,
+  })
+  validateResponse(data?.metadata?.fictional === false && data.metadata.knowledge_mode !== 'demo'
+    && data.metadata.report_schema_version === '1.0' && data.metadata.preferred_language === language
+    && Array.isArray(data.checklist) && Array.isArray(data.requirements) && data.primary_action?.label
+    && typeof data.spoken_summary === 'string')
+  return data
+}

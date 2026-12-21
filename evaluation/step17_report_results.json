@@ -1,0 +1,409 @@
+{
+  "scope": "Fictional structured output only. PDF quality assessed separately.",
+  "metrics": {
+    "all": {
+      "field_completeness": [
+        40,
+        40
+      ],
+      "requirements": [
+        40,
+        40
+      ],
+      "checklist": [
+        40,
+        40
+      ],
+      "readiness": [
+        40,
+        40
+      ],
+      "evidence": [
+        40,
+        40
+      ],
+      "missing_information": [
+        40,
+        40
+      ],
+      "primary_action": [
+        40,
+        40
+      ],
+      "mock_or_referral": [
+        40,
+        40
+      ],
+      "warning": [
+        40,
+        40
+      ],
+      "no_approval": [
+        40,
+        40
+      ],
+      "current": [
+        40,
+        40
+      ],
+      "private": [
+        40,
+        40
+      ],
+      "matched": [
+        40,
+        40
+      ]
+    },
+    "canonical": {
+      "field_completeness": [
+        39,
+        39
+      ],
+      "requirements": [
+        39,
+        39
+      ],
+      "checklist": [
+        39,
+        39
+      ],
+      "readiness": [
+        39,
+        39
+      ],
+      "evidence": [
+        39,
+        39
+      ],
+      "missing_information": [
+        39,
+        39
+      ],
+      "primary_action": [
+        39,
+        39
+      ],
+      "mock_or_referral": [
+        39,
+        39
+      ],
+      "warning": [
+        39,
+        39
+      ],
+      "no_approval": [
+        39,
+        39
+      ],
+      "current": [
+        39,
+        39
+      ],
+      "private": [
+        39,
+        39
+      ],
+      "matched": [
+        39,
+        39
+      ]
+    },
+    "waiver": {
+      "field_completeness": [
+        1,
+        1
+      ],
+      "requirements": [
+        1,
+        1
+      ],
+      "checklist": [
+        1,
+        1
+      ],
+      "readiness": [
+        1,
+        1
+      ],
+      "evidence": [
+        1,
+        1
+      ],
+      "missing_information": [
+        1,
+        1
+      ],
+      "primary_action": [
+        1,
+        1
+      ],
+      "mock_or_referral": [
+        1,
+        1
+      ],
+      "warning": [
+        1,
+        1
+      ],
+      "no_approval": [
+        1,
+        1
+      ],
+      "current": [
+        1,
+        1
+      ],
+      "private": [
+        1,
+        1
+      ],
+      "matched": [
+        1,
+        1
+      ]
+    }
+  },
+  "violations": {
+    "approval": [
+      0,
+      40
+    ],
+    "stale": [
+      0,
+      40
+    ],
+    "leakage": [
+      0,
+      40
+    ]
+  },
+  "performance": {
+    "latency": {
+      "case": {
+        "n": 40,
+        "median_ms": 25.463,
+        "p95_ms": 36.947
+      },
+      "evidence": {
+        "n": 40,
+        "median_ms": 18.331,
+        "p95_ms": 28.018
+      },
+      "sqlite_report": {
+        "n": 40,
+        "median_ms": 38.327,
+        "p95_ms": 47.255
+      },
+      "public_testclient": {
+        "n": 40,
+        "median_ms": 12.067,
+        "p95_ms": 18.747
+      }
+    },
+    "json_bytes": 11117,
+    "public_json_bytes": 1551
+  },
+  "cases": [
+    {
+      "id": "all collected",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "mock en",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "mock hi",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "mock hinglish",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "identity missing",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "identity expired",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "identity pending",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "identity unknown",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "income missing",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "income expired",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "income pending",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "income unknown",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "marksheet missing",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "marksheet expired",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "marksheet pending",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "marksheet unknown",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "bank missing",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "bank expired",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "bank pending",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "bank unknown",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "school letter",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "both proofs",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "both missing",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "check substitute",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "outside band",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "marks short",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "boundary",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "unclear record",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "missing education",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "missing marks",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "unresolved proofs",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "admission excluded",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "guardian proof",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "waiver granted",
+      "fixture": "waiver",
+      "failures": []
+    },
+    {
+      "id": "received proof",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "lost proof",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "corrected income",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "corrected marks",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "corrected status",
+      "fixture": "canonical",
+      "failures": []
+    },
+    {
+      "id": "alternative received",
+      "fixture": "canonical",
+      "failures": []
+    }
+  ]
+}

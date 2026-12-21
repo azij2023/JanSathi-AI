@@ -62,6 +62,10 @@ def observe(t, docs):
 def assess_documents(t, report, conflicts):
     docs = get_candidate_documents(report.service_id)
     observe(t, docs)
+    t.document_checklist = checklist_for_state(t, report, conflicts, docs, development=True)
+
+
+def checklist_for_state(t, report, conflicts, docs, *, development):
     observations = []
     for key, doc in docs.items():
         name = canonical(doc)
@@ -71,8 +75,8 @@ def assess_documents(t, report, conflicts):
         observations.append(DocumentObservation(document_id=key,
             citizen_reported_status=t.document_statuses.get(name, "unknown"),
             conflicting_status=t.document_conflicts.get(name), deferred="document:" + name in t.deferred_fields))
-    t.document_checklist = build_checklist(report, t.collected_facts, observations, development=True,
-                                          conflicts=conflicts, deferred=t.deferred_fields)
+    return build_checklist(report, t.collected_facts, observations, development=development,
+                           conflicts=conflicts, deferred=t.deferred_fields)
 
 
 def ask_document(t, doc, conflict=False):

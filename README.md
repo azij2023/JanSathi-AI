@@ -175,7 +175,7 @@ npm run lint
 - Assistant responses can be replayed with the speaker button. Automatic speech is off until the citizen enables it. Voice controls include pause, resume, stop, speed, volume, and voice selection; playback stops when recording begins, the conversation restarts, the language changes, or the citizen navigates away.
 - Audio uploads are limited to 5 MB and 30 decoded seconds. Supported inputs depend on the installed PyAV/FFmpeg decoders; the browser selects an available MediaRecorder format.
 - Audio is not saved into project storage or conversation history. FastAPI's multipart upload object is closed after handling; in-memory chat and draft data remain ephemeral. A server process downloads the selected model on first initialization if it is not already in the Hugging Face cache.
-- Readiness and evaluation metrics remain “Not assessed” or “Not evaluated”; the report download remains disabled until report generation exists.
+- The readiness report shows a private preparation summary. Approved service assessments and the evaluation dashboard remain unavailable.
 - Continuous listening and approved official service information remain unavailable. The application makes no service recommendations or eligibility decisions.
 
 ### Speech recognition
@@ -380,3 +380,11 @@ $py = ".\backend\.venv\Scripts\python.exe"
 ```
 
 In another terminal, start Vite with `npm.cmd --prefix frontend run dev -- --host 127.0.0.1 --port 5173 --strictPort`. The [database guide](docs/DATABASE_ARCHITECTURE.md) covers ownership, schema, consent, expiry, migrations, configuration and exact test commands. Run `python -m evaluation.run_step16_persistence_demo` and `python -m evaluation.run_step16_evaluation` with the backend environment active for isolated synthetic exercises. They do not use the application database.
+
+## Step 17 — Multilingual service-readiness case files
+
+Open **Readiness report** after a conversation or resume a saved application. Use the language selector, refresh, read the short summary aloud or open **Print / Save as PDF**. Temporary reports require no storage consent. No PDF is automatically saved. Organizer-approved service information remains unavailable, so normal reports show self-reported details and leave service assessments unscored.
+
+For the separate fictional demonstration, run `npm.cmd --prefix frontend run dev -- --host 127.0.0.1 --port 5173 --strictPort` from the repository root. Open [the local fictional report](http://127.0.0.1:5173/?report=fictional), choose a sample, then select **Print / Save as PDF** and choose Save as PDF with A4 portrait in Chrome. This preview uses sanitized examples and needs no backend.
+
+See the [case file guide](docs/CASE_FILE_GENERATION.md) for API ownership, multilingual templates, PDF checks, the 20-scenario demonstration and [40 synthetic results](evaluation/step17_report_results.json). No application is submitted, no document is authenticated and no eligibility decision is made.

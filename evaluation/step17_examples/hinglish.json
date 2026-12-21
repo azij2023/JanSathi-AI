@@ -1,0 +1,447 @@
+{
+  "metadata": {
+    "report_id": "JS-488C-3E14-F5C6-6-6-hinglish",
+    "case_reference": "JS-488C-3E14-F5C6",
+    "report_schema_version": "1.0",
+    "generated_at": "2026-12-21T09:00:00Z",
+    "preferred_language": "hinglish",
+    "service_id": "demo-student-support-b",
+    "service_name": "Demo Student Support Pathway B",
+    "service_sources": [
+      "S5"
+    ],
+    "knowledge_pack_id": "jansathi-demo-education-v1",
+    "knowledge_version": "1.0.0",
+    "knowledge_mode": "demo",
+    "fictional": true,
+    "warning": "DEMONSTRATION ONLY — FICTIONAL SERVICE · Sirf demo ke liye — Kalpanik service",
+    "source_session_revision": 6,
+    "report_revision": 6,
+    "assessment_status": "assessed",
+    "report_status": "mock"
+  },
+  "citizen_information": [
+    {
+      "field": "education_level",
+      "label": "class",
+      "value": "Class 11",
+      "status": "confirmed",
+      "proposed": null,
+      "approximate": false
+    },
+    {
+      "field": "student_status",
+      "label": "student status",
+      "value": "enrolled",
+      "status": "confirmed",
+      "proposed": null,
+      "approximate": false
+    },
+    {
+      "field": "marks_percentage",
+      "label": "marks (%)",
+      "value": 78,
+      "status": "confirmed",
+      "proposed": null,
+      "approximate": false
+    },
+    {
+      "field": "income_amount",
+      "label": "income",
+      "value": 350000,
+      "status": "confirmed",
+      "proposed": null,
+      "approximate": false
+    },
+    {
+      "field": "income_period",
+      "label": "income period",
+      "value": "annual",
+      "status": "confirmed",
+      "proposed": null,
+      "approximate": false
+    },
+    {
+      "field": "income_owner",
+      "label": "income owner",
+      "value": "family",
+      "status": "confirmed",
+      "proposed": null,
+      "approximate": false
+    },
+    {
+      "field": "beneficiary",
+      "label": "beneficiary",
+      "value": "son",
+      "status": "confirmed",
+      "proposed": null,
+      "approximate": false
+    },
+    {
+      "field": "academic_record_state",
+      "label": "academic record",
+      "value": "clear",
+      "status": "confirmed",
+      "proposed": null,
+      "approximate": false
+    }
+  ],
+  "missing_information": [],
+  "conflicting_information": [],
+  "observations": [],
+  "requirements": [
+    {
+      "sources": [
+        "S4"
+      ],
+      "requirement_id": "req-b-education",
+      "name": "Education level",
+      "field": "education_level",
+      "citizen_value": "Class 11",
+      "normalized_value": null,
+      "condition": "Automatic rule nahi hai",
+      "applicable_when": null,
+      "unit": null,
+      "assessment_status": "HUMAN_REVIEW",
+      "explanation": "human review zaroori hai",
+      "exception_ids": []
+    },
+    {
+      "sources": [
+        "S4",
+        "S6"
+      ],
+      "requirement_id": "req-b-income",
+      "name": "Annual family income",
+      "field": "income_amount",
+      "citizen_value": 350000,
+      "normalized_value": "350000",
+      "condition": "₹3,00,001 – ₹5,00,000 har saal",
+      "applicable_when": null,
+      "unit": "INR_per_year",
+      "assessment_status": "APPEARS_SATISFIED",
+      "explanation": "condition meet hoti lagti hai",
+      "exception_ids": []
+    },
+    {
+      "sources": [
+        "S3",
+        "S4",
+        "S6"
+      ],
+      "requirement_id": "req-b-marks",
+      "name": "Previous examination marks",
+      "field": "marks_percentage",
+      "citizen_value": 78,
+      "normalized_value": "78",
+      "condition": "≥ 65%",
+      "applicable_when": null,
+      "unit": "percent",
+      "assessment_status": "APPEARS_SATISFIED",
+      "explanation": "condition meet hoti lagti hai",
+      "exception_ids": []
+    },
+    {
+      "sources": [
+        "S4"
+      ],
+      "requirement_id": "req-b-status",
+      "name": "Student status",
+      "field": "student_status",
+      "citizen_value": "enrolled",
+      "normalized_value": null,
+      "condition": "Automatic rule nahi hai",
+      "applicable_when": null,
+      "unit": null,
+      "assessment_status": "HUMAN_REVIEW",
+      "explanation": "human review zaroori hai",
+      "exception_ids": []
+    }
+  ],
+  "applicable_exceptions": [],
+  "checklist": [
+    {
+      "sources": [
+        "S2",
+        "S4"
+      ],
+      "name": "Admission certificate",
+      "citizen_reported_status": "available",
+      "conflicting_status": null,
+      "document_id": "doc-admission",
+      "applicability_status": "TRUE",
+      "human_review_required": false,
+      "obligation_id": "demo-student-support-b:doc-admission",
+      "mandatory": true,
+      "fulfilment_status": "SATISFIED_DIRECTLY",
+      "reason": "Student status",
+      "alternatives": [
+        {
+          "sources": [
+            "S2"
+          ],
+          "name": "School enrollment letter",
+          "citizen_reported_status": "unknown",
+          "conflicting_status": null,
+          "document_id": "doc-enrollment-letter",
+          "applicability_status": "TRUE",
+          "human_review_required": false
+        }
+      ],
+      "accepted_alternative_id": null,
+      "exception_ids": [],
+      "recommended_action": null
+    },
+    {
+      "sources": [
+        "S2"
+      ],
+      "name": "Bank account proof",
+      "citizen_reported_status": "available",
+      "conflicting_status": null,
+      "document_id": "doc-bank",
+      "applicability_status": "TRUE",
+      "human_review_required": false,
+      "obligation_id": "demo-student-support-b:doc-bank",
+      "mandatory": true,
+      "fulfilment_status": "SATISFIED_DIRECTLY",
+      "reason": "Service ki zaroorat",
+      "alternatives": [],
+      "accepted_alternative_id": null,
+      "exception_ids": [],
+      "recommended_action": null
+    },
+    {
+      "sources": [
+        "S2"
+      ],
+      "name": "Identity proof",
+      "citizen_reported_status": "available",
+      "conflicting_status": null,
+      "document_id": "doc-identity",
+      "applicability_status": "TRUE",
+      "human_review_required": false,
+      "obligation_id": "demo-student-support-b:doc-identity",
+      "mandatory": true,
+      "fulfilment_status": "SATISFIED_DIRECTLY",
+      "reason": "Service ki zaroorat",
+      "alternatives": [],
+      "accepted_alternative_id": null,
+      "exception_ids": [],
+      "recommended_action": null
+    },
+    {
+      "sources": [
+        "S2",
+        "S4"
+      ],
+      "name": "Income certificate",
+      "citizen_reported_status": "available",
+      "conflicting_status": null,
+      "document_id": "doc-income",
+      "applicability_status": "TRUE",
+      "human_review_required": false,
+      "obligation_id": "demo-student-support-b:doc-income",
+      "mandatory": true,
+      "fulfilment_status": "SATISFIED_DIRECTLY",
+      "reason": "Annual family income",
+      "alternatives": [],
+      "accepted_alternative_id": null,
+      "exception_ids": [],
+      "recommended_action": null
+    },
+    {
+      "sources": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "name": "Academic marksheet",
+      "citizen_reported_status": "available",
+      "conflicting_status": null,
+      "document_id": "doc-marksheet",
+      "applicability_status": "TRUE",
+      "human_review_required": false,
+      "obligation_id": "demo-student-support-b:doc-marksheet",
+      "mandatory": true,
+      "fulfilment_status": "SATISFIED_DIRECTLY",
+      "reason": "Previous examination marks",
+      "alternatives": [],
+      "accepted_alternative_id": null,
+      "exception_ids": [],
+      "recommended_action": null
+    }
+  ],
+  "readiness": {
+    "information_completeness": {
+      "numerator": 4,
+      "denominator": 4,
+      "unresolved": 0,
+      "percentage": 100.0,
+      "status": "assessed"
+    },
+    "document_readiness": {
+      "numerator": 5,
+      "denominator": 5,
+      "unresolved": 0,
+      "percentage": 100.0,
+      "status": "assessed"
+    },
+    "evidence_coverage": {
+      "numerator": 5,
+      "denominator": 5,
+      "unresolved": 0,
+      "percentage": 100.0,
+      "status": "assessed"
+    },
+    "document_status_completeness": {
+      "numerator": 5,
+      "denominator": 5,
+      "unresolved": 0,
+      "percentage": 100.0,
+      "status": "assessed"
+    },
+    "mandatory_counts": {
+      "SATISFIED_DIRECTLY": 5,
+      "SATISFIED_BY_ALTERNATIVE": 0,
+      "PENDING": 0,
+      "MISSING": 0,
+      "EXPIRED": 0,
+      "UNKNOWN": 0,
+      "CLARIFICATION_REQUIRED": 0,
+      "HUMAN_REVIEW": 0
+    },
+    "optional_count": 0,
+    "exempt_count": 0,
+    "review_count": 0
+  },
+  "primary_action": {
+    "sources": [
+      "S1",
+      "S2",
+      "S3",
+      "S4"
+    ],
+    "code": "summary",
+    "label": "Document summary dekhein",
+    "document_id": null,
+    "action_id": "action-b-mock",
+    "field": null
+  },
+  "remaining_actions": [],
+  "mock_application": {
+    "sources": [
+      "S1",
+      "S2",
+      "S3",
+      "S4"
+    ],
+    "heading": "Sample Application — Submit nahi kiya gaya hai",
+    "warning": "DEMONSTRATION ONLY — FICTIONAL SERVICE · Sirf demo ke liye — Kalpanik service",
+    "service_name": "Demo Student Support Pathway B",
+    "fields": {
+      "education_level": "Class 11",
+      "student_status": "enrolled",
+      "marks_percentage": 78,
+      "income_amount": 350000,
+      "income_period": "annual",
+      "income_owner": "family",
+      "beneficiary": "son",
+      "academic_record_state": "clear"
+    },
+    "availability": {
+      "doc-admission": "available",
+      "doc-bank": "available",
+      "doc-identity": "available",
+      "doc-income": "available",
+      "doc-marksheet": "available"
+    },
+    "pending_review": [
+      "Education level",
+      "Student status"
+    ],
+    "submitted": false
+  },
+  "referral": {
+    "sources": [
+      "S4"
+    ],
+    "reasons": [
+      "Education level",
+      "Student status"
+    ],
+    "limitation": "Authorized review ke liye destination available nahi hai.",
+    "destination": null
+  },
+  "evidence": [
+    {
+      "reference": "S1",
+      "source_id": "src-actions",
+      "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+      "page_number": 7,
+      "section_id": "actions",
+      "original_text": "FICTIONAL DEMONSTRATION ONLY — The prototype may collect or confirm information, show document follow-up, prepare a non-submittable mock application, request human review, or display a generic referral action. In A, ask for missing education level and follow up on a missing income certificate. In B, confirm supplied annual family income, request review for ambiguous academic records and show a referral when human review is required. No real office, authority, contact, or submission destination is described.",
+      "document_version": "1.0.0",
+      "language": "en",
+      "fictional": true
+    },
+    {
+      "reference": "S2",
+      "source_id": "src-documents",
+      "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+      "page_number": 3,
+      "section_id": "documents",
+      "original_text": "FICTIONAL DEMONSTRATION ONLY — The invented document list contains identity proof, income certificate, academic marksheet, admission certificate, and bank account proof. Identity proof, marksheet and bank proof are required. Income certification is required when both annual family income and student status are supplied. Admission certification is required for enrolled students. For minors, guardian account proof exempts the student from providing their own bank proof. An invented school enrollment letter may stand in for the invented admission certificate in this demonstration.",
+      "document_version": "1.0.0",
+      "language": "en",
+      "fictional": true
+    },
+    {
+      "reference": "S3",
+      "source_id": "src-exception",
+      "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+      "page_number": 6,
+      "section_id": "exceptions",
+      "original_text": "FICTIONAL DEMONSTRATION ONLY — For an invented minor-student scenario, guardian account proof is an alternative to the fictional bank proof. If an academic record is ambiguous, the software must not decide automatically and must request human review.",
+      "document_version": "1.0.0",
+      "language": "en",
+      "fictional": true
+    },
+    {
+      "reference": "S4",
+      "source_id": "src-facts",
+      "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+      "page_number": 2,
+      "section_id": "student-facts",
+      "original_text": "FICTIONAL DEMONSTRATION ONLY — For both invented pathways, the demo record may contain education level, annual family income, previous examination marks, and student status. Missing values remain unknown and must be requested rather than guessed.",
+      "document_version": "1.0.0",
+      "language": "en",
+      "fictional": true
+    },
+    {
+      "reference": "S5",
+      "source_id": "src-overview",
+      "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+      "page_number": 1,
+      "section_id": "overview",
+      "original_text": "FICTIONAL DEMONSTRATION ONLY — This invented development guide describes two invented student-support pathways for software testing. It is not issued by an authority and is not government policy.",
+      "document_version": "1.0.0",
+      "language": "en",
+      "fictional": true
+    },
+    {
+      "reference": "S6",
+      "source_id": "src-rule-b",
+      "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+      "page_number": 5,
+      "section_id": "pathway-b-values",
+      "original_text": "FICTIONAL DEMONSTRATION ONLY — Pathway B uses an invented annual family income range from 300001 through 500000 synthetic rupees and an invented previous-marks minimum of 65 percent. These values are for validation tests only and have no official or eligibility meaning.",
+      "document_version": "1.0.0",
+      "language": "en",
+      "fictional": true
+    }
+  ],
+  "limitation": null,
+  "authority_disclaimer": "Yeh aapki batayi details hain. JanSathi AI documents verify ya eligibility decide nahi karta. Faisla authorized institution karega.",
+  "spoken_summary": "DEMONSTRATION ONLY — FICTIONAL SERVICE · Sirf demo ke liye — Kalpanik service. Demo Student Support Pathway B. Dhyan dein — Education level, Student status. Document summary dekhein. Yeh aapki batayi details hain. JanSathi AI documents verify ya eligibility decide nahi karta. Faisla authorized institution karega."
+}

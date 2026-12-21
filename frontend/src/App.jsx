@@ -63,7 +63,7 @@ function App() {
           <main id="main-content" className="main-content">
             <Routes>
               <Route path="/" element={<AssistantPage language={language} t={t} />} />
-              <Route path="/report" element={<ReportPage t={t} />} />
+              <Route path="/report" element={<ReportPage language={language} />} />
               <Route path="/evaluation" element={<EvaluationPage t={t} />} />
             </Routes>
           </main>
