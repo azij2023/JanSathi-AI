@@ -34,7 +34,7 @@ To enable Groq locally, copy `backend/.env.example` to `backend/.env`, then set 
 
 ## Development progress
 
-Current status: **Step 12 — offline multilingual hybrid retrieval implemented**. Faster-Whisper Base on CPU INT8 puts transcription in an editable draft; browser speech synthesis uses installed voices. A source-traceable knowledge loader and fictional-only demonstration pack are available for development, but the pack is not connected to chat. No organizer-approved information pack is connected, so responses are not official service guidance or eligibility decisions.
+Current status: **Step 13 — stateful LangGraph workflow implemented**. Faster-Whisper Base on CPU INT8 puts transcription in an editable draft; browser speech synthesis uses installed voices. A source-traceable knowledge loader and fictional-only demonstration pack are available for development, but the pack is not connected to chat. No organizer-approved information pack is connected, so responses are not official service guidance or eligibility decisions.
 
 ## Start the backend
 
@@ -90,7 +90,7 @@ Illustrative deterministic response when no Groq key is configured (the session 
 
 - Groq is used only to classify ambiguous intent when a backend key is configured. It does not extract citizen facts or generate responses in the current design. Step 7.5 rechecked previous schema failures with a larger completion budget, but that remains a small preliminary benchmark.
 - Speech transcription is local, CPU INT8, and limited to Base model quality; Hindi/Hinglish accuracy, real microphones, background noise, accents, and browser/codec combinations need further testing. Text-to-speech uses browser/device voices, whose language coverage, pronunciation, availability, and local-versus-remote behavior vary by platform.
-- Chat sessions are not persisted, and no database is connected.
+- Structured conversation memory expires after inactivity (default 30 minutes); no database is connected.
 - No official eligibility decision or live government integration is provided. Live inference has not been validated against a real Groq request in this development step.
 
 ## Frontend
@@ -156,7 +156,7 @@ Response shape (the UUID and UTC timestamp vary):
 }
 ```
 
-Restarting the conversation aborts an active request, clears in-memory messages and the session UUID, and makes the next request start with `session_id: null`. Changing language affects the next request without changing old message text. This UUID is a client correlation value only; the backend does not persist conversation memory.
+Restarting the conversation aborts an active request, clears in-memory messages and the session UUID, and makes the next request start with `session_id: null`. Changing language affects the next request without changing old message text. The backend keeps bounded structured facts in RAM, bound to a separate browser token. Restart also requests backend deletion and rotates the token.
 
 Network, timeout, HTTP 422 validation, server, and unexpected errors are converted into concise English, Hindi, or Hinglish messages. A failed citizen message stays visible and can be retried without adding a duplicate citizen message. No raw server payload or stack trace is shown.
 
@@ -352,3 +352,7 @@ See [knowledge graph documentation](docs/KNOWLEDGE_GRAPH.md) for typed relations
 ## Step 12: Offline hybrid retrieval
 
 See [hybrid retrieval](docs/HYBRID_RETRIEVAL.md) for CPU-only E5 provisioning, evidence checks and evaluation. Run `python -m evaluation.run_step12_retrieval_benchmark` in demo mode. The internal retriever combines BM25, optional local E5 and graph paths with reciprocal rank fusion. No answer generation or chat integration.
+
+## Step 13: Stateful LangGraph workflow
+
+[Workflow architecture, session privacy and measurements](docs/LANGGRAPH_WORKFLOW.md). Normal chat supports contextual replies and corrections but cannot use fictional service guidance. Keep the owner cookie or frontend session binding when reusing a UUID. Restart calls POST /api/v1/chat/reset. Run `python -m evaluation.run_step13_workflow_demo` for the isolated fictional evaluation only.

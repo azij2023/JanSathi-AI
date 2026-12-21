@@ -147,6 +147,7 @@ class GenerationResult:
     is_mock: bool
     current_stage: str
     provider_error_kind: str | None = None
+    conflict_fields: tuple[str, ...] = ()
 
 
 def has_groq_credentials() -> bool:
@@ -184,6 +185,7 @@ async def generate_reply(
     *,
     client: AsyncGroq | None = None,
     retry_transient: bool = True,
+    allow_provider: bool = True,
 ) -> GenerationResult:
     """Run rules first, use Groq only for ambiguous intent, then merge evidence."""
 
@@ -199,7 +201,7 @@ async def generate_reply(
         deterministic.intent_decision.intent == "unknown"
         and not deterministic.conflicts
     )
-    if should_query_provider and (client is not None or has_groq_credentials()):
+    if allow_provider and should_query_provider and (client is not None or has_groq_credentials()):
         try:
             inferred = await _infer_semantics(
                 message,
@@ -235,6 +237,7 @@ async def generate_reply(
         is_mock=not provider_used,
         current_stage=stage,
         provider_error_kind=provider_error_kind,
+        conflict_fields=tuple(merged.conflicts),
     )
 
 

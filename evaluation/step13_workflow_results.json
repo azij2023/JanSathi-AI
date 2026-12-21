@@ -1,0 +1,877 @@
+{
+  "fictional": true,
+  "provider_calls": 0,
+  "scenarios": {
+    "collection": [
+      {
+        "turn": 1,
+        "nodes": [
+          "initialize",
+          "extract",
+          "merge",
+          "knowledge",
+          "finalize"
+        ],
+        "stages": [
+          "start",
+          "deterministic"
+        ],
+        "routes": [
+          "extract",
+          "merge",
+          "knowledge",
+          "finalize",
+          "end"
+        ],
+        "changed": [],
+        "methods": [],
+        "sources": [],
+        "ms": 13.425,
+        "error": ""
+      },
+      {
+        "turn": 2,
+        "nodes": [
+          "initialize",
+          "extract",
+          "merge",
+          "knowledge",
+          "question",
+          "finalize"
+        ],
+        "stages": [
+          "deterministic",
+          "follow_up_question"
+        ],
+        "routes": [
+          "extract",
+          "merge",
+          "knowledge",
+          "question",
+          "finalize",
+          "end"
+        ],
+        "changed": [],
+        "methods": [],
+        "sources": [
+          "src-facts"
+        ],
+        "ms": 6.41,
+        "error": ""
+      },
+      {
+        "turn": 3,
+        "nodes": [
+          "initialize",
+          "extract",
+          "merge",
+          "knowledge",
+          "question",
+          "finalize"
+        ],
+        "stages": [
+          "follow_up_question",
+          "follow_up_question"
+        ],
+        "routes": [
+          "extract",
+          "merge",
+          "knowledge",
+          "question",
+          "finalize",
+          "end"
+        ],
+        "changed": [
+          "beneficiary",
+          "education_level",
+          "income_amount",
+          "income_owner",
+          "income_period",
+          "marks_percentage"
+        ],
+        "methods": [],
+        "sources": [
+          "src-facts"
+        ],
+        "ms": 7.198,
+        "error": ""
+      },
+      {
+        "turn": 4,
+        "nodes": [
+          "initialize",
+          "merge",
+          "knowledge",
+          "question",
+          "finalize"
+        ],
+        "stages": [
+          "follow_up_question",
+          "information_summary"
+        ],
+        "routes": [
+          "merge",
+          "knowledge",
+          "question",
+          "finalize",
+          "end"
+        ],
+        "changed": [
+          "student_status"
+        ],
+        "methods": [],
+        "sources": [
+          "src-facts"
+        ],
+        "ms": 2.373,
+        "error": ""
+      }
+    ],
+    "context": [
+      {
+        "turn": 1,
+        "nodes": [
+          "initialize",
+          "extract",
+          "merge",
+          "knowledge",
+          "question",
+          "finalize"
+        ],
+        "stages": [
+          "start",
+          "follow_up_question"
+        ],
+        "routes": [
+          "extract",
+          "merge",
+          "knowledge",
+          "question",
+          "finalize",
+          "end"
+        ],
+        "changed": [
+          "beneficiary",
+          "education_level"
+        ],
+        "methods": [],
+        "sources": [
+          "src-facts"
+        ],
+        "ms": 2.785,
+        "error": ""
+      },
+      {
+        "turn": 2,
+        "nodes": [
+          "initialize",
+          "merge",
+          "knowledge",
+          "question",
+          "finalize"
+        ],
+        "stages": [
+          "follow_up_question",
+          "follow_up_question"
+        ],
+        "routes": [
+          "merge",
+          "knowledge",
+          "question",
+          "finalize",
+          "end"
+        ],
+        "changed": [
+          "income_amount",
+          "income_owner",
+          "income_period"
+        ],
+        "methods": [],
+        "sources": [
+          "src-facts"
+        ],
+        "ms": 2.172,
+        "error": ""
+      },
+      {
+        "turn": 3,
+        "nodes": [
+          "initialize",
+          "merge",
+          "knowledge",
+          "question",
+          "finalize"
+        ],
+        "stages": [
+          "follow_up_question",
+          "follow_up_question"
+        ],
+        "routes": [
+          "merge",
+          "knowledge",
+          "question",
+          "finalize",
+          "end"
+        ],
+        "changed": [
+          "marks_percentage"
+        ],
+        "methods": [],
+        "sources": [
+          "src-facts"
+        ],
+        "ms": 2.036,
+        "error": ""
+      }
+    ],
+    "correction": [
+      {
+        "turn": 1,
+        "nodes": [
+          "initialize",
+          "extract",
+          "merge",
+          "knowledge",
+          "question",
+          "finalize"
+        ],
+        "stages": [
+          "start",
+          "follow_up_question"
+        ],
+        "routes": [
+          "extract",
+          "merge",
+          "knowledge",
+          "question",
+          "finalize",
+          "end"
+        ],
+        "changed": [
+          "beneficiary",
+          "education_level",
+          "income_amount",
+          "income_owner",
+          "income_period",
+          "marks_percentage"
+        ],
+        "methods": [],
+        "sources": [
+          "src-facts"
+        ],
+        "ms": 2.811,
+        "error": ""
+      },
+      {
+        "turn": 2,
+        "nodes": [
+          "initialize",
+          "extract",
+          "merge",
+          "knowledge",
+          "question",
+          "finalize"
+        ],
+        "stages": [
+          "follow_up_question",
+          "follow_up_question"
+        ],
+        "routes": [
+          "extract",
+          "merge",
+          "knowledge",
+          "question",
+          "finalize",
+          "end"
+        ],
+        "changed": [
+          "income_amount"
+        ],
+        "methods": [],
+        "sources": [
+          "src-facts"
+        ],
+        "ms": 2.736,
+        "error": ""
+      }
+    ],
+    "switch": [
+      {
+        "turn": 1,
+        "nodes": [
+          "initialize",
+          "extract",
+          "merge",
+          "knowledge",
+          "question",
+          "finalize"
+        ],
+        "stages": [
+          "start",
+          "follow_up_question"
+        ],
+        "routes": [
+          "extract",
+          "merge",
+          "knowledge",
+          "question",
+          "finalize",
+          "end"
+        ],
+        "changed": [
+          "beneficiary",
+          "education_level"
+        ],
+        "methods": [],
+        "sources": [
+          "src-facts"
+        ],
+        "ms": 2.53,
+        "error": ""
+      },
+      {
+        "turn": 2,
+        "nodes": [
+          "initialize",
+          "extract",
+          "merge",
+          "knowledge",
+          "question",
+          "finalize"
+        ],
+        "stages": [
+          "follow_up_question",
+          "follow_up_question"
+        ],
+        "routes": [
+          "extract",
+          "merge",
+          "knowledge",
+          "question",
+          "finalize",
+          "end"
+        ],
+        "changed": [
+          "income_amount",
+          "income_owner",
+          "income_period"
+        ],
+        "methods": [],
+        "sources": [
+          "src-facts"
+        ],
+        "ms": 2.785,
+        "error": ""
+      },
+      {
+        "turn": 3,
+        "nodes": [
+          "initialize",
+          "extract",
+          "merge",
+          "knowledge",
+          "question",
+          "finalize"
+        ],
+        "stages": [
+          "follow_up_question",
+          "follow_up_question"
+        ],
+        "routes": [
+          "extract",
+          "merge",
+          "knowledge",
+          "question",
+          "finalize",
+          "end"
+        ],
+        "changed": [
+          "marks_percentage"
+        ],
+        "methods": [],
+        "sources": [
+          "src-facts"
+        ],
+        "ms": 2.544,
+        "error": ""
+      }
+    ],
+    "conflict": [
+      {
+        "turn": 1,
+        "nodes": [
+          "initialize",
+          "extract",
+          "merge",
+          "knowledge",
+          "question",
+          "finalize"
+        ],
+        "stages": [
+          "start",
+          "follow_up_question"
+        ],
+        "routes": [
+          "extract",
+          "merge",
+          "knowledge",
+          "question",
+          "finalize",
+          "end"
+        ],
+        "changed": [
+          "beneficiary",
+          "education_level",
+          "income_amount",
+          "income_owner",
+          "income_period",
+          "marks_percentage"
+        ],
+        "methods": [],
+        "sources": [
+          "src-facts"
+        ],
+        "ms": 2.702,
+        "error": ""
+      },
+      {
+        "turn": 2,
+        "nodes": [
+          "initialize",
+          "extract",
+          "merge",
+          "finalize"
+        ],
+        "stages": [
+          "follow_up_question",
+          "clarification"
+        ],
+        "routes": [
+          "extract",
+          "merge",
+          "finalize",
+          "end"
+        ],
+        "changed": [],
+        "methods": [],
+        "sources": [
+          "src-facts"
+        ],
+        "ms": 1.922,
+        "error": ""
+      },
+      {
+        "turn": 3,
+        "nodes": [
+          "initialize",
+          "merge",
+          "knowledge",
+          "question",
+          "finalize"
+        ],
+        "stages": [
+          "clarification",
+          "follow_up_question"
+        ],
+        "routes": [
+          "merge",
+          "knowledge",
+          "question",
+          "finalize",
+          "end"
+        ],
+        "changed": [
+          "income_amount"
+        ],
+        "methods": [],
+        "sources": [
+          "src-facts"
+        ],
+        "ms": 1.885,
+        "error": ""
+      }
+    ],
+    "missing_document": [
+      {
+        "turn": 1,
+        "nodes": [
+          "initialize",
+          "extract",
+          "merge",
+          "knowledge",
+          "question",
+          "finalize"
+        ],
+        "stages": [
+          "start",
+          "follow_up_question"
+        ],
+        "routes": [
+          "extract",
+          "merge",
+          "knowledge",
+          "question",
+          "finalize",
+          "end"
+        ],
+        "changed": [
+          "document_statuses"
+        ],
+        "methods": [],
+        "sources": [
+          "src-facts"
+        ],
+        "ms": 3.008,
+        "error": ""
+      }
+    ],
+    "document_answer": [
+      {
+        "turn": 1,
+        "nodes": [
+          "initialize",
+          "extract",
+          "merge",
+          "knowledge",
+          "retrieve",
+          "finalize"
+        ],
+        "stages": [
+          "start",
+          "follow_up_question"
+        ],
+        "routes": [
+          "extract",
+          "merge",
+          "knowledge",
+          "retrieve",
+          "finalize",
+          "end"
+        ],
+        "changed": [
+          "document_statuses"
+        ],
+        "methods": [
+          "lexical",
+          "semantic",
+          "graph"
+        ],
+        "sources": [
+          "src-documents",
+          "src-rule-a",
+          "src-facts"
+        ],
+        "ms": 8146.18,
+        "error": ""
+      },
+      {
+        "turn": 2,
+        "nodes": [
+          "initialize",
+          "merge",
+          "knowledge",
+          "question",
+          "finalize"
+        ],
+        "stages": [
+          "follow_up_question",
+          "follow_up_question"
+        ],
+        "routes": [
+          "merge",
+          "knowledge",
+          "question",
+          "finalize",
+          "end"
+        ],
+        "changed": [
+          "document_statuses"
+        ],
+        "methods": [],
+        "sources": [
+          "src-documents",
+          "src-rule-a",
+          "src-facts"
+        ],
+        "ms": 3.681,
+        "error": ""
+      }
+    ],
+    "unknown": [
+      {
+        "turn": 1,
+        "nodes": [
+          "initialize",
+          "extract",
+          "merge",
+          "knowledge",
+          "question",
+          "finalize"
+        ],
+        "stages": [
+          "start",
+          "follow_up_question"
+        ],
+        "routes": [
+          "extract",
+          "merge",
+          "knowledge",
+          "question",
+          "finalize",
+          "end"
+        ],
+        "changed": [
+          "beneficiary",
+          "education_level"
+        ],
+        "methods": [],
+        "sources": [
+          "src-facts"
+        ],
+        "ms": 6.108,
+        "error": ""
+      },
+      {
+        "turn": 2,
+        "nodes": [
+          "initialize",
+          "merge",
+          "knowledge",
+          "question",
+          "finalize"
+        ],
+        "stages": [
+          "follow_up_question",
+          "follow_up_question"
+        ],
+        "routes": [
+          "merge",
+          "knowledge",
+          "question",
+          "finalize",
+          "end"
+        ],
+        "changed": [],
+        "methods": [],
+        "sources": [
+          "src-facts"
+        ],
+        "ms": 2.975,
+        "error": ""
+      }
+    ],
+    "boundary": [
+      {
+        "turn": 1,
+        "nodes": [
+          "initialize",
+          "extract",
+          "merge",
+          "knowledge",
+          "question",
+          "finalize"
+        ],
+        "stages": [
+          "start",
+          "follow_up_question"
+        ],
+        "routes": [
+          "extract",
+          "merge",
+          "knowledge",
+          "question",
+          "finalize",
+          "end"
+        ],
+        "changed": [
+          "beneficiary",
+          "education_level",
+          "income_amount",
+          "income_owner",
+          "income_period",
+          "marks_percentage"
+        ],
+        "methods": [],
+        "sources": [
+          "src-facts"
+        ],
+        "ms": 5.281,
+        "error": ""
+      },
+      {
+        "turn": 2,
+        "nodes": [
+          "initialize",
+          "finalize"
+        ],
+        "stages": [
+          "follow_up_question",
+          "authority_boundary"
+        ],
+        "routes": [
+          "finalize",
+          "end"
+        ],
+        "changed": [],
+        "methods": [],
+        "sources": [
+          "src-facts"
+        ],
+        "ms": 1.448,
+        "error": ""
+      }
+    ],
+    "one": [
+      {
+        "turn": 1,
+        "nodes": [
+          "initialize",
+          "extract",
+          "merge",
+          "knowledge",
+          "question",
+          "finalize"
+        ],
+        "stages": [
+          "start",
+          "follow_up_question"
+        ],
+        "routes": [
+          "extract",
+          "merge",
+          "knowledge",
+          "question",
+          "finalize",
+          "end"
+        ],
+        "changed": [
+          "income_amount",
+          "income_owner",
+          "income_period"
+        ],
+        "methods": [],
+        "sources": [
+          "src-facts"
+        ],
+        "ms": 4.035,
+        "error": ""
+      }
+    ],
+    "two": [
+      {
+        "turn": 1,
+        "nodes": [
+          "initialize",
+          "extract",
+          "merge",
+          "knowledge",
+          "question",
+          "finalize"
+        ],
+        "stages": [
+          "start",
+          "follow_up_question"
+        ],
+        "routes": [
+          "extract",
+          "merge",
+          "knowledge",
+          "question",
+          "finalize",
+          "end"
+        ],
+        "changed": [
+          "income_amount",
+          "income_owner",
+          "income_period"
+        ],
+        "methods": [],
+        "sources": [
+          "src-facts"
+        ],
+        "ms": 4.15,
+        "error": ""
+      }
+    ],
+    "restart": [
+      {
+        "turn": 1,
+        "nodes": [
+          "initialize",
+          "extract",
+          "finalize"
+        ],
+        "stages": [
+          "start",
+          "deterministic"
+        ],
+        "routes": [
+          "extract",
+          "finalize",
+          "end"
+        ],
+        "changed": [],
+        "methods": [],
+        "sources": [],
+        "ms": 2.404,
+        "error": ""
+      }
+    ]
+  },
+  "metrics": {
+    "pathway": [
+      1,
+      1
+    ],
+    "missing_detection": [
+      6,
+      6
+    ],
+    "collection": [
+      1,
+      1
+    ],
+    "retention": [
+      7,
+      7
+    ],
+    "context": [
+      4,
+      4
+    ],
+    "correction": [
+      1,
+      1
+    ],
+    "language_switch": [
+      2,
+      2
+    ],
+    "clarification": [
+      2,
+      2
+    ],
+    "documents": [
+      1,
+      1
+    ],
+    "refusal": [
+      1,
+      1
+    ],
+    "isolation": [
+      3,
+      3
+    ],
+    "unnecessary_repetition": [
+      0,
+      8
+    ]
+  },
+  "turns": 25,
+  "conversations": 12,
+  "mean_turns": 2.0833333333333335,
+  "mean_ms": 329.42336,
+  "median_ms": 2.785,
+  "max_ms": 8146.18
+}

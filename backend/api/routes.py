@@ -2,9 +2,10 @@
 
 import asyncio
 from datetime import datetime, timezone
-from uuid import uuid4
+from uuid import UUID, uuid4
+from hashlib import sha256
 
-from fastapi import APIRouter, File, Form, HTTPException, UploadFile
+from fastapi import APIRouter, File, Form, HTTPException, UploadFile, Request, Response, Body
 from starlette.concurrency import run_in_threadpool
 
 from backend import config
@@ -19,12 +20,44 @@ from backend.api.schemas import (
     TranscriptionResponse,
 )
 from backend.config import APP_NAME, APP_VERSION
-from backend.intelligence.extraction import authority_boundary_response, is_official_approval_request
-from backend.intelligence.llm import LLMServiceError, generate_reply
+from backend.intelligence.llm import LLMServiceError, generate_reply as classify
+from backend.workflow.service import Workflow
+from backend.workflow.memory import SessionUnavailable
 from backend.voice.audio_validation import AudioValidationError, decode_audio
 from backend.voice.transcription import TranscriptionServiceError, transcribe_audio
 
 router = APIRouter()
+
+
+async def generate_reply(message, language):
+    return await classify(message, language, retry_transient=False)
+
+
+async def _generate(message, language):
+    return await generate_reply(message, language)
+
+
+workflow = Workflow(_generate)
+
+
+def _owner(http: Request, response: Response) -> str:
+    authorization = http.headers.get("authorization", "")
+    token = authorization[8:] if authorization.startswith("Session ") else http.cookies.get("jansathi_owner")
+    if not token:
+        token = str(uuid4())
+        response.set_cookie("jansathi_owner", token, httponly=True, samesite="strict", secure=http.url.scheme == "https")
+    try:
+        if UUID(token).version != 4:
+            raise ValueError
+    except ValueError:
+        raise HTTPException(403, "Invalid session binding.") from None
+    response.headers["Cache-Control"] = "no-store"
+    return sha256(token.encode()).hexdigest()
+
+
+@router.post("/api/v1/chat/reset", status_code=204)
+async def reset_chat(http: Request, response: Response, session_id: UUID | None = Body(None, embed=True)):
+    workflow.memory.reset(_owner(http, response), session_id)
 
 
 @router.get(
@@ -125,32 +158,20 @@ def _safe_ai_error(language: str, kind: str) -> tuple[int, str]:
         504: {"description": "The provider request timed out."},
     },
 )
-async def chat(request: ChatRequest) -> ChatResponse:
-    if is_official_approval_request(request.message):
-        return ChatResponse(
-            success=True,
-            session_id=request.session_id or uuid4(),
-            language=request.language,
-            response=authority_boundary_response(request.language),
-            current_stage="authority_boundary",
-            is_mock=True,
-            timestamp=datetime.now(timezone.utc),
-        )
-
+async def chat(request: ChatRequest, http: Request, response: Response) -> ChatResponse:
     try:
-        generated = await generate_reply(request.message, request.language)
+        turn = await workflow.run(_owner(http, response), request.message, request.language, request.session_id)
+    except SessionUnavailable:
+        raise HTTPException(409, "Session unavailable. Restart the conversation.") from None
     except LLMServiceError as error:
         status_code, detail = _safe_ai_error(request.language, error.kind)
         raise HTTPException(status_code=status_code, detail=detail) from None
-
     return ChatResponse(
-        success=True,
-        session_id=request.session_id or uuid4(),
-        language=request.language,
-        response=generated.analysis.citizen_response,
-        current_stage=generated.current_stage,
-        is_mock=generated.is_mock,
-        timestamp=datetime.now(timezone.utc),
+        success=True, session_id=turn.session_id, language=request.language,
+        response=turn.assistant_response, current_stage=turn.current_stage,
+        is_mock=turn.processing_route != "groq_semantic_intent",
+        processing_route=turn.processing_route, response_type=turn.response_type,
+        clarification_required=turn.clarification_required, timestamp=datetime.now(timezone.utc),
     )
 
 

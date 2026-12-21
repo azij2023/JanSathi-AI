@@ -1,0 +1,75 @@
+"""Only Session fields cross the turn boundary."""
+from typing import Literal, TypedDict
+from uuid import UUID
+
+from pydantic import BaseModel, Field
+from backend.intelligence.schemas import DocumentStatus
+
+Value = str | float | int | bool
+Language = Literal["en", "hi", "hinglish"]
+
+
+class Session(BaseModel):
+    session_id: UUID
+    turn_id: int = Field(default=0, ge=0)
+    preferred_language: Language = "en"
+    current_stage: str = "start"
+    previous_stage: str = ""
+    current_intent: str = "unknown"
+    previous_intent: str = ""
+    selected_service_id: str | None = None
+    candidate_service_ids: list[str] = []
+    collected_facts: dict[str, Value] = {}
+    confirmed_facts: set[str] = set()
+    uncertain_facts: set[str] = set()
+    conflicting_facts: dict[str, dict[str, Value]] = {}
+    fact_provenance: dict[str, int] = {}
+    correction_history: list[tuple[str, Value, Value, int]] = []
+    required_fields: list[str] = []
+    missing_fields: list[str] = []
+    deferred_fields: set[str] = set()
+    pending_question: str = ""
+    pending_field: str = ""
+    confirmation_fields: list[str] = []
+    document_statuses: dict[str, DocumentStatus] = {}
+    retrieved_source_ids: list[str] = []
+    evidence_references: list[tuple[str, int, str]] = []
+    knowledge_mode: str = ""
+    knowledge_pack_version: str = ""
+    knowledge_pack_id: str = ""
+    completed_stages: set[str] = set()
+    workflow_status: str = "active"
+
+
+class Turn(Session):
+    current_message: str = Field(min_length=1, max_length=2000, repr=False)
+    development: bool = False
+    clarification_required: bool = False
+    clarification_reason: str = ""
+    escalation_required: bool = False
+    escalation_reason: str = ""
+    processing_route: str = "deterministic"
+    response_type: str = "acknowledgement"
+    assistant_response: str = ""
+    changed: set[str] = set()
+    nodes: list[str] = []
+    decisions: list[str] = []
+    methods: list[str] = []
+    error: str = ""
+    operation: str = ""
+    incoming: dict[str, Value] = {}
+    documents: dict[str, DocumentStatus] = {}
+    correction: bool = False
+    duration_ms: float = 0
+
+    def snapshot(self) -> Session:
+        return Session.model_validate(self.model_dump(include=set(Session.model_fields)))
+
+    def trace(self) -> dict:
+        return dict(turn=self.turn_id, nodes=self.nodes, stages=[self.previous_stage, self.current_stage],
+                    routes=self.decisions, changed=sorted(self.changed), methods=self.methods,
+                    sources=self.retrieved_source_ids, ms=self.duration_ms, error=self.error)
+
+
+class Flow(TypedDict):
+    turn: Turn

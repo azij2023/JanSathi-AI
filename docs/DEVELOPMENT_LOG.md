@@ -468,3 +468,9 @@ Verification: 200 backend tests, 9 frontend tests, pip check, frontend build, li
 Built eight traceable passages from the existing fictional pack. Added BM25, local CPU E5 (384 dimensions), typed graph lookup, RRF and scoped citation validation. Evaluated 46 synthetic cases with real embeddings. Full hybrid Hit@1 33/34, Hit@3 34/34; abstained on 12/12 unsupported or ambiguous cases. A document-list query ranked an action first. See [methods, limitations and timings](HYBRID_RETRIEVAL.md).
 
 Verification: 233 backend tests with explicit real E5 integration, 9 frontend tests, build, lint and pip check passed. No Groq calls, chat integration, rule execution or LangGraph implementation.
+
+## Step 13 - Stateful LangGraph orchestration
+
+Added eight bounded workflow nodes, contextual answers, fact corrections, adaptive graph-based questions, scoped retrieval, browser-bound in-memory sessions and reset protection. Public chat cannot enable the fictional workflow. See [workflow notes](LANGGRAPH_WORKFLOW.md).
+
+Offline verification: 25 turns in 12 synthetic conversations, 7/7 fact-retention checks, 4/4 contextual replies, 0/8 unnecessary repeats on designated transitions. Median 2.785 ms; first local semantic call dominated the mean. 267 backend tests including real local E5, 9 frontend tests, build, lint and pip check passed. Provider tests were mocked; no live Groq calls. No policy execution or persistence.

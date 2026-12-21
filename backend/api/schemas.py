@@ -53,7 +53,7 @@ class ChatRequest(BaseModel):
     )
 
     message: ChatMessage = Field(
-        description="Text accepted for temporary mock interaction; it is not echoed or stored. Max 2000 characters."
+        description="Turn text. Structured facts are retained temporarily, not a transcript. Max 2000 characters."
     )
     language: LanguageId = Field(description="Supported internal language identifier: hi, en, or hinglish.")
     session_id: UUID | None = Field(default=None, description="Optional session UUID; generated if omitted.")
@@ -72,6 +72,9 @@ class ChatResponse(BaseModel):
     language: LanguageId
     response: str
     current_stage: str
+    clarification_required: bool = False
+    response_type: str = "acknowledgement"
+    processing_route: str = "deterministic"
     is_mock: bool
     timestamp: datetime
 

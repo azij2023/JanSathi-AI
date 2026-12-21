@@ -76,6 +76,16 @@ export async function getSupportedLanguages({ signal } = {}) {
   return data
 }
 
+let browserToken = crypto.randomUUID()
+
+export function resetChat(sessionId) {
+  const oldToken = browserToken
+  browserToken = crypto.randomUUID()
+  return apiClient.post('/api/v1/chat/reset', { session_id: sessionId }, {
+    headers: { Authorization: 'Session ' + oldToken },
+  })
+}
+
 export async function sendChatMessage(request, { signal } = {}) {
   const supportedIds = ['en', 'hi', 'hinglish']
   if (
@@ -91,7 +101,7 @@ export async function sendChatMessage(request, { signal } = {}) {
     message: request.message,
     language: request.language,
     session_id: request.session_id ?? null,
-  }, { signal })
+  }, { signal, headers: { Authorization: 'Session ' + browserToken } })
 
   validateResponse(
     data?.success === true

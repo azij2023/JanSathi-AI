@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useRef, useState } from 'react'
 import { ChatContext } from './useChat'
-import { sendChatMessage } from '../services/api'
+import { sendChatMessage, resetChat } from '../services/api'
 
 function newMessageId() {
   return crypto.randomUUID()
@@ -99,6 +99,9 @@ export function ChatProvider({ children }) {
   const restartConversation = useCallback(() => {
     generationRef.current += 1
     controllerRef.current?.abort()
+    void resetChat(sessionId).catch(() => {
+      // The old binding is already invalid locally; offline sessions expire server-side.
+    })
     controllerRef.current = null
     processingRef.current = false
     setIsProcessing(false)
@@ -106,7 +109,7 @@ export function ChatProvider({ children }) {
     setSessionId(null)
     setRetryDraft(null)
     setErrorCode(null)
-  }, [])
+  }, [sessionId])
 
   const clearError = useCallback(() => setErrorCode(null), [])
   const value = useMemo(() => ({
