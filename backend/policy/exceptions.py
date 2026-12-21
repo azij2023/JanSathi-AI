@@ -2,11 +2,14 @@ from .conditions import evaluate_condition
 from .schemas import ExceptionAssessment, Truth, Status
 
 
+def exception_effect(record):
+    return record.get("effect") or ("alternative_document" if record.get("alternative_document_ids") else "review")
+
+
 def evaluate_exception(record, facts, conflicts=(), references=()):
-    effect = record.get("effect") or ("alternative_document" if record.get("alternative_document_ids") else "review")
     return ExceptionAssessment(
         exception_id=record["exception_id"], condition=record["condition"],
-        evaluation=evaluate_condition(record["condition"], facts, conflicts), effect=effect,
+        evaluation=evaluate_condition(record["condition"], facts, conflicts), effect=exception_effect(record),
         affected_requirement_ids=record.get("affected_requirement_ids", []),
         affected_document_ids=record.get("affected_document_ids", []),
         alternative_requirement_ids=record.get("alternative_requirement_ids") or [],

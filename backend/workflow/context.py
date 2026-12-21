@@ -20,7 +20,9 @@ def answer(t: Turn) -> bool:
         t.assistant_response = t.pending_question
         t.response_type = "follow_up_question"
         return True
-    if text in SKIP:
+    if text in SKIP or (key.startswith("document:") and re.fullmatch(
+        r"(?:i )?(?:cannot|can't) (?:get|provide|obtain)(?: it| this| that)?", text
+    )):
         if key:
             t.deferred_fields.add(key)
             t.uncertain_facts.add(key)
@@ -41,6 +43,7 @@ def answer(t: Turn) -> bool:
                 if key == "beneficiary":
                     t.collected_facts.clear()
                     t.document_statuses.clear()
+                    t.document_conflicts.clear()
                     t.confirmed_facts.clear()
                     t.uncertain_facts.clear()
                     t.fact_provenance.clear()
@@ -78,6 +81,12 @@ def answer(t: Turn) -> bool:
             t.operation = "confirm" if yes else "deny"
         else:
             t.operation = "ambiguous"
+    elif t.development and (update := re.fullmatch(
+        r"(?:actually|correction)[, ]+(?:i am |student is )?(enrolled|applying|minor)", text
+    )):
+        t.incoming["student_status"] = update[1]
+        t.operation = "status"
+        t.correction = True
     elif text in {"enrolled", "applying", "minor", "नामांकित", "enrolled hai", "i am enrolled"}:
         t.incoming["student_status"] = {"नामांकित": "enrolled", "enrolled hai": "enrolled",
                                         "i am enrolled": "enrolled"}.get(text, text)
@@ -154,7 +163,7 @@ def merge(t: Turn):
             t.uncertain_facts.discard("income_amount")
     if new.get("conversion_confirmed"):
         t.uncertain_facts.discard("income_amount")
-    for doc, status in t.documents.items():
+    for doc, status in ({} if t.development else t.documents).items():
         if status != "unknown" or doc not in t.document_statuses:
             t.document_statuses[doc] = status
             t.changed.add("document_statuses")

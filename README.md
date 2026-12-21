@@ -360,3 +360,9 @@ See [hybrid retrieval](docs/HYBRID_RETRIEVAL.md) for CPU-only E5 provisioning, e
 ## Step 14: Provisional requirement assessments
 
 [Policy evaluation](docs/POLICY_EVALUATION.md) explains exact comparisons, three-valued conditions, evidence checks and workflow integration. Run `python -m evaluation.run_step14_policy_demo` and `python -m evaluation.run_step14_evaluation` for the isolated synthetic examples. No official decisions or fictional guidance in public chat.
+
+## Step 15 — Personalized document checklists
+
+[Document intelligence and readiness](docs/DOCUMENT_INTELLIGENCE.md) explains the four separate indicators, evidence, corrections and provisional counts. Run `python -m evaluation.run_step15_document_demo` for 20 fictional examples and `python -m evaluation.run_step15_evaluation` for 48 labelled offline cases.
+
+For the separate local preview, run `npm run dev -- --host 127.0.0.1` in `frontend` and append `?documents=fictional` to the printed URL. It displays fixed backend-generated synthetic examples. Normal chat has no fictional assessment. All document statuses are self-reported. Organizer-approved information remains unavailable.

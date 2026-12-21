@@ -1,12 +1,19 @@
 import { CheckCircle2, CircleHelp, FileCheck2, Info, Layers3 } from 'lucide-react'
 import StatusBadge from '../common/StatusBadge'
 import NextActionCard from './NextActionCard'
+import DocumentList from './DocumentList'
+import { formatIndicator } from '../../dev/preview'
 
-function ReadinessPanel({ t }) {
+function ReadinessPanel({ t, assessment, language }) {
+  const action = assessment?.primary_action
+  const target = assessment?.items.flatMap(i => [i, ...i.alternatives])
+    .find(i => i.document_id === action?.document_id)
+  const actionText = action && [action.label[language], target?.document_name[language] || target?.document_name.en]
+    .filter(Boolean).join(' · ')
   const measures = [
-    { label: t.serviceStatus, Icon: CircleHelp },
-    { label: t.infoComplete, Icon: Layers3 },
-    { label: t.documentReady, Icon: FileCheck2 },
+    { label: t.serviceStatus, Icon: CircleHelp, value: assessment?.service_id },
+    { label: t.infoComplete, Icon: Layers3, value: formatIndicator(assessment?.readiness.information_completeness, t) },
+    { label: t.documentReady, Icon: FileCheck2, value: formatIndicator(assessment?.readiness.document_readiness, t) },
   ]
 
   return (
@@ -17,23 +24,25 @@ function ReadinessPanel({ t }) {
       </div>
       <p className="panel-intro">{t.readinessIntro}</p>
       <div className="readiness-measures">
-        {measures.map(({ label, Icon }) => (
+        {measures.map(({ label, Icon, value }) => (
           <div className="readiness-measure" key={label}>
             <span className="measure-icon"><Icon size={17} strokeWidth={1.8} aria-hidden="true" /></span>
             <span className="measure-label">{label}</span>
-            <StatusBadge>{t.notAssessed}</StatusBadge>
+            <StatusBadge>{value || t.notAssessed}</StatusBadge>
           </div>
         ))}
       </div>
-      <section className="readiness-empty" aria-labelledby="collected-heading">
-        <h3 id="collected-heading"><CheckCircle2 size={16} aria-hidden="true" />{t.collectedTitle}</h3>
-        <p>{t.noCollected}</p>
-      </section>
-      <section className="readiness-empty missing-documents" aria-labelledby="missing-heading">
-        <h3 id="missing-heading"><FileCheck2 size={16} aria-hidden="true" />{t.missingTitle}</h3>
-        <p>{t.noMissing}</p>
-      </section>
-      <NextActionCard t={t} />
+      {assessment ? <DocumentList data={assessment} language={language} t={t} /> : <>
+        <section className="readiness-empty" aria-labelledby="collected-heading">
+          <h3 id="collected-heading"><CheckCircle2 size={16} aria-hidden="true" />{t.collectedTitle}</h3>
+          <p>{t.noCollected}</p>
+        </section>
+        <section className="readiness-empty missing-documents" aria-labelledby="missing-heading">
+          <h3 id="missing-heading"><FileCheck2 size={16} aria-hidden="true" />{t.missingTitle}</h3>
+          <p>{t.noMissing}</p>
+        </section>
+      </>}
+      <NextActionCard t={t} action={actionText} />
     </aside>
   )
 }

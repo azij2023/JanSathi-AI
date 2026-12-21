@@ -14,6 +14,7 @@ from backend.policy.evaluator import evaluate_service_requirements, get_missing_
 from backend.policy.explanations import render
 from backend.policy.schemas import Status
 from backend.knowledge.graph_queries import get_service_requirements
+from .documents import assess_documents, ask_document, canonical, observe, prepare_document_summary
 from .context import answer, merge
 from .questions import FIELD, LABELS, ask, clarify, describe, local, select
 from .state import Turn
@@ -97,6 +98,9 @@ def merge_turn(t):
         t.evidence_references = [ref for ref in t.evidence_references if ref[0] not in affected]
         t.retrieved_source_ids = [sid for sid in t.retrieved_source_ids if sid not in affected]
     if t.conflicting_facts:
+        if (t.development and t.selected_service_id and t.knowledge_mode == "demo"
+                and "beneficiary" not in t.conflicting_facts):
+            observe(t, {d["document_id"]: d for d in get_service_documents(t.selected_service_id)})
         clarify(t)
         return "finalize"
     if t.current_intent in INQUIRIES or t.selected_service_id or t.development:
@@ -137,13 +141,17 @@ def knowledge(t):
     if len(matches) == 1 and matches[0] != t.selected_service_id:
         t.selected_service_id = matches[0]
         t.pending_field = t.pending_question = ""
-        t.deferred_fields.clear()
+        t.deferred_fields = {f for f in t.deferred_fields if f.startswith("document:")}
         t.retrieved_source_ids.clear()
         t.evidence_references.clear()
         t.confirmation_fields.clear()
     if not services or t.selected_service_id and t.selected_service_id not in t.candidate_service_ids:
         return unavailable(t)
     if not t.selected_service_id:
+        if t.development:
+            # Keep reports made before service selection. No obligations are resolved yet.
+            observe(t, {d["document_id"]: d for service in t.candidate_service_ids
+                        for d in get_service_documents(service)})
         if t.operation == "defer":
             t.assistant_response = local(t, "We can choose a service later.", "सेवा बाद में चुन सकते हैं।",
                                          "Service baad mein choose kar sakte hain.")
@@ -166,6 +174,11 @@ def assess(t):
     if any(r.knowledge_version != t.knowledge_pack_version or r.knowledge_pack_id != t.knowledge_pack_id
            for r in report.requirements):
         return unavailable(t)
+    if t.development:
+        try:
+            assess_documents(t, report, set(t.conflicting_facts) | (t.uncertain_facts - t.deferred_fields))
+        except KnowledgeUnavailableError:
+            return unavailable(t)
     t.requirement_assessments = report.requirements
     t.policy_missing_fields = get_missing_policy_facts(report)
     t.unresolved_requirements = get_unresolved_requirements(report)
@@ -228,10 +241,13 @@ async def retrieve(t):
                    for names in d["aliases"].values() for alias in names)]
         if len(matched) == 1:
             doc = matched[0]
-            name = doc["aliases"]["en"][0]
-            if t.document_statuses.get(name, "unknown") == "unknown" and "document:" + name not in t.deferred_fields:
-                ask(t, "document:" + name, local(t, f"Do you have {name}?",
-                    f"क्या आपके पास {doc['document_name']['hi']} है?", f"Kya aapke paas {name} hai?"))
+            name = canonical(doc)
+            item = next((i for i in t.document_checklist.items if i.document_id == doc["document_id"]), None
+                        ) if t.document_checklist else None
+            if (t.document_statuses.get(name, "unknown") == "unknown" and "document:" + name not in t.deferred_fields
+                and (not t.document_checklist or item and not item.accepted_alternative_id
+                     and not item.exempt and item.applicability_status != "FALSE")):
+                ask_document(t, doc)
                 return "finalize"
         if docs:
             labels = ", ".join(d["document_name"]["hi" if t.preferred_language == "hi" else "en"] for d in docs)
@@ -250,6 +266,7 @@ def question(t):
         if any(r.assessment_status == Status.HUMAN_REVIEW for r in t.requirement_assessments):
             t.escalation_required = True
             t.escalation_reason = "policy_review"
+    prepare_document_summary(t)
     return "finalize"
 
 

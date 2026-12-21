@@ -3,6 +3,7 @@ from typing import Literal, TypedDict
 from uuid import UUID
 
 from pydantic import BaseModel, Field
+from backend.documents.schemas import DocumentChecklist
 from backend.intelligence.schemas import DocumentStatus
 from backend.policy.schemas import EvaluationSummary, RequirementAssessment
 
@@ -33,6 +34,8 @@ class Session(BaseModel):
     pending_field: str = ""
     confirmation_fields: list[str] = []
     document_statuses: dict[str, DocumentStatus] = {}
+    document_conflicts: dict[str, DocumentStatus] = {}
+    document_checklist: DocumentChecklist | None = Field(default=None, repr=False)
     retrieved_source_ids: list[str] = []
     evidence_references: list[tuple[str, int, str]] = []
     knowledge_mode: str = ""
@@ -49,6 +52,7 @@ class Session(BaseModel):
     assessment_evidence_ids: list[str] = []
 
     def invalidate_assessments(self):
+        self.document_checklist = None
         self.requirement_assessments = []
         self.policy_missing_fields = []
         self.unresolved_requirements = []

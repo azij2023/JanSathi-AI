@@ -1,0 +1,1250 @@
+[
+  {
+    "service_id": "demo-student-support-a",
+    "knowledge_pack_version": "1.0.0",
+    "fictional": true,
+    "basis": "self_report",
+    "items": [
+      {
+        "document_id": "doc-admission",
+        "citizen_reported_status": "missing",
+        "missing_information": [],
+        "document_name": {
+          "en": "Admission certificate",
+          "hi": "प्रवेश प्रमाण पत्र"
+        },
+        "mandatory": true,
+        "supporting_source_ids": [
+          "src-documents",
+          "src-facts"
+        ],
+        "fulfilment_status": "SATISFIED_BY_ALTERNATIVE",
+        "accepted_alternative_id": "doc-enrollment-letter",
+        "alternatives": [
+          {
+            "document_id": "doc-enrollment-letter",
+            "citizen_reported_status": "available",
+            "document_name": {
+              "en": "School enrollment letter",
+              "hi": "विद्यालय नामांकन पत्र"
+            },
+            "applicability_status": "TRUE",
+            "human_review_required": false
+          }
+        ]
+      },
+      {
+        "document_id": "doc-bank",
+        "citizen_reported_status": "available",
+        "missing_information": [],
+        "document_name": {
+          "en": "Bank account proof",
+          "hi": "बैंक खाते का प्रमाण"
+        },
+        "mandatory": true,
+        "supporting_source_ids": [
+          "src-documents",
+          "src-exception"
+        ],
+        "fulfilment_status": "SATISFIED_DIRECTLY",
+        "accepted_alternative_id": null,
+        "alternatives": [
+          {
+            "document_id": "doc-guardian-bank",
+            "citizen_reported_status": "unknown",
+            "document_name": {
+              "en": "Guardian account proof",
+              "hi": "अभिभावक के खाते का प्रमाण"
+            },
+            "applicability_status": "FALSE",
+            "human_review_required": false
+          }
+        ]
+      },
+      {
+        "document_id": "doc-identity",
+        "citizen_reported_status": "available",
+        "missing_information": [],
+        "document_name": {
+          "en": "Identity proof",
+          "hi": "पहचान का प्रमाण"
+        },
+        "mandatory": true,
+        "supporting_source_ids": [
+          "src-documents"
+        ],
+        "fulfilment_status": "SATISFIED_DIRECTLY",
+        "accepted_alternative_id": null,
+        "alternatives": []
+      },
+      {
+        "document_id": "doc-income",
+        "citizen_reported_status": "available",
+        "missing_information": [],
+        "document_name": {
+          "en": "Income certificate",
+          "hi": "आय प्रमाण पत्र"
+        },
+        "mandatory": true,
+        "supporting_source_ids": [
+          "src-documents",
+          "src-facts"
+        ],
+        "fulfilment_status": "SATISFIED_DIRECTLY",
+        "accepted_alternative_id": null,
+        "alternatives": []
+      },
+      {
+        "document_id": "doc-marksheet",
+        "citizen_reported_status": "available",
+        "missing_information": [],
+        "document_name": {
+          "en": "Academic marksheet",
+          "hi": "शैक्षणिक अंकपत्र"
+        },
+        "mandatory": true,
+        "supporting_source_ids": [
+          "src-documents",
+          "src-facts"
+        ],
+        "fulfilment_status": "SATISFIED_DIRECTLY",
+        "accepted_alternative_id": null,
+        "alternatives": []
+      }
+    ],
+    "readiness": {
+      "information_completeness": {
+        "numerator": 4,
+        "denominator": 4,
+        "unresolved": 0,
+        "percentage": 100.0,
+        "status": "assessed"
+      },
+      "document_readiness": {
+        "numerator": 5,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 100.0,
+        "status": "assessed"
+      },
+      "evidence_coverage": {
+        "numerator": 5,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 100.0,
+        "status": "assessed"
+      },
+      "document_status_completeness": {
+        "numerator": 5,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 100.0,
+        "status": "assessed"
+      },
+      "mandatory_counts": {
+        "SATISFIED_DIRECTLY": 4,
+        "SATISFIED_BY_ALTERNATIVE": 1,
+        "PENDING": 0,
+        "MISSING": 0,
+        "EXPIRED": 0,
+        "UNKNOWN": 0,
+        "CLARIFICATION_REQUIRED": 0,
+        "HUMAN_REVIEW": 0
+      },
+      "optional_count": 0,
+      "exempt_count": 0,
+      "review_count": 0
+    },
+    "primary_action": {
+      "code": "alternative",
+      "document_id": "doc-enrollment-letter",
+      "field": null,
+      "action_id": null,
+      "supporting_source_ids": [
+        "src-documents",
+        "src-facts"
+      ],
+      "label": {
+        "en": "Use the permitted alternative",
+        "hi": "अनुमत विकल्प देखें",
+        "hinglish": "Allowed alternative dekhein"
+      }
+    },
+    "sources": [
+      {
+        "source_id": "src-documents",
+        "document_id": "demo-fictional-development-guide",
+        "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+        "page_number": 3,
+        "section_id": "documents",
+        "direct_for": "document:doc-marksheet",
+        "fictional": true,
+        "original_text": "FICTIONAL DEMONSTRATION ONLY — The invented document list contains identity proof, income certificate, academic marksheet, admission certificate, and bank account proof. Identity proof, marksheet and bank proof are required. Income certification is required when both annual family income and student status are supplied. Admission certification is required for enrolled students. For minors, guardian account proof exempts the student from providing their own bank proof. An invented school enrollment letter may stand in for the invented admission certificate in this demonstration.",
+        "document_version": "1.0.0"
+      },
+      {
+        "source_id": "src-facts",
+        "document_id": "demo-fictional-development-guide",
+        "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+        "page_number": 2,
+        "section_id": "student-facts",
+        "direct_for": "requirement:req-a-marks",
+        "fictional": true,
+        "original_text": "FICTIONAL DEMONSTRATION ONLY — For both invented pathways, the demo record may contain education level, annual family income, previous examination marks, and student status. Missing values remain unknown and must be requested rather than guessed.",
+        "document_version": "1.0.0"
+      },
+      {
+        "source_id": "src-exception",
+        "document_id": "demo-fictional-development-guide",
+        "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+        "page_number": 6,
+        "section_id": "exceptions",
+        "direct_for": "exception:exception-minor-bank-proof",
+        "fictional": true,
+        "original_text": "FICTIONAL DEMONSTRATION ONLY — For an invented minor-student scenario, guardian account proof is an alternative to the fictional bank proof. If an academic record is ambiguous, the software must not decide automatically and must request human review.",
+        "document_version": "1.0.0"
+      }
+    ]
+  },
+  {
+    "service_id": "demo-student-support-a",
+    "knowledge_pack_version": "1.0.0",
+    "fictional": true,
+    "basis": "self_report",
+    "items": [
+      {
+        "document_id": "doc-admission",
+        "citizen_reported_status": "available",
+        "missing_information": [
+          "student_status"
+        ],
+        "document_name": {
+          "en": "Admission certificate",
+          "hi": "प्रवेश प्रमाण पत्र"
+        },
+        "mandatory": true,
+        "supporting_source_ids": [
+          "src-documents",
+          "src-facts"
+        ],
+        "fulfilment_status": "CLARIFICATION_REQUIRED",
+        "accepted_alternative_id": null,
+        "alternatives": [
+          {
+            "document_id": "doc-enrollment-letter",
+            "citizen_reported_status": "unknown",
+            "document_name": {
+              "en": "School enrollment letter",
+              "hi": "विद्यालय नामांकन पत्र"
+            },
+            "applicability_status": "TRUE",
+            "human_review_required": false
+          }
+        ]
+      },
+      {
+        "document_id": "doc-bank",
+        "citizen_reported_status": "available",
+        "missing_information": [],
+        "document_name": {
+          "en": "Bank account proof",
+          "hi": "बैंक खाते का प्रमाण"
+        },
+        "mandatory": true,
+        "supporting_source_ids": [
+          "src-documents",
+          "src-exception"
+        ],
+        "fulfilment_status": "SATISFIED_DIRECTLY",
+        "accepted_alternative_id": null,
+        "alternatives": [
+          {
+            "document_id": "doc-guardian-bank",
+            "citizen_reported_status": "unknown",
+            "document_name": {
+              "en": "Guardian account proof",
+              "hi": "अभिभावक के खाते का प्रमाण"
+            },
+            "applicability_status": "UNKNOWN",
+            "human_review_required": false
+          }
+        ]
+      },
+      {
+        "document_id": "doc-identity",
+        "citizen_reported_status": "available",
+        "missing_information": [],
+        "document_name": {
+          "en": "Identity proof",
+          "hi": "पहचान का प्रमाण"
+        },
+        "mandatory": true,
+        "supporting_source_ids": [
+          "src-documents"
+        ],
+        "fulfilment_status": "SATISFIED_DIRECTLY",
+        "accepted_alternative_id": null,
+        "alternatives": []
+      },
+      {
+        "document_id": "doc-income",
+        "citizen_reported_status": "available",
+        "missing_information": [
+          "student_status"
+        ],
+        "document_name": {
+          "en": "Income certificate",
+          "hi": "आय प्रमाण पत्र"
+        },
+        "mandatory": true,
+        "supporting_source_ids": [
+          "src-documents",
+          "src-facts"
+        ],
+        "fulfilment_status": "CLARIFICATION_REQUIRED",
+        "accepted_alternative_id": null,
+        "alternatives": []
+      },
+      {
+        "document_id": "doc-marksheet",
+        "citizen_reported_status": "available",
+        "missing_information": [],
+        "document_name": {
+          "en": "Academic marksheet",
+          "hi": "शैक्षणिक अंकपत्र"
+        },
+        "mandatory": true,
+        "supporting_source_ids": [
+          "src-documents",
+          "src-facts"
+        ],
+        "fulfilment_status": "SATISFIED_DIRECTLY",
+        "accepted_alternative_id": null,
+        "alternatives": []
+      }
+    ],
+    "readiness": {
+      "information_completeness": {
+        "numerator": 3,
+        "denominator": 4,
+        "unresolved": 0,
+        "percentage": 75.0,
+        "status": "assessed"
+      },
+      "document_readiness": {
+        "numerator": 3,
+        "denominator": 3,
+        "unresolved": 2,
+        "percentage": null,
+        "status": "provisional"
+      },
+      "evidence_coverage": {
+        "numerator": 3,
+        "denominator": 3,
+        "unresolved": 2,
+        "percentage": null,
+        "status": "provisional"
+      },
+      "document_status_completeness": {
+        "numerator": 3,
+        "denominator": 3,
+        "unresolved": 2,
+        "percentage": null,
+        "status": "provisional"
+      },
+      "mandatory_counts": {
+        "SATISFIED_DIRECTLY": 3,
+        "SATISFIED_BY_ALTERNATIVE": 0,
+        "PENDING": 0,
+        "MISSING": 0,
+        "EXPIRED": 0,
+        "UNKNOWN": 0,
+        "CLARIFICATION_REQUIRED": 0,
+        "HUMAN_REVIEW": 0
+      },
+      "optional_count": 0,
+      "exempt_count": 0,
+      "review_count": 0
+    },
+    "primary_action": {
+      "code": "collect",
+      "document_id": "doc-admission",
+      "field": "student_status",
+      "action_id": null,
+      "supporting_source_ids": [
+        "src-documents",
+        "src-facts"
+      ],
+      "label": {
+        "en": "Clarify applicability",
+        "hi": "ज़रूरी जानकारी दें",
+        "hinglish": "Details clear karein"
+      }
+    },
+    "sources": [
+      {
+        "source_id": "src-documents",
+        "document_id": "demo-fictional-development-guide",
+        "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+        "page_number": 3,
+        "section_id": "documents",
+        "direct_for": "document:doc-marksheet",
+        "fictional": true,
+        "original_text": "FICTIONAL DEMONSTRATION ONLY — The invented document list contains identity proof, income certificate, academic marksheet, admission certificate, and bank account proof. Identity proof, marksheet and bank proof are required. Income certification is required when both annual family income and student status are supplied. Admission certification is required for enrolled students. For minors, guardian account proof exempts the student from providing their own bank proof. An invented school enrollment letter may stand in for the invented admission certificate in this demonstration.",
+        "document_version": "1.0.0"
+      },
+      {
+        "source_id": "src-facts",
+        "document_id": "demo-fictional-development-guide",
+        "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+        "page_number": 2,
+        "section_id": "student-facts",
+        "direct_for": "requirement:req-a-marks",
+        "fictional": true,
+        "original_text": "FICTIONAL DEMONSTRATION ONLY — For both invented pathways, the demo record may contain education level, annual family income, previous examination marks, and student status. Missing values remain unknown and must be requested rather than guessed.",
+        "document_version": "1.0.0"
+      },
+      {
+        "source_id": "src-exception",
+        "document_id": "demo-fictional-development-guide",
+        "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+        "page_number": 6,
+        "section_id": "exceptions",
+        "direct_for": "exception:exception-minor-bank-proof",
+        "fictional": true,
+        "original_text": "FICTIONAL DEMONSTRATION ONLY — For an invented minor-student scenario, guardian account proof is an alternative to the fictional bank proof. If an academic record is ambiguous, the software must not decide automatically and must request human review.",
+        "document_version": "1.0.0"
+      }
+    ]
+  },
+  {
+    "service_id": "demo-student-support-a",
+    "knowledge_pack_version": "1.0.0",
+    "fictional": true,
+    "basis": "self_report",
+    "items": [
+      {
+        "document_id": "doc-admission",
+        "citizen_reported_status": "missing",
+        "missing_information": [],
+        "document_name": {
+          "en": "Admission certificate",
+          "hi": "प्रवेश प्रमाण पत्र"
+        },
+        "mandatory": true,
+        "supporting_source_ids": [
+          "src-documents",
+          "src-facts"
+        ],
+        "fulfilment_status": "MISSING",
+        "accepted_alternative_id": null,
+        "alternatives": [
+          {
+            "document_id": "doc-enrollment-letter",
+            "citizen_reported_status": "unknown",
+            "document_name": {
+              "en": "School enrollment letter",
+              "hi": "विद्यालय नामांकन पत्र"
+            },
+            "applicability_status": "TRUE",
+            "human_review_required": false
+          }
+        ]
+      },
+      {
+        "document_id": "doc-bank",
+        "citizen_reported_status": "missing",
+        "missing_information": [],
+        "document_name": {
+          "en": "Bank account proof",
+          "hi": "बैंक खाते का प्रमाण"
+        },
+        "mandatory": true,
+        "supporting_source_ids": [
+          "src-documents",
+          "src-exception"
+        ],
+        "fulfilment_status": "MISSING",
+        "accepted_alternative_id": null,
+        "alternatives": [
+          {
+            "document_id": "doc-guardian-bank",
+            "citizen_reported_status": "unknown",
+            "document_name": {
+              "en": "Guardian account proof",
+              "hi": "अभिभावक के खाते का प्रमाण"
+            },
+            "applicability_status": "FALSE",
+            "human_review_required": false
+          }
+        ]
+      },
+      {
+        "document_id": "doc-identity",
+        "citizen_reported_status": "available",
+        "missing_information": [],
+        "document_name": {
+          "en": "Identity proof",
+          "hi": "पहचान का प्रमाण"
+        },
+        "mandatory": true,
+        "supporting_source_ids": [
+          "src-documents"
+        ],
+        "fulfilment_status": "SATISFIED_DIRECTLY",
+        "accepted_alternative_id": null,
+        "alternatives": []
+      },
+      {
+        "document_id": "doc-income",
+        "citizen_reported_status": "expired",
+        "missing_information": [],
+        "document_name": {
+          "en": "Income certificate",
+          "hi": "आय प्रमाण पत्र"
+        },
+        "mandatory": true,
+        "supporting_source_ids": [
+          "src-documents",
+          "src-facts"
+        ],
+        "fulfilment_status": "EXPIRED",
+        "accepted_alternative_id": null,
+        "alternatives": []
+      },
+      {
+        "document_id": "doc-marksheet",
+        "citizen_reported_status": "pending",
+        "missing_information": [],
+        "document_name": {
+          "en": "Academic marksheet",
+          "hi": "शैक्षणिक अंकपत्र"
+        },
+        "mandatory": true,
+        "supporting_source_ids": [
+          "src-documents",
+          "src-facts"
+        ],
+        "fulfilment_status": "PENDING",
+        "accepted_alternative_id": null,
+        "alternatives": []
+      }
+    ],
+    "readiness": {
+      "information_completeness": {
+        "numerator": 4,
+        "denominator": 4,
+        "unresolved": 0,
+        "percentage": 100.0,
+        "status": "assessed"
+      },
+      "document_readiness": {
+        "numerator": 1,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 20.0,
+        "status": "assessed"
+      },
+      "evidence_coverage": {
+        "numerator": 5,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 100.0,
+        "status": "assessed"
+      },
+      "document_status_completeness": {
+        "numerator": 4,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 80.0,
+        "status": "assessed"
+      },
+      "mandatory_counts": {
+        "SATISFIED_DIRECTLY": 1,
+        "SATISFIED_BY_ALTERNATIVE": 0,
+        "PENDING": 1,
+        "MISSING": 2,
+        "EXPIRED": 1,
+        "UNKNOWN": 0,
+        "CLARIFICATION_REQUIRED": 0,
+        "HUMAN_REVIEW": 0
+      },
+      "optional_count": 0,
+      "exempt_count": 0,
+      "review_count": 0
+    },
+    "primary_action": {
+      "code": "ask",
+      "document_id": "doc-enrollment-letter",
+      "field": null,
+      "action_id": null,
+      "supporting_source_ids": [
+        "src-documents",
+        "src-facts"
+      ],
+      "label": {
+        "en": "Confirm availability",
+        "hi": "उपलब्धता बताएं",
+        "hinglish": "Availability batayein"
+      }
+    },
+    "sources": [
+      {
+        "source_id": "src-documents",
+        "document_id": "demo-fictional-development-guide",
+        "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+        "page_number": 3,
+        "section_id": "documents",
+        "direct_for": "document:doc-marksheet",
+        "fictional": true,
+        "original_text": "FICTIONAL DEMONSTRATION ONLY — The invented document list contains identity proof, income certificate, academic marksheet, admission certificate, and bank account proof. Identity proof, marksheet and bank proof are required. Income certification is required when both annual family income and student status are supplied. Admission certification is required for enrolled students. For minors, guardian account proof exempts the student from providing their own bank proof. An invented school enrollment letter may stand in for the invented admission certificate in this demonstration.",
+        "document_version": "1.0.0"
+      },
+      {
+        "source_id": "src-facts",
+        "document_id": "demo-fictional-development-guide",
+        "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+        "page_number": 2,
+        "section_id": "student-facts",
+        "direct_for": "requirement:req-a-marks",
+        "fictional": true,
+        "original_text": "FICTIONAL DEMONSTRATION ONLY — For both invented pathways, the demo record may contain education level, annual family income, previous examination marks, and student status. Missing values remain unknown and must be requested rather than guessed.",
+        "document_version": "1.0.0"
+      },
+      {
+        "source_id": "src-exception",
+        "document_id": "demo-fictional-development-guide",
+        "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+        "page_number": 6,
+        "section_id": "exceptions",
+        "direct_for": "exception:exception-minor-bank-proof",
+        "fictional": true,
+        "original_text": "FICTIONAL DEMONSTRATION ONLY — For an invented minor-student scenario, guardian account proof is an alternative to the fictional bank proof. If an academic record is ambiguous, the software must not decide automatically and must request human review.",
+        "document_version": "1.0.0"
+      }
+    ]
+  },
+  {
+    "service_id": "demo-student-support-a",
+    "knowledge_pack_version": "1.0.0",
+    "fictional": true,
+    "basis": "self_report",
+    "items": [
+      {
+        "document_id": "doc-admission",
+        "citizen_reported_status": "available",
+        "missing_information": [],
+        "document_name": {
+          "en": "Admission certificate",
+          "hi": "प्रवेश प्रमाण पत्र"
+        },
+        "mandatory": true,
+        "supporting_source_ids": [
+          "src-documents",
+          "src-facts"
+        ],
+        "fulfilment_status": "SATISFIED_DIRECTLY",
+        "accepted_alternative_id": null,
+        "alternatives": [
+          {
+            "document_id": "doc-enrollment-letter",
+            "citizen_reported_status": "unknown",
+            "document_name": {
+              "en": "School enrollment letter",
+              "hi": "विद्यालय नामांकन पत्र"
+            },
+            "applicability_status": "TRUE",
+            "human_review_required": false
+          }
+        ]
+      },
+      {
+        "document_id": "doc-bank",
+        "citizen_reported_status": "available",
+        "missing_information": [],
+        "document_name": {
+          "en": "Bank account proof",
+          "hi": "बैंक खाते का प्रमाण"
+        },
+        "mandatory": true,
+        "supporting_source_ids": [
+          "src-documents",
+          "src-exception"
+        ],
+        "fulfilment_status": "SATISFIED_DIRECTLY",
+        "accepted_alternative_id": null,
+        "alternatives": [
+          {
+            "document_id": "doc-guardian-bank",
+            "citizen_reported_status": "unknown",
+            "document_name": {
+              "en": "Guardian account proof",
+              "hi": "अभिभावक के खाते का प्रमाण"
+            },
+            "applicability_status": "FALSE",
+            "human_review_required": false
+          }
+        ]
+      },
+      {
+        "document_id": "doc-identity",
+        "citizen_reported_status": "available",
+        "missing_information": [],
+        "document_name": {
+          "en": "Identity proof",
+          "hi": "पहचान का प्रमाण"
+        },
+        "mandatory": true,
+        "supporting_source_ids": [
+          "src-documents"
+        ],
+        "fulfilment_status": "SATISFIED_DIRECTLY",
+        "accepted_alternative_id": null,
+        "alternatives": []
+      },
+      {
+        "document_id": "doc-income",
+        "citizen_reported_status": "unknown",
+        "missing_information": [],
+        "document_name": {
+          "en": "Income certificate",
+          "hi": "आय प्रमाण पत्र"
+        },
+        "mandatory": true,
+        "supporting_source_ids": [
+          "src-documents",
+          "src-facts"
+        ],
+        "fulfilment_status": "UNKNOWN",
+        "accepted_alternative_id": null,
+        "alternatives": []
+      },
+      {
+        "document_id": "doc-marksheet",
+        "citizen_reported_status": "available",
+        "missing_information": [],
+        "document_name": {
+          "en": "Academic marksheet",
+          "hi": "शैक्षणिक अंकपत्र"
+        },
+        "mandatory": true,
+        "supporting_source_ids": [
+          "src-documents",
+          "src-facts"
+        ],
+        "fulfilment_status": "SATISFIED_DIRECTLY",
+        "accepted_alternative_id": null,
+        "alternatives": []
+      }
+    ],
+    "readiness": {
+      "information_completeness": {
+        "numerator": 4,
+        "denominator": 4,
+        "unresolved": 0,
+        "percentage": 100.0,
+        "status": "assessed"
+      },
+      "document_readiness": {
+        "numerator": 4,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 80.0,
+        "status": "assessed"
+      },
+      "evidence_coverage": {
+        "numerator": 5,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 100.0,
+        "status": "assessed"
+      },
+      "document_status_completeness": {
+        "numerator": 4,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 80.0,
+        "status": "assessed"
+      },
+      "mandatory_counts": {
+        "SATISFIED_DIRECTLY": 4,
+        "SATISFIED_BY_ALTERNATIVE": 0,
+        "PENDING": 0,
+        "MISSING": 0,
+        "EXPIRED": 0,
+        "UNKNOWN": 1,
+        "CLARIFICATION_REQUIRED": 0,
+        "HUMAN_REVIEW": 0
+      },
+      "optional_count": 0,
+      "exempt_count": 0,
+      "review_count": 0
+    },
+    "primary_action": {
+      "code": "ask",
+      "document_id": "doc-income",
+      "field": null,
+      "action_id": null,
+      "supporting_source_ids": [
+        "src-documents",
+        "src-facts"
+      ],
+      "label": {
+        "en": "Confirm availability",
+        "hi": "उपलब्धता बताएं",
+        "hinglish": "Availability batayein"
+      }
+    },
+    "sources": [
+      {
+        "source_id": "src-documents",
+        "document_id": "demo-fictional-development-guide",
+        "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+        "page_number": 3,
+        "section_id": "documents",
+        "direct_for": "document:doc-marksheet",
+        "fictional": true,
+        "original_text": "FICTIONAL DEMONSTRATION ONLY — The invented document list contains identity proof, income certificate, academic marksheet, admission certificate, and bank account proof. Identity proof, marksheet and bank proof are required. Income certification is required when both annual family income and student status are supplied. Admission certification is required for enrolled students. For minors, guardian account proof exempts the student from providing their own bank proof. An invented school enrollment letter may stand in for the invented admission certificate in this demonstration.",
+        "document_version": "1.0.0"
+      },
+      {
+        "source_id": "src-facts",
+        "document_id": "demo-fictional-development-guide",
+        "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+        "page_number": 2,
+        "section_id": "student-facts",
+        "direct_for": "requirement:req-a-marks",
+        "fictional": true,
+        "original_text": "FICTIONAL DEMONSTRATION ONLY — For both invented pathways, the demo record may contain education level, annual family income, previous examination marks, and student status. Missing values remain unknown and must be requested rather than guessed.",
+        "document_version": "1.0.0"
+      },
+      {
+        "source_id": "src-exception",
+        "document_id": "demo-fictional-development-guide",
+        "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+        "page_number": 6,
+        "section_id": "exceptions",
+        "direct_for": "exception:exception-minor-bank-proof",
+        "fictional": true,
+        "original_text": "FICTIONAL DEMONSTRATION ONLY — For an invented minor-student scenario, guardian account proof is an alternative to the fictional bank proof. If an academic record is ambiguous, the software must not decide automatically and must request human review.",
+        "document_version": "1.0.0"
+      }
+    ]
+  },
+  {
+    "service_id": "demo-student-support-a",
+    "knowledge_pack_version": "1.0.0",
+    "fictional": true,
+    "basis": "self_report",
+    "items": [
+      {
+        "document_id": "doc-admission",
+        "citizen_reported_status": "available",
+        "missing_information": [],
+        "document_name": {
+          "en": "Admission certificate",
+          "hi": "प्रवेश प्रमाण पत्र"
+        },
+        "mandatory": true,
+        "supporting_source_ids": [
+          "src-documents",
+          "src-facts"
+        ],
+        "fulfilment_status": "SATISFIED_DIRECTLY",
+        "accepted_alternative_id": null,
+        "alternatives": [
+          {
+            "document_id": "doc-enrollment-letter",
+            "citizen_reported_status": "unknown",
+            "document_name": {
+              "en": "School enrollment letter",
+              "hi": "विद्यालय नामांकन पत्र"
+            },
+            "applicability_status": "TRUE",
+            "human_review_required": false
+          }
+        ]
+      },
+      {
+        "document_id": "doc-bank",
+        "citizen_reported_status": "available",
+        "missing_information": [],
+        "document_name": {
+          "en": "Bank account proof",
+          "hi": "बैंक खाते का प्रमाण"
+        },
+        "mandatory": true,
+        "supporting_source_ids": [
+          "src-documents",
+          "src-exception"
+        ],
+        "fulfilment_status": "SATISFIED_DIRECTLY",
+        "accepted_alternative_id": null,
+        "alternatives": [
+          {
+            "document_id": "doc-guardian-bank",
+            "citizen_reported_status": "unknown",
+            "document_name": {
+              "en": "Guardian account proof",
+              "hi": "अभिभावक के खाते का प्रमाण"
+            },
+            "applicability_status": "FALSE",
+            "human_review_required": false
+          }
+        ]
+      },
+      {
+        "document_id": "doc-identity",
+        "citizen_reported_status": "available",
+        "missing_information": [],
+        "document_name": {
+          "en": "Identity proof",
+          "hi": "पहचान का प्रमाण"
+        },
+        "mandatory": true,
+        "supporting_source_ids": [
+          "src-documents"
+        ],
+        "fulfilment_status": "SATISFIED_DIRECTLY",
+        "accepted_alternative_id": null,
+        "alternatives": []
+      },
+      {
+        "document_id": "doc-income",
+        "citizen_reported_status": "pending",
+        "missing_information": [],
+        "document_name": {
+          "en": "Income certificate",
+          "hi": "आय प्रमाण पत्र"
+        },
+        "mandatory": true,
+        "supporting_source_ids": [
+          "src-documents",
+          "src-facts"
+        ],
+        "fulfilment_status": "PENDING",
+        "accepted_alternative_id": null,
+        "alternatives": []
+      },
+      {
+        "document_id": "doc-marksheet",
+        "citizen_reported_status": "available",
+        "missing_information": [],
+        "document_name": {
+          "en": "Academic marksheet",
+          "hi": "शैक्षणिक अंकपत्र"
+        },
+        "mandatory": true,
+        "supporting_source_ids": [
+          "src-documents",
+          "src-facts"
+        ],
+        "fulfilment_status": "SATISFIED_DIRECTLY",
+        "accepted_alternative_id": null,
+        "alternatives": []
+      }
+    ],
+    "readiness": {
+      "information_completeness": {
+        "numerator": 4,
+        "denominator": 4,
+        "unresolved": 0,
+        "percentage": 100.0,
+        "status": "assessed"
+      },
+      "document_readiness": {
+        "numerator": 4,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 80.0,
+        "status": "assessed"
+      },
+      "evidence_coverage": {
+        "numerator": 5,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 100.0,
+        "status": "assessed"
+      },
+      "document_status_completeness": {
+        "numerator": 5,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 100.0,
+        "status": "assessed"
+      },
+      "mandatory_counts": {
+        "SATISFIED_DIRECTLY": 4,
+        "SATISFIED_BY_ALTERNATIVE": 0,
+        "PENDING": 1,
+        "MISSING": 0,
+        "EXPIRED": 0,
+        "UNKNOWN": 0,
+        "CLARIFICATION_REQUIRED": 0,
+        "HUMAN_REVIEW": 0
+      },
+      "optional_count": 0,
+      "exempt_count": 0,
+      "review_count": 0
+    },
+    "primary_action": {
+      "code": "pending",
+      "document_id": "doc-income",
+      "field": null,
+      "action_id": null,
+      "supporting_source_ids": [
+        "src-documents",
+        "src-facts"
+      ],
+      "label": {
+        "en": "Record pending status",
+        "hi": "लंबित स्थिति दर्ज करें",
+        "hinglish": "Pending status note karein"
+      }
+    },
+    "sources": [
+      {
+        "source_id": "src-documents",
+        "document_id": "demo-fictional-development-guide",
+        "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+        "page_number": 3,
+        "section_id": "documents",
+        "direct_for": "document:doc-marksheet",
+        "fictional": true,
+        "original_text": "FICTIONAL DEMONSTRATION ONLY — The invented document list contains identity proof, income certificate, academic marksheet, admission certificate, and bank account proof. Identity proof, marksheet and bank proof are required. Income certification is required when both annual family income and student status are supplied. Admission certification is required for enrolled students. For minors, guardian account proof exempts the student from providing their own bank proof. An invented school enrollment letter may stand in for the invented admission certificate in this demonstration.",
+        "document_version": "1.0.0"
+      },
+      {
+        "source_id": "src-facts",
+        "document_id": "demo-fictional-development-guide",
+        "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+        "page_number": 2,
+        "section_id": "student-facts",
+        "direct_for": "requirement:req-a-marks",
+        "fictional": true,
+        "original_text": "FICTIONAL DEMONSTRATION ONLY — For both invented pathways, the demo record may contain education level, annual family income, previous examination marks, and student status. Missing values remain unknown and must be requested rather than guessed.",
+        "document_version": "1.0.0"
+      },
+      {
+        "source_id": "src-exception",
+        "document_id": "demo-fictional-development-guide",
+        "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+        "page_number": 6,
+        "section_id": "exceptions",
+        "direct_for": "exception:exception-minor-bank-proof",
+        "fictional": true,
+        "original_text": "FICTIONAL DEMONSTRATION ONLY — For an invented minor-student scenario, guardian account proof is an alternative to the fictional bank proof. If an academic record is ambiguous, the software must not decide automatically and must request human review.",
+        "document_version": "1.0.0"
+      }
+    ]
+  },
+  {
+    "service_id": "demo-student-support-b",
+    "knowledge_pack_version": "1.0.0",
+    "fictional": true,
+    "basis": "self_report",
+    "items": [
+      {
+        "document_id": "doc-admission",
+        "citizen_reported_status": "available",
+        "missing_information": [],
+        "document_name": {
+          "en": "Admission certificate",
+          "hi": "प्रवेश प्रमाण पत्र"
+        },
+        "mandatory": true,
+        "supporting_source_ids": [
+          "src-documents",
+          "src-facts"
+        ],
+        "fulfilment_status": "SATISFIED_DIRECTLY",
+        "accepted_alternative_id": null,
+        "alternatives": [
+          {
+            "document_id": "doc-enrollment-letter",
+            "citizen_reported_status": "unknown",
+            "document_name": {
+              "en": "School enrollment letter",
+              "hi": "विद्यालय नामांकन पत्र"
+            },
+            "applicability_status": "TRUE",
+            "human_review_required": false
+          }
+        ]
+      },
+      {
+        "document_id": "doc-bank",
+        "citizen_reported_status": "available",
+        "missing_information": [],
+        "document_name": {
+          "en": "Bank account proof",
+          "hi": "बैंक खाते का प्रमाण"
+        },
+        "mandatory": true,
+        "supporting_source_ids": [
+          "src-documents"
+        ],
+        "fulfilment_status": "SATISFIED_DIRECTLY",
+        "accepted_alternative_id": null,
+        "alternatives": [
+          {
+            "document_id": "doc-guardian-bank",
+            "citizen_reported_status": "unknown",
+            "document_name": {
+              "en": "Guardian account proof",
+              "hi": "अभिभावक के खाते का प्रमाण"
+            },
+            "applicability_status": "FALSE",
+            "human_review_required": false
+          }
+        ]
+      },
+      {
+        "document_id": "doc-identity",
+        "citizen_reported_status": "available",
+        "missing_information": [],
+        "document_name": {
+          "en": "Identity proof",
+          "hi": "पहचान का प्रमाण"
+        },
+        "mandatory": true,
+        "supporting_source_ids": [
+          "src-documents"
+        ],
+        "fulfilment_status": "SATISFIED_DIRECTLY",
+        "accepted_alternative_id": null,
+        "alternatives": []
+      },
+      {
+        "document_id": "doc-income",
+        "citizen_reported_status": "available",
+        "missing_information": [],
+        "document_name": {
+          "en": "Income certificate",
+          "hi": "आय प्रमाण पत्र"
+        },
+        "mandatory": true,
+        "supporting_source_ids": [
+          "src-documents",
+          "src-facts"
+        ],
+        "fulfilment_status": "SATISFIED_DIRECTLY",
+        "accepted_alternative_id": null,
+        "alternatives": []
+      },
+      {
+        "document_id": "doc-marksheet",
+        "citizen_reported_status": "available",
+        "missing_information": [],
+        "document_name": {
+          "en": "Academic marksheet",
+          "hi": "शैक्षणिक अंकपत्र"
+        },
+        "mandatory": true,
+        "supporting_source_ids": [
+          "src-documents",
+          "src-exception",
+          "src-facts"
+        ],
+        "fulfilment_status": "HUMAN_REVIEW",
+        "accepted_alternative_id": null,
+        "alternatives": []
+      }
+    ],
+    "readiness": {
+      "information_completeness": {
+        "numerator": 4,
+        "denominator": 4,
+        "unresolved": 0,
+        "percentage": 100.0,
+        "status": "assessed"
+      },
+      "document_readiness": {
+        "numerator": 4,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 80.0,
+        "status": "assessed"
+      },
+      "evidence_coverage": {
+        "numerator": 5,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 100.0,
+        "status": "assessed"
+      },
+      "document_status_completeness": {
+        "numerator": 5,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 100.0,
+        "status": "assessed"
+      },
+      "mandatory_counts": {
+        "SATISFIED_DIRECTLY": 4,
+        "SATISFIED_BY_ALTERNATIVE": 0,
+        "PENDING": 0,
+        "MISSING": 0,
+        "EXPIRED": 0,
+        "UNKNOWN": 0,
+        "CLARIFICATION_REQUIRED": 0,
+        "HUMAN_REVIEW": 1
+      },
+      "optional_count": 0,
+      "exempt_count": 0,
+      "review_count": 1
+    },
+    "primary_action": {
+      "code": "review",
+      "document_id": "doc-marksheet",
+      "field": null,
+      "action_id": "action-b-review",
+      "supporting_source_ids": [
+        "src-actions",
+        "src-documents",
+        "src-exception",
+        "src-facts"
+      ],
+      "label": {
+        "en": "Request authorized review",
+        "hi": "अधिकृत समीक्षा लें",
+        "hinglish": "Authorized review lein"
+      }
+    },
+    "sources": [
+      {
+        "source_id": "src-documents",
+        "document_id": "demo-fictional-development-guide",
+        "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+        "page_number": 3,
+        "section_id": "documents",
+        "direct_for": "document:doc-marksheet",
+        "fictional": true,
+        "original_text": "FICTIONAL DEMONSTRATION ONLY — The invented document list contains identity proof, income certificate, academic marksheet, admission certificate, and bank account proof. Identity proof, marksheet and bank proof are required. Income certification is required when both annual family income and student status are supplied. Admission certification is required for enrolled students. For minors, guardian account proof exempts the student from providing their own bank proof. An invented school enrollment letter may stand in for the invented admission certificate in this demonstration.",
+        "document_version": "1.0.0"
+      },
+      {
+        "source_id": "src-facts",
+        "document_id": "demo-fictional-development-guide",
+        "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+        "page_number": 2,
+        "section_id": "student-facts",
+        "direct_for": "requirement:req-b-marks",
+        "fictional": true,
+        "original_text": "FICTIONAL DEMONSTRATION ONLY — For both invented pathways, the demo record may contain education level, annual family income, previous examination marks, and student status. Missing values remain unknown and must be requested rather than guessed.",
+        "document_version": "1.0.0"
+      },
+      {
+        "source_id": "src-exception",
+        "document_id": "demo-fictional-development-guide",
+        "document_title": "FICTIONAL JanSathi Education Development Guide — Not Official",
+        "page_number": 6,
+        "section_id": "exceptions",
+        "direct_for": "exception:exception-unclear-record",
+        "fictional": true,
+        "original_text": "FICTIONAL DEMONSTRATION ONLY — For an invented minor-student scenario, guardian account proof is an alternative to the fictional bank proof. If an academic record is ambiguous, the software must not decide automatically and must request human review.",
+        "document_version": "1.0.0"
+      }
+    ]
+  }
+]

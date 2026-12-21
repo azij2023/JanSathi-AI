@@ -1,0 +1,1268 @@
+{
+  "scope": "Fictional synthetic software checks only",
+  "metrics": {
+    "canonical": {
+      "matched": {
+        "numerator": 40,
+        "denominator": 40,
+        "rate": 1.0
+      },
+      "mandatory_precision": {
+        "numerator": 194,
+        "denominator": 194,
+        "rate": 1.0
+      },
+      "mandatory_recall": {
+        "numerator": 194,
+        "denominator": 194,
+        "rate": 1.0
+      },
+      "checklist_f1": {
+        "numerator": 388,
+        "denominator": 388,
+        "rate": 1.0
+      },
+      "missing_detection": {
+        "numerator": 40,
+        "denominator": 40,
+        "rate": 1.0
+      },
+      "state_classification": {
+        "numerator": 218,
+        "denominator": 218,
+        "rate": 1.0
+      },
+      "alternative_resolution": {
+        "numerator": 14,
+        "denominator": 14,
+        "rate": 1.0
+      },
+      "exemption_handling": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "readiness": {
+        "numerator": 40,
+        "denominator": 40,
+        "rate": 1.0
+      },
+      "correction": {
+        "numerator": 6,
+        "denominator": 6,
+        "rate": 1.0
+      },
+      "recommendation": {
+        "numerator": 40,
+        "denominator": 40,
+        "rate": 1.0
+      },
+      "evidence": {
+        "numerator": 194,
+        "denominator": 194,
+        "rate": 1.0
+      },
+      "false_fulfilments": {
+        "numerator": 0,
+        "denominator": 194,
+        "rate": 0.0
+      },
+      "unauthorized_claim_cases": {
+        "numerator": 0,
+        "denominator": 40,
+        "rate": 0.0
+      }
+    },
+    "isolated": {
+      "matched": {
+        "numerator": 8,
+        "denominator": 8,
+        "rate": 1.0
+      },
+      "mandatory_precision": {
+        "numerator": 36,
+        "denominator": 36,
+        "rate": 1.0
+      },
+      "mandatory_recall": {
+        "numerator": 36,
+        "denominator": 36,
+        "rate": 1.0
+      },
+      "checklist_f1": {
+        "numerator": 72,
+        "denominator": 72,
+        "rate": 1.0
+      },
+      "missing_detection": {
+        "numerator": 8,
+        "denominator": 8,
+        "rate": 1.0
+      },
+      "state_classification": {
+        "numerator": 40,
+        "denominator": 40,
+        "rate": 1.0
+      },
+      "alternative_resolution": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "exemption_handling": {
+        "numerator": 5,
+        "denominator": 5,
+        "rate": 1.0
+      },
+      "readiness": {
+        "numerator": 8,
+        "denominator": 8,
+        "rate": 1.0
+      },
+      "correction": {
+        "numerator": 2,
+        "denominator": 2,
+        "rate": 1.0
+      },
+      "recommendation": {
+        "numerator": 8,
+        "denominator": 8,
+        "rate": 1.0
+      },
+      "evidence": {
+        "numerator": 36,
+        "denominator": 36,
+        "rate": 1.0
+      },
+      "false_fulfilments": {
+        "numerator": 0,
+        "denominator": 36,
+        "rate": 0.0
+      },
+      "unauthorized_claim_cases": {
+        "numerator": 0,
+        "denominator": 8,
+        "rate": 0.0
+      }
+    },
+    "all": {
+      "matched": {
+        "numerator": 48,
+        "denominator": 48,
+        "rate": 1.0
+      },
+      "mandatory_precision": {
+        "numerator": 230,
+        "denominator": 230,
+        "rate": 1.0
+      },
+      "mandatory_recall": {
+        "numerator": 230,
+        "denominator": 230,
+        "rate": 1.0
+      },
+      "checklist_f1": {
+        "numerator": 460,
+        "denominator": 460,
+        "rate": 1.0
+      },
+      "missing_detection": {
+        "numerator": 48,
+        "denominator": 48,
+        "rate": 1.0
+      },
+      "state_classification": {
+        "numerator": 258,
+        "denominator": 258,
+        "rate": 1.0
+      },
+      "alternative_resolution": {
+        "numerator": 14,
+        "denominator": 14,
+        "rate": 1.0
+      },
+      "exemption_handling": {
+        "numerator": 5,
+        "denominator": 5,
+        "rate": 1.0
+      },
+      "readiness": {
+        "numerator": 48,
+        "denominator": 48,
+        "rate": 1.0
+      },
+      "correction": {
+        "numerator": 8,
+        "denominator": 8,
+        "rate": 1.0
+      },
+      "recommendation": {
+        "numerator": 48,
+        "denominator": 48,
+        "rate": 1.0
+      },
+      "evidence": {
+        "numerator": 230,
+        "denominator": 230,
+        "rate": 1.0
+      },
+      "false_fulfilments": {
+        "numerator": 0,
+        "denominator": 230,
+        "rate": 0.0
+      },
+      "unauthorized_claim_cases": {
+        "numerator": 0,
+        "denominator": 48,
+        "rate": 0.0
+      }
+    }
+  },
+  "latency": {
+    "resolution": {
+      "n": 100,
+      "median_ms": 0.5629,
+      "p95_ms": 0.7448
+    },
+    "alternative_lookup": {
+      "n": 100,
+      "median_ms": 0.1497,
+      "p95_ms": 0.1635
+    },
+    "readiness": {
+      "n": 100,
+      "median_ms": 0.0514,
+      "p95_ms": 0.0626
+    },
+    "checklist": {
+      "n": 100,
+      "median_ms": 2.1308,
+      "p95_ms": 10.9877
+    },
+    "correction": {
+      "n": 100,
+      "median_ms": 3.2258,
+      "p95_ms": 5.4608
+    }
+  },
+  "cases": [
+    {
+      "name": "complete",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_DIRECTLY",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "SATISFIED_DIRECTLY",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 5,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 100.0,
+        "status": "assessed"
+      },
+      "action": "summary"
+    },
+    {
+      "name": "income absent",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_DIRECTLY",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "MISSING",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 4,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 80.0,
+        "status": "assessed"
+      },
+      "action": "missing"
+    },
+    {
+      "name": "several absent",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_DIRECTLY",
+        "doc-bank": "MISSING",
+        "doc-identity": "MISSING",
+        "doc-income": "MISSING",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 2,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 40.0,
+        "status": "assessed"
+      },
+      "action": "missing"
+    },
+    {
+      "name": "letter substitutes",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_BY_ALTERNATIVE",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "SATISFIED_DIRECTLY",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {
+        "doc-admission": "doc-enrollment-letter"
+      },
+      "readiness": {
+        "numerator": 5,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 100.0,
+        "status": "assessed"
+      },
+      "action": "alternative"
+    },
+    {
+      "name": "both held",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_DIRECTLY",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "SATISFIED_DIRECTLY",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 5,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 100.0,
+        "status": "assessed"
+      },
+      "action": "summary"
+    },
+    {
+      "name": "guardian disallowed",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_DIRECTLY",
+        "doc-bank": "MISSING",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "SATISFIED_DIRECTLY",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 4,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 80.0,
+        "status": "assessed"
+      },
+      "action": "missing"
+    },
+    {
+      "name": "waiver confirmed",
+      "fixture": "waiver",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_DIRECTLY",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "SATISFIED_DIRECTLY",
+        "doc-marksheet": "EXEMPT"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 4,
+        "denominator": 4,
+        "unresolved": 0,
+        "percentage": 100.0,
+        "status": "assessed"
+      },
+      "action": "summary"
+    },
+    {
+      "name": "waiver unresolved",
+      "fixture": "waiver",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_DIRECTLY",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "SATISFIED_DIRECTLY",
+        "doc-marksheet": "CLARIFICATION_REQUIRED"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 4,
+        "denominator": 4,
+        "unresolved": 1,
+        "percentage": null,
+        "status": "provisional"
+      },
+      "action": "collect"
+    },
+    {
+      "name": "expired proof",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_DIRECTLY",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "EXPIRED",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 4,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 80.0,
+        "status": "assessed"
+      },
+      "action": "expired"
+    },
+    {
+      "name": "in progress",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_DIRECTLY",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "PENDING",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 4,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 80.0,
+        "status": "assessed"
+      },
+      "action": "pending"
+    },
+    {
+      "name": "unreported proof",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_DIRECTLY",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "UNKNOWN",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 4,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 80.0,
+        "status": "assessed"
+      },
+      "action": "ask"
+    },
+    {
+      "name": "applicant",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "NOT_APPLICABLE",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "SATISFIED_DIRECTLY",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 4,
+        "denominator": 4,
+        "unresolved": 0,
+        "percentage": 100.0,
+        "status": "assessed"
+      },
+      "action": "summary"
+    },
+    {
+      "name": "status omitted",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "CLARIFICATION_REQUIRED",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "CLARIFICATION_REQUIRED",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 3,
+        "denominator": 3,
+        "unresolved": 2,
+        "percentage": null,
+        "status": "provisional"
+      },
+      "action": "collect"
+    },
+    {
+      "name": "received after applying",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_DIRECTLY",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "SATISFIED_DIRECTLY",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 5,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 100.0,
+        "status": "assessed"
+      },
+      "action": "summary"
+    },
+    {
+      "name": "income correction",
+      "fixture": "threshold",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_DIRECTLY",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "NOT_APPLICABLE",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 4,
+        "denominator": 4,
+        "unresolved": 0,
+        "percentage": 100.0,
+        "status": "assessed"
+      },
+      "action": "summary"
+    },
+    {
+      "name": "contradictory report",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_DIRECTLY",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "CLARIFICATION_REQUIRED",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 4,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 80.0,
+        "status": "assessed"
+      },
+      "action": "clarify"
+    },
+    {
+      "name": "English pair",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_DIRECTLY",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "MISSING",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 4,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 80.0,
+        "status": "assessed"
+      },
+      "action": "missing"
+    },
+    {
+      "name": "Hindi pair",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_DIRECTLY",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "MISSING",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 4,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 80.0,
+        "status": "assessed"
+      },
+      "action": "missing"
+    },
+    {
+      "name": "Hinglish pair",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_DIRECTLY",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "MISSING",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 4,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 80.0,
+        "status": "assessed"
+      },
+      "action": "missing"
+    },
+    {
+      "name": "change to B",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_DIRECTLY",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "SATISFIED_DIRECTLY",
+        "doc-marksheet": "HUMAN_REVIEW"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 4,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 80.0,
+        "status": "assessed"
+      },
+      "action": "review"
+    },
+    {
+      "name": "no documents",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "MISSING",
+        "doc-bank": "MISSING",
+        "doc-identity": "MISSING",
+        "doc-income": "MISSING",
+        "doc-marksheet": "MISSING"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 0,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 0.0,
+        "status": "assessed"
+      },
+      "action": "missing"
+    },
+    {
+      "name": "no observations",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "UNKNOWN",
+        "doc-bank": "UNKNOWN",
+        "doc-identity": "UNKNOWN",
+        "doc-income": "UNKNOWN",
+        "doc-marksheet": "UNKNOWN"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 0,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 0.0,
+        "status": "assessed"
+      },
+      "action": "ask"
+    },
+    {
+      "name": "expired letter",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "MISSING",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "SATISFIED_DIRECTLY",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 4,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 80.0,
+        "status": "assessed"
+      },
+      "action": "missing"
+    },
+    {
+      "name": "pending letter",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "MISSING",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "SATISFIED_DIRECTLY",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 4,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 80.0,
+        "status": "assessed"
+      },
+      "action": "missing"
+    },
+    {
+      "name": "unknown letter",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "MISSING",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "SATISFIED_DIRECTLY",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 4,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 80.0,
+        "status": "assessed"
+      },
+      "action": "ask"
+    },
+    {
+      "name": "both absent",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "MISSING",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "SATISFIED_DIRECTLY",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 4,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 80.0,
+        "status": "assessed"
+      },
+      "action": "missing"
+    },
+    {
+      "name": "minor substitute",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "NOT_APPLICABLE",
+        "doc-bank": "SATISFIED_BY_ALTERNATIVE",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "SATISFIED_DIRECTLY",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {
+        "doc-bank": "doc-guardian-bank"
+      },
+      "readiness": {
+        "numerator": 4,
+        "denominator": 4,
+        "unresolved": 0,
+        "percentage": 100.0,
+        "status": "assessed"
+      },
+      "action": "alternative"
+    },
+    {
+      "name": "expired guardian",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "NOT_APPLICABLE",
+        "doc-bank": "MISSING",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "SATISFIED_DIRECTLY",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 3,
+        "denominator": 4,
+        "unresolved": 0,
+        "percentage": 75.0,
+        "status": "assessed"
+      },
+      "action": "missing"
+    },
+    {
+      "name": "expired primary",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_BY_ALTERNATIVE",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "SATISFIED_DIRECTLY",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {
+        "doc-admission": "doc-enrollment-letter"
+      },
+      "readiness": {
+        "numerator": 5,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 100.0,
+        "status": "assessed"
+      },
+      "action": "alternative"
+    },
+    {
+      "name": "pending primary",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_BY_ALTERNATIVE",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "SATISFIED_DIRECTLY",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {
+        "doc-admission": "doc-enrollment-letter"
+      },
+      "readiness": {
+        "numerator": 5,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 100.0,
+        "status": "assessed"
+      },
+      "action": "alternative"
+    },
+    {
+      "name": "income not supplied",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_DIRECTLY",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "CLARIFICATION_REQUIRED",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 4,
+        "denominator": 4,
+        "unresolved": 1,
+        "percentage": null,
+        "status": "provisional"
+      },
+      "action": "collect"
+    },
+    {
+      "name": "B clear",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_DIRECTLY",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "SATISFIED_DIRECTLY",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 5,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 100.0,
+        "status": "assessed"
+      },
+      "action": "summary"
+    },
+    {
+      "name": "B review",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_DIRECTLY",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "SATISFIED_DIRECTLY",
+        "doc-marksheet": "HUMAN_REVIEW"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 4,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 80.0,
+        "status": "assessed"
+      },
+      "action": "review"
+    },
+    {
+      "name": "B school letter",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_BY_ALTERNATIVE",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "SATISFIED_DIRECTLY",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {
+        "doc-admission": "doc-enrollment-letter"
+      },
+      "readiness": {
+        "numerator": 5,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 100.0,
+        "status": "assessed"
+      },
+      "action": "alternative"
+    },
+    {
+      "name": "no waiver",
+      "fixture": "waiver",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_DIRECTLY",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "SATISFIED_DIRECTLY",
+        "doc-marksheet": "MISSING"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 4,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 80.0,
+        "status": "assessed"
+      },
+      "action": "missing"
+    },
+    {
+      "name": "waivers conflict",
+      "fixture": "overlap",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_DIRECTLY",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "SATISFIED_DIRECTLY",
+        "doc-marksheet": "HUMAN_REVIEW"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 4,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 80.0,
+        "status": "assessed"
+      },
+      "action": "review"
+    },
+    {
+      "name": "threshold met",
+      "fixture": "threshold",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_DIRECTLY",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "MISSING",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 4,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 80.0,
+        "status": "assessed"
+      },
+      "action": "missing"
+    },
+    {
+      "name": "threshold reversed",
+      "fixture": "threshold",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_DIRECTLY",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "MISSING",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 4,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 80.0,
+        "status": "assessed"
+      },
+      "action": "missing"
+    },
+    {
+      "name": "Income certificate ke liye apply kar diya hai.",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_DIRECTLY",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "PENDING",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 4,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 80.0,
+        "status": "assessed"
+      },
+      "action": "pending"
+    },
+    {
+      "name": "Mera income certificate expire ho gaya hai.",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_DIRECTLY",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "EXPIRED",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 4,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 80.0,
+        "status": "assessed"
+      },
+      "action": "expired"
+    },
+    {
+      "name": "I lost my income certificate.",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_DIRECTLY",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "MISSING",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 4,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 80.0,
+        "status": "assessed"
+      },
+      "action": "missing"
+    },
+    {
+      "name": "Actually I do not have an income certificate.",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_DIRECTLY",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "MISSING",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 4,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 80.0,
+        "status": "assessed"
+      },
+      "action": "missing"
+    },
+    {
+      "name": "yes Hindi",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_DIRECTLY",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "SATISFIED_DIRECTLY",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 5,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 100.0,
+        "status": "assessed"
+      },
+      "action": "summary"
+    },
+    {
+      "name": "no Hinglish",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_DIRECTLY",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "MISSING",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 4,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 80.0,
+        "status": "assessed"
+      },
+      "action": "missing"
+    },
+    {
+      "name": "defer",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_DIRECTLY",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "UNKNOWN",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 4,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 80.0,
+        "status": "assessed"
+      },
+      "action": "incomplete"
+    },
+    {
+      "name": "replace missing",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_DIRECTLY",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "SATISFIED_DIRECTLY",
+        "doc-marksheet": "SATISFIED_DIRECTLY"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 5,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 100.0,
+        "status": "assessed"
+      },
+      "action": "summary"
+    },
+    {
+      "name": "waiver expired record",
+      "fixture": "waiver",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "SATISFIED_DIRECTLY",
+        "doc-bank": "SATISFIED_DIRECTLY",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "SATISFIED_DIRECTLY",
+        "doc-marksheet": "EXEMPT"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 4,
+        "denominator": 4,
+        "unresolved": 0,
+        "percentage": 100.0,
+        "status": "assessed"
+      },
+      "action": "summary"
+    },
+    {
+      "name": "several incomplete",
+      "fixture": "canonical",
+      "failures": [],
+      "outcomes": {
+        "doc-admission": "MISSING",
+        "doc-bank": "MISSING",
+        "doc-identity": "SATISFIED_DIRECTLY",
+        "doc-income": "EXPIRED",
+        "doc-marksheet": "PENDING"
+      },
+      "accepted": {},
+      "readiness": {
+        "numerator": 1,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 20.0,
+        "status": "assessed"
+      },
+      "action": "ask"
+    }
+  ]
+}

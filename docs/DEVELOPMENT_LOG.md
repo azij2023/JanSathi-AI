@@ -480,3 +480,9 @@ Offline verification: 25 turns in 12 synthetic conversations, 7/7 fact-retention
 Implemented typed comparisons, nested three-valued logic, applicability, explicit exception effects, scoped graph evidence, multilingual explanations and full reassessment after corrections. LangGraph now assesses permitted selected services before questions or retrieval. No canonical demo records changed. No official decision, readiness score, persistence or public fictional policy guidance.
 
 Verification: 330 backend tests with the local E5 integration, 9 frontend tests, production build, lint, pip check and the 15-scenario demonstration passed. The [benchmark](../evaluation/step14_policy_results.json) matched 54/54 predefined outcomes (48 canonical, six isolated fixtures); no unsupported positive results or approval wording detected. No live Groq requests. See [policy evaluation](POLICY_EVALUATION.md) for limits and timings.
+
+## Step 15 — Document intelligence and explainable readiness
+
+Added service-scoped obligations, evidence-backed alternatives, explicit waivers, self-reported states, multilingual corrections and one-question follow-ups in the isolated LangGraph workflow. The local React preview uses allowlisted synthetic examples. The public API and canonical fictional knowledge stayed unchanged.
+
+Offline verification passed 413 backend tests including local E5, 12 frontend tests, production build, lint, pip check, 20 demonstration scenarios and 54/54 prior policy outcomes. Chrome checks covered local preview, language changes, clearing results and production isolation. Zero live Groq requests. The [Step 15 benchmark](../evaluation/step15_document_results.json) matched 40/40 canonical cases and 8/8 isolated fixtures after two case-definition corrections described in the [architecture guide](DOCUMENT_INTELLIGENCE.md). These checks assess synthetic checklist behavior only. No official determination, file handling or persistence was added.

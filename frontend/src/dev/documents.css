@@ -1,0 +1,12 @@
+.document-preview { max-width: 620px; margin: auto; padding: 32px 16px; color: var(--navy); }
+.document-preview h1 { font-size: 22px; margin-bottom: 6px; }
+.document-preview p, .document-preview details { line-height: 1.6; font-size: 14px; }
+.preview-controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+.preview-controls select { max-width: 100%; padding: 9px; border: 1px solid #b7c6d0; border-radius: 8px; background: white; }
+.document-preview .readiness-measure .status-badge, .document-preview .measure-label { font-size: 13px; white-space: normal; }
+.document-preview section, .document-preview details { margin-top: 18px; }
+.document-preview h3 { font-size: 15px; }
+.document-preview article { border-bottom: 1px solid #edf1f4; padding: 10px 0; font-size: 14px; }
+.document-preview article p { color: #246354; }
+.document-preview summary { cursor: pointer; font-weight: 600; }
+.document-preview small { display: block; margin-top: 4px; color: #536576; }

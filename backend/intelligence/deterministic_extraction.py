@@ -58,8 +58,8 @@ _MARKS_CONTEXT = re.compile(r"marks?|score|प्रतिशत|अंक|numbe
 _DOCUMENTS = (
     ("Aadhaar card", re.compile(r"aadhaar(?:\s+card)?|आधार(?:\s+कार्ड)?", re.IGNORECASE)),
     ("marksheet", re.compile(r"mark\s*sheet|marksheet|अंकतालिका|मार्कशीट", re.IGNORECASE)),
-    ("admission certificate", re.compile(r"admission certificate|प्रवेश प्रमाणपत्र", re.IGNORECASE)),
-    ("income certificate", re.compile(r"income certificate|आय प्रमाणपत्र", re.IGNORECASE)),
+    ("admission certificate", re.compile(r"admission certificate|प्रवेश प्रमाण\s*पत्र", re.IGNORECASE)),
+    ("income certificate", re.compile(r"income certificate|आय प्रमाण\s*पत्र", re.IGNORECASE)),
     ("birth certificate", re.compile(r"birth certificate|जन्म प्रमाणपत्र", re.IGNORECASE)),
     ("bank passbook", re.compile(r"bank passbook|बैंक पासबुक", re.IGNORECASE)),
     ("school ID", re.compile(r"school\s*(?:id|identity)(?:\s+card)?|विद्यालय पहचान पत्र", re.IGNORECASE)),
@@ -67,16 +67,17 @@ _DOCUMENTS = (
     ("certificate", re.compile(r"\bcertificate\b|प्रमाणपत्र", re.IGNORECASE)),
 )
 _DOCUMENT_CLAUSE_BOUNDARY = re.compile(
-    r"[.!?;]|\b(?:but|however|whereas|and|lekin|aur)\b|लेकिन|परंतु|मगर|और",
+    r"[.!?;।,]|\b(?:but|however|whereas|and|lekin|aur)\b|लेकिन|परंतु|मगर|और",
     re.IGNORECASE,
 )
 _DOCUMENT_NEGATION = re.compile(
-    r"\b(?:do not have|don't have|dont have|does not have|not have|not available|without|no|no longer have|no longer keep)\b|"
-    r"नहीं है|नहीं है मेरे पास|अब मेरे पास नहीं|अब नहीं|nahi hai|nahin hai|nahi raha|nahi rahi|ab nahi",
+    r"\b(?:do not have|don't have|dont have|does not have|not have|not available|lost|without|no|no longer have|no longer keep)\b|"
+    r"\b(?:have not|haven't|not yet|never|not) (?:yet )?(?:received|got)\b|nahi mila|नहीं मिला|"
+    r"खो गया|खो गई|kho gaya|नहीं है|नहीं है मेरे पास|अब मेरे पास नहीं|अब नहीं|nahi hai|nahin hai|nahi raha|nahi rahi|ab nahi",
     re.IGNORECASE,
 )
 _DOCUMENT_POSSESSION = re.compile(
-    r"\b(?:i have|we have|have)\b|मेरे पास|हमारे पास|पास है|\b(?:mere paas|hamare paas)\b",
+    r"\b(?:i have|we have|have|received|got|mil gaya|mil gayi|मिल गया|मिल गई)\b|मेरे पास|हमारे पास|पास है|\b(?:mere paas|hamare paas)\b",
     re.IGNORECASE,
 )
 _DOCUMENT_EXPIRED = re.compile(
@@ -86,13 +87,12 @@ _DOCUMENT_EXPIRED = re.compile(
 )
 _DOCUMENT_PENDING = re.compile(
     r"\b(?:applied for|application.{0,25}(?:pending|submitted)|being (?:made|processed)|in process|under process|pending)\b|"
-    r"\bneed to (?:get|apply for).{0,25}(?:certificate|document)\b|"
-    r"(?:abhi|filhaal).{0,25}ban raha|ban rahi|apply kiya|आवेदन किया|बन रहा|बन रही|बनवाने के लिए दिया",
+    r"(?:abhi|filhaal).{0,25}ban raha|ban rahi|apply kar diya|apply kiya|आवेदन किया|बन रहा|बन रही|बनवाने के लिए दिया",
     re.IGNORECASE,
 )
 _DOCUMENT_UNCERTAIN = re.compile(
     r"\b(?:not sure|don't know|do not know|uncertain|whether).{0,45}(?:valid|expired|certificate|document)\b|"
-    r"\bnot sure whether.{0,45}\b(?:valid|still valid)\b|पता नहीं.{0,35}(?:सही|वैध)|यकीन नहीं.{0,35}(?:वैध|सही)",
+    r"\bnot sure whether.{0,45}\b(?:valid|still valid)\b|nahi pata.{0,50}valid|पता नहीं.{0,35}(?:सही|वैध)|यकीन नहीं.{0,35}(?:वैध|सही)",
     re.IGNORECASE,
 )
 
@@ -222,81 +222,10 @@ def extract_deterministic_facts(message: str) -> DeterministicExtraction:
             for item in income_mentions
         )
 
-    document_matches: list[tuple[str, re.Match[str]]] = []
-    specific_spans = [
-        match.span()
-        for canonical, pattern in _DOCUMENTS if canonical != "certificate"
-        for match in pattern.finditer(message)
-    ]
-    for canonical, pattern in _DOCUMENTS:
-        for match in pattern.finditer(message):
-            if canonical == "certificate" and any(
-                match.start() < end and start < match.end() for start, end in specific_spans
-            ):
-                continue
-            document_matches.append((canonical, match))
-    document_matches.sort(key=lambda item: item[1].start())
-    document_states: dict[str, str] = {}
-    uncertain_documents: list[FieldEvidence] = []
-    for canonical, match in document_matches:
-        preceding = message[:match.start()]
-        boundaries = list(_DOCUMENT_CLAUSE_BOUNDARY.finditer(preceding))
-        clause_start = boundaries[-1].end() if boundaries else 0
-        following = message[match.end():]
-        next_boundary = _DOCUMENT_CLAUSE_BOUNDARY.search(following)
-        clause_end = match.end() + next_boundary.start() if next_boundary else len(message)
-        clause = message[clause_start:clause_end]
-        nearby = message[max(0, match.start() - 70):min(len(message), match.end() + 70)]
-        historical_loss = bool(
-            re.search(r"\bhad\b|\bused to have\b|पहले.{0,30}(?:था|थी)", preceding[-65:], re.IGNORECASE)
-            and re.search(r"no longer|अब नहीं|nahi raha|nahi rahi|अब मेरे पास नहीं", message[match.end():match.end() + 70], re.IGNORECASE)
-        )
-        uncertain = bool(_DOCUMENT_UNCERTAIN.search(nearby))
-        if uncertain:
-            state = "unknown"
-            uncertain_documents.append(FieldEvidence(canonical, "deterministic", nearby, True))
-        elif historical_loss:
-            state = "missing"
-        elif _DOCUMENT_EXPIRED.search(clause):
-            state = "expired"
-        elif _DOCUMENT_PENDING.search(clause) or _DOCUMENT_PENDING.search(nearby):
-            state = "pending"
-        else:
-            local_document_start = match.start() - clause_start
-
-            def cue_distance(cue: re.Match[str]) -> int:
-                return min(abs(cue.start() - local_document_start), abs(cue.end() - local_document_start))
-
-            negative_cues = list(_DOCUMENT_NEGATION.finditer(clause))
-            positive_cues = list(_DOCUMENT_POSSESSION.finditer(clause))
-            nearest_negative = min(negative_cues, key=cue_distance, default=None)
-            nearest_positive = min(positive_cues, key=cue_distance, default=None)
-            negative_after_document = nearest_negative is not None and (
-                nearest_negative.start() >= local_document_start
-                and nearest_negative.start() - local_document_start <= 45
-                and not any(
-                    other_match.start() > match.start()
-                    and other_match.start() < clause_start + nearest_negative.start()
-                    for other_name, other_match in document_matches
-                    if other_name != canonical or other_match.start() != match.start()
-                )
-            )
-            if nearest_negative is not None and (
-                nearest_positive is None
-                or negative_after_document
-                or cue_distance(nearest_negative) <= cue_distance(nearest_positive)
-            ):
-                state = "missing"
-            elif nearest_positive is not None:
-                state = "available"
-            elif re.search(r"\band\s*$|और\s*$", message[:clause_start], re.IGNORECASE) and _DOCUMENT_POSSESSION.search(
-                message[max(0, clause_start - 45):clause_start]
-            ):
-                state = "available"
-            else:
-                state = "unknown"
-        # Later explicit statements replace earlier states for the same item.
-        document_states[canonical] = state
+    document_states, uncertain_documents, contradictions = extract_document_states(message)
+    for name in contradictions:
+        document_states[name] = "unknown"
+        uncertain_documents.append(FieldEvidence(name, "deterministic", message[:200], True))
     document_available = [name for name, state in document_states.items() if state == "available"]
     document_missing = [name for name, state in document_states.items() if state == "missing"]
     if document_states:
@@ -337,3 +266,93 @@ def extract_deterministic_facts(message: str) -> DeterministicExtraction:
     if conflicts:
         fields["clarification_required"] = FieldEvidence(True, "deterministic", "conflicting explicit values")
     return DeterministicExtraction(fields, conflicts, decision)
+
+
+def extract_document_states(message: str, matches=None):
+    """Use the same clause rules for general mentions and scoped pack aliases."""
+    document_matches = matches
+    if matches is None:
+        document_matches: list[tuple[str, re.Match[str]]] = []
+        specific_spans = [
+            match.span()
+            for canonical, pattern in _DOCUMENTS if canonical != "certificate"
+            for match in pattern.finditer(message)
+        ]
+        for canonical, pattern in _DOCUMENTS:
+            for match in pattern.finditer(message):
+                if canonical == "certificate" and any(
+                    match.start() < end and start < match.end() for start, end in specific_spans
+                ):
+                    continue
+                document_matches.append((canonical, match))
+        document_matches.sort(key=lambda item: item[1].start())
+    document_states: dict[str, str] = {}
+    uncertain_documents: list[FieldEvidence] = []
+    contradictions = {}
+    for canonical, match in document_matches:
+        preceding = message[:match.start()]
+        boundaries = list(_DOCUMENT_CLAUSE_BOUNDARY.finditer(preceding))
+        clause_start = boundaries[-1].end() if boundaries else 0
+        following = message[match.end():]
+        next_boundary = _DOCUMENT_CLAUSE_BOUNDARY.search(following)
+        clause_end = match.end() + next_boundary.start() if next_boundary else len(message)
+        clause = message[clause_start:clause_end]
+        if (re.search(r"\b(?:need to|have to|will|should) (?:get|apply for|obtain)\b", clause, re.I)
+                or message[clause_end:clause_end+1] == "?" or
+                re.match(r"\s*(?:do i|can i|should i|is my|kya|क्या|which|what)\s", clause, re.I)):
+            continue
+        nearby = message[max(0, match.start() - 70):min(len(message), match.end() + 70)]
+        historical_loss = bool(
+            re.search(r"\bhad\b|\bused to have\b|पहले.{0,30}(?:था|थी)", message[max(0, match.start()-65):match.end()+8], re.IGNORECASE)
+            and re.search(r"no longer|अब नहीं|nahi raha|nahi rahi|अब मेरे पास नहीं", message[match.end():match.end() + 70], re.IGNORECASE)
+        )
+        uncertain = bool(_DOCUMENT_UNCERTAIN.search(nearby if len(document_matches) == 1 else clause))
+        if uncertain or re.search(r"\b(?:not|haven't|never) (?:yet )?applied\b", clause, re.I):
+            state = "unknown"
+            uncertain_documents.append(FieldEvidence(canonical, "deterministic", nearby, True))
+        elif historical_loss:
+            state = "missing"
+        elif _DOCUMENT_EXPIRED.search(clause) and not re.search(r"\bnot (?:yet )?expired\b", clause, re.I):
+            state = "expired"
+        elif _DOCUMENT_PENDING.search(clause):
+            state = "pending"
+        else:
+            local_document_start = match.start() - clause_start
+
+            def cue_distance(cue: re.Match[str]) -> int:
+                return min(abs(cue.start() - local_document_start), abs(cue.end() - local_document_start))
+
+            negative_cues = list(_DOCUMENT_NEGATION.finditer(clause))
+            positive_cues = list(_DOCUMENT_POSSESSION.finditer(clause))
+            nearest_negative = min(negative_cues, key=cue_distance, default=None)
+            nearest_positive = min(positive_cues, key=cue_distance, default=None)
+            negative_after_document = nearest_negative is not None and (
+                nearest_negative.start() >= local_document_start
+                and nearest_negative.start() - local_document_start <= 45
+                and not any(
+                    other_match.start() > match.start()
+                    and other_match.start() < clause_start + nearest_negative.start()
+                    for other_name, other_match in document_matches
+                    if other_name != canonical or other_match.start() != match.start()
+                )
+            )
+            if nearest_negative is not None and (
+                nearest_positive is None
+                or re.search(r"received|got", nearest_negative[0], re.I)
+                or negative_after_document
+                or cue_distance(nearest_negative) <= cue_distance(nearest_positive)
+            ):
+                state = "missing"
+            elif nearest_positive is not None:
+                state = "available"
+            elif re.search(r"\b(?:and|aur)\s*$|और\s*$", message[:clause_start], re.IGNORECASE):
+                prior = next(reversed(document_states.values()), "unknown")
+                state = prior if prior in {"missing", "available"} else "unknown"
+            else:
+                state = "unknown"
+        previous = document_states.get(canonical)
+        if previous and previous != state and "unknown" not in (previous, state) and not has_correction_cue(message):
+            contradictions[canonical] = state
+            continue
+        document_states[canonical] = state
+    return document_states, uncertain_documents, contradictions
