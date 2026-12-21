@@ -424,4 +424,31 @@ Base is a compact multilingual model, so proper names, accents, code-switching, 
 
 ### Remaining limitations
 
-The available desktop browser exposed three local English voices but no Hindi voice, so actual audio rendering, Hindi availability, and pronunciation were not established. Voice lists and pronunciation depend on OS/browser configuration. Remote voices can transmit citizen-related response text away from the device, so they remain blocked unless explicitly enabled for the current session. Hinglish pronunciation and spoken formatting are heuristic; uncommon units, currencies, acronyms, names, and mixed-script sentences may sound unnatural. Do a human listening check on a device with local Hindi and English voices before treating speech as ready for citizens. No Step 10 work was started.
+The available desktop browser exposed three local English voices but no Hindi voice, so actual audio rendering, Hindi availability, and pronunciation were not established. Voice lists and pronunciation depend on OS/browser configuration. Remote voices can transmit citizen-related response text away from the device, so they remain blocked unless explicitly enabled for the current session. Hinglish pronunciation and spoken formatting are heuristic; uncommon units, currencies, acronyms, names, and mixed-script sentences may sound unnatural. Do a human listening check on a device with local Hindi and English voices before treating speech as ready for citizens. No Step 10 work had started at the time of this Step 9 verification.
+
+## Step 10: Validated source-traceable knowledge base
+
+### Implementation
+
+- Added strict Pydantic schemas for manifests, services, requirements, documents, declarative rules, exceptions, actions, source evidence, and extracted PDF pages. Conditional records can represent nested `all`/`any` groups. Citizen document states are represented separately from policy-level document requirements.
+- Added a cross-record validator for duplicate IDs, broken service/requirement/document/source links, missing source evidence, unsupported operators, incompatible values, invalid numeric ranges, alternative-document cycles, date order, mode consistency, and fictional/unapproved data in approved mode.
+- Added a cached `KnowledgeBase` repository with dictionary indexes and reusable service/requirement/document/rule/exception/action/source lookups. Unknown identifiers return `None` or an empty tuple explicitly.
+- Added fail-closed mode handling. `demo` loads the bundled fictional pack only. `approved` requires `KNOWLEDGE_PACK_PATH` and a validated non-fictional, approved manifest and sources. A missing or invalid approved pack reports unavailable and does not fall back to demo.
+- Added two explicitly fictional educational demo pathways with 8 requirements, 4 synthetic numeric rules, 7 document records, 2 exceptions, 6 actions, and 8 synthetic source passages. All material data is source-linked. Demo content remains disconnected from the chat route.
+- Added in-memory PyMuPDF page extraction, source metadata, original text preservation, empty-page marking, image-only OCR-candidate marking, and safe failure categories. No OCR, rule inference, PDF upload, disk temp file, or Groq call is involved.
+- Extended `.gitignore` to exclude organizer-approved pack contents, private/staged/extracted knowledge, and PDFs while keeping the approved-directory README and synthetic demo dataset trackable.
+- Added `docs/KNOWLEDGE_ARCHITECTURE.md` explaining source traceability, mode separation, validation, replacement workflow, and how Step 11 could map record IDs and evidence links into a NetworkX graph. No graph/retriever/orchestrator/rule engine was implemented.
+
+### Verification
+
+- Backend full suite: **174 passed, 0 failed**. The added knowledge tests cover mode isolation, lookups, malformed data, duplicate IDs, broken source/document/service references, numeric/operator validation, dates, alternatives and cycles, Unicode, and in-memory PDF extraction/OCR-candidate detection.
+- Frontend Node tests: **9 passed**. Frontend production build and lint passed.
+- `pip check`: no broken requirements.
+- No live Groq calls were made. No PDF was uploaded or written during testing.
+- Security checks confirmed confidential/approved knowledge paths and PDF files are ignored while `backend/knowledge/approved/README.md` and demo JSON are trackable.
+- The isolated worktree has no ignored `node_modules`, so its first build/lint attempts could not resolve Vite/Oxlint. The unchanged frontend build and lint were rerun using the already-installed dependencies in the original checkout and passed; no frontend source was modified.
+- Initial synthetic PDF test setup used unsupported metadata and an impossible zero-page PDF; the fixture was corrected to exercise supported metadata and a real blank page. Additional cross-service validation caught and corrected a demo exception association before final tests.
+
+### Limits
+
+There is no organizer-approved information pack. Demo values and rules are fictional examples only and cannot guide citizens. The app chat is not connected to either pack mode. The rule records are not executed; PDF OCR is not implemented; source review/approval remains a human process; NetworkX, BM25, semantic retrieval, and LangGraph remain future steps.

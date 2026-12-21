@@ -34,7 +34,7 @@ To enable Groq locally, copy `backend/.env.example` to `backend/.env`, then set 
 
 ## Development progress
 
-Current status: **Step 9 — local speech-to-text and browser-native multilingual text-to-speech implemented**. Faster-Whisper Base on CPU INT8 puts transcription in an editable draft; the browser speech synthesizer can read assistant responses using installed voices. Automatic playback is opt-in and off by default. The shared Chromium browser exposed three local English voices but no Hindi voice; audible playback and voice quality still require manual listening, and Hindi playback needs a compatible Hindi voice or explicit remote-voice consent. No approved service information pack is connected, so responses are not official service guidance or eligibility decisions.
+Current status: **Step 10 — validated knowledge-pack infrastructure implemented**. Faster-Whisper Base on CPU INT8 puts transcription in an editable draft; browser speech synthesis uses installed voices. A source-traceable knowledge loader and fictional-only demonstration pack are available for development, but the pack is not connected to chat. No organizer-approved information pack is connected, so responses are not official service guidance or eligibility decisions.
 
 ## Start the backend
 
@@ -329,3 +329,18 @@ The predeclared, manually authored synthetic offline set contains 36 additional 
 The three Step 7.4 failures repeated in this step (original Hinglish, English, Hindi) succeeded at 1,024 tokens. The separate second Hinglish failure was not retested. Speech integration is still **not recommended** until the remaining semantic and document-state misses are addressed and evaluated on independently collected, consented, representative data.
 
 Verification: **112 backend tests passed**, `pip check` is clean, and frontend build and lint passed. Regression tests use mocked provider responses; the fresh offline evaluator made no network calls.
+
+## Step 10: Validated knowledge base foundation
+
+The knowledge package uses strict Pydantic records, cross-reference validation, source/page evidence, and cached dictionary indexes. Its two configured modes are `demo` and `approved`. Demo mode loads only the bundled synthetic pack; approved mode requires a complete local directory selected with `KNOWLEDGE_PACK_PATH` and never silently falls back to demo. Current chat routes are not connected to this pack.
+
+The fictional pack includes two related student-support pathways for software testing only. Every manifest/source is marked fictional and `demo_only`; it is not official policy or eligibility information. PDF text extraction is page-level with metadata and OCR-candidate flags, but no OCR or policy inference is performed and extracted sources stay unapproved.
+
+Configure in `backend/.env` (the real file remains ignored):
+
+```dotenv
+KNOWLEDGE_MODE=demo
+KNOWLEDGE_PACK_PATH=
+```
+
+See [docs/KNOWLEDGE_ARCHITECTURE.md](./docs/KNOWLEDGE_ARCHITECTURE.md) for record relationships, validation, private pack replacement guidance, and future NetworkX/RAG integration boundaries. The fictional dataset is under `backend/knowledge/demo/`; confidential or organizer-approved source files must remain in a private local directory.

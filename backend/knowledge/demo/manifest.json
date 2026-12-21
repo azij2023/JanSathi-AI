@@ -1,0 +1,13 @@
+{
+  "pack_id": "jansathi-demo-education-v1",
+  "pack_name": "JanSathi Fictional Education Demonstration Pack",
+  "version": "1.0.0",
+  "description": "Synthetic-only development data. It is not government policy and must never be used to guide citizens.",
+  "knowledge_mode": "demo",
+  "fictional": true,
+  "approval_status": "demo_only",
+  "supported_languages": ["en", "hi", "hinglish"],
+  "created_date": "2026-01-01",
+  "effective_date": "2026-01-01",
+  "source_documents": ["demo-fictional-development-guide"]
+}

@@ -18,6 +18,11 @@ CORS_ORIGINS = (
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip() or None
 GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b").strip() or "openai/gpt-oss-20b"
 
+# Knowledge is loaded only by explicit knowledge APIs. The chat route does not
+# read the demonstration pack, so fictional content cannot become guidance.
+KNOWLEDGE_MODE = os.getenv("KNOWLEDGE_MODE", "demo").strip().casefold()
+KNOWLEDGE_PACK_PATH = os.getenv("KNOWLEDGE_PACK_PATH", "").strip() or None
+
 
 def _positive_float(name: str, default: float) -> float:
     try:

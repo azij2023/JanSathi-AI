@@ -1,0 +1,30 @@
+[
+  {
+    "service_id": "demo-student-support-a",
+    "service_name": {"en": "Demo Student Support Pathway A", "hi": "डेमो विद्यार्थी सहायता मार्ग A"},
+    "service_category": "fictional_education_assistance",
+    "description": {"en": "Fictional development pathway A; not a real scheme or official service.", "hi": "काल्पनिक विकास मार्ग A; यह वास्तविक योजना या आधिकारिक सेवा नहीं है।"},
+    "supported_intents": ["education_financial_assistance", "document_inquiry", "provide_information"],
+    "required_fact_ids": ["education_level", "annual_family_income", "previous_marks", "student_status"],
+    "requirement_ids": ["req-a-education", "req-a-income", "req-a-marks", "req-a-status"],
+    "document_ids": ["doc-identity", "doc-income", "doc-marksheet", "doc-admission", "doc-bank", "doc-enrollment-letter", "doc-guardian-bank"],
+    "exception_ids": ["exception-minor-bank-proof"],
+    "action_ids": ["action-a-collect", "action-a-obtain"],
+    "source_ids": ["src-overview"],
+    "active_status": "active"
+  },
+  {
+    "service_id": "demo-student-support-b",
+    "service_name": {"en": "Demo Student Support Pathway B", "hi": "डेमो विद्यार्थी सहायता मार्ग B"},
+    "service_category": "fictional_education_assistance",
+    "description": {"en": "Fictional development pathway B; not a real scheme or official service.", "hi": "काल्पनिक विकास मार्ग B; यह वास्तविक योजना या आधिकारिक सेवा नहीं है।"},
+    "supported_intents": ["education_financial_assistance", "document_inquiry", "provide_information"],
+    "required_fact_ids": ["education_level", "annual_family_income", "previous_marks", "student_status"],
+    "requirement_ids": ["req-b-education", "req-b-income", "req-b-marks", "req-b-status"],
+    "document_ids": ["doc-identity", "doc-income", "doc-marksheet", "doc-admission", "doc-bank", "doc-enrollment-letter", "doc-guardian-bank"],
+    "exception_ids": ["exception-unclear-record"],
+    "action_ids": ["action-b-confirm", "action-b-mock", "action-b-referral", "action-b-review"],
+    "source_ids": ["src-overview"],
+    "active_status": "active"
+  }
+]

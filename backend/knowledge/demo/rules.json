@@ -1,0 +1,6 @@
+[
+  {"rule_id":"rule-a-income-band","service_id":"demo-student-support-a","requirement_id":"req-a-income","field":"annual_family_income","operator":"between","expected_value":[0,300000],"unit":"INR_per_year","description":"Fictional numeric example only; no real eligibility meaning.","source_ids":["src-rule-a"]},
+  {"rule_id":"rule-a-marks-floor","service_id":"demo-student-support-a","requirement_id":"req-a-marks","field":"previous_marks","operator":"gte","expected_value":70,"unit":"percent","description":"Fictional numeric example only; no real eligibility meaning.","source_ids":["src-rule-a"]},
+  {"rule_id":"rule-b-income-band","service_id":"demo-student-support-b","requirement_id":"req-b-income","field":"annual_family_income","operator":"between","expected_value":[300001,500000],"unit":"INR_per_year","description":"Fictional numeric example only; no real eligibility meaning.","source_ids":["src-rule-b"]},
+  {"rule_id":"rule-b-marks-floor","service_id":"demo-student-support-b","requirement_id":"req-b-marks","field":"previous_marks","operator":"gte","expected_value":65,"unit":"percent","description":"Fictional numeric example only; no real eligibility meaning.","source_ids":["src-rule-b"]}
+]
