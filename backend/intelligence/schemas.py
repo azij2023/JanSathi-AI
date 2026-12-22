@@ -32,6 +32,12 @@ class StructuredReply(BaseModel):
     requested_service: str | None
     beneficiary: str | None
     education_level: str | None
+    education_stage: Literal["college", "university", "undergraduate", "postgraduate"] | None = None
+    academic_year: Literal["first", "second", "third", "final"] | None = None
+    semester: int | None = Field(default=None, ge=1, le=99)
+    course: Literal["BSc", "MSc", "BTech", "MTech", "BA", "MA", "BCom", "MCom", "Bachelor", "Master", "Diploma"] | None = None
+    previous_exam_level: str | None = Field(default=None, max_length=80)
+    student_status: str | None = None
     completed_education_level: str | None
     marks_percentage: float | None
     income_amount: float | None

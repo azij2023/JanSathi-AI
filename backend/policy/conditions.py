@@ -39,6 +39,8 @@ def evaluate_condition(expr, facts, conflicts=(), depth=0):
     if alias != field and field in facts and alias in facts and facts[field] != facts[alias]:
         return unknown("conflict", field)
     value = facts.get(field, facts.get(alias))
+    if field == "previous_marks" and facts.get("marks_context", "previous") != "previous":
+        return unknown("invalid_input", field)
     if field == "annual_family_income" and value is not None:
         if facts.get("income_approximate"):
             return unknown("approximate", field)

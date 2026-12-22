@@ -57,6 +57,7 @@ class Context(Record):
     current_intent: str
     previous_intent: str
     confirmation_fields: list[str]
+    pending_percentage: float | None = Field(default=None, ge=0, le=100)
     uncertain_facts: list[str]
     deferred_fields: list[str]
     conflicting_facts: dict[str, dict[str, str | int | float | bool | dict[str, str]]]
@@ -64,6 +65,12 @@ class Context(Record):
 
 class Facts(Record):
     education_level: str | None = Field(default=None, max_length=80)
+    education_stage: Literal["college", "university", "undergraduate", "postgraduate"] | None = None
+    academic_year: Literal["first", "second", "third", "final"] | None = None
+    semester: int | None = Field(default=None, ge=1, le=99)
+    course: Literal["BSc", "MSc", "BTech", "MTech", "BA", "MA", "BCom", "MCom", "Bachelor", "Master", "Diploma"] | None = None
+    previous_exam_level: str | None = Field(default=None, max_length=80)
+    marks_context: Literal["achieved", "previous", "reported", "unattributed"] | None = None
     completed_education_level: str | None = Field(default=None, max_length=80)
     student_status: str | None = Field(default=None, max_length=64)
     beneficiary: str | None = Field(default=None, max_length=48)

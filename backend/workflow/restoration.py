@@ -5,6 +5,7 @@ from backend.knowledge.graph_builder import _shared
 from backend.knowledge.graph_queries import get_node_summary, get_service_documents
 from backend.knowledge.loader import KnowledgeUnavailableError
 from . import nodes
+from .confirmation import ask_percentage, confirm
 from .documents import ask_document, canonical
 from .questions import clarify, describe, local
 from .state import Turn
@@ -65,6 +66,12 @@ def restore_workflow_state(state, development):
             t.current_stage = "knowledge_unavailable"
     elif t.conflicting_facts:
         clarify(t)
+    elif pending == "percentage_meaning" and t.pending_percentage is not None:
+        ask_percentage(t)
+    elif pending == "exam_context" and "marks_percentage" in t.collected_facts:
+        confirm(t, "marks_percentage")
+    elif t.confirmation_fields and pending in t.collected_facts:
+        confirm(t, pending)
     elif t.confirmation_fields:
         t.pending_field = pending
         t.pending_question = local(t, "Are these details correct?", "क्या यह जानकारी सही है?",

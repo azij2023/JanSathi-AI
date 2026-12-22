@@ -8,9 +8,8 @@ import re
 
 from backend.api.schemas import LanguageId
 from backend.intelligence.intent_rules import IntentDecision, classify_intent, detect_language
+from .semantics import Percentage, RESULTS, beneficiaries, clause, higher_education, percentages
 from backend.intelligence.normalization import (
-    NumericMention,
-    find_numeric_mentions,
     has_correction_cue,
     income_amount_mentions,
     normalize_income_details,
@@ -30,6 +29,7 @@ class DeterministicExtraction:
     fields: dict[str, FieldEvidence]
     conflicts: dict[str, tuple[FieldEvidence, ...]]
     intent_decision: IntentDecision
+    percentages: tuple[Percentage, ...] = ()
 
 
 _LEVEL_WORDS = {
@@ -50,10 +50,10 @@ _EDUCATION_PATTERNS = (
 )
 _ROMAN_LEVELS = {"iv": 4, "vi": 6, "vii": 7, "viii": 8, "ix": 9, "xi": 11, "xii": 12}
 _COMPLETION_CUE = re.compile(
-    r"\b(?:completed|finished|passed|cleared|graduated)\b|पूरा किया|पूरी की|पास किया|उत्तीर्ण",
+    r"\b(?:completed|finished|passed|cleared|graduated)\b|पूरा किया|पूरी की|पास (?:किया|की|हुआ|हुई)|pass (?:ki|kar)|उत्तीर्ण",
     re.IGNORECASE,
 )
-_MARKS_CONTEXT = re.compile(r"marks?|score|प्रतिशत|अंक|number aaye|marks aaye", re.IGNORECASE)
+
 
 _DOCUMENTS = (
     ("Aadhaar card", re.compile(r"aadhaar(?:\s+card)?|आधार(?:\s+कार्ड)?", re.IGNORECASE)),
@@ -107,27 +107,38 @@ def _level_number(raw: str) -> int | None:
     return _LEVEL_WORDS.get(key)
 
 
-def _education_levels(message: str) -> tuple[list[tuple[int, int, int, str]], list[tuple[int, int, int, str]]]:
-    current: list[tuple[int, int, int, str]] = []
-    completed: list[tuple[int, int, int, str]] = []
+def _education_levels(message: str, observations):
+    levels = {"education_level": [], "completed_education_level": [], "previous_exam_level": []}
+    spans = []
     for pattern in _EDUCATION_PATTERNS:
         for match in pattern.finditer(message):
-            number = _level_number(match.group("level"))
-            if number is None:
+            number = _level_number(match["level"])
+            if number is None or any(match.start() < end and start < match.end() for start, end in spans):
                 continue
-            before = message[max(0, match.start() - 36):match.start()]
-            after = message[match.end():min(len(message), match.end() + 36)]
-            before = re.split(r"[,;.!?]|\b(?:and|but|while|currently)\b|और|लेकिन|अभी", before, flags=re.IGNORECASE)[-1]
-            after = re.split(r"[,;.!?]|\b(?:and|but|while|currently)\b|और|लेकिन|अभी", after, flags=re.IGNORECASE)[0]
-            is_completed = bool(_COMPLETION_CUE.search(before + " " + after))
-            # A class ordinal tied to marks denotes a completed examination, not current grade.
-            if pattern in {_EDUCATION_PATTERNS[1], _EDUCATION_PATTERNS[2]} and _MARKS_CONTEXT.search(after):
-                is_completed = True
-            entry = (number, match.start(), match.end(), match.group(0))
-            target = completed if is_completed else current
-            if not any(item[:3] == entry[:3] for item in target):
-                target.append(entry)
-    return current, completed
+            if re.match(r"[- ]*(?:year|yr|sem|साल|सेमेस्टर|वर्ष|century|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)",
+                        message[match.end():], re.I):
+                continue
+            spans.append(match.span())
+            left, right = clause(message, *match.span())
+            context = left + " " + right
+            if re.search(r"\bnot\s*$", left, re.I) or re.match(r"\s*(?:mein\s+|में\s+)?(?:nahin?|नहीं)", right, re.I):
+                continue
+            completed = _COMPLETION_CUE.search(context)
+            current = (re.search(r"stud(?:y|ies)|currently|enrolled|पढ़|padht|अभी", context, re.I)
+                       or re.search(r"\b(?:is|am|are) in\s*$", left, re.I)
+                       or re.match(r"\s*(?:mein hai|में है)", right, re.I))
+            exam = not current and any(p.kind in RESULTS and
+                match.start()-len(left) <= p.mention.start < match.end()+len(right) for p in observations)
+            if not current and not completed and re.search(r"target|want to|लाना|lana hai", context, re.I):
+                continue
+            value = FieldEvidence(f"Class {number}", "deterministic", match[0])
+            if completed:
+                levels["completed_education_level"].append(value)
+            if exam:
+                levels["previous_exam_level"].append(value)
+            if not completed and not exam:
+                levels["education_level"].append(value)
+    return levels
 
 
 def _add_single_or_conflict(
@@ -154,49 +165,52 @@ def extract_deterministic_facts(message: str) -> DeterministicExtraction:
     }
     conflicts: dict[str, tuple[FieldEvidence, ...]] = {}
 
-    beneficiary_patterns = (
-        ("son", r"\bmy son\b|मेरा बेटा|मेरा पुत्र|\bmera beta\b|\bmera putra\b"),
-        ("daughter", r"\bmy daughter\b|मेरी बेटी|मेरी पुत्री|\bmeri beti\b|\bmeri putri\b"),
-        ("child", r"\bmy child\b|मेरा बच्चा|मेरी संतान|\bmera bachcha\b|\bmeri santaan\b"),
-    )
-    beneficiary_matches = [
-        FieldEvidence(value, "deterministic", match.group(0))
-        for value, pattern in beneficiary_patterns
-        if (match := re.search(pattern, message, re.IGNORECASE))
-    ]
-    _add_single_or_conflict(fields, conflicts, "beneficiary", beneficiary_matches)
-
-    percentages = [item for item in find_numeric_mentions(message) if item.unit == "percent"]
-    marks_correction = len(percentages) == 2 and has_correction_cue(message)
-    if marks_correction:
-        previous_mark, current_mark = percentages
-        fields["marks_percentage"] = FieldEvidence(current_mark.value, "deterministic", current_mark.original_text)
+    observations = percentages(message)
+    results = [p for p in observations if p.kind in RESULTS]
+    superseded = next((p for p in observations if p.kind == "superseded"), None)
+    if superseded and results:
+        updated = results[0].mention.original_text
         fields.update({
-            "correction_detected": FieldEvidence(True, "deterministic", current_mark.original_text),
-            "corrected_field": FieldEvidence("marks_percentage", "deterministic", current_mark.original_text),
-            "previous_value": FieldEvidence(previous_mark.original_text, "deterministic", previous_mark.original_text),
-            "corrected_value": FieldEvidence(current_mark.original_text, "deterministic", current_mark.original_text),
+            "correction_detected": FieldEvidence(True, "deterministic", updated),
+            "corrected_field": FieldEvidence("marks_percentage", "deterministic", updated),
+            "previous_value": FieldEvidence(superseded.mention.original_text, "deterministic", superseded.expression),
+            "corrected_value": FieldEvidence(updated, "deterministic", updated),
         })
-    else:
+    levels = _education_levels(message, observations)
+    for key, value, phrase in higher_education(message):
+        levels.setdefault(key, []).append(FieldEvidence(value, "deterministic", phrase))
+    relations = beneficiaries(message, any(levels.get(k) for k in (
+        "education_level", "education_stage", "course", "semester", "student_status")))
+    _add_single_or_conflict(fields, conflicts, "beneficiary", [
+        FieldEvidence(value, "deterministic", phrase) for value, phrase in relations
+    ])
+    if "beneficiary" not in conflicts:
+        for key, candidates in levels.items():
+            if len(candidates) > 1 and re.search(r"\b(?:actually|i meant|correction)\b|सुधार|बल्कि", message, re.I):
+                candidates = candidates[-1:]
+            _add_single_or_conflict(fields, conflicts, key, candidates)
+        # The historical extraction API also called an exam class "completed".
+        # Keep its alias for older consumers, never assert completion in session memory.
+        if "previous_exam_level" in fields and not levels["completed_education_level"]:
+            exam = fields["previous_exam_level"]
+            fields["completed_education_level"] = FieldEvidence(exam.value, "deterministic", exam.expression, True)
         _add_single_or_conflict(fields, conflicts, "marks_percentage", [
-            FieldEvidence(item.value, "deterministic", item.original_text, len(percentages) > 1)
-            for item in percentages
+            FieldEvidence(p.mention.value, "deterministic", p.expression, p.kind == "reported") for p in results
         ])
+        # Preserve the compact academic fragment as an unconfirmed extraction candidate only.
+        if (len(observations) == 1 and observations[0].kind == "ambiguous" and "education_level" in fields
+                and observations[0].expression == observations[0].mention.original_text):
+            p = observations[0]
+            fields["marks_percentage"] = FieldEvidence(p.mention.value, "deterministic", p.expression, True)
+    if "education_level" in fields and has_correction_cue(message) and re.search(
+            r"(?:mein|में)\s+(?:nahin?|नहीं)|^(?:nahin?|नहीं)[, ]", message, re.I):
+        fields["correction_detected"] = FieldEvidence(True, "deterministic", fields["education_level"].expression)
+        fields["corrected_field"] = FieldEvidence("education_level", "deterministic", fields["education_level"].expression)
 
-    current, completed = _education_levels(message)
-    _add_single_or_conflict(fields, conflicts, "education_level", [
-        FieldEvidence(f"Class {number}", "deterministic", expression, len(current) > 1)
-        for number, _, _, expression in current
-    ])
-    _add_single_or_conflict(fields, conflicts, "completed_education_level", [
-        FieldEvidence(f"Class {number}", "deterministic", expression, len(completed) > 1)
-        for number, _, _, expression in completed
-    ])
-
-    income = normalize_income_details(message)
     income_mentions = income_amount_mentions(message)
+    income = normalize_income_details(message, mentions=income_mentions)
     if income is not None:
-        evidence = income.corrected_value_text if income.correction_detected else (
+        evidence = income.corrected_value_text or (
             income_mentions[0].original_text if income_mentions else None
         )
         fields.update({
@@ -261,11 +275,17 @@ def extract_deterministic_facts(message: str) -> DeterministicExtraction:
         facts_present=any(name not in {"detected_language", "requested_service"} for name in fields),
         correction_detected=correction_detected,
     )
+    if decision.intent == "unknown":
+        if any(p.kind in {"ambiguous", "invalid"} for p in observations):
+            if "education_level" not in fields:
+                decision = IntentDecision("clarification", True, "percentage context needed")
+        elif observations or any(k in fields for k in (*levels, "income_amount", "beneficiary")):
+            decision = IntentDecision("provide_information", True, "explicit contextual fact")
     fields["intent"] = FieldEvidence(decision.intent, "deterministic", decision.evidence, not decision.decisive)
 
     if conflicts:
         fields["clarification_required"] = FieldEvidence(True, "deterministic", "conflicting explicit values")
-    return DeterministicExtraction(fields, conflicts, decision)
+    return DeterministicExtraction(fields, conflicts, decision, observations)
 
 
 def extract_document_states(message: str, matches=None):

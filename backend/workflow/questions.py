@@ -5,6 +5,11 @@ from .state import Turn
 from backend.policy.conditions import FIELD
 from backend.policy.schemas import Status, Truth
 LABELS = {
+    "education_stage": ("education stage", "शिक्षा का स्तर", "education stage"),
+    "academic_year": ("year of study", "पढ़ाई का वर्ष", "padhai ka saal"),
+    "semester": ("semester", "सेमेस्टर", "semester"),
+    "course": ("course", "पाठ्यक्रम", "course"),
+    "previous_exam_level": ("exam class", "परीक्षा की कक्षा", "exam ki class"),
     "education_level": ("education level", "शिक्षा स्तर", "class"),
     "student_status": ("student status", "विद्यार्थी की स्थिति", "student status"),
     "marks_percentage": ("marks (%)", "अंक (%)", "marks (%)"),
@@ -41,9 +46,15 @@ def ask(t, field, question, reason=""):
 def clarify(t):
     key = next(iter(t.conflicting_facts))
     proposed = t.conflicting_facts[key]
-    if key == "beneficiary":
+    if key == "beneficiary" and not proposed:
+        question = local(t, "Whose details should we use?", "किसकी जानकारी दर्ज करनी है?",
+                         "Kiski details use karein?")
+    elif key == "beneficiary":
         question = local(t, "Start over for another person?", "दूसरे व्यक्ति के लिए फिर से शुरू करें?",
                          "Doosre person ke liye phir se shuru karein?")
+    elif key == "education_level" and not proposed:
+        question = local(t, "Which class is the student in now?", "अभी किस कक्षा में पढ़ रहे हैं?",
+                         "Abhi kaunsi class mein hain?")
     elif proposed:
         details = describe(t, proposed)
         question = local(t, f"Use this update: {details}?", f"यह बदलाव सही है: {details}?",

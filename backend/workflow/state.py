@@ -6,6 +6,7 @@ from uuid import UUID
 from pydantic import BaseModel, Field
 from backend.documents.schemas import DocumentChecklist
 from backend.intelligence.schemas import DocumentStatus
+from backend.intelligence.semantics import Percentage
 from backend.policy.schemas import EvaluationSummary, RequirementAssessment
 
 Value = str | float | int | bool | Decimal
@@ -34,6 +35,7 @@ class Session(BaseModel):
     pending_question: str = ""
     pending_field: str = ""
     confirmation_fields: list[str] = []
+    pending_percentage: float | None = Field(default=None, ge=0, le=100)
     document_ids: dict[str, str] = {}
     document_statuses: dict[str, DocumentStatus] = {}
     document_conflicts: dict[str, DocumentStatus] = {}
@@ -80,6 +82,7 @@ class Turn(Session):
     decisions: list[str] = []
     methods: list[str] = []
     error: str = ""
+    percentages: tuple[Percentage, ...] = Field(default=(), repr=False)
     operation: str = ""
     incoming: dict[str, Value] = {}
     documents: dict[str, DocumentStatus] = {}

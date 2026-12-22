@@ -30,6 +30,7 @@ def validated(values):
 def context(state):
     return Context(
         turn_id=state.turn_id, current_intent=state.current_intent, previous_intent=state.previous_intent,
+        pending_percentage=state.pending_percentage,
         confirmation_fields=state.confirmation_fields, uncertain_facts=sorted(state.uncertain_facts),
         deferred_fields=sorted(state.deferred_fields),
         conflicting_facts={key: {k: encode(v) for k, v in validated(group).items()}

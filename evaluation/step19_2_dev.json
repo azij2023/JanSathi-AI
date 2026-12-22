@@ -1,0 +1,982 @@
+[
+  {
+    "id": "en01",
+    "language": "en",
+    "turns": [
+      "I got 64.5% in my last exam."
+    ],
+    "intent": "provide_information",
+    "facts": {
+      "marks_percentage": 64.5
+    },
+    "percentages": [
+      "previous"
+    ],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "en02",
+    "language": "en",
+    "turns": [
+      "She expects 82% marks."
+    ],
+    "intent": "provide_information",
+    "facts": {},
+    "percentages": [
+      "expected"
+    ],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "en03",
+    "language": "en",
+    "turns": [
+      "My predicted score is 73%."
+    ],
+    "intent": "provide_information",
+    "facts": {},
+    "percentages": [
+      "predicted"
+    ],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "en04",
+    "language": "en",
+    "turns": [
+      "I got 67% but my target is 89%."
+    ],
+    "intent": "provide_information",
+    "facts": {
+      "marks_percentage": 67
+    },
+    "percentages": [
+      "achieved",
+      "target"
+    ],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "en05",
+    "language": "en",
+    "turns": [
+      "Attendance was 92% this term."
+    ],
+    "intent": "provide_information",
+    "facts": {},
+    "percentages": [
+      "attendance"
+    ],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "en06",
+    "language": "en",
+    "turns": [
+      "Is a 40% fee concession possible?"
+    ],
+    "intent": "education_financial_assistance",
+    "facts": {},
+    "percentages": [
+      "fee_concession"
+    ],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "en07",
+    "language": "en",
+    "turns": [
+      "The required minimum is 55%."
+    ],
+    "intent": "provide_information",
+    "facts": {},
+    "percentages": [
+      "threshold"
+    ],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "en08",
+    "language": "en",
+    "turns": [
+      "I got 10% discount."
+    ],
+    "intent": "provide_information",
+    "facts": {},
+    "percentages": [
+      "other"
+    ],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "en09",
+    "language": "en",
+    "turns": [
+      "72%"
+    ],
+    "intent": "clarification",
+    "facts": {},
+    "percentages": [
+      "ambiguous"
+    ],
+    "conflicts": [],
+    "clarification": true,
+    "confirmed": []
+  },
+  {
+    "id": "en10",
+    "language": "en",
+    "turns": [
+      "My daughter studies in grade 9 and got 74% in grade 8."
+    ],
+    "intent": "provide_information",
+    "facts": {
+      "beneficiary": "daughter",
+      "education_level": "Class 9",
+      "previous_exam_level": "Class 8",
+      "marks_percentage": 74
+    },
+    "percentages": [
+      "achieved"
+    ],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "en11",
+    "language": "en",
+    "turns": [
+      "My brother passed Class 9 and is in Class 10."
+    ],
+    "intent": "provide_information",
+    "facts": {
+      "beneficiary": "brother",
+      "completed_education_level": "Class 9",
+      "education_level": "Class 10"
+    },
+    "percentages": [],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "en12",
+    "language": "en",
+    "turns": [
+      "My sister is a second year university student."
+    ],
+    "intent": "provide_information",
+    "facts": {
+      "beneficiary": "sister",
+      "education_stage": "university",
+      "academic_year": "second",
+      "student_status": "student"
+    },
+    "percentages": [],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "en13",
+    "language": "en",
+    "turns": [
+      "I am enrolled in BTech semester 4."
+    ],
+    "intent": "provide_information",
+    "facts": {
+      "beneficiary": "self",
+      "course": "BTech",
+      "semester": 4,
+      "student_status": "enrolled"
+    },
+    "percentages": [],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "en14",
+    "language": "en",
+    "turns": [
+      "Family income is 2.5 lakhs per year, age 16."
+    ],
+    "intent": "provide_information",
+    "facts": {
+      "income_amount": 250000,
+      "income_owner": "family",
+      "income_period": "annual"
+    },
+    "percentages": [],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "en15",
+    "language": "en",
+    "turns": [
+      "I earn 22000 per month."
+    ],
+    "intent": "provide_information",
+    "facts": {
+      "income_amount": 22000,
+      "income_owner": "personal",
+      "income_period": "monthly"
+    },
+    "percentages": [],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "en16",
+    "language": "en",
+    "turns": [
+      "My income is unknown. I am 19 years old."
+    ],
+    "intent": "provide_information",
+    "facts": {},
+    "percentages": [],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "en17",
+    "language": "en",
+    "turns": [
+      "My child is in Class 8 and Class 9."
+    ],
+    "intent": "clarification",
+    "facts": {
+      "beneficiary": "child"
+    },
+    "percentages": [],
+    "conflicts": [
+      "education_level"
+    ],
+    "clarification": true,
+    "confirmed": []
+  },
+  {
+    "id": "en18",
+    "language": "en",
+    "turns": [
+      "I scored 57%.",
+      "No, I meant 75%, not 57%."
+    ],
+    "intent": "correct_information",
+    "facts": {
+      "marks_percentage": 75
+    },
+    "percentages": [
+      "achieved",
+      "superseded"
+    ],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "en19",
+    "language": "en",
+    "turns": [
+      "I scored 71%.",
+      "Correct"
+    ],
+    "intent": "provide_information",
+    "facts": {
+      "marks_percentage": 71
+    },
+    "percentages": [],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": [
+      "marks_percentage"
+    ]
+  },
+  {
+    "id": "en20",
+    "language": "en",
+    "turns": [
+      "My dependent studies in class 6. What financial aid is available?"
+    ],
+    "intent": "education_financial_assistance",
+    "facts": {
+      "beneficiary": "dependent",
+      "education_level": "Class 6"
+    },
+    "percentages": [],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "hi01",
+    "language": "hi",
+    "turns": [
+      "पिछली परीक्षा में मेरे ६६ प्रतिशत अंक आए।"
+    ],
+    "intent": "provide_information",
+    "facts": {
+      "marks_percentage": 66
+    },
+    "percentages": [
+      "previous"
+    ],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "hi02",
+    "language": "hi",
+    "turns": [
+      "मुझे 85 प्रतिशत अंक मिलने की उम्मीद है।"
+    ],
+    "intent": "provide_information",
+    "facts": {},
+    "percentages": [
+      "expected"
+    ],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "hi03",
+    "language": "hi",
+    "turns": [
+      "मेरा लक्ष्य ९० प्रतिशत है।"
+    ],
+    "intent": "provide_information",
+    "facts": {},
+    "percentages": [
+      "target"
+    ],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "hi04",
+    "language": "hi",
+    "turns": [
+      "मेरा अनुमानित स्कोर 77% है।"
+    ],
+    "intent": "provide_information",
+    "facts": {},
+    "percentages": [
+      "predicted"
+    ],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "hi05",
+    "language": "hi",
+    "turns": [
+      "मेरी हाज़िरी 81 प्रतिशत है।"
+    ],
+    "intent": "provide_information",
+    "facts": {},
+    "percentages": [
+      "attendance"
+    ],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "hi06",
+    "language": "hi",
+    "turns": [
+      "क्या 50 प्रतिशत छात्रवृत्ति मिल सकती है?"
+    ],
+    "intent": "education_financial_assistance",
+    "facts": {},
+    "percentages": [
+      "scholarship"
+    ],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "hi07",
+    "language": "hi",
+    "turns": [
+      "न्यूनतम अंक 60 प्रतिशत हैं।"
+    ],
+    "intent": "provide_information",
+    "facts": {},
+    "percentages": [
+      "threshold"
+    ],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "hi08",
+    "language": "hi",
+    "turns": [
+      "कीमत 15 प्रतिशत बढ़ी है।"
+    ],
+    "intent": "provide_information",
+    "facts": {},
+    "percentages": [
+      "other"
+    ],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "hi09",
+    "language": "hi",
+    "turns": [
+      "७२ प्रतिशत"
+    ],
+    "intent": "clarification",
+    "facts": {},
+    "percentages": [
+      "ambiguous"
+    ],
+    "conflicts": [],
+    "clarification": true,
+    "confirmed": []
+  },
+  {
+    "id": "hi10",
+    "language": "hi",
+    "turns": [
+      "मेरा बेटा बारहवीं में है और ग्यारहवीं में उसे 69% अंक मिले।"
+    ],
+    "intent": "provide_information",
+    "facts": {
+      "beneficiary": "son",
+      "education_level": "Class 12",
+      "previous_exam_level": "Class 11",
+      "marks_percentage": 69
+    },
+    "percentages": [
+      "achieved"
+    ],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "hi11",
+    "language": "hi",
+    "turns": [
+      "मेरी बहन ने दसवीं पास की और अभी ग्यारहवीं में है।"
+    ],
+    "intent": "provide_information",
+    "facts": {
+      "beneficiary": "sister",
+      "education_level": "Class 11",
+      "completed_education_level": "Class 10"
+    },
+    "percentages": [],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "hi12",
+    "language": "hi",
+    "turns": [
+      "मेरा भाई कॉलेज के दूसरे वर्ष में है।"
+    ],
+    "intent": "provide_information",
+    "facts": {
+      "beneficiary": "brother",
+      "education_stage": "college",
+      "academic_year": "second"
+    },
+    "percentages": [],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "hi13",
+    "language": "hi",
+    "turns": [
+      "मैं बीएससी के तीसरे सेमेस्टर में हूँ।"
+    ],
+    "intent": "provide_information",
+    "facts": {
+      "beneficiary": "self",
+      "course": "BSc",
+      "semester": 3
+    },
+    "percentages": [],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "hi14",
+    "language": "hi",
+    "turns": [
+      "परिवार की वार्षिक आय ढाई लाख है। उम्र 16 साल है।"
+    ],
+    "intent": "provide_information",
+    "facts": {
+      "income_amount": 250000,
+      "income_owner": "family",
+      "income_period": "annual"
+    },
+    "percentages": [],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "hi15",
+    "language": "hi",
+    "turns": [
+      "मेरी आय २०००० रुपये प्रतिमाह है।"
+    ],
+    "intent": "provide_information",
+    "facts": {
+      "income_amount": 20000,
+      "income_owner": "personal",
+      "income_period": "monthly"
+    },
+    "percentages": [],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "hi16",
+    "language": "hi",
+    "turns": [
+      "मेरी आय पता नहीं। अंक 65 प्रतिशत हैं।"
+    ],
+    "intent": "provide_information",
+    "facts": {
+      "marks_percentage": 65
+    },
+    "percentages": [
+      "reported"
+    ],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "hi17",
+    "language": "hi",
+    "turns": [
+      "मेरी बेटी कक्षा 8 और कक्षा 9 में है।"
+    ],
+    "intent": "clarification",
+    "facts": {
+      "beneficiary": "daughter"
+    },
+    "percentages": [],
+    "conflicts": [
+      "education_level"
+    ],
+    "clarification": true,
+    "confirmed": []
+  },
+  {
+    "id": "hi18",
+    "language": "hi",
+    "turns": [
+      "मेरी आय दो लाख नहीं, तीन लाख है।"
+    ],
+    "intent": "correct_information",
+    "facts": {
+      "income_amount": 300000,
+      "income_owner": "personal"
+    },
+    "percentages": [],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "hi19",
+    "language": "hi",
+    "turns": [
+      "मुझे 62% अंक मिले।",
+      "सही है"
+    ],
+    "intent": "provide_information",
+    "facts": {
+      "marks_percentage": 62
+    },
+    "percentages": [],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": [
+      "marks_percentage"
+    ]
+  },
+  {
+    "id": "hi20",
+    "language": "hi",
+    "turns": [
+      "मेरे बच्चे की पढ़ाई के लिए मदद चाहिए।"
+    ],
+    "intent": "education_financial_assistance",
+    "facts": {
+      "beneficiary": "child"
+    },
+    "percentages": [],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "hinglish01",
+    "language": "hinglish",
+    "turns": [
+      "Pichhli exam mein 81 percent aaye."
+    ],
+    "intent": "provide_information",
+    "facts": {
+      "marks_percentage": 81
+    },
+    "percentages": [
+      "previous"
+    ],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "hinglish02",
+    "language": "hinglish",
+    "turns": [
+      "Mujhe 89 percent ki umeed hai."
+    ],
+    "intent": "provide_information",
+    "facts": {},
+    "percentages": [
+      "expected"
+    ],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "hinglish03",
+    "language": "hinglish",
+    "turns": [
+      "Mera target 87% hai."
+    ],
+    "intent": "provide_information",
+    "facts": {},
+    "percentages": [
+      "target"
+    ],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "hinglish04",
+    "language": "hinglish",
+    "turns": [
+      "Predicted marks 74 percent hain."
+    ],
+    "intent": "provide_information",
+    "facts": {},
+    "percentages": [
+      "predicted"
+    ],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "hinglish05",
+    "language": "hinglish",
+    "turns": [
+      "Attendance 88 percent thi."
+    ],
+    "intent": "provide_information",
+    "facts": {},
+    "percentages": [
+      "attendance"
+    ],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "hinglish06",
+    "language": "hinglish",
+    "turns": [
+      "Kya 30 percent scholarship mil sakti hai?"
+    ],
+    "intent": "education_financial_assistance",
+    "facts": {},
+    "percentages": [
+      "scholarship"
+    ],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "hinglish07",
+    "language": "hinglish",
+    "turns": [
+      "Minimum marks 55% hain."
+    ],
+    "intent": "provide_information",
+    "facts": {},
+    "percentages": [
+      "threshold"
+    ],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "hinglish08",
+    "language": "hinglish",
+    "turns": [
+      "Battery 42 percent hai."
+    ],
+    "intent": "provide_information",
+    "facts": {},
+    "percentages": [
+      "other"
+    ],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "hinglish09",
+    "language": "hinglish",
+    "turns": [
+      "70 percent"
+    ],
+    "intent": "clarification",
+    "facts": {},
+    "percentages": [
+      "ambiguous"
+    ],
+    "conflicts": [],
+    "clarification": true,
+    "confirmed": []
+  },
+  {
+    "id": "hinglish10",
+    "language": "hinglish",
+    "turns": [
+      "Meri beti 10th mein hai aur 9th mein 83% aaye."
+    ],
+    "intent": "provide_information",
+    "facts": {
+      "beneficiary": "daughter",
+      "education_level": "Class 10",
+      "previous_exam_level": "Class 9",
+      "marks_percentage": 83
+    },
+    "percentages": [
+      "achieved"
+    ],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "hinglish11",
+    "language": "hinglish",
+    "turns": [
+      "Mera bhai class 8 pass kar chuka hai aur class 9 mein hai."
+    ],
+    "intent": "provide_information",
+    "facts": {
+      "beneficiary": "brother",
+      "education_level": "Class 9",
+      "completed_education_level": "Class 8"
+    },
+    "percentages": [],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "hinglish12",
+    "language": "hinglish",
+    "turns": [
+      "Meri behen college ke pehle saal mein hai."
+    ],
+    "intent": "provide_information",
+    "facts": {
+      "beneficiary": "sister",
+      "education_stage": "college",
+      "academic_year": "first"
+    },
+    "percentages": [],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "hinglish13",
+    "language": "hinglish",
+    "turns": [
+      "Main MSc semester 2 mein hoon."
+    ],
+    "intent": "provide_information",
+    "facts": {
+      "beneficiary": "self",
+      "course": "MSc",
+      "semester": 2
+    },
+    "percentages": [],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "hinglish14",
+    "language": "hinglish",
+    "turns": [
+      "Ghar ki income dhai lakh saalana hai, age 18 hai."
+    ],
+    "intent": "provide_information",
+    "facts": {
+      "income_amount": 250000,
+      "income_owner": "family",
+      "income_period": "annual"
+    },
+    "percentages": [],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "hinglish15",
+    "language": "hinglish",
+    "turns": [
+      "Meri salary 27000 per month hai."
+    ],
+    "intent": "provide_information",
+    "facts": {
+      "income_amount": 27000,
+      "income_owner": "personal",
+      "income_period": "monthly"
+    },
+    "percentages": [],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "hinglish16",
+    "language": "hinglish",
+    "turns": [
+      "Meri income pata nahi. Marks 73 percent hain."
+    ],
+    "intent": "provide_information",
+    "facts": {
+      "marks_percentage": 73
+    },
+    "percentages": [
+      "reported"
+    ],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "hinglish17",
+    "language": "hinglish",
+    "turns": [
+      "Mera beta class 10 aur class 11 mein hai."
+    ],
+    "intent": "clarification",
+    "facts": {
+      "beneficiary": "son"
+    },
+    "percentages": [],
+    "conflicts": [
+      "education_level"
+    ],
+    "clarification": true,
+    "confirmed": []
+  },
+  {
+    "id": "hinglish18",
+    "language": "hinglish",
+    "turns": [
+      "Meri income dedh lakh nahi, two lakh hai."
+    ],
+    "intent": "correct_information",
+    "facts": {
+      "income_amount": 200000,
+      "income_owner": "personal"
+    },
+    "percentages": [],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  },
+  {
+    "id": "hinglish19",
+    "language": "hinglish",
+    "turns": [
+      "Mere 68 percent aaye.",
+      "Sahi hai"
+    ],
+    "intent": "provide_information",
+    "facts": {
+      "marks_percentage": 68
+    },
+    "percentages": [],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": [
+      "marks_percentage"
+    ]
+  },
+  {
+    "id": "hinglish20",
+    "language": "hinglish",
+    "turns": [
+      "Mere bachche ki padhai ke liye madad chahiye."
+    ],
+    "intent": "education_financial_assistance",
+    "facts": {
+      "beneficiary": "child"
+    },
+    "percentages": [],
+    "conflicts": [],
+    "clarification": false,
+    "confirmed": []
+  }
+]

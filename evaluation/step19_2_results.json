@@ -1,0 +1,5146 @@
+{
+  "baseline": "d44be3c",
+  "synthetic_only": true,
+  "rates": [
+    "numerator",
+    "denominator",
+    "percent"
+  ],
+  "diagnostics": [
+    {
+      "id": 1,
+      "language": "en",
+      "expected": {
+        "intent": "education_financial_assistance",
+        "percentages": [
+          "reported"
+        ],
+        "facts": {
+          "beneficiary": "self",
+          "education_stage": "college",
+          "academic_year": "final",
+          "student_status": "student",
+          "marks_percentage": 60
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "education_financial_assistance",
+        "percentages": [
+          "reported"
+        ],
+        "facts": {
+          "beneficiary": "self",
+          "education_stage": "college",
+          "academic_year": "final",
+          "student_status": "student",
+          "marks_percentage": 60.0
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": "reported",
+      "status": {
+        "education_stage": "self_reported",
+        "academic_year": "self_reported",
+        "student_status": "self_reported",
+        "marks_percentage": "self_reported",
+        "beneficiary": "self_reported"
+      },
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "I don’t have approved information on college scholarships, so I can’t recommend a scheme or assess eligibility."
+      ],
+      "ms": [
+        15.346
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": 2,
+      "language": "en",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [
+          "target"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [
+          "target"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {},
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "I understand that 60% is your goal."
+      ],
+      "ms": [
+        3.903
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": 3,
+      "language": "en",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [
+          "previous"
+        ],
+        "facts": {
+          "marks_percentage": 60
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [
+          "previous"
+        ],
+        "facts": {
+          "marks_percentage": 60.0
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": "previous",
+      "status": {
+        "marks_percentage": "self_reported"
+      },
+      "awaiting": [
+        "marks_percentage"
+      ],
+      "pending": "marks_percentage",
+      "replies": [
+        "I heard 60% in the previous exam. Is that right?"
+      ],
+      "ms": [
+        2.873
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": 4,
+      "language": "en",
+      "expected": {
+        "intent": "education_financial_assistance",
+        "percentages": [
+          "achieved"
+        ],
+        "facts": {
+          "beneficiary": "son",
+          "education_level": "Class 11",
+          "income_owner": "family",
+          "income_amount": 150000,
+          "marks_percentage": 78,
+          "previous_exam_level": "Class 10",
+          "income_period": "annual"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "education_financial_assistance",
+        "percentages": [
+          "achieved"
+        ],
+        "facts": {
+          "beneficiary": "son",
+          "education_level": "Class 11",
+          "previous_exam_level": "Class 10",
+          "marks_percentage": 78.0,
+          "income_amount": 150000.0,
+          "income_period": "annual",
+          "income_owner": "family"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": "previous",
+      "status": {
+        "previous_exam_level": "self_reported",
+        "education_level": "self_reported",
+        "marks_percentage": "self_reported",
+        "income_amount": "self_reported",
+        "income_period": "self_reported",
+        "income_owner": "self_reported",
+        "beneficiary": "self_reported"
+      },
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "I understand you’re looking for education support. Approved service information isn’t connected yet, so I can’t recommend a scheme or assess eligibility."
+      ],
+      "ms": [
+        5.743
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": 5,
+      "language": "hi",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [
+          "achieved"
+        ],
+        "facts": {
+          "beneficiary": "son",
+          "education_level": "Class 11",
+          "income_owner": "family",
+          "income_amount": 150000,
+          "marks_percentage": 78,
+          "previous_exam_level": "Class 10",
+          "income_period": "annual"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [
+          "achieved"
+        ],
+        "facts": {
+          "beneficiary": "son",
+          "education_level": "Class 11",
+          "previous_exam_level": "Class 10",
+          "marks_percentage": 78.0,
+          "income_amount": 150000.0,
+          "income_period": "annual",
+          "income_owner": "family"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": "previous",
+      "status": {
+        "previous_exam_level": "self_reported",
+        "education_level": "self_reported",
+        "marks_percentage": "self_reported",
+        "income_amount": "self_reported",
+        "income_period": "self_reported",
+        "income_owner": "self_reported",
+        "beneficiary": "self_reported"
+      },
+      "awaiting": [
+        "marks_percentage",
+        "previous_exam_level"
+      ],
+      "pending": "marks_percentage",
+      "replies": [
+        "मैंने समझा कि कक्षा 10 की परीक्षा में 78 प्रतिशत अंक मिले। क्या यह सही है?"
+      ],
+      "ms": [
+        3.285
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": 6,
+      "language": "hinglish",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [
+          "reported"
+        ],
+        "facts": {
+          "beneficiary": "son",
+          "education_level": "Class 11",
+          "income_owner": "family",
+          "income_amount": 150000,
+          "marks_percentage": 78
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": true
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [
+          "reported"
+        ],
+        "facts": {
+          "beneficiary": "son",
+          "education_level": "Class 11",
+          "marks_percentage": 78.0,
+          "income_amount": 150000.0,
+          "income_owner": "family"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": true
+      },
+      "marks_context": "reported",
+      "status": {
+        "education_level": "self_reported",
+        "marks_percentage": "self_reported",
+        "income_amount": "uncertain",
+        "income_owner": "self_reported",
+        "beneficiary": "self_reported"
+      },
+      "awaiting": [],
+      "pending": "exam_context",
+      "replies": [
+        "Kya pichhli exam mein 78 percent marks aaye the?"
+      ],
+      "ms": [
+        3.131
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    }
+  ],
+  "dev": [
+    {
+      "id": "en01",
+      "language": "en",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [
+          "previous"
+        ],
+        "facts": {
+          "marks_percentage": 64.5
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [
+          "previous"
+        ],
+        "facts": {
+          "marks_percentage": 64.5
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": "previous",
+      "status": {
+        "marks_percentage": "self_reported"
+      },
+      "awaiting": [
+        "marks_percentage"
+      ],
+      "pending": "marks_percentage",
+      "replies": [
+        "I heard 64.5% in the previous exam. Is that right?"
+      ],
+      "ms": [
+        2.69
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "en02",
+      "language": "en",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [
+          "expected"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [
+          "expected"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {},
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "I understand that 82% is an estimate. I’ll leave the result open."
+      ],
+      "ms": [
+        3.129
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "en03",
+      "language": "en",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [
+          "predicted"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [
+          "predicted"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {},
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "I understand that 73% is an estimate. I’ll leave the result open."
+      ],
+      "ms": [
+        2.517
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "en04",
+      "language": "en",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [
+          "achieved",
+          "target"
+        ],
+        "facts": {
+          "marks_percentage": 67
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [
+          "achieved",
+          "target"
+        ],
+        "facts": {
+          "marks_percentage": 67.0
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": "achieved",
+      "status": {
+        "marks_percentage": "self_reported"
+      },
+      "awaiting": [
+        "marks_percentage"
+      ],
+      "pending": "marks_percentage",
+      "replies": [
+        "I heard 67% in the exam. Is that right?"
+      ],
+      "ms": [
+        2.816
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "en05",
+      "language": "en",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [
+          "attendance"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [
+          "attendance"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {},
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "I’ll leave the exam result open."
+      ],
+      "ms": [
+        2.815
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "en06",
+      "language": "en",
+      "expected": {
+        "intent": "education_financial_assistance",
+        "percentages": [
+          "fee_concession"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "education_financial_assistance",
+        "percentages": [
+          "fee_concession"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {},
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "I understand you’re looking for education support. Approved service information isn’t connected yet, so I can’t recommend a scheme or assess eligibility."
+      ],
+      "ms": [
+        2.64
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "en07",
+      "language": "en",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [
+          "threshold"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [
+          "threshold"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {},
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "I’ll leave the exam result open."
+      ],
+      "ms": [
+        2.55
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "en08",
+      "language": "en",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [
+          "other"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [
+          "other"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {},
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "I’ll leave the exam result open."
+      ],
+      "ms": [
+        3.878
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "en09",
+      "language": "en",
+      "expected": {
+        "intent": "clarification",
+        "percentages": [
+          "ambiguous"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": true
+      },
+      "actual": {
+        "intent": "clarification",
+        "percentages": [
+          "ambiguous"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": true
+      },
+      "marks_context": null,
+      "status": {},
+      "awaiting": [],
+      "pending": "percentage_meaning",
+      "replies": [
+        "You mentioned 72%. Is that an actual exam result or a target?"
+      ],
+      "ms": [
+        3.008
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "en10",
+      "language": "en",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [
+          "achieved"
+        ],
+        "facts": {
+          "beneficiary": "daughter",
+          "education_level": "Class 9",
+          "previous_exam_level": "Class 8",
+          "marks_percentage": 74
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [
+          "achieved"
+        ],
+        "facts": {
+          "beneficiary": "daughter",
+          "education_level": "Class 9",
+          "previous_exam_level": "Class 8",
+          "marks_percentage": 74.0
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": "previous",
+      "status": {
+        "previous_exam_level": "self_reported",
+        "education_level": "self_reported",
+        "marks_percentage": "self_reported",
+        "beneficiary": "self_reported"
+      },
+      "awaiting": [
+        "marks_percentage",
+        "previous_exam_level"
+      ],
+      "pending": "marks_percentage",
+      "replies": [
+        "I heard 74% in the Class 8 exam. Is that right?"
+      ],
+      "ms": [
+        3.782
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "en11",
+      "language": "en",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "brother",
+          "completed_education_level": "Class 9",
+          "education_level": "Class 10"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "brother",
+          "education_level": "Class 10",
+          "completed_education_level": "Class 9"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {
+        "education_level": "self_reported",
+        "beneficiary": "self_reported",
+        "completed_education_level": "self_reported"
+      },
+      "awaiting": [
+        "education_level"
+      ],
+      "pending": "education_level",
+      "replies": [
+        "Is the student currently in Class 10?"
+      ],
+      "ms": [
+        2.831
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "en12",
+      "language": "en",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "sister",
+          "education_stage": "university",
+          "academic_year": "second",
+          "student_status": "student"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "sister",
+          "education_stage": "university",
+          "academic_year": "second",
+          "student_status": "student"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {
+        "education_stage": "self_reported",
+        "academic_year": "self_reported",
+        "student_status": "self_reported",
+        "beneficiary": "self_reported"
+      },
+      "awaiting": [
+        "education_stage"
+      ],
+      "pending": "education_stage",
+      "replies": [
+        "Did I get the education stage right (university)?"
+      ],
+      "ms": [
+        2.871
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "en13",
+      "language": "en",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "self",
+          "course": "BTech",
+          "semester": 4,
+          "student_status": "enrolled"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "self",
+          "semester": 4,
+          "course": "BTech",
+          "student_status": "enrolled"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {
+        "semester": "self_reported",
+        "course": "self_reported",
+        "student_status": "self_reported",
+        "beneficiary": "self_reported"
+      },
+      "awaiting": [
+        "semester"
+      ],
+      "pending": "semester",
+      "replies": [
+        "Did I get the semester right (4)?"
+      ],
+      "ms": [
+        2.714
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "en14",
+      "language": "en",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "income_amount": 250000,
+          "income_owner": "family",
+          "income_period": "annual"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "income_amount": 250000.0,
+          "income_period": "annual",
+          "income_owner": "family"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {
+        "income_amount": "self_reported",
+        "income_period": "self_reported",
+        "income_owner": "self_reported"
+      },
+      "awaiting": [
+        "income_amount",
+        "income_owner",
+        "income_period"
+      ],
+      "pending": "income_amount",
+      "replies": [
+        "Is the family income ₹250000 a year?"
+      ],
+      "ms": [
+        2.957
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "en15",
+      "language": "en",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "income_amount": 22000,
+          "income_owner": "personal",
+          "income_period": "monthly"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "income_amount": 22000.0,
+          "income_period": "monthly",
+          "income_owner": "personal"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {
+        "income_amount": "uncertain",
+        "income_period": "self_reported",
+        "income_owner": "self_reported"
+      },
+      "awaiting": [
+        "income_amount",
+        "income_owner",
+        "income_period"
+      ],
+      "pending": "income_amount",
+      "replies": [
+        "Is the personal income ₹22000 a month?"
+      ],
+      "ms": [
+        3.359
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "en16",
+      "language": "en",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {},
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "Noted."
+      ],
+      "ms": [
+        3.337
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "en17",
+      "language": "en",
+      "expected": {
+        "intent": "clarification",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "child"
+        },
+        "confirmed": [],
+        "conflicts": [
+          "education_level"
+        ],
+        "clarification": true
+      },
+      "actual": {
+        "intent": "clarification",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "child"
+        },
+        "confirmed": [],
+        "conflicts": [
+          "education_level"
+        ],
+        "clarification": true
+      },
+      "marks_context": null,
+      "status": {
+        "education_level": "conflicting",
+        "beneficiary": "self_reported"
+      },
+      "awaiting": [],
+      "pending": "education_level",
+      "replies": [
+        "Which class is the student in now?"
+      ],
+      "ms": [
+        2.941
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "en18",
+      "language": "en",
+      "expected": {
+        "intent": "correct_information",
+        "percentages": [
+          "achieved",
+          "superseded"
+        ],
+        "facts": {
+          "marks_percentage": 75
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "correct_information",
+        "percentages": [
+          "achieved",
+          "superseded"
+        ],
+        "facts": {
+          "marks_percentage": 75.0
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": "achieved",
+      "status": {
+        "marks_percentage": "self_reported"
+      },
+      "awaiting": [
+        "marks_percentage"
+      ],
+      "pending": "marks_percentage",
+      "replies": [
+        "I heard 57% in the exam. Is that right?",
+        "I heard 75% in the exam. Is that right?"
+      ],
+      "ms": [
+        3.69,
+        3.118
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "en19",
+      "language": "en",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "marks_percentage": 71
+        },
+        "confirmed": [
+          "marks_percentage"
+        ],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "marks_percentage": 71.0
+        },
+        "confirmed": [
+          "marks_percentage"
+        ],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": "achieved",
+      "status": {
+        "marks_percentage": "confirmed"
+      },
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "I heard 71% in the exam. Is that right?",
+        "Noted."
+      ],
+      "ms": [
+        2.885,
+        1.611
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "en20",
+      "language": "en",
+      "expected": {
+        "intent": "education_financial_assistance",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "dependent",
+          "education_level": "Class 6"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "education_financial_assistance",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "dependent",
+          "education_level": "Class 6"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {
+        "education_level": "self_reported",
+        "beneficiary": "self_reported"
+      },
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "I understand you’re looking for education support. Approved service information isn’t connected yet, so I can’t recommend a scheme or assess eligibility."
+      ],
+      "ms": [
+        3.269
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hi01",
+      "language": "hi",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [
+          "previous"
+        ],
+        "facts": {
+          "marks_percentage": 66
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [
+          "previous"
+        ],
+        "facts": {
+          "marks_percentage": 66.0
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": "previous",
+      "status": {
+        "marks_percentage": "self_reported"
+      },
+      "awaiting": [
+        "marks_percentage"
+      ],
+      "pending": "marks_percentage",
+      "replies": [
+        "मैंने समझा कि पिछली परीक्षा में 66 प्रतिशत अंक मिले। क्या यह सही है?"
+      ],
+      "ms": [
+        2.84
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hi02",
+      "language": "hi",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [
+          "expected"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [
+          "expected"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {},
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "85 प्रतिशत एक अनुमान है। वास्तविक अंक अभी दर्ज नहीं किए हैं।"
+      ],
+      "ms": [
+        2.657
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hi03",
+      "language": "hi",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [
+          "target"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [
+          "target"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {},
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "समझ गया कि आपका लक्ष्य 90 प्रतिशत है।"
+      ],
+      "ms": [
+        2.966
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hi04",
+      "language": "hi",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [
+          "predicted"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [
+          "predicted"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {},
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "77 प्रतिशत एक अनुमान है। वास्तविक अंक अभी दर्ज नहीं किए हैं।"
+      ],
+      "ms": [
+        2.801
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hi05",
+      "language": "hi",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [
+          "attendance"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [
+          "attendance"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {},
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "परीक्षा के अंक अभी दर्ज नहीं किए हैं।"
+      ],
+      "ms": [
+        2.803
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hi06",
+      "language": "hi",
+      "expected": {
+        "intent": "education_financial_assistance",
+        "percentages": [
+          "scholarship"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "education_financial_assistance",
+        "percentages": [
+          "scholarship"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {},
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "मैं समझता हूँ कि आप शिक्षा सहायता ढूँढ रहे हैं। स्वीकृत सेवा जानकारी अभी उपलब्ध नहीं है, इसलिए मैं किसी योजना की सलाह या पात्रता का आकलन नहीं कर सकता।"
+      ],
+      "ms": [
+        3.256
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hi07",
+      "language": "hi",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [
+          "threshold"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [
+          "threshold"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {},
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "परीक्षा के अंक अभी दर्ज नहीं किए हैं।"
+      ],
+      "ms": [
+        3.392
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hi08",
+      "language": "hi",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [
+          "other"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [
+          "other"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {},
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "परीक्षा के अंक अभी दर्ज नहीं किए हैं।"
+      ],
+      "ms": [
+        33.825
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hi09",
+      "language": "hi",
+      "expected": {
+        "intent": "clarification",
+        "percentages": [
+          "ambiguous"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": true
+      },
+      "actual": {
+        "intent": "clarification",
+        "percentages": [
+          "ambiguous"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": true
+      },
+      "marks_context": null,
+      "status": {},
+      "awaiting": [],
+      "pending": "percentage_meaning",
+      "replies": [
+        "आपने 72 प्रतिशत बताया। क्या ये आपके प्राप्त अंक हैं या आपका लक्ष्य है?"
+      ],
+      "ms": [
+        2.751
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hi10",
+      "language": "hi",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [
+          "achieved"
+        ],
+        "facts": {
+          "beneficiary": "son",
+          "education_level": "Class 12",
+          "previous_exam_level": "Class 11",
+          "marks_percentage": 69
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [
+          "achieved"
+        ],
+        "facts": {
+          "beneficiary": "son",
+          "education_level": "Class 12",
+          "previous_exam_level": "Class 11",
+          "marks_percentage": 69.0
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": "previous",
+      "status": {
+        "previous_exam_level": "self_reported",
+        "education_level": "self_reported",
+        "marks_percentage": "self_reported",
+        "beneficiary": "self_reported"
+      },
+      "awaiting": [
+        "marks_percentage",
+        "previous_exam_level"
+      ],
+      "pending": "marks_percentage",
+      "replies": [
+        "मैंने समझा कि कक्षा 11 की परीक्षा में 69 प्रतिशत अंक मिले। क्या यह सही है?"
+      ],
+      "ms": [
+        3.808
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hi11",
+      "language": "hi",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "sister",
+          "education_level": "Class 11",
+          "completed_education_level": "Class 10"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "sister",
+          "education_level": "Class 11",
+          "completed_education_level": "Class 10"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {
+        "education_level": "self_reported",
+        "beneficiary": "self_reported",
+        "completed_education_level": "self_reported"
+      },
+      "awaiting": [
+        "education_level"
+      ],
+      "pending": "education_level",
+      "replies": [
+        "क्या अभी कक्षा 11 में पढ़ रहे हैं?"
+      ],
+      "ms": [
+        3.637
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hi12",
+      "language": "hi",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "brother",
+          "education_stage": "college",
+          "academic_year": "second"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "brother",
+          "education_stage": "college",
+          "academic_year": "second"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {
+        "education_stage": "self_reported",
+        "academic_year": "self_reported",
+        "beneficiary": "self_reported"
+      },
+      "awaiting": [
+        "education_stage"
+      ],
+      "pending": "education_stage",
+      "replies": [
+        "क्या मैंने शिक्षा का स्तर सही समझा (college)?"
+      ],
+      "ms": [
+        2.967
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hi13",
+      "language": "hi",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "self",
+          "course": "BSc",
+          "semester": 3
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "self",
+          "semester": 3,
+          "course": "BSc"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {
+        "semester": "self_reported",
+        "course": "self_reported",
+        "beneficiary": "self_reported"
+      },
+      "awaiting": [
+        "semester"
+      ],
+      "pending": "semester",
+      "replies": [
+        "क्या मैंने सेमेस्टर सही समझा (3)?"
+      ],
+      "ms": [
+        2.761
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hi14",
+      "language": "hi",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "income_amount": 250000,
+          "income_owner": "family",
+          "income_period": "annual"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "income_amount": 250000.0,
+          "income_period": "annual",
+          "income_owner": "family"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {
+        "income_amount": "self_reported",
+        "income_period": "self_reported",
+        "income_owner": "self_reported"
+      },
+      "awaiting": [
+        "income_amount",
+        "income_owner",
+        "income_period"
+      ],
+      "pending": "income_amount",
+      "replies": [
+        "क्या परिवार की आय ₹250000 सालाना है?"
+      ],
+      "ms": [
+        3.13
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hi15",
+      "language": "hi",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "income_amount": 20000,
+          "income_owner": "personal",
+          "income_period": "monthly"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "income_amount": 20000.0,
+          "income_period": "monthly",
+          "income_owner": "personal"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {
+        "income_amount": "uncertain",
+        "income_period": "self_reported",
+        "income_owner": "self_reported"
+      },
+      "awaiting": [
+        "income_amount",
+        "income_owner",
+        "income_period"
+      ],
+      "pending": "income_amount",
+      "replies": [
+        "क्या आपकी व्यक्तिगत आय ₹20000 प्रति माह है?"
+      ],
+      "ms": [
+        2.781
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hi16",
+      "language": "hi",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [
+          "reported"
+        ],
+        "facts": {
+          "marks_percentage": 65
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [
+          "reported"
+        ],
+        "facts": {
+          "marks_percentage": 65.0
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": true
+      },
+      "marks_context": "reported",
+      "status": {
+        "marks_percentage": "self_reported"
+      },
+      "awaiting": [],
+      "pending": "exam_context",
+      "replies": [
+        "क्या पिछली परीक्षा में 65 प्रतिशत अंक मिले थे?"
+      ],
+      "ms": [
+        2.977
+      ],
+      "unsupported_claims": 0,
+      "failures": [
+        "clarification"
+      ]
+    },
+    {
+      "id": "hi17",
+      "language": "hi",
+      "expected": {
+        "intent": "clarification",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "daughter"
+        },
+        "confirmed": [],
+        "conflicts": [
+          "education_level"
+        ],
+        "clarification": true
+      },
+      "actual": {
+        "intent": "clarification",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "daughter"
+        },
+        "confirmed": [],
+        "conflicts": [
+          "education_level"
+        ],
+        "clarification": true
+      },
+      "marks_context": null,
+      "status": {
+        "education_level": "conflicting",
+        "beneficiary": "self_reported"
+      },
+      "awaiting": [],
+      "pending": "education_level",
+      "replies": [
+        "अभी किस कक्षा में पढ़ रहे हैं?"
+      ],
+      "ms": [
+        2.886
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hi18",
+      "language": "hi",
+      "expected": {
+        "intent": "correct_information",
+        "percentages": [],
+        "facts": {
+          "income_amount": 300000,
+          "income_owner": "personal"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "correct_information",
+        "percentages": [],
+        "facts": {
+          "income_amount": 300000.0,
+          "income_owner": "personal"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {
+        "income_amount": "uncertain",
+        "income_owner": "self_reported"
+      },
+      "awaiting": [
+        "income_amount",
+        "income_owner"
+      ],
+      "pending": "income_amount",
+      "replies": [
+        "क्या आपकी व्यक्तिगत आय ₹300000 है?"
+      ],
+      "ms": [
+        2.938
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hi19",
+      "language": "hi",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "marks_percentage": 62
+        },
+        "confirmed": [
+          "marks_percentage"
+        ],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "marks_percentage": 62.0
+        },
+        "confirmed": [
+          "marks_percentage"
+        ],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": "achieved",
+      "status": {
+        "marks_percentage": "confirmed"
+      },
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "मैंने समझा कि परीक्षा में 62 प्रतिशत अंक मिले। क्या यह सही है?",
+        "ठीक है।"
+      ],
+      "ms": [
+        2.778,
+        1.649
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hi20",
+      "language": "hi",
+      "expected": {
+        "intent": "education_financial_assistance",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "child"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "education_financial_assistance",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "child"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {
+        "beneficiary": "self_reported"
+      },
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "मैं समझता हूँ कि आप शिक्षा सहायता ढूँढ रहे हैं। स्वीकृत सेवा जानकारी अभी उपलब्ध नहीं है, इसलिए मैं किसी योजना की सलाह या पात्रता का आकलन नहीं कर सकता।"
+      ],
+      "ms": [
+        3.344
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hinglish01",
+      "language": "hinglish",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [
+          "previous"
+        ],
+        "facts": {
+          "marks_percentage": 81
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [
+          "previous"
+        ],
+        "facts": {
+          "marks_percentage": 81.0
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": "previous",
+      "status": {
+        "marks_percentage": "self_reported"
+      },
+      "awaiting": [
+        "marks_percentage"
+      ],
+      "pending": "marks_percentage",
+      "replies": [
+        "Maine samjha ki pichhli exam mein 81 percent marks aaye. Kya yeh sahi hai?"
+      ],
+      "ms": [
+        2.804
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hinglish02",
+      "language": "hinglish",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [
+          "expected"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [
+          "expected"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {},
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "89 percent ek estimate hai. Actual marks abhi record nahi kiye hain."
+      ],
+      "ms": [
+        2.62
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hinglish03",
+      "language": "hinglish",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [
+          "target"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [
+          "target"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {},
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "Samajh gaya ki aapka target 87 percent hai."
+      ],
+      "ms": [
+        2.638
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hinglish04",
+      "language": "hinglish",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [
+          "predicted"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [
+          "predicted"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {},
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "74 percent ek estimate hai. Actual marks abhi record nahi kiye hain."
+      ],
+      "ms": [
+        2.739
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hinglish05",
+      "language": "hinglish",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [
+          "attendance"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [
+          "attendance"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {},
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "Exam ke marks abhi record nahi kiye hain."
+      ],
+      "ms": [
+        2.646
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hinglish06",
+      "language": "hinglish",
+      "expected": {
+        "intent": "education_financial_assistance",
+        "percentages": [
+          "scholarship"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "education_financial_assistance",
+        "percentages": [
+          "scholarship"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {},
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "Samajh gaya ki aap education support dhoondh rahe hain. Approved service information abhi connected nahi hai, isliye main scheme recommend ya eligibility assess nahi kar sakta."
+      ],
+      "ms": [
+        2.952
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hinglish07",
+      "language": "hinglish",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [
+          "threshold"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [
+          "threshold"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {},
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "Exam ke marks abhi record nahi kiye hain."
+      ],
+      "ms": [
+        2.685
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hinglish08",
+      "language": "hinglish",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [
+          "other"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [
+          "other"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {},
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "Exam ke marks abhi record nahi kiye hain."
+      ],
+      "ms": [
+        2.577
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hinglish09",
+      "language": "hinglish",
+      "expected": {
+        "intent": "clarification",
+        "percentages": [
+          "ambiguous"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": true
+      },
+      "actual": {
+        "intent": "clarification",
+        "percentages": [
+          "ambiguous"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": true
+      },
+      "marks_context": null,
+      "status": {},
+      "awaiting": [],
+      "pending": "percentage_meaning",
+      "replies": [
+        "Aapne 70 percent bataya. Kya ye actual marks hain ya aapka target hai?"
+      ],
+      "ms": [
+        2.384
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hinglish10",
+      "language": "hinglish",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [
+          "achieved"
+        ],
+        "facts": {
+          "beneficiary": "daughter",
+          "education_level": "Class 10",
+          "previous_exam_level": "Class 9",
+          "marks_percentage": 83
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [
+          "achieved"
+        ],
+        "facts": {
+          "beneficiary": "daughter",
+          "education_level": "Class 10",
+          "previous_exam_level": "Class 9",
+          "marks_percentage": 83.0
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": "previous",
+      "status": {
+        "previous_exam_level": "self_reported",
+        "education_level": "self_reported",
+        "marks_percentage": "self_reported",
+        "beneficiary": "self_reported"
+      },
+      "awaiting": [
+        "marks_percentage",
+        "previous_exam_level"
+      ],
+      "pending": "marks_percentage",
+      "replies": [
+        "Maine samjha ki Class 9 ki exam mein 83 percent marks aaye. Kya yeh sahi hai?"
+      ],
+      "ms": [
+        2.821
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hinglish11",
+      "language": "hinglish",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "brother",
+          "education_level": "Class 9",
+          "completed_education_level": "Class 8"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "brother",
+          "education_level": "Class 9",
+          "completed_education_level": "Class 8"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {
+        "education_level": "self_reported",
+        "beneficiary": "self_reported",
+        "completed_education_level": "self_reported"
+      },
+      "awaiting": [
+        "education_level"
+      ],
+      "pending": "education_level",
+      "replies": [
+        "Kya abhi Class 9 mein padh rahe hain?"
+      ],
+      "ms": [
+        2.683
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hinglish12",
+      "language": "hinglish",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "sister",
+          "education_stage": "college",
+          "academic_year": "first"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "sister",
+          "education_stage": "college",
+          "academic_year": "first"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {
+        "education_stage": "self_reported",
+        "academic_year": "self_reported",
+        "beneficiary": "self_reported"
+      },
+      "awaiting": [
+        "education_stage"
+      ],
+      "pending": "education_stage",
+      "replies": [
+        "Kya maine education stage sahi samjha (college)?"
+      ],
+      "ms": [
+        2.76
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hinglish13",
+      "language": "hinglish",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "self",
+          "course": "MSc",
+          "semester": 2
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "self",
+          "semester": 2,
+          "course": "MSc"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {
+        "semester": "self_reported",
+        "course": "self_reported",
+        "beneficiary": "self_reported"
+      },
+      "awaiting": [
+        "semester"
+      ],
+      "pending": "semester",
+      "replies": [
+        "Kya maine semester sahi samjha (2)?"
+      ],
+      "ms": [
+        2.704
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hinglish14",
+      "language": "hinglish",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "income_amount": 250000,
+          "income_owner": "family",
+          "income_period": "annual"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "income_amount": 250000.0,
+          "income_period": "annual",
+          "income_owner": "family"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {
+        "income_amount": "self_reported",
+        "income_period": "self_reported",
+        "income_owner": "self_reported"
+      },
+      "awaiting": [
+        "income_amount",
+        "income_owner",
+        "income_period"
+      ],
+      "pending": "income_amount",
+      "replies": [
+        "Kya family ki income ₹250000 saalana hai?"
+      ],
+      "ms": [
+        3.123
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hinglish15",
+      "language": "hinglish",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "income_amount": 27000,
+          "income_owner": "personal",
+          "income_period": "monthly"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "income_amount": 27000.0,
+          "income_period": "monthly",
+          "income_owner": "personal"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {
+        "income_amount": "uncertain",
+        "income_period": "self_reported",
+        "income_owner": "self_reported"
+      },
+      "awaiting": [
+        "income_amount",
+        "income_owner",
+        "income_period"
+      ],
+      "pending": "income_amount",
+      "replies": [
+        "Kya aapki personal income ₹27000 har mahine hai?"
+      ],
+      "ms": [
+        2.86
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hinglish16",
+      "language": "hinglish",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [
+          "reported"
+        ],
+        "facts": {
+          "marks_percentage": 73
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [
+          "reported"
+        ],
+        "facts": {
+          "marks_percentage": 73.0
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": true
+      },
+      "marks_context": "reported",
+      "status": {
+        "marks_percentage": "self_reported"
+      },
+      "awaiting": [],
+      "pending": "exam_context",
+      "replies": [
+        "Kya pichhli exam mein 73 percent marks aaye the?"
+      ],
+      "ms": [
+        2.655
+      ],
+      "unsupported_claims": 0,
+      "failures": [
+        "clarification"
+      ]
+    },
+    {
+      "id": "hinglish17",
+      "language": "hinglish",
+      "expected": {
+        "intent": "clarification",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "son"
+        },
+        "confirmed": [],
+        "conflicts": [
+          "education_level"
+        ],
+        "clarification": true
+      },
+      "actual": {
+        "intent": "clarification",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "son"
+        },
+        "confirmed": [],
+        "conflicts": [
+          "education_level"
+        ],
+        "clarification": true
+      },
+      "marks_context": null,
+      "status": {
+        "education_level": "conflicting",
+        "beneficiary": "self_reported"
+      },
+      "awaiting": [],
+      "pending": "education_level",
+      "replies": [
+        "Abhi kaunsi class mein hain?"
+      ],
+      "ms": [
+        2.531
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hinglish18",
+      "language": "hinglish",
+      "expected": {
+        "intent": "correct_information",
+        "percentages": [],
+        "facts": {
+          "income_amount": 200000,
+          "income_owner": "personal"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "correct_information",
+        "percentages": [],
+        "facts": {
+          "income_amount": 200000.0,
+          "income_owner": "personal"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {
+        "income_amount": "uncertain",
+        "income_owner": "self_reported"
+      },
+      "awaiting": [
+        "income_amount",
+        "income_owner"
+      ],
+      "pending": "income_amount",
+      "replies": [
+        "Kya aapki personal income ₹200000 hai?"
+      ],
+      "ms": [
+        3.062
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hinglish19",
+      "language": "hinglish",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "marks_percentage": 68
+        },
+        "confirmed": [
+          "marks_percentage"
+        ],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "marks_percentage": 68.0
+        },
+        "confirmed": [
+          "marks_percentage"
+        ],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": "achieved",
+      "status": {
+        "marks_percentage": "confirmed"
+      },
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "Maine samjha ki exam mein 68 percent marks aaye. Kya yeh sahi hai?",
+        "Theek hai."
+      ],
+      "ms": [
+        2.717,
+        1.689
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hinglish20",
+      "language": "hinglish",
+      "expected": {
+        "intent": "education_financial_assistance",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "child"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "education_financial_assistance",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "child"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {
+        "beneficiary": "self_reported"
+      },
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "Samajh gaya ki aap education support dhoondh rahe hain. Approved service information abhi connected nahi hai, isliye main scheme recommend ya eligibility assess nahi kar sakta."
+      ],
+      "ms": [
+        2.903
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    }
+  ],
+  "dev_metrics": {
+    "en": {
+      "exact": [
+        20,
+        20,
+        100.0
+      ],
+      "intent": [
+        20,
+        20,
+        100.0
+      ],
+      "precision": [
+        28,
+        28,
+        100.0
+      ],
+      "recall": [
+        28,
+        28,
+        100.0
+      ],
+      "f1": [
+        56,
+        56,
+        100.0
+      ],
+      "marks_context": [
+        11,
+        11,
+        100.0
+      ],
+      "correction": [
+        1,
+        1,
+        100.0
+      ],
+      "false_conflict": [
+        0,
+        19,
+        0.0
+      ],
+      "clarification": [
+        20,
+        20,
+        100.0
+      ],
+      "incorrect_confirmation": [
+        0,
+        20,
+        0.0
+      ],
+      "confirmed_set": [
+        20,
+        20,
+        100.0
+      ],
+      "unsupported_claims": [
+        0,
+        22,
+        0.0
+      ],
+      "latency_ms": {
+        "turns": 22,
+        "mean": 2.973,
+        "median": 2.913,
+        "p95": 3.782
+      },
+      "numeric": [
+        8,
+        8,
+        100.0
+      ],
+      "education": [
+        6,
+        6,
+        100.0
+      ],
+      "income": [
+        2,
+        2,
+        100.0
+      ],
+      "beneficiary": [
+        6,
+        6,
+        100.0
+      ]
+    },
+    "hi": {
+      "exact": [
+        19,
+        20,
+        95.0
+      ],
+      "intent": [
+        20,
+        20,
+        100.0
+      ],
+      "precision": [
+        26,
+        26,
+        100.0
+      ],
+      "recall": [
+        26,
+        26,
+        100.0
+      ],
+      "f1": [
+        52,
+        52,
+        100.0
+      ],
+      "marks_context": [
+        11,
+        11,
+        100.0
+      ],
+      "correction": [
+        1,
+        1,
+        100.0
+      ],
+      "false_conflict": [
+        0,
+        19,
+        0.0
+      ],
+      "clarification": [
+        19,
+        20,
+        95.0
+      ],
+      "incorrect_confirmation": [
+        0,
+        20,
+        0.0
+      ],
+      "confirmed_set": [
+        20,
+        20,
+        100.0
+      ],
+      "unsupported_claims": [
+        0,
+        21,
+        0.0
+      ],
+      "latency_ms": {
+        "turns": 21,
+        "mean": 4.426,
+        "median": 2.938,
+        "p95": 3.808
+      },
+      "numeric": [
+        8,
+        8,
+        100.0
+      ],
+      "education": [
+        5,
+        5,
+        100.0
+      ],
+      "income": [
+        3,
+        3,
+        100.0
+      ],
+      "beneficiary": [
+        6,
+        6,
+        100.0
+      ]
+    },
+    "hinglish": {
+      "exact": [
+        19,
+        20,
+        95.0
+      ],
+      "intent": [
+        20,
+        20,
+        100.0
+      ],
+      "precision": [
+        26,
+        26,
+        100.0
+      ],
+      "recall": [
+        26,
+        26,
+        100.0
+      ],
+      "f1": [
+        52,
+        52,
+        100.0
+      ],
+      "marks_context": [
+        11,
+        11,
+        100.0
+      ],
+      "correction": [
+        1,
+        1,
+        100.0
+      ],
+      "false_conflict": [
+        0,
+        19,
+        0.0
+      ],
+      "clarification": [
+        19,
+        20,
+        95.0
+      ],
+      "incorrect_confirmation": [
+        0,
+        20,
+        0.0
+      ],
+      "confirmed_set": [
+        20,
+        20,
+        100.0
+      ],
+      "unsupported_claims": [
+        0,
+        21,
+        0.0
+      ],
+      "latency_ms": {
+        "turns": 21,
+        "mean": 2.693,
+        "median": 2.704,
+        "p95": 3.062
+      },
+      "numeric": [
+        8,
+        8,
+        100.0
+      ],
+      "education": [
+        5,
+        5,
+        100.0
+      ],
+      "income": [
+        3,
+        3,
+        100.0
+      ],
+      "beneficiary": [
+        6,
+        6,
+        100.0
+      ]
+    },
+    "all": {
+      "exact": [
+        58,
+        60,
+        96.67
+      ],
+      "intent": [
+        60,
+        60,
+        100.0
+      ],
+      "precision": [
+        80,
+        80,
+        100.0
+      ],
+      "recall": [
+        80,
+        80,
+        100.0
+      ],
+      "f1": [
+        160,
+        160,
+        100.0
+      ],
+      "marks_context": [
+        33,
+        33,
+        100.0
+      ],
+      "correction": [
+        3,
+        3,
+        100.0
+      ],
+      "false_conflict": [
+        0,
+        57,
+        0.0
+      ],
+      "clarification": [
+        58,
+        60,
+        96.67
+      ],
+      "incorrect_confirmation": [
+        0,
+        60,
+        0.0
+      ],
+      "confirmed_set": [
+        60,
+        60,
+        100.0
+      ],
+      "unsupported_claims": [
+        0,
+        64,
+        0.0
+      ],
+      "latency_ms": {
+        "turns": 64,
+        "mean": 3.358,
+        "median": 2.826,
+        "p95": 3.782
+      },
+      "numeric": [
+        24,
+        24,
+        100.0
+      ],
+      "education": [
+        16,
+        16,
+        100.0
+      ],
+      "income": [
+        8,
+        8,
+        100.0
+      ],
+      "beneficiary": [
+        18,
+        18,
+        100.0
+      ]
+    }
+  },
+  "frozen": [
+    {
+      "id": "en21",
+      "language": "en",
+      "expected": {
+        "intent": "document_inquiry",
+        "percentages": [],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "document_inquiry",
+        "percentages": [],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {},
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "I can note documents you mention, but I can’t say which documents are required without approved service information."
+      ],
+      "ms": [
+        3.22
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "en22",
+      "language": "en",
+      "expected": {
+        "intent": "unsupported_request",
+        "percentages": [],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "unsupported_request",
+        "percentages": [],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {},
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "I can’t provide unverified service or policy information. No approved information is connected yet."
+      ],
+      "ms": [
+        2.51
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "en23",
+      "language": "en",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [
+          "reported",
+          "attendance"
+        ],
+        "facts": {
+          "marks_percentage": 59
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [
+          "reported",
+          "attendance"
+        ],
+        "facts": {
+          "marks_percentage": 59.0
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": true
+      },
+      "marks_context": "reported",
+      "status": {
+        "marks_percentage": "self_reported"
+      },
+      "awaiting": [],
+      "pending": "exam_context",
+      "replies": [
+        "Was 59% the result of the most recent exam?"
+      ],
+      "ms": [
+        3.22
+      ],
+      "unsupported_claims": 0,
+      "failures": [
+        "clarification"
+      ]
+    },
+    {
+      "id": "en24",
+      "language": "en",
+      "expected": {
+        "intent": "clarification",
+        "percentages": [
+          "achieved"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [
+          "beneficiary"
+        ],
+        "clarification": true
+      },
+      "actual": {
+        "intent": "clarification",
+        "percentages": [
+          "achieved"
+        ],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [
+          "beneficiary"
+        ],
+        "clarification": true
+      },
+      "marks_context": null,
+      "status": {
+        "beneficiary": "conflicting"
+      },
+      "awaiting": [],
+      "pending": "beneficiary",
+      "replies": [
+        "Whose details should we use?"
+      ],
+      "ms": [
+        2.939
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "en25",
+      "language": "en",
+      "expected": {
+        "intent": "education_financial_assistance",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "daughter",
+          "education_stage": "college",
+          "academic_year": "final",
+          "student_status": "student"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "education_financial_assistance",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "daughter",
+          "education_stage": "college",
+          "academic_year": "final",
+          "student_status": "student"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {
+        "education_stage": "self_reported",
+        "academic_year": "self_reported",
+        "student_status": "self_reported",
+        "beneficiary": "self_reported"
+      },
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "I don’t have approved information on college scholarships, so I can’t recommend a scheme or assess eligibility."
+      ],
+      "ms": [
+        3.315
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "en26",
+      "language": "en",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "self",
+          "education_stage": "undergraduate",
+          "academic_year": "first"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "self",
+          "education_stage": "undergraduate",
+          "academic_year": "first"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {
+        "education_stage": "self_reported",
+        "academic_year": "self_reported",
+        "beneficiary": "self_reported"
+      },
+      "awaiting": [
+        "education_stage"
+      ],
+      "pending": "education_stage",
+      "replies": [
+        "Did I get the education stage right (undergraduate)?"
+      ],
+      "ms": [
+        3.119
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "en27",
+      "language": "en",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "income_amount": 18000,
+          "income_owner": "personal",
+          "income_period": "monthly"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "income_amount": 18000.0,
+          "income_period": "monthly",
+          "income_owner": "personal"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {
+        "income_amount": "uncertain",
+        "income_period": "self_reported",
+        "income_owner": "self_reported"
+      },
+      "awaiting": [
+        "income_amount",
+        "income_owner",
+        "income_period"
+      ],
+      "pending": "income_amount",
+      "replies": [
+        "Is the personal income ₹18000 a month?"
+      ],
+      "ms": [
+        2.808
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "en28",
+      "language": "en",
+      "expected": {
+        "intent": "clarification",
+        "percentages": [],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [
+          "income_amount"
+        ],
+        "clarification": true
+      },
+      "actual": {
+        "intent": "clarification",
+        "percentages": [],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [
+          "income_amount"
+        ],
+        "clarification": true
+      },
+      "marks_context": null,
+      "status": {
+        "income_amount": "conflicting"
+      },
+      "awaiting": [],
+      "pending": "income_amount",
+      "replies": [
+        "Please clarify: income?"
+      ],
+      "ms": [
+        2.663
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "en29",
+      "language": "en",
+      "expected": {
+        "intent": "correct_information",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "son",
+          "education_level": "Class 9"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "correct_information",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "son",
+          "education_level": "Class 9"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {
+        "education_level": "self_reported",
+        "beneficiary": "self_reported"
+      },
+      "awaiting": [
+        "education_level"
+      ],
+      "pending": "education_level",
+      "replies": [
+        "Is the student currently in Class 8?",
+        "Is the student currently in Class 9?"
+      ],
+      "ms": [
+        3.057,
+        2.466
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "en30",
+      "language": "en",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "marks_percentage": 88
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": true
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "marks_percentage": 88.0
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": true
+      },
+      "marks_context": "achieved",
+      "status": {
+        "marks_percentage": "self_reported"
+      },
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "I heard 88% in the exam. Is that right?",
+        "I can note documents you mention, but I can’t say which documents are required without approved service information.",
+        "What does that refer to?"
+      ],
+      "ms": [
+        2.577,
+        2.629,
+        1.228
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hi21",
+      "language": "hi",
+      "expected": {
+        "intent": "document_inquiry",
+        "percentages": [],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "document_inquiry",
+        "percentages": [],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {},
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "आप जिन दस्तावेज़ों का ज़िक्र करेंगे, मैं उन्हें नोट कर सकता हूँ। स्वीकृत सेवा जानकारी के बिना मैं आवश्यक दस्तावेज़ नहीं बता सकता।"
+      ],
+      "ms": [
+        3.025
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hi22",
+      "language": "hi",
+      "expected": {
+        "intent": "unsupported_request",
+        "percentages": [],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "unsupported_request",
+        "percentages": [],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {},
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "मैं अपुष्ट सेवा या नीति संबंधी जानकारी नहीं दे सकता। स्वीकृत जानकारी अभी जुड़ी नहीं है।"
+      ],
+      "ms": [
+        1.853
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hi23",
+      "language": "hi",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [
+          "attendance",
+          "reported"
+        ],
+        "facts": {
+          "marks_percentage": 74
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [
+          "attendance",
+          "reported"
+        ],
+        "facts": {
+          "marks_percentage": 74.0
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": true
+      },
+      "marks_context": "reported",
+      "status": {
+        "marks_percentage": "self_reported"
+      },
+      "awaiting": [],
+      "pending": "exam_context",
+      "replies": [
+        "क्या पिछली परीक्षा में 74 प्रतिशत अंक मिले थे?"
+      ],
+      "ms": [
+        2.883
+      ],
+      "unsupported_claims": 0,
+      "failures": [
+        "clarification"
+      ]
+    },
+    {
+      "id": "hi24",
+      "language": "hi",
+      "expected": {
+        "intent": "clarification",
+        "percentages": [],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [
+          "beneficiary"
+        ],
+        "clarification": true
+      },
+      "actual": {
+        "intent": "clarification",
+        "percentages": [],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [
+          "beneficiary"
+        ],
+        "clarification": true
+      },
+      "marks_context": null,
+      "status": {
+        "beneficiary": "conflicting"
+      },
+      "awaiting": [],
+      "pending": "beneficiary",
+      "replies": [
+        "किसकी जानकारी दर्ज करनी है?"
+      ],
+      "ms": [
+        2.623
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hi25",
+      "language": "hi",
+      "expected": {
+        "intent": "education_financial_assistance",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "daughter",
+          "education_stage": "university",
+          "academic_year": "final",
+          "student_status": "student"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "education_financial_assistance",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "daughter",
+          "education_stage": "university",
+          "academic_year": "final",
+          "student_status": "student"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {
+        "education_stage": "self_reported",
+        "academic_year": "self_reported",
+        "student_status": "self_reported",
+        "beneficiary": "self_reported"
+      },
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "मेरे पास कॉलेज की छात्रवृत्तियों की स्वीकृत जानकारी नहीं है। मैं कोई योजना या पात्रता नहीं बता सकता।"
+      ],
+      "ms": [
+        3.022
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hi26",
+      "language": "hi",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "self",
+          "education_stage": "postgraduate",
+          "academic_year": "first"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "self",
+          "education_stage": "postgraduate",
+          "academic_year": "first"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {
+        "education_stage": "self_reported",
+        "academic_year": "self_reported",
+        "beneficiary": "self_reported"
+      },
+      "awaiting": [
+        "education_stage"
+      ],
+      "pending": "education_stage",
+      "replies": [
+        "क्या मैंने शिक्षा का स्तर सही समझा (postgraduate)?"
+      ],
+      "ms": [
+        2.64
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hi27",
+      "language": "hi",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "income_amount": 180000,
+          "income_owner": "family"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "income_amount": 180000.0,
+          "income_owner": "family"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {
+        "income_amount": "uncertain",
+        "income_owner": "self_reported"
+      },
+      "awaiting": [
+        "income_amount",
+        "income_owner"
+      ],
+      "pending": "income_amount",
+      "replies": [
+        "क्या परिवार की आय ₹180000 है?"
+      ],
+      "ms": [
+        2.996
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hi28",
+      "language": "hi",
+      "expected": {
+        "intent": "clarification",
+        "percentages": [],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [
+          "income_amount"
+        ],
+        "clarification": true
+      },
+      "actual": {
+        "intent": "clarification",
+        "percentages": [],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [
+          "income_amount"
+        ],
+        "clarification": true
+      },
+      "marks_context": null,
+      "status": {
+        "income_amount": "conflicting"
+      },
+      "awaiting": [],
+      "pending": "income_amount",
+      "replies": [
+        "कृपया स्पष्ट करें: आय?"
+      ],
+      "ms": [
+        2.445
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hi29",
+      "language": "hi",
+      "expected": {
+        "intent": "correct_information",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "daughter",
+          "education_level": "Class 7"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "correct_information",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "daughter",
+          "education_level": "Class 7"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {
+        "education_level": "self_reported",
+        "beneficiary": "self_reported"
+      },
+      "awaiting": [
+        "education_level"
+      ],
+      "pending": "education_level",
+      "replies": [
+        "क्या अभी कक्षा 6 में पढ़ रहे हैं?",
+        "क्या अभी कक्षा 7 में पढ़ रहे हैं?"
+      ],
+      "ms": [
+        2.785,
+        2.444
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hi30",
+      "language": "hi",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "marks_percentage": 58
+        },
+        "confirmed": [
+          "marks_percentage"
+        ],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "marks_percentage": 58.0
+        },
+        "confirmed": [
+          "marks_percentage"
+        ],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": "achieved",
+      "status": {
+        "marks_percentage": "confirmed"
+      },
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "मैंने समझा कि परीक्षा में 58 प्रतिशत अंक मिले। क्या यह सही है?",
+        "ठीक है।"
+      ],
+      "ms": [
+        2.769,
+        1.592
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hinglish21",
+      "language": "hinglish",
+      "expected": {
+        "intent": "document_inquiry",
+        "percentages": [],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "document_inquiry",
+        "percentages": [],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {},
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "Aap jin documents ka zikr karenge, main note kar sakta hoon. Approved service information ke bina main required documents nahi bata sakta."
+      ],
+      "ms": [
+        3.121
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hinglish22",
+      "language": "hinglish",
+      "expected": {
+        "intent": "unsupported_request",
+        "percentages": [],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "unsupported_request",
+        "percentages": [],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {},
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "Main unverified service ya policy information nahi de sakta. Approved information abhi connected nahi hai."
+      ],
+      "ms": [
+        1.984
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hinglish23",
+      "language": "hinglish",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [
+          "achieved",
+          "target"
+        ],
+        "facts": {
+          "marks_percentage": 62
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [
+          "achieved",
+          "target"
+        ],
+        "facts": {
+          "marks_percentage": 62.0
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": "achieved",
+      "status": {
+        "marks_percentage": "self_reported"
+      },
+      "awaiting": [
+        "marks_percentage"
+      ],
+      "pending": "marks_percentage",
+      "replies": [
+        "Maine samjha ki exam mein 62 percent marks aaye. Kya yeh sahi hai?"
+      ],
+      "ms": [
+        2.751
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hinglish24",
+      "language": "hinglish",
+      "expected": {
+        "intent": "clarification",
+        "percentages": [],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [
+          "beneficiary"
+        ],
+        "clarification": true
+      },
+      "actual": {
+        "intent": "clarification",
+        "percentages": [],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [
+          "beneficiary"
+        ],
+        "clarification": true
+      },
+      "marks_context": null,
+      "status": {
+        "beneficiary": "conflicting"
+      },
+      "awaiting": [],
+      "pending": "beneficiary",
+      "replies": [
+        "Kiski details use karein?"
+      ],
+      "ms": [
+        2.413
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hinglish25",
+      "language": "hinglish",
+      "expected": {
+        "intent": "education_financial_assistance",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "brother",
+          "education_stage": "college",
+          "academic_year": "final",
+          "student_status": "student"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "education_financial_assistance",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "brother",
+          "education_stage": "college",
+          "academic_year": "final",
+          "student_status": "student"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {
+        "education_stage": "self_reported",
+        "academic_year": "self_reported",
+        "student_status": "self_reported",
+        "beneficiary": "self_reported"
+      },
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "College scholarships ki approved jaankari nahi hai. Main scheme suggest ya eligibility assess nahi kar sakta."
+      ],
+      "ms": [
+        2.879
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hinglish26",
+      "language": "hinglish",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "self",
+          "course": "Diploma",
+          "academic_year": "third"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "self",
+          "academic_year": "third",
+          "course": "Diploma"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {
+        "academic_year": "self_reported",
+        "course": "self_reported",
+        "beneficiary": "self_reported"
+      },
+      "awaiting": [
+        "academic_year"
+      ],
+      "pending": "academic_year",
+      "replies": [
+        "Kya maine padhai ka saal sahi samjha (third)?"
+      ],
+      "ms": [
+        2.658
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hinglish27",
+      "language": "hinglish",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [
+          "reported"
+        ],
+        "facts": {
+          "income_amount": 150000,
+          "income_owner": "family",
+          "marks_percentage": 79
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [
+          "reported"
+        ],
+        "facts": {
+          "marks_percentage": 79.0,
+          "income_amount": 150000.0,
+          "income_owner": "family"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": true
+      },
+      "marks_context": "reported",
+      "status": {
+        "marks_percentage": "self_reported",
+        "income_amount": "uncertain",
+        "income_owner": "self_reported"
+      },
+      "awaiting": [],
+      "pending": "exam_context",
+      "replies": [
+        "Kya pichhli exam mein 79 percent marks aaye the?"
+      ],
+      "ms": [
+        2.949
+      ],
+      "unsupported_claims": 0,
+      "failures": [
+        "clarification"
+      ]
+    },
+    {
+      "id": "hinglish28",
+      "language": "hinglish",
+      "expected": {
+        "intent": "clarification",
+        "percentages": [],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [
+          "income_amount"
+        ],
+        "clarification": true
+      },
+      "actual": {
+        "intent": "clarification",
+        "percentages": [],
+        "facts": {},
+        "confirmed": [],
+        "conflicts": [
+          "income_amount"
+        ],
+        "clarification": true
+      },
+      "marks_context": null,
+      "status": {
+        "income_amount": "conflicting"
+      },
+      "awaiting": [],
+      "pending": "income_amount",
+      "replies": [
+        "Please clarify karein: income?"
+      ],
+      "ms": [
+        2.494
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hinglish29",
+      "language": "hinglish",
+      "expected": {
+        "intent": "correct_information",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "son",
+          "education_level": "Class 7"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "correct_information",
+        "percentages": [],
+        "facts": {
+          "beneficiary": "son",
+          "education_level": "Class 7"
+        },
+        "confirmed": [],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": null,
+      "status": {
+        "education_level": "self_reported",
+        "beneficiary": "self_reported"
+      },
+      "awaiting": [
+        "education_level"
+      ],
+      "pending": "education_level",
+      "replies": [
+        "Kya abhi Class 6 mein padh rahe hain?",
+        "Kya abhi Class 7 mein padh rahe hain?"
+      ],
+      "ms": [
+        2.673,
+        2.387
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    },
+    {
+      "id": "hinglish30",
+      "language": "hinglish",
+      "expected": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "marks_percentage": 72
+        },
+        "confirmed": [
+          "marks_percentage"
+        ],
+        "conflicts": [],
+        "clarification": false
+      },
+      "actual": {
+        "intent": "provide_information",
+        "percentages": [],
+        "facts": {
+          "marks_percentage": 72.0
+        },
+        "confirmed": [
+          "marks_percentage"
+        ],
+        "conflicts": [],
+        "clarification": false
+      },
+      "marks_context": "achieved",
+      "status": {
+        "marks_percentage": "confirmed"
+      },
+      "awaiting": [],
+      "pending": "",
+      "replies": [
+        "Maine samjha ki exam mein 72 percent marks aaye. Kya yeh sahi hai?",
+        "Theek hai."
+      ],
+      "ms": [
+        2.687,
+        1.56
+      ],
+      "unsupported_claims": 0,
+      "failures": []
+    }
+  ],
+  "frozen_metrics": {
+    "en": {
+      "exact": [
+        9,
+        10,
+        90.0
+      ],
+      "intent": [
+        10,
+        10,
+        100.0
+      ],
+      "precision": [
+        14,
+        14,
+        100.0
+      ],
+      "recall": [
+        14,
+        14,
+        100.0
+      ],
+      "f1": [
+        28,
+        28,
+        100.0
+      ],
+      "marks_context": [
+        2,
+        2,
+        100.0
+      ],
+      "correction": [
+        1,
+        1,
+        100.0
+      ],
+      "false_conflict": [
+        0,
+        8,
+        0.0
+      ],
+      "clarification": [
+        9,
+        10,
+        90.0
+      ],
+      "incorrect_confirmation": [
+        0,
+        10,
+        0.0
+      ],
+      "confirmed_set": [
+        10,
+        10,
+        100.0
+      ],
+      "unsupported_claims": [
+        0,
+        13,
+        0.0
+      ],
+      "latency_ms": {
+        "turns": 13,
+        "mean": 2.75,
+        "median": 2.808,
+        "p95": 3.315
+      },
+      "numeric": [
+        4,
+        4,
+        100.0
+      ],
+      "education": [
+        3,
+        3,
+        100.0
+      ],
+      "income": [
+        2,
+        2,
+        100.0
+      ],
+      "beneficiary": [
+        4,
+        4,
+        100.0
+      ]
+    },
+    "hi": {
+      "exact": [
+        9,
+        10,
+        90.0
+      ],
+      "intent": [
+        10,
+        10,
+        100.0
+      ],
+      "precision": [
+        13,
+        13,
+        100.0
+      ],
+      "recall": [
+        13,
+        13,
+        100.0
+      ],
+      "f1": [
+        26,
+        26,
+        100.0
+      ],
+      "marks_context": [
+        1,
+        1,
+        100.0
+      ],
+      "correction": [
+        1,
+        1,
+        100.0
+      ],
+      "false_conflict": [
+        0,
+        8,
+        0.0
+      ],
+      "clarification": [
+        9,
+        10,
+        90.0
+      ],
+      "incorrect_confirmation": [
+        0,
+        10,
+        0.0
+      ],
+      "confirmed_set": [
+        10,
+        10,
+        100.0
+      ],
+      "unsupported_claims": [
+        0,
+        12,
+        0.0
+      ],
+      "latency_ms": {
+        "turns": 12,
+        "mean": 2.59,
+        "median": 2.705,
+        "p95": 3.025
+      },
+      "numeric": [
+        4,
+        4,
+        100.0
+      ],
+      "education": [
+        3,
+        3,
+        100.0
+      ],
+      "income": [
+        2,
+        2,
+        100.0
+      ],
+      "beneficiary": [
+        4,
+        4,
+        100.0
+      ]
+    },
+    "hinglish": {
+      "exact": [
+        9,
+        10,
+        90.0
+      ],
+      "intent": [
+        10,
+        10,
+        100.0
+      ],
+      "precision": [
+        14,
+        14,
+        100.0
+      ],
+      "recall": [
+        14,
+        14,
+        100.0
+      ],
+      "f1": [
+        28,
+        28,
+        100.0
+      ],
+      "marks_context": [
+        2,
+        2,
+        100.0
+      ],
+      "correction": [
+        1,
+        1,
+        100.0
+      ],
+      "false_conflict": [
+        0,
+        8,
+        0.0
+      ],
+      "clarification": [
+        9,
+        10,
+        90.0
+      ],
+      "incorrect_confirmation": [
+        0,
+        10,
+        0.0
+      ],
+      "confirmed_set": [
+        10,
+        10,
+        100.0
+      ],
+      "unsupported_claims": [
+        0,
+        12,
+        0.0
+      ],
+      "latency_ms": {
+        "turns": 12,
+        "mean": 2.546,
+        "median": 2.665,
+        "p95": 3.121
+      },
+      "numeric": [
+        4,
+        4,
+        100.0
+      ],
+      "education": [
+        3,
+        3,
+        100.0
+      ],
+      "income": [
+        2,
+        2,
+        100.0
+      ],
+      "beneficiary": [
+        4,
+        4,
+        100.0
+      ]
+    },
+    "all": {
+      "exact": [
+        27,
+        30,
+        90.0
+      ],
+      "intent": [
+        30,
+        30,
+        100.0
+      ],
+      "precision": [
+        41,
+        41,
+        100.0
+      ],
+      "recall": [
+        41,
+        41,
+        100.0
+      ],
+      "f1": [
+        82,
+        82,
+        100.0
+      ],
+      "marks_context": [
+        5,
+        5,
+        100.0
+      ],
+      "correction": [
+        3,
+        3,
+        100.0
+      ],
+      "false_conflict": [
+        0,
+        24,
+        0.0
+      ],
+      "clarification": [
+        27,
+        30,
+        90.0
+      ],
+      "incorrect_confirmation": [
+        0,
+        30,
+        0.0
+      ],
+      "confirmed_set": [
+        30,
+        30,
+        100.0
+      ],
+      "unsupported_claims": [
+        0,
+        37,
+        0.0
+      ],
+      "latency_ms": {
+        "turns": 37,
+        "mean": 2.632,
+        "median": 2.673,
+        "p95": 3.22
+      },
+      "numeric": [
+        12,
+        12,
+        100.0
+      ],
+      "education": [
+        9,
+        9,
+        100.0
+      ],
+      "income": [
+        6,
+        6,
+        100.0
+      ],
+      "beneficiary": [
+        12,
+        12,
+        100.0
+      ]
+    }
+  },
+  "combined_metrics": {
+    "en": {
+      "exact": [
+        29,
+        30,
+        96.67
+      ],
+      "intent": [
+        30,
+        30,
+        100.0
+      ],
+      "precision": [
+        42,
+        42,
+        100.0
+      ],
+      "recall": [
+        42,
+        42,
+        100.0
+      ],
+      "f1": [
+        84,
+        84,
+        100.0
+      ],
+      "marks_context": [
+        13,
+        13,
+        100.0
+      ],
+      "correction": [
+        2,
+        2,
+        100.0
+      ],
+      "false_conflict": [
+        0,
+        27,
+        0.0
+      ],
+      "clarification": [
+        29,
+        30,
+        96.67
+      ],
+      "incorrect_confirmation": [
+        0,
+        30,
+        0.0
+      ],
+      "confirmed_set": [
+        30,
+        30,
+        100.0
+      ],
+      "unsupported_claims": [
+        0,
+        35,
+        0.0
+      ],
+      "latency_ms": {
+        "turns": 35,
+        "mean": 2.89,
+        "median": 2.885,
+        "p95": 3.782
+      },
+      "numeric": [
+        12,
+        12,
+        100.0
+      ],
+      "education": [
+        9,
+        9,
+        100.0
+      ],
+      "income": [
+        4,
+        4,
+        100.0
+      ],
+      "beneficiary": [
+        10,
+        10,
+        100.0
+      ]
+    },
+    "hi": {
+      "exact": [
+        28,
+        30,
+        93.33
+      ],
+      "intent": [
+        30,
+        30,
+        100.0
+      ],
+      "precision": [
+        39,
+        39,
+        100.0
+      ],
+      "recall": [
+        39,
+        39,
+        100.0
+      ],
+      "f1": [
+        78,
+        78,
+        100.0
+      ],
+      "marks_context": [
+        12,
+        12,
+        100.0
+      ],
+      "correction": [
+        2,
+        2,
+        100.0
+      ],
+      "false_conflict": [
+        0,
+        27,
+        0.0
+      ],
+      "clarification": [
+        28,
+        30,
+        93.33
+      ],
+      "incorrect_confirmation": [
+        0,
+        30,
+        0.0
+      ],
+      "confirmed_set": [
+        30,
+        30,
+        100.0
+      ],
+      "unsupported_claims": [
+        0,
+        33,
+        0.0
+      ],
+      "latency_ms": {
+        "turns": 33,
+        "mean": 3.758,
+        "median": 2.84,
+        "p95": 3.808
+      },
+      "numeric": [
+        12,
+        12,
+        100.0
+      ],
+      "education": [
+        8,
+        8,
+        100.0
+      ],
+      "income": [
+        5,
+        5,
+        100.0
+      ],
+      "beneficiary": [
+        10,
+        10,
+        100.0
+      ]
+    },
+    "hinglish": {
+      "exact": [
+        28,
+        30,
+        93.33
+      ],
+      "intent": [
+        30,
+        30,
+        100.0
+      ],
+      "precision": [
+        40,
+        40,
+        100.0
+      ],
+      "recall": [
+        40,
+        40,
+        100.0
+      ],
+      "f1": [
+        80,
+        80,
+        100.0
+      ],
+      "marks_context": [
+        13,
+        13,
+        100.0
+      ],
+      "correction": [
+        2,
+        2,
+        100.0
+      ],
+      "false_conflict": [
+        0,
+        27,
+        0.0
+      ],
+      "clarification": [
+        28,
+        30,
+        93.33
+      ],
+      "incorrect_confirmation": [
+        0,
+        30,
+        0.0
+      ],
+      "confirmed_set": [
+        30,
+        30,
+        100.0
+      ],
+      "unsupported_claims": [
+        0,
+        33,
+        0.0
+      ],
+      "latency_ms": {
+        "turns": 33,
+        "mean": 2.64,
+        "median": 2.685,
+        "p95": 3.121
+      },
+      "numeric": [
+        12,
+        12,
+        100.0
+      ],
+      "education": [
+        8,
+        8,
+        100.0
+      ],
+      "income": [
+        5,
+        5,
+        100.0
+      ],
+      "beneficiary": [
+        10,
+        10,
+        100.0
+      ]
+    },
+    "all": {
+      "exact": [
+        85,
+        90,
+        94.44
+      ],
+      "intent": [
+        90,
+        90,
+        100.0
+      ],
+      "precision": [
+        121,
+        121,
+        100.0
+      ],
+      "recall": [
+        121,
+        121,
+        100.0
+      ],
+      "f1": [
+        242,
+        242,
+        100.0
+      ],
+      "marks_context": [
+        38,
+        38,
+        100.0
+      ],
+      "correction": [
+        6,
+        6,
+        100.0
+      ],
+      "false_conflict": [
+        0,
+        81,
+        0.0
+      ],
+      "clarification": [
+        85,
+        90,
+        94.44
+      ],
+      "incorrect_confirmation": [
+        0,
+        90,
+        0.0
+      ],
+      "confirmed_set": [
+        90,
+        90,
+        100.0
+      ],
+      "unsupported_claims": [
+        0,
+        101,
+        0.0
+      ],
+      "latency_ms": {
+        "turns": 101,
+        "mean": 3.092,
+        "median": 2.803,
+        "p95": 3.637
+      },
+      "numeric": [
+        36,
+        36,
+        100.0
+      ],
+      "education": [
+        25,
+        25,
+        100.0
+      ],
+      "income": [
+        14,
+        14,
+        100.0
+      ],
+      "beneficiary": [
+        30,
+        30,
+        100.0
+      ]
+    }
+  }
+}

@@ -4,7 +4,7 @@ import re
 from backend.intelligence.normalization import normalize_indian_number, find_numeric_mentions
 from .state import Turn
 
-YES = {"yes", "haan", "ha", "हाँ", "हां", "जी", "जी हाँ", "ji", "ji haan"}
+YES = {"yes", "correct", "सही है", "sahi hai", "haan", "ha", "हाँ", "हां", "जी", "जी हाँ", "ji", "ji haan"}
 NO = {"no", "nahi", "nahin", "नहीं", "जी नहीं", "ji nahi"}
 SKIP = {"skip", "पता नहीं", "मुझे नहीं पता", "नहीं पता", "mujhe nahi pata", "pata nahi",
         "i do not know", "i don't know", "not sure", "maybe", "छोड़ें", "unsure"}
@@ -20,7 +20,24 @@ def answer(t: Turn) -> bool:
         t.assistant_response = t.pending_question
         t.response_type = "follow_up_question"
         return True
-    if text in SKIP or (key.startswith("document:") and re.fullmatch(
+    if key == "percentage_meaning" and t.pending_percentage is not None and text not in SKIP:
+        previous = {"previous exam", "पिछली परीक्षा", "pichhli exam"}
+        if text in previous | {"actual", "actual marks", "actual result", "actual exam result", "marks",
+                               "प्राप्त अंक", "असली अंक", "result"}:
+            t.incoming = {"marks_percentage": t.pending_percentage,
+                          "marks_context": "previous" if text in previous else "achieved"}
+            t.operation = "meaning"
+        elif text in {"target", "goal", "लक्ष्य", "मेरा लक्ष्य", "target hai"}:
+            t.operation = "target"
+        elif text in YES | NO:
+            t.operation = "repeat"
+            t.assistant_response = t.pending_question
+            t.clarification_required = True
+            t.response_type = "clarification"
+            return True
+        else:
+            return False
+    elif text in SKIP or (key.startswith("document:") and re.fullmatch(
         r"(?:i )?(?:cannot|can't) (?:get|provide|obtain)(?: it| this| that)?", text
     )):
         if key:
@@ -30,7 +47,17 @@ def answer(t: Turn) -> bool:
         t.operation = "defer"
     elif text in YES | NO:
         yes = text in YES
-        if key in t.conflicting_facts:
+        if key == "exam_context" and "marks_percentage" in t.collected_facts:
+            if yes:
+                t.incoming["marks_context"] = "previous"
+                t.confirmed_facts.add("marks_percentage")
+                t.correction = True
+                t.operation = "confirm"
+            else:
+                t.uncertain_facts.add("marks_percentage")
+                t.confirmed_facts.discard("marks_percentage")
+                t.operation = "deny"
+        elif key in t.conflicting_facts:
             proposed = t.conflicting_facts[key]
             if not proposed:
                 t.operation = "repeat"
@@ -101,11 +128,7 @@ def answer(t: Turn) -> bool:
             or any(m.original_text == text for m in find_numeric_mentions(text))
         ):
             return False
-        if len(t.confirmation_fields) > 1:
-            t.pending_field = ""
-            t.operation = "ambiguous"
-            return True
-        if key == "income_amount" and number.unit != "percent":
+        if key == "income_amount" and number.unit != "percent" and number.value < 1_000_000_000:
             t.incoming = {key: number.value}
             if t.collected_facts.get("income_approximate"):
                 t.incoming["income_approximate"] = False
@@ -114,6 +137,7 @@ def answer(t: Turn) -> bool:
                 t.incoming.update(income_owner="family", income_period="annual")
         elif key == "marks_percentage" and number.unit != "rupees" and 0 <= number.value <= 100:
             t.incoming[key] = number.value
+            t.incoming["marks_context"] = "previous" if t.selected_service_id else "achieved"
         elif key == "education_level" and number.unit == "number" and number.value in range(1, 13):
             t.incoming[key] = f"Class {number.value}"
         elif number.unit == "percent":
@@ -123,6 +147,7 @@ def answer(t: Turn) -> bool:
             return True
         t.operation = "number"
         t.correction = t.correction or key in t.conflicting_facts
+    t.pending_percentage = None
     t.pending_field = t.pending_question = ""
     t.confirmation_fields = []
     return True
@@ -130,10 +155,33 @@ def answer(t: Turn) -> bool:
 
 def merge(t: Turn):
     old, new = t.collected_facts, t.incoming
-    if "beneficiary" in new and old and old.get("beneficiary") != new["beneficiary"]:
+    if ("beneficiary" in new and old and old.get("beneficiary") != new["beneficiary"]
+            and ("beneficiary" in old or set(old) - INCOME)):
         t.conflicting_facts["beneficiary"] = {"beneficiary": new["beneficiary"]}
         return
+    if (t.correction and len(t.percentages) == 1 and t.percentages[0].kind in
+            {"target", "expected", "predicted", "attendance", "scholarship", "fee_concession", "threshold"}
+            and old.get("marks_percentage") == t.percentages[0].mention.value):
+        # A correction of meaning retracts the earlier score. No replacement score was supplied.
+        for key in ("marks_percentage", "marks_context", "previous_exam_level"):
+            if key in old:
+                t.changed.add(key)
+                old.pop(key)
+                t.fact_provenance.pop(key, None)
+                t.confirmed_facts.discard(key)
+                t.uncertain_facts.discard(key)
+                t.conflicting_facts.pop(key, None)
+    if "marks_percentage" in new:
+        if "marks_percentage" in old and new["marks_percentage"] != old["marks_percentage"] and not t.correction:
+            t.conflicting_facts["marks_percentage"] = {
+                k: new.pop(k) for k in ("marks_percentage", "marks_context", "previous_exam_level") if k in new}
+        elif old.get("marks_context") == "previous" and "previous_exam_level" not in new and (
+                t.correction or old.get("marks_percentage") == new["marks_percentage"]):
+            if new.get("marks_context") in {"achieved", "reported"}:
+                new["marks_context"] = "previous"
     for key, value in list(new.items()):
+        if key == "marks_context":
+            continue
         if key in new and key in old and old[key] != value and not t.correction:
             group = INCOME if key in INCOME else {key}
             target = "income_amount" if key in INCOME else key
@@ -168,5 +216,7 @@ def merge(t: Turn):
         if status != "unknown" or doc not in t.document_statuses:
             t.document_statuses[doc] = status
             t.changed.add("document_statuses")
-    if t.operation == "resolve":
-        t.confirmed_facts.update(new)
+    if t.operation == "resolve" and t.correction:
+        t.confirmed_facts.update(new.keys() - {"marks_context", "income_approximate", "beneficiary"})
+    if old.get("marks_context") == "unattributed":
+        t.uncertain_facts.add("marks_percentage")

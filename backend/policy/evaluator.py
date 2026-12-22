@@ -66,6 +66,8 @@ def _prepare(field, facts, conflicts, kind, unit):
             elif period != "annual":
                 return None, None, unknown("income_scope")
         if field == "previous_marks":
+            if facts.get("marks_context", "previous") != "previous":
+                return None, None, unknown("invalid_input")
             if unit != "percent":
                 return None, None, unknown("unsupported_unit")
             if not 0 <= value <= 100:

@@ -1,0 +1,143 @@
+[
+  {
+    "id": 1,
+    "lang": "en",
+    "message": "I am a final-year college student with 60% marks. What scholarships are available?",
+    "intent": "education_financial_assistance",
+    "facts": {
+      "marks_percentage": 60.0
+    },
+    "status": {
+      "marks_percentage": "self_reported"
+    },
+    "confirmed": [],
+    "awaiting": [],
+    "conflicts": [],
+    "clarification": false,
+    "reply": "I understand you’re looking for education support. Approved service information isn’t connected yet, so I can’t recommend a scheme or assess eligibility.",
+    "ms": 11.73
+  },
+  {
+    "id": 2,
+    "lang": "en",
+    "message": "I want to score 60% in my examination.",
+    "intent": "unknown",
+    "facts": {
+      "marks_percentage": 60.0
+    },
+    "status": {
+      "marks_percentage": "self_reported"
+    },
+    "confirmed": [],
+    "awaiting": [
+      "marks_percentage"
+    ],
+    "conflicts": [],
+    "clarification": false,
+    "reply": "Is this correct: marks (%): 60.0?",
+    "ms": 3.5
+  },
+  {
+    "id": 3,
+    "lang": "en",
+    "message": "I scored 60% in my previous examination.",
+    "intent": "provide_information",
+    "facts": {
+      "marks_percentage": 60.0
+    },
+    "status": {
+      "marks_percentage": "self_reported"
+    },
+    "confirmed": [],
+    "awaiting": [
+      "marks_percentage"
+    ],
+    "conflicts": [],
+    "clarification": false,
+    "reply": "I heard that marks are 60%. Is that right?",
+    "ms": 2.92
+  },
+  {
+    "id": 4,
+    "lang": "en",
+    "message": "My son is studying in Class 11. Our annual family income is ₹1,50,000. He scored 78% in Class 10. What assistance is available?",
+    "intent": "clarification",
+    "facts": {
+      "beneficiary": "son",
+      "marks_percentage": 78.0,
+      "income_amount": 150000.0,
+      "income_period": "annual",
+      "income_owner": "family"
+    },
+    "status": {
+      "education_level": "conflicting",
+      "marks_percentage": "self_reported",
+      "income_amount": "self_reported",
+      "income_period": "self_reported",
+      "income_owner": "self_reported",
+      "beneficiary": "self_reported"
+    },
+    "confirmed": [],
+    "awaiting": [],
+    "conflicts": [
+      "education_level"
+    ],
+    "clarification": true,
+    "reply": "Please clarify: education level?",
+    "ms": 3.98
+  },
+  {
+    "id": 5,
+    "lang": "hi",
+    "message": "मेरा बेटा ग्यारहवीं कक्षा में पढ़ता है। परिवार की सालाना आय डेढ़ लाख रुपये है। उसे दसवीं में 78 प्रतिशत अंक मिले हैं।",
+    "intent": "clarification",
+    "facts": {
+      "beneficiary": "son",
+      "marks_percentage": 78.0,
+      "income_amount": 150000.0,
+      "income_period": "annual",
+      "income_owner": "family"
+    },
+    "status": {
+      "education_level": "conflicting",
+      "marks_percentage": "self_reported",
+      "income_amount": "self_reported",
+      "income_period": "self_reported",
+      "income_owner": "self_reported",
+      "beneficiary": "self_reported"
+    },
+    "confirmed": [],
+    "awaiting": [],
+    "conflicts": [
+      "education_level"
+    ],
+    "clarification": true,
+    "reply": "कृपया स्पष्ट करें: शिक्षा स्तर?",
+    "ms": 2.81
+  },
+  {
+    "id": 6,
+    "lang": "hinglish",
+    "message": "Mera beta class 11 mein hai aur family income dedh lakh hai. Uske 78 percent marks hain.",
+    "intent": "clarification",
+    "facts": {
+      "beneficiary": "son",
+      "education_level": "Class 11",
+      "marks_percentage": 78.0
+    },
+    "status": {
+      "education_level": "self_reported",
+      "marks_percentage": "self_reported",
+      "income_amount": "conflicting",
+      "beneficiary": "self_reported"
+    },
+    "confirmed": [],
+    "awaiting": [],
+    "conflicts": [
+      "income_amount"
+    ],
+    "clarification": true,
+    "reply": "Please clarify karein: income?",
+    "ms": 2.65
+  }
+]

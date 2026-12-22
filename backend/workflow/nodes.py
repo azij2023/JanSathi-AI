@@ -15,6 +15,8 @@ from backend.policy.explanations import render
 from backend.policy.schemas import Status
 from backend.knowledge.graph_queries import get_service_requirements
 from .documents import assess_documents, ask_document, canonical, observe, prepare_document_summary
+from backend.intelligence.semantics import RESULTS, SPEAKER_RESULT
+from .confirmation import acknowledge_percentage, ask_percentage, confirm
 from .context import answer, merge
 from .questions import FIELD, LABELS, ask, clarify, describe, local, select
 from .state import Turn
@@ -79,12 +81,40 @@ async def extract(t, generator):
     t.correction = a.correction_detected or a.intent == "correct_information"
     values = a.model_dump(exclude_none=True)
     t.incoming = {k: v for k, v in values.items() if k in LABELS or k == "income_approximate"}
+    t.percentages = getattr(result, "percentages", ())
+    reported = next((p for p in t.percentages if p.kind in RESULTS), None)
+    if "marks_percentage" in t.incoming:
+        if not reported:
+            t.incoming.pop("marks_percentage")
+        else:
+            context = reported.kind
+            if (t.collected_facts.get("beneficiary") not in {None, "self"}
+                    and SPEAKER_RESULT.search(t.current_message) and "beneficiary" not in t.incoming
+                    # Isolated scripted policy replays correct the single existing score in place.
+                    and not (t.development and t.correction and "marks_percentage" in t.collected_facts)):
+                context = "unattributed"
+                t.conflicting_facts["beneficiary"] = {}
+                t.incoming.pop("previous_exam_level", None)
+                if t.correction:
+                    t.collected_facts.pop("previous_exam_level", None)
+                    t.fact_provenance.pop("previous_exam_level", None)
+                    t.confirmed_facts.discard("previous_exam_level")
+            elif "previous_exam_level" in t.incoming:
+                exam = t.incoming["previous_exam_level"]
+                grade = t.incoming.get("education_level", t.collected_facts.get("education_level"))
+                if grade and grade != f"Class {int(exam.split()[-1]) + 1}":
+                    context = "reported"
+                else:
+                    context = "previous"
+            elif t.selected_service_id and (t.pending_field == "marks_percentage"
+                                            or context == "achieved" and t.development):
+                # The isolated pathways ask for a single past result. Public chat has no such scope.
+                context = "previous"
+            t.incoming["marks_context"] = context
+    t.pending_field = t.pending_question = ""
+    t.confirmation_fields = []
+    t.pending_percentage = None
     t.documents = a.document_states
-    if not t.correction and re.search(r"\d[\d,]*\s+(?:or|या|ya)\s+\d", t.current_message, re.I):
-        for key in ("income_amount", "marks_percentage"):
-            if key in t.incoming:
-                t.incoming.pop(key)
-                t.conflicting_facts[key] = {}
     for key in getattr(result, "conflict_fields", ()):
         if key in LABELS:
             t.conflicting_facts[key] = {}
@@ -119,6 +149,15 @@ def merge_turn(t):
             observe(t, {d["document_id"]: d for d in get_service_documents(t.selected_service_id)})
         clarify(t)
         return "finalize"
+    if t.percentages and not any(p.kind in RESULTS for p in t.percentages) and t.current_intent not in INQUIRIES:
+        if len(t.percentages) == 1 and t.percentages[0].kind == "ambiguous":
+            t.pending_percentage = t.percentages[0].mention.value
+            ask_percentage(t)
+            return "finalize"
+        if any(p.kind in {"invalid", "ambiguous"} for p in t.percentages):
+            ask(t, "", local(t, "What does each percentage refer to?", "प्रतिशत किस बारे में है?",
+                             "Percentage kis baare mein hai?"), "percentage_meaning")
+            return "finalize"
     if t.current_intent in INQUIRIES or t.selected_service_id or t.development:
         return "knowledge"
     return "respond"
@@ -134,6 +173,21 @@ def unavailable(t):
 
 
 def knowledge(t):
+    if (t.collected_facts.get("education_stage") or t.collected_facts.get("course")) and (
+            t.development or t.knowledge_mode != "approved" or not config.KNOWLEDGE_PACK_PATH):
+        t.selected_service_id = None
+        t.candidate_service_ids.clear()
+        t.required_fields.clear()
+        t.missing_fields.clear()
+        t.retrieved_source_ids.clear()
+        t.evidence_references.clear()
+        t.invalidate_assessments()
+        t.response_type = t.workflow_status = "knowledge_unavailable"
+        t.assistant_response = local(t,
+            "I don’t have approved information on college scholarships, so I can’t recommend a scheme or assess eligibility.",
+            "मेरे पास कॉलेज की छात्रवृत्तियों की स्वीकृत जानकारी नहीं है। मैं कोई योजना या पात्रता नहीं बता सकता।",
+            "College scholarships ki approved jaankari nahi hai. Main scheme suggest ya eligibility assess nahi kar sakta.")
+        return "finalize"
     # Neither a request body nor an inferred intent can enable demo mode.
     expected = "demo" if t.development else "approved"
     if t.knowledge_mode != expected:
@@ -294,25 +348,34 @@ def respond(t):
             "missing_context")
     elif t.operation == "deny":
         ask(t, "", local(t, "What should I correct?", "क्या सुधारना है?", "Kya correct karna hai?"), "correction")
+    elif t.operation == "meaning" and "marks_percentage" in t.incoming:
+        confirm(t, "marks_percentage")
     elif t.operation or not t.assistant_response:
         t.assistant_response = local(t, "Noted.", "ठीक है।", "Theek hai.")
         t.response_type = "confirmation" if t.operation == "confirm" else "acknowledgement"
         if t.operation in {"resolve", "number"} and t.incoming:
             t.assistant_response += " " + describe(t, t.incoming)
-    elif t.changed and t.current_intent in {"provide_information", "correct_information", "unknown"} and not t.error:
-        t.confirmation_fields = sorted(t.changed - {"document_statuses"})
-        if t.correction or t.current_intent == "unknown" or (t.changed == {"education_level"} and "beneficiary" not in t.incoming):
-            details = describe(t, t.incoming)
-            t.assistant_response = local(t, f"Is this correct: {details}?", f"क्या यह सही है: {details}?",
-                                         f"Kya yeh sahi hai: {details}?")
-        t.pending_field = next((x for x in ("income_amount", "marks_percentage", "education_level")
-                                if x in t.changed), "")
-        t.pending_question = t.assistant_response
-        t.response_type = "confirmation"
+    elif t.current_intent in {"provide_information", "correct_information", "unknown"} and not t.error:
+        key = next((k for k in ("marks_percentage", "income_amount", *LABELS) if k in t.changed and k in t.collected_facts), None)
+        if key:
+            confirm(t, key)
+        elif t.percentages and not any(p.kind in RESULTS for p in t.percentages):
+            t.assistant_response = acknowledge_percentage(t)
+        elif t.changed == {"document_statuses"}:
+            t.response_type = "acknowledgement"
+            t.assistant_response = local(t, "I’ve noted the document details.", "दस्तावेज़ों की जानकारी दर्ज कर ली है।",
+                                         "Document ki details note kar li hain.")
+        elif t.current_intent == "provide_information" and not t.documents:
+            t.assistant_response = local(t, "Noted.", "ठीक है।", "Theek hai.")
     return "finalize"
 
 
 def finalize(t):
+    if t.response_type in {"greeting", "authority_boundary", "unsupported_request"} or (
+            t.response_type == "information_summary" and not t.selected_service_id):
+        t.confirmation_fields.clear()
+        t.pending_field = t.pending_question = ""
+        t.pending_percentage = None
     if t.response_type == "confirmation":
         t.clarification_required = False
         t.clarification_reason = ""

@@ -78,7 +78,9 @@ def _fact_confirmation(merged: MergedFacts, language: LanguageId) -> str:
 
     if language == "en":
         details: list[str] = []
-        if beneficiary and education:
+        if education and (not beneficiary or beneficiary.value == "self"):
+            details.append(f"you are in {education.value}")
+        elif beneficiary and education:
             details.append(f"your {beneficiary.value} is in {education.value}")
         if income:
             owner_text = f"{owner.value} " if owner else ""
@@ -95,8 +97,11 @@ def _fact_confirmation(merged: MergedFacts, language: LanguageId) -> str:
 
     if language == "hi":
         details = []
-        if beneficiary and education:
-            relation = {"son": "आपका बेटा", "daughter": "आपकी बेटी", "child": "आपका बच्चा"}.get(beneficiary.value, "आपका बच्चा")
+        if education and (not beneficiary or beneficiary.value == "self"):
+            details.append(f"आप {education.value} में हैं")
+        elif beneficiary and education:
+            relation = {"son": "आपका बेटा", "daughter": "आपकी बेटी", "child": "आपका बच्चा",
+                        "brother": "आपका भाई", "sister": "आपकी बहन"}.get(beneficiary.value, "आपका आश्रित")
             details.append(f"{relation} {education.value} में है")
         if income:
             owner_text = "परिवार की " if owner and owner.value == "family" else "व्यक्तिगत " if owner and owner.value == "personal" else ""
@@ -111,8 +116,11 @@ def _fact_confirmation(merged: MergedFacts, language: LanguageId) -> str:
         return "मैंने समझा कि " + " और ".join(details) + "। क्या यह सही है?"
 
     details = []
-    if beneficiary and education:
-        relation = {"son": "aapka beta", "daughter": "aapki beti", "child": "aapka bachcha"}.get(beneficiary.value, "aapka bachcha")
+    if education and (not beneficiary or beneficiary.value == "self"):
+        details.append(f"aap {education.value} mein hain")
+    elif beneficiary and education:
+        relation = {"son": "aapka beta", "daughter": "aapki beti", "child": "aapka bachcha",
+                    "brother": "aapka bhai", "sister": "aapki behen"}.get(beneficiary.value, "aapka dependent")
         details.append(f"{relation} {education.value} mein hai")
     if income:
         owner_text = "family ki " if owner and owner.value == "family" else "personal " if owner and owner.value == "personal" else ""
@@ -138,6 +146,8 @@ def _response_for_intent(merged: MergedFacts, language: LanguageId) -> str:
         return _conflict_question(merged, language)
     if values.get("correction_detected"):
         corrected = values.get("corrected_value")
+        if values.get("corrected_field") == "education_level":
+            return _fact_confirmation(merged, language)
         if values.get("corrected_field") == "marks_percentage":
             if language == "en":
                 return f"Thanks for the correction. I’ve updated your marks to {corrected}. Is that right?"

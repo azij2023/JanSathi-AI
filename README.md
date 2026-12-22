@@ -6,6 +6,12 @@
 
 JanSathi AI is a voice-first citizen service assistant designed to guide people through one organizer-selected essential service journey using approved information. It supports Hindi, English, and Hinglish and provides guidance—not official eligibility decisions or live government integration.
 
+## Multilingual understanding
+
+[Step 19.2](docs/SEMANTIC_UNDERSTANDING.md) separates exam results from goals, attendance and aid percentages. It tracks current studies, prior exams and income scope across English, Hindi and Hinglish. Short answers apply to the pending question. Public chat continues to withhold service guidance when approved knowledge is unavailable.
+
+The [offline evaluator](evaluation/run_step19_2_evaluation.py) reproduced six known regressions and matched 85/90 new synthetic cases, including 27/30 frozen cases. Five answers asked an extra question about the exam. The [results](evaluation/step19_2_results.json) include all mismatches and timings.
+
 ## Technology stack
 
 - **Frontend:** React, Vite, Tailwind CSS, Lucide React, Recharts, React Flow (development dashboard)

@@ -520,3 +520,13 @@ Recorded 13 scenarios and 14 turns through the existing offline workflow. The no
 Preserved archived results. The repeated Step 7.5 set yielded 32/36 intent, 87.5% field F1 and 16/18 document states. F33 expects pending despite future-intent wording. The Step 7.3 rerun returned 46/60 development and 4/12 held-out intent matches. Twenty intents were unknown. Four previously failed hybrid examples matched their expected fields on deterministic replay. Live reliability and multilingual speech accuracy remain unverified.
 
 Validation passed 503 backend tests including local E5, 34 frontend tests, production build, lint, pip check and npm dependency checks. Chrome exercised six tabs, service changes, evidence links, traces, charts, failures, assistant and report navigation at 1440, 820 and 390 pixels. A tablet rerun exposed a node measurement race during service changes. The graph now initializes node sizes and owns its measured layout per view. No paid services, new model downloads or live Groq calls were used.
+
+## Step 19.2 — Multilingual semantic understanding and confirmation
+
+Reproduced the six Step 19.1 cases on d44be3c in isolated sessions. Prepared 60 development and 30 frozen cases before changing the extraction rules. [The implementation and evaluation notes](SEMANTIC_UNDERSTANDING.md) include the original and updated interpretations, language breakdown, timings and remaining mismatches.
+
+Added clause-based percentage roles, separate current and exam classes, higher education fields, broader family relationships, whole-token income parsing and compound assistance intents. Scoped questions now control which facts a short answer confirms. Updated consented session restoration and report labels without changing tables. Public chat retains the approved-knowledge boundary.
+
+All six diagnostic cases matched. The new synthetic evaluation matched 58/60 development and 27/30 frozen cases. All five mismatches were additional exam questions. The 101 turns had a 2.803 ms median. The older Step 7.3 d31 negated income example now disagrees with its second-amount label. Historical results are unchanged.
+
+Validation passed 585 backend and 34 frontend tests including all 537 baseline tests. Policy, document and report replays matched 54/54, 48/48 and 40/40. The 25-turn workflow replay, frontend build, lint, pip check and npm dependency listing passed. No live Groq calls, paid services or new model downloads were used.

@@ -108,17 +108,17 @@ def find_numeric_mentions(text: str) -> list[NumericMention]:
             mentions.append(NumericMention(value, "rupees", match.start(), match.end(), text[match.start():match.end()]))
 
     scaled_pattern = re.compile(
-        r"(?<![\w.])(?P<number>\d[\d,]*(?:\.\d+)?)\s*(?P<scale>lakh|lac|लाख|thousand|हज़ार|हजार|hazaar|hazar|k)(?!\w)",
+        r"(?<![\w.])(?P<number>\d[\d,]*(?:\.\d+)?)\s*(?P<scale>lakhs?|lacs?|लाख|thousand|हज़ार|हजार|hazaar|hazar|k)(?!\w)",
         re.IGNORECASE,
     )
     for match in scaled_pattern.finditer(source):
-        multiplier = 100_000 if match.group("scale").casefold() in {"lakh", "lac", "लाख"} else 1_000
+        multiplier = 100_000 if match.group("scale").casefold() in {"lakh", "lakhs", "lac", "lacs", "लाख"} else 1_000
         mentions.append(NumericMention(
             _number_value(match.group("number")) * multiplier, "rupees", match.start(), match.end(),
             text[match.start():match.end()],
         ))
 
-    currency_or_grouped = re.compile(r"(?:₹\s*)?(?P<number>\d{1,3}(?:,\d{2})*,\d{3})(?!\d)")
+    currency_or_grouped = re.compile(r"(?<![\w,])(?:₹\s*)?(?P<number>\d{1,3}(?:,\d{2})*,\d{3})(?!\w)")
     for match in currency_or_grouped.finditer(source):
         mentions.append(NumericMention(
             _number_value(match.group("number")), "rupees" if "₹" in match.group(0) else "number", match.start(), match.end(),
@@ -157,66 +157,59 @@ def normalize_indian_number(expression: str) -> NormalizedNumber | None:
 
 
 _INCOME_ANCHOR = re.compile(
-    r"income|salary|earnings|earn|earns|aamdani|aamdanee|kamai|kamaai|आय|आमदनी|कमाई|वेतन|कमाता|कमाती",
-    flags=re.IGNORECASE,
+    r"\b(?:income|salary|earnings|earns?|aamdani|aamdanee|kamai|kamaai|aay)\b(?!\s+certificate)"
+    r"|(?<![\wा-ौ])आय(?![\wा-ौ]|\s+प्रमाण)|आमदनी|कमाई|वेतन|कमाता|कमाती", re.I,
 )
+# Consume a whole token before deciding whether it is money. A suffix check
+# inside a greedy digit regex used to allow the '7' in '78 percent'.
+_NUMBER = re.compile(r"(?<![\w/.-])(?<!\d,)\d+(?:,\d+)*(?:\.\d+)?(?!\w)")
+_NOT_MONEY = re.compile(
+    r"\b(?:expenses?|cost|fees?|marks?|scor(?:e|ed)|class|grade|age|years? old|semester|sem|roll|id|"
+    r"phone|contact|mobile|number|account|certificate|aadha+r|date|exam|registration|students?|attendance|"
+    r"loan|rent|price|pin|code|discount|rank|tax|application)\b|खर्च|अंक|कक्षा|उम्र|फीस|नंबर|फोन|प्रमाण|सेमेस्टर", re.I)
+_NON_AMOUNT_SUFFIX = re.compile(
+    r"\s*(?:%|percent|per cent|प्रतिशत|fees?\b|फीस|marks?\b|out of|/|[-:]\d|years? old|साल का|अंक|students?|people|months?\b|days?\b)", re.I)
 
 
 def income_amount_mentions(text: str) -> list[NumericMention]:
-    """Return money expressions connected to explicit income wording only."""
-
+    """Associate monetary tokens with income, including a coordinated second value."""
     source = _canonical_digits(text)
-    mentions = [mention for mention in find_numeric_mentions(text) if mention.unit in {"rupees", "number"}]
-
-    # Plain integers are accepted only when attached to an income keyword.
-    bare_amount = re.compile(
-        r"(?:income|salary|earnings|earn|earns|aamdani|aamdanee|kamai|kamaai|आय|आमदनी|कमाई|वेतन|कमाता|कमाती)"
-        r"[^\d₹]{0,24}(?:₹\s*)?(?P<number>\d[\d,]*(?:\.\d+)?)(?!\s*(?:%|percent|प्रतिशत))",
-        flags=re.IGNORECASE,
-    )
-    for match in bare_amount.finditer(source):
-        number_start = match.start("number")
-        number_end = match.end("number")
-        if any(number_start >= item.start and number_end <= item.end for item in mentions):
+    anchors = list(_INCOME_ANCHOR.finditer(source))
+    if not anchors:
+        return []
+    tokens = find_numeric_mentions(text)
+    for match in _NUMBER.finditer(source):
+        if any(match.start() < n.end and match.end() > n.start for n in tokens):
             continue
-        mentions.append(NumericMention(
-            _number_value(match.group("number")), "rupees", number_start, number_end,
-            text[number_start:number_end],
-        ))
-
-    mentions = _deduplicate_mentions(mentions)
-    correction_cue = _CORRECTION_CUE.search(source)
-    historical_change = re.search(
-        r"\b(?:last year|previous year|this year|in the current year)\b|पिछले साल|इस साल|पिछले वर्ष|इस वर्ष",
-        source,
-        flags=re.IGNORECASE,
-    )
-    if (correction_cue or historical_change) and _INCOME_ANCHOR.search(source):
-        for match in re.finditer(r"(?<!\w)(?P<number>\d{4,7})(?!\w)", source):
-            if any(match.start() >= item.start and match.end() <= item.end for item in mentions):
+        if len(match[0]) > 12 or not re.fullmatch(r"(?:\d+|\d{1,3}(?:,\d{2})*,\d{3})(?:\.\d+)?", match[0]):
+            continue
+        tokens.append(NumericMention(_number_value(match[0]), "number", *match.span(), text[slice(*match.span())]))
+    change = has_correction_cue(text) or re.search(r"this year|इस साल|इस वर्ष", source, re.I)
+    amounts = []
+    for token in sorted(tokens, key=lambda n: n.start):
+        prefix, suffix = source[:token.start], source[token.end:]
+        if token.unit == "percent" or _NON_AMOUNT_SUFFIX.match(suffix) or token.value >= 1_000_000_000:
+            continue
+        if token.unit == "number" and (token.value < 100 or 1900 <= token.value <= 2100
+                                      and not re.match(r"\s*(?:rupees?|रुपये|per month)", suffix, re.I)):
+            continue
+        prior = [a for a in anchors if a.end() <= token.start]
+        following = [a for a in anchors if a.start() >= token.end]
+        between = prefix[prior[-1].end():] if prior else None
+        if between is None and following and (change or token.unit == "rupees"):
+            between = source[token.end:following[0].start()]
+        if between is None or len(between) > 90 or _NOT_MONEY.search(between):
+            continue
+        if re.search(r"[!?।]|\.(?!\d)", between) and not change:
+            continue
+        if amounts and prior and prior[-1].end() <= amounts[-1].start:
+            link = source[amounts[-1].end:token.start]
+            if not change and not re.fullmatch(
+                    r"\s*(?:rupees|रुपये|monthly|yearly|annual(?:ly)?|per (?:month|year)|मासिक|सालाना)?"
+                    r"\s*(?:and|or|या|और|ya|aur|,)\s*", link, re.I):
                 continue
-            mentions.append(NumericMention(
-                _number_value(match.group("number")), "rupees", match.start(), match.end(),
-                text[match.start():match.end()],
-            ))
-        mentions = _deduplicate_mentions(mentions)
-        if len(mentions) == 2:
-            return mentions
-    contextual: list[NumericMention] = []
-    for mention in mentions:
-        window_start = max(0, mention.start - 80)
-        window_end = min(len(source), mention.end + 16)
-        window = source[window_start:window_end]
-        anchors = list(_INCOME_ANCHOR.finditer(window))
-        relevant = [anchor for anchor in anchors if window_start + anchor.start() <= mention.start]
-        if not relevant:
-            continue
-        nearest = relevant[-1]
-        between = source[window_start + nearest.end():mention.start]
-        if re.search(r"\b(?:expense|expenses|marks?|score|class|grade|age|fees?)\b|खर्च|अंक|कक्षा|उम्र", between, re.IGNORECASE):
-            continue
-        contextual.append(mention)
-    return contextual
+        amounts.append(token)
+    return amounts
 
 
 _CORRECTION_CUE = re.compile(
@@ -226,19 +219,24 @@ _CORRECTION_CUE = re.compile(
 )
 
 
-def normalize_income_details(text: str) -> NormalizedIncome | None:
+def normalize_income_details(text: str, *, mentions: list[NumericMention] | None = None) -> NormalizedIncome | None:
     """Normalize one contextual income amount, retaining corrections and ambiguity."""
 
     source = _canonical_digits(text)
-    values = income_amount_mentions(text)
+    values = income_amount_mentions(text) if mentions is None else mentions
     correction = _CORRECTION_CUE.search(source)
     historical_change = bool(re.search(
         r"\b(?:last year|previous year|this year|in the current year)\b|पिछले साल|इस साल|पिछले वर्ष|इस वर्ष",
         source,
         flags=re.IGNORECASE,
     ))
+    if len(values) == 2 and re.search(r"\b(?:or|ya)\b|(?<!\S)या\s", source[values[0].end:values[1].start], re.I):
+        return None
     if len(values) == 2 and correction:
         previous, corrected = values
+        if re.search(r"\bnot\s*$", source[previous.end:corrected.start], re.I) or re.match(
+                r"\s*(?:nahin?|नहीं)", source[corrected.end:], re.I):
+            corrected, previous = values
         amount = corrected.value
         correction_detected = True
         previous_text = previous.original_text
@@ -257,20 +255,36 @@ def normalize_income_details(text: str) -> NormalizedIncome | None:
     else:
         return None
 
+    # Scope ownership and period to the amount's clause. An exam last year
+    # or a separate statement about a family must not annualize personal income.
+    chosen = corrected if len(values) == 2 else values[0]
+    before, after = source[:chosen.start], source[chosen.end:]
+    boundary = r"[!?;।]|\.(?!\d)|\b(?:and|but|aur|lekin)\b|और|लेकिन"
+    local = (re.split(boundary, before, flags=re.I)[-1] + chosen.original_text
+             + re.split(boundary, after, maxsplit=1, flags=re.I)[0])
+    if _INCOME_ANCHOR.search(local):
+        source = local
+    if len(values) == 2 and correction_detected:
+        replacement = (text[previous.end:] if chosen.start > previous.start else text[:previous.start])
+        if _INCOME_ANCHOR.search(replacement) and corrected.start > previous.start:
+            source = replacement
+    if historical_change and len(values) == 2 and not correction_detected:
+        source = text
+
     monthly = bool(re.search(
         r"monthly|per month|each month|a month|मासिक|प्रतिमाह|हर महीने|महीने की|mahine ka|mahine ki|prati mahina",
         source,
         flags=re.IGNORECASE,
     ))
     annual = bool(re.search(
-        r"annual|annually|yearly|per year|a year|last year|this year|previous year|सालाना|वार्षिक|साल की|हर साल|पिछले साल|इस साल|पिछले वर्ष|इस वर्ष|saalana|prati varsh|per annum",
+        r"annual|annually|yearly|per year|a year|last year|this year|previous year|सालाना|वार्षिक|साल की|हर साल|पिछले साल|इस साल|पिछले वर्ष|इस वर्ष|saalana|salana|prati varsh|per annum",
         source,
         flags=re.IGNORECASE,
     ))
     period = "monthly" if monthly and not annual else "annual" if annual and not monthly else None
 
     family = bool(re.search(
-        r"family|household|परिवार|पारिवारिक|घर की|parivar|ghar ki",
+        r"\bour (?:(?:annual|monthly) )?income|family|household|परिवार|पारिवारिक|घर की|parivar|ghar ki",
         source,
         flags=re.IGNORECASE,
     ))
@@ -281,7 +295,7 @@ def normalize_income_details(text: str) -> NormalizedIncome | None:
         flags=re.IGNORECASE,
     ))
     personal = bool(re.search(
-        r"\bmy\s+(?:(?:personal|annual|monthly|yearly)\s+)?(?:income|salary|earnings)\b|\bi\s+(?:earn|make|receive|get)\b|personal income|मेरी (?:आय|कमाई|सैलरी|salary)|meri (?:(?:annual|monthly|yearly) )?(?:aay|salary|income)",
+        r"\bmy\s+(?:(?:personal|annual|monthly|yearly)\s+)?(?:income|salary|earnings)\b|\bi\s+(?:earn|make|receive|get)\b|personal income|मेरी (?:(?:वार्षिक|मासिक|सालाना) )?(?:आय|कमाई|सैलरी|salary|आमदनी)|meri (?:(?:annual|monthly|yearly) )?(?:aay|salary|income)",
         source,
         flags=re.IGNORECASE,
     ))

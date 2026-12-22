@@ -22,6 +22,7 @@ from groq import (
 
 from backend import config
 from backend.api.schemas import LanguageId
+from backend.intelligence.semantics import Percentage
 from backend.intelligence.deterministic_extraction import extract_deterministic_facts
 from backend.intelligence.fact_merger import MergedFacts, merge_facts, values_from_merged
 from backend.intelligence.prompts import build_system_prompt, build_user_prompt
@@ -148,6 +149,7 @@ class GenerationResult:
     current_stage: str
     provider_error_kind: str | None = None
     conflict_fields: tuple[str, ...] = ()
+    percentages: tuple[Percentage, ...] = ()
 
 
 def has_groq_credentials() -> bool:
@@ -238,6 +240,7 @@ async def generate_reply(
         current_stage=stage,
         provider_error_kind=provider_error_kind,
         conflict_fields=tuple(merged.conflicts),
+        percentages=deterministic.percentages,
     )
 
 
@@ -348,7 +351,11 @@ def _to_structured_reply(
         "requested_service": values.get("requested_service"),
         "beneficiary": values.get("beneficiary"),
         "education_level": values.get("education_level"),
-        "completed_education_level": values.get("completed_education_level"),
+        **{k: values.get(k) for k in ("education_stage", "academic_year", "semester", "course",
+                                    "student_status", "previous_exam_level")},
+        "completed_education_level": (values.get("completed_education_level")
+            if "completed_education_level" in values and not merged.fields["completed_education_level"].requires_confirmation
+            else None),
         "marks_percentage": values.get("marks_percentage"),
         "income_amount": values.get("income_amount"),
         "income_period": values.get("income_period"),
