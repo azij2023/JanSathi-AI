@@ -22,7 +22,7 @@ function VoiceAssistant({ language, t }) {
   const [pendingTranscript, setPendingTranscript] = useState(null)
   const [showSpeechSettings, setShowSpeechSettings] = useState(false)
   const {
-    messages, saved, progressBusy, sessionId,
+    messages, saved, progressBusy, sessionId, demo,
     isProcessing,
     errorCode,
     canRetry,
@@ -197,9 +197,9 @@ function VoiceAssistant({ language, t }) {
     <section className="panel assistant-panel" aria-labelledby="voice-title">
       <div className="assistant-topline">
         <StatusBadge tone="teal" dot>{t.prototype}</StatusBadge>
-        <Button className="restart-button" icon={RotateCcw} onClick={restartConversation} disabled={progressBusy}>{progress.start}</Button>
+        <Button className="restart-button" icon={RotateCcw} onClick={restartConversation} disabled={progressBusy}>{t.demoRestart || progress.start}</Button>
       </div>
-      <SavedSessionsPanel key={sessionId || "new"} language={language} onSwitch={clearWorkspace} />
+      {!demo && <SavedSessionsPanel key={sessionId || "new"} language={language} onSwitch={clearWorkspace} />}
       <div className="voice-welcome">
         <div className="voice-icon" aria-hidden="true"><AudioLines size={22} /></div>
         <h2 id="voice-title">{t.voiceTitle}</h2>

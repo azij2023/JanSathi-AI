@@ -530,3 +530,11 @@ Added clause-based percentage roles, separate current and exam classes, higher e
 All six diagnostic cases matched. The new synthetic evaluation matched 58/60 development and 27/30 frozen cases. All five mismatches were additional exam questions. The 101 turns had a 2.803 ms median. The older Step 7.3 d31 negated income example now disagrees with its second-amount label. Historical results are unchanged.
 
 Validation passed 585 backend and 34 frontend tests including all 537 baseline tests. Policy, document and report replays matched 54/54, 48/48 and 40/40. The 25-turn workflow replay, frontend build, lint, pip check and npm dependency listing passed. No live Groq calls, paid services or new model downloads were used.
+
+## Step 19.3 — Interactive fictional demonstration
+
+Connected the [development demo](INTERACTIVE_DEMO.md) to the existing multilingual LangGraph workflow, local hybrid retrieval, graph evidence, policy and document engines, and Step 17.1 report view. The browser starts empty and supports corrections, language changes, restart, exit and printing. The backend requires explicit development flags and loopback access. Separate ownership, expiring memory and a provider-free workflow isolate the demo from saved citizen sessions.
+
+The original 21 synthetic expectations matched 12 initially and 15 after handling comma-separated document lists. Case 1 confirmed the income owner and period alongside the amount. Cases 4, 6, 12, 13 and 20 returned meaningful partial readiness where the original expectations contained null. All failures are retained. Separate follow-up checks reconciled the confirmed fields and checklist counts. Across 112 local API turns the cold first request took 7.90 s, median 21.13 ms and p95 45.70 ms.
+
+All 619 baseline tests and 25 additions passed (606 backend, 38 frontend). The production build, lint, pip check and npm dependency listing passed. Semantic results stayed at 85/90, including 27/30 frozen. Policy, document and report replays matched 54/54, 48/48 and 40/40. Chrome exercised three languages, edited a simulated transcript, printed nine pages across three reports and verified restart and exit. The browser check waits for the public view to render after navigation. No real microphone assessment, live Groq requests, paid services or new model downloads.

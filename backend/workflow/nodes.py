@@ -16,6 +16,7 @@ from backend.policy.schemas import Status
 from backend.knowledge.graph_queries import get_service_requirements
 from .documents import assess_documents, ask_document, canonical, observe, prepare_document_summary
 from backend.intelligence.semantics import RESULTS, SPEAKER_RESULT
+from . import interactive
 from .confirmation import acknowledge_percentage, ask_percentage, confirm
 from .context import answer, merge
 from .questions import FIELD, LABELS, ask, clarify, describe, local, select
@@ -64,9 +65,17 @@ def initialize(t: Turn):
         t.assistant_response = describe(t, t.collected_facts) or local(
             t, "No details recorded yet.", "अभी कोई जानकारी दर्ज नहीं है।", "Abhi koi details nahi hain.")
         return "finalize"
+    if t.interactive and interactive.OTHER.search(t.current_message):
+        t.current_intent = t.response_type = "unsupported_request"
+        t.assistant_response = local(t, "This demo only covers student support. You can ask about school expenses.",
+            "यह डेमो केवल विद्यार्थी सहायता के लिए है। स्कूल के खर्च के बारे में पूछ सकते हैं।",
+            "Yeh demo sirf student support ke liye hai. School fees ke baare mein pooch sakte hain.")
+        return "finalize"
     if answer(t):
         t.current_intent = "provide_information"
         t.processing_route = "contextual"
+        if t.interactive and t.operation == "ambiguous" and t.candidate_service_ids:
+            return "merge"
         return "respond" if t.operation in {"repeat", "ambiguous"} else "merge"
     return "extract"
 
@@ -91,7 +100,7 @@ async def extract(t, generator):
             if (t.collected_facts.get("beneficiary") not in {None, "self"}
                     and SPEAKER_RESULT.search(t.current_message) and "beneficiary" not in t.incoming
                     # Isolated scripted policy replays correct the single existing score in place.
-                    and not (t.development and t.correction and "marks_percentage" in t.collected_facts)):
+                    and not (t.development and not t.interactive and t.correction and "marks_percentage" in t.collected_facts)):
                 context = "unattributed"
                 t.conflicting_facts["beneficiary"] = {}
                 t.incoming.pop("previous_exam_level", None)
@@ -107,13 +116,14 @@ async def extract(t, generator):
                 else:
                     context = "previous"
             elif t.selected_service_id and (t.pending_field == "marks_percentage"
-                                            or context == "achieved" and t.development):
+                                            or context == "achieved" and t.development and not t.interactive):
                 # The isolated pathways ask for a single past result. Public chat has no such scope.
                 context = "previous"
             t.incoming["marks_context"] = context
-    t.pending_field = t.pending_question = ""
-    t.confirmation_fields = []
-    t.pending_percentage = None
+    if not t.interactive or a.intent not in {"greeting", "unsupported_request", "official_approval_request"}:
+        t.pending_field = t.pending_question = ""
+        t.confirmation_fields = []
+        t.pending_percentage = None
     t.documents = a.document_states
     for key in getattr(result, "conflict_fields", ()):
         if key in LABELS:
@@ -144,6 +154,8 @@ def merge_turn(t):
         t.evidence_references = [ref for ref in t.evidence_references if ref[0] not in affected]
         t.retrieved_source_ids = [sid for sid in t.retrieved_source_ids if sid not in affected]
     if t.conflicting_facts:
+        if t.interactive and t.conflicting_facts.keys() & {"income_amount", "beneficiary"}:
+            interactive.drop_selection(t)
         if (t.development and t.selected_service_id and t.knowledge_mode == "demo"
                 and "beneficiary" not in t.conflicting_facts):
             observe(t, {d["document_id"]: d for d in get_service_documents(t.selected_service_id)})
@@ -237,7 +249,7 @@ def assess(t):
     t.invalidate_assessments()
     try:
         report = evaluate_service_requirements(t.selected_service_id, t.collected_facts,
-            conflicts=set(t.conflicting_facts) | (t.uncertain_facts - t.deferred_fields),
+            conflicts=t.assessment_conflicts(),
             development=t.development)
     except (KnowledgeUnavailableError, ValueError, OSError):
         return unavailable(t)
@@ -246,7 +258,7 @@ def assess(t):
         return unavailable(t)
     if t.development:
         try:
-            assess_documents(t, report, set(t.conflicting_facts) | (t.uncertain_facts - t.deferred_fields))
+            assess_documents(t, report, t.assessment_conflicts())
         except KnowledgeUnavailableError:
             return unavailable(t)
     t.requirement_assessments = report.requirements
@@ -256,6 +268,8 @@ def assess(t):
     t.assessed_knowledge_version = t.knowledge_pack_version
     t.assessment_status_summary = report.summary
     t.assessment_evidence_ids = report.summary.supporting_source_ids
+    if t.interactive:
+        return "question"
     text = t.current_message.casefold()
     if not t.operation and "?" in text and any(
         clean(alias) in clean(text) for d in get_service_documents(t.selected_service_id)
@@ -329,6 +343,8 @@ async def retrieve(t):
 
 def question(t):
     t.confirmation_fields = []
+    if t.interactive and interactive.check_answer(t):
+        return "finalize"
     select(t)
     if t.response_type == "information_summary" and t.requirement_assessments:
         t.assistant_response += " " + render(t.requirement_assessments,
@@ -371,20 +387,24 @@ def respond(t):
 
 
 def finalize(t):
-    if t.response_type in {"greeting", "authority_boundary", "unsupported_request"} or (
-            t.response_type == "information_summary" and not t.selected_service_id):
+    if not t.interactive and (t.response_type in {"greeting", "authority_boundary", "unsupported_request"} or
+                              (t.response_type == "information_summary" and not t.selected_service_id)):
         t.confirmation_fields.clear()
         t.pending_field = t.pending_question = ""
         t.pending_percentage = None
     if t.response_type == "confirmation":
         t.clarification_required = False
         t.clarification_reason = ""
-    if t.response_type == "greeting" and (t.development or t.turn_id > 1):
+    if t.response_type == "greeting" and (t.development or t.turn_id > 1) and not (t.interactive and t.pending_question):
         t.assistant_response += local(t, " What do you need help with?", " आपको किस विषय में मदद चाहिए?",
                                       " Aapko kis cheez mein help chahiye?")
-    if t.development:
+    if t.interactive:
+        interactive.finish(t)
+    elif t.development:
         t.assistant_response = local(t, "[Fictional demo] ", "[काल्पनिक डेमो] ", "[Fictional demo] ") + t.assistant_response
         t.processing_route = "development_demo"
+    if t.interactive:
+        t.completed_stages.update(t.nodes)
     if t.response_type not in {"authority_boundary", "greeting"} and t.selected_service_id:
         t.current_stage = t.response_type
     t.completed_stages.add(t.current_stage)

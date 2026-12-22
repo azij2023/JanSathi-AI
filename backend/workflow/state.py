@@ -46,6 +46,10 @@ class Session(BaseModel):
     knowledge_pack_version: str = ""
     knowledge_pack_id: str = ""
     completed_stages: set[str] = set()
+    interactive: bool = False
+    explicit_path: str | None = None
+    question_attempts: int = 0
+    discovery_methods: list[str] = []
     workflow_status: str = "active"
     requirement_assessments: list[RequirementAssessment] = Field(default_factory=list, repr=False)
     policy_missing_fields: list[str] = []
@@ -54,6 +58,13 @@ class Session(BaseModel):
     assessed_knowledge_version: str = ""
     assessment_status_summary: EvaluationSummary | None = None
     assessment_evidence_ids: list[str] = []
+
+    def assessment_conflicts(self):
+        blocked = set(self.conflicting_facts) | (self.uncertain_facts - self.deferred_fields)
+        if self.interactive:
+            # A reported score can be displayed while its meaning is confirmed.
+            blocked |= ({"income_amount", "marks_percentage"} & self.collected_facts.keys()) - self.confirmed_facts
+        return blocked
 
     def invalidate_assessments(self):
         self.document_checklist = None
@@ -70,6 +81,7 @@ class Turn(Session):
     saved_revision: int | None = None
     current_message: str = Field(min_length=1, max_length=2000, repr=False)
     development: bool = False
+    previous_question_field: str = ""
     clarification_required: bool = False
     clarification_reason: str = ""
     escalation_required: bool = False

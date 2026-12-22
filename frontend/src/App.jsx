@@ -5,10 +5,12 @@ import AssistantPage from './pages/AssistantPage'
 import ReportPage from './pages/ReportPage'
 import { ChatProvider } from './hooks/ChatProvider'
 import { integrationTranslations, translations } from './i18n/translations'
-import { checkHealth, getSupportedLanguages } from './services/api'
+import { apiClient, checkHealth, getSupportedLanguages } from './services/api'
 
 const EvaluationPage = import.meta.env.DEV && ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)
   ? lazy(() => import('./pages/EvaluationPage')) : null
+
+const DemoPage = import.meta.env.DEV && EvaluationPage ? lazy(() => import('./dev/DemoPage')) : null
 
 const fallbackLanguages = [
   { id: 'en', display_name: 'English' },
@@ -19,6 +21,7 @@ const fallbackLanguages = [
 function App() {
   const [language, setLanguage] = useState('en')
   const [backendStatus, setBackendStatus] = useState('checking')
+  const [demoEnabled, setDemoEnabled] = useState(null)
   const [languageOptions, setLanguageOptions] = useState(fallbackLanguages)
   const [connectionAttempt, setConnectionAttempt] = useState(0)
   const t = { ...translations[language], ...integrationTranslations[language] }
@@ -26,6 +29,12 @@ function App() {
   useEffect(() => {
     const controller = new AbortController()
     let active = true
+
+    if (import.meta.env.DEV && DemoPage) {
+      apiClient.get('/api/v1/features', { signal: controller.signal })
+        .then(({ data }) => active && setDemoEnabled(data.interactive_demo === true))
+        .catch(() => active && setDemoEnabled(false))
+    }
 
     checkHealth({ signal: controller.signal })
       .then(() => active && setBackendStatus('connected'))
@@ -64,7 +73,11 @@ function App() {
           />
           <main id="main-content" className="main-content">
             <Routes>
-              <Route path="/" element={<AssistantPage language={language} t={t} />} />
+              <Route path="/" element={<AssistantPage language={language} t={t} demoEnabled={demoEnabled} />} />
+              {DemoPage && <Route path="/demo" element={<Suspense fallback={<p role="status">…</p>}>
+                {demoEnabled ? <DemoPage language={language} t={t} /> :
+                  <p className="page-wrap" role="status">{demoEnabled === null ? '…' : t.notEvaluated}</p>}
+              </Suspense>} />}
               <Route path="/report" element={<ReportPage language={language} />} />
               <Route path="/evaluation" element={<Suspense fallback={<p role="status">Loading evaluation…</p>}>
                 {EvaluationPage ? <EvaluationPage /> : <section className="page-wrap"><h1>{t.evaluationTitle}</h1><p>{t.notEvaluated}</p></section>}

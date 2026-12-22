@@ -79,8 +79,8 @@ def percentages(text: str) -> tuple[Percentage, ...]:
 
 
 RELATIONS = {
-    "son": r"\b(?:my|our) son\b|मेर[ाे] (?:बेट[ाे]|पुत्र)|\bmer[ae] (?:bet[ae]|putra)\b",
-    "daughter": r"\b(?:my|our) daughter\b|मेरी (?:बेटी|पुत्री)|\bmeri (?:beti|putri)\b",
+    "son": r"\b(?:my|our) son\b|(?:मेर[ाे]|अपने) (?:बेट[ाे]|पुत्र)|\bmer[ae] (?:bet[ae]|putra)\b",
+    "daughter": r"\b(?:my|our) daughter\b|(?:मेरी|अपनी) (?:बेटी|पुत्री)|\bmeri (?:beti|putri)\b",
     "child": r"\b(?:my|our) (?:child|children)\b|मेर[ाे] (?:बच्च[ाे]|संतान)|\bmer[ae] (?:bach+ch?[ae]|bach+[ae]|santaan)\b",
     "dependent": r"\bmy depend[ae]nt\b|मेर[ाीे] आश्रित|\bmer[ai] dependent\b",
     "brother": r"\bmy brother\b|मेर[ाे] भाई|\bmer[ae] bhai\b",

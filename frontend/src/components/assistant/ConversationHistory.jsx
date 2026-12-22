@@ -4,8 +4,9 @@ import { Volume2 } from 'lucide-react'
 function ConversationHistory({ messages, welcome, isProcessing, t, onReplay, activeMessageId, isSpeaking, isPaused, speechT }) {
   const bottomRef = useRef(null)
   const latestAssistantMessage = [...messages].reverse().find((message) => message.role === 'assistant')
+  const label = message => t.routes?.[message.route] ?? (message.isMock ? t.backendMockLabel : t.liveAiLabel)
   const responseModeLabel = latestAssistantMessage
-    ? latestAssistantMessage.isMock ? t.backendMockLabel : t.liveAiLabel
+    ? label(latestAssistantMessage)
     : t.responseModePending
 
   useEffect(() => {
@@ -42,7 +43,7 @@ function ConversationHistory({ messages, welcome, isProcessing, t, onReplay, act
               )}
               {message.role === 'assistant' && (
                 <div className="assistant-message-footer">
-                  <span className="message-mock-label">{message.isMock ? t.backendMockLabel : t.liveAiLabel}</span>
+                  <span className="message-mock-label">{label(message)}</span>
                   <button
                     type="button"
                     className="speech-replay-button"

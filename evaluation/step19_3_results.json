@@ -1,0 +1,5566 @@
+{
+  "summary": {
+    "integration_matched": 21,
+    "integration_failures": {},
+    "synthetic_only": true,
+    "guide": "bundled demo",
+    "matched": 15,
+    "total": 21,
+    "failures": {
+      "1": [
+        "confirmed"
+      ],
+      "4": [
+        "readiness"
+      ],
+      "6": [
+        "readiness"
+      ],
+      "12": [
+        "readiness"
+      ],
+      "13": [
+        "readiness"
+      ],
+      "20": [
+        "readiness"
+      ]
+    },
+    "turns": 112,
+    "first_ms": 7903.228,
+    "median_ms": 21.134500000000003,
+    "p95_ms": 45.701,
+    "routes": {
+      "deterministic": 44,
+      "contextual": 68
+    }
+  },
+  "scenarios": [
+    {
+      "id": 1,
+      "name": "English school support",
+      "expected": {
+        "service": "demo-student-support-a",
+        "facts": {
+          "beneficiary": "son",
+          "education_level": "Class 11",
+          "income_amount": 150000,
+          "income_period": "annual",
+          "income_owner": "family",
+          "marks_percentage": 78,
+          "student_status": "enrolled"
+        },
+        "documents": {},
+        "readiness": [
+          5,
+          5,
+          0
+        ],
+        "confirmed": [
+          "income_amount",
+          "marks_percentage"
+        ]
+      },
+      "actual": {
+        "service": "demo-student-support-a",
+        "facts": {
+          "education_level": "Class 11",
+          "student_status": "enrolled",
+          "marks_percentage": 78,
+          "income_amount": 150000.0,
+          "income_period": "annual",
+          "income_owner": "family",
+          "beneficiary": "son"
+        },
+        "policy": {
+          "education_level": "HUMAN_REVIEW",
+          "income_amount": "APPEARS_SATISFIED",
+          "marks_percentage": "APPEARS_SATISFIED",
+          "student_status": "HUMAN_REVIEW"
+        },
+        "documents": {
+          "admission": "SATISFIED_DIRECTLY",
+          "bank": "SATISFIED_DIRECTLY",
+          "identity": "SATISFIED_DIRECTLY",
+          "income": "SATISFIED_DIRECTLY",
+          "marksheet": "SATISFIED_DIRECTLY"
+        },
+        "readiness": [
+          5,
+          5,
+          0
+        ],
+        "pending": "",
+        "candidates": 2,
+        "mock": false,
+        "confirmed": [
+          "marks_percentage",
+          "income_amount",
+          "income_period",
+          "income_owner"
+        ],
+        "outcome": "information_summary",
+        "conflict": [],
+        "alternative": [],
+        "exception": [],
+        "previous_service": [
+          null,
+          null,
+          "demo-student-support-a",
+          "demo-student-support-a",
+          "demo-student-support-a",
+          "demo-student-support-a",
+          "demo-student-support-a",
+          "demo-student-support-a",
+          "demo-student-support-a",
+          "demo-student-support-a",
+          "demo-student-support-a"
+        ],
+        "previous_marks": [
+          null,
+          null,
+          "INFORMATION_MISSING",
+          "INFORMATION_MISSING",
+          "CLARIFICATION_REQUIRED",
+          "APPEARS_SATISFIED",
+          "APPEARS_SATISFIED",
+          "APPEARS_SATISFIED",
+          "APPEARS_SATISFIED",
+          "APPEARS_SATISFIED",
+          "APPEARS_SATISFIED"
+        ]
+      },
+      "history": [
+        {
+          "language": "en",
+          "message": "I need financial assistance for my son's education.",
+          "reply": "The pathways use different income ranges. What is the approximate annual family income?",
+          "question": "The pathways use different income ranges. What is the approximate annual family income?",
+          "pathway": null,
+          "ms": 7903.228,
+          "route": "deterministic",
+          "policy": {},
+          "documents": null
+        },
+        {
+          "language": "en",
+          "message": "1.5 lakh",
+          "reply": "Is the family income ₹150000 a year?",
+          "question": "Is the family income ₹150000 a year?",
+          "pathway": null,
+          "ms": 12.035,
+          "route": "contextual",
+          "policy": {},
+          "documents": null
+        },
+        {
+          "language": "en",
+          "message": "Yes",
+          "reply": "Demo Student Support Pathway A · Which class or education level is the student currently in?",
+          "question": "Which class or education level is the student currently in?",
+          "pathway": "demo-student-support-a",
+          "ms": 32.977,
+          "route": "contextual",
+          "policy": {
+            "education_level": "INFORMATION_MISSING",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "INFORMATION_MISSING",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "en",
+          "message": "Class 11",
+          "reply": "Demo Student Support Pathway A · What percentage did the student score in the previous examination?",
+          "question": "What percentage did the student score in the previous examination?",
+          "pathway": "demo-student-support-a",
+          "ms": 31.673,
+          "route": "deterministic",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "INFORMATION_MISSING",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "en",
+          "message": "78%",
+          "reply": "Demo Student Support Pathway A · I heard 78% in the previous exam. Is that right?",
+          "question": "I heard 78% in the previous exam. Is that right?",
+          "pathway": "demo-student-support-a",
+          "ms": 24.094,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "CLARIFICATION_REQUIRED",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "en",
+          "message": "Yes",
+          "reply": "Demo Student Support Pathway A · Is the student currently enrolled, applying, or under a guardian's care?",
+          "question": "Is the student currently enrolled, applying, or under a guardian's care?",
+          "pathway": "demo-student-support-a",
+          "ms": 29.662,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "en",
+          "message": "enrolled",
+          "reply": "Demo Student Support Pathway A · Do you have admission certificate?",
+          "question": "Do you have admission certificate?",
+          "pathway": "demo-student-support-a",
+          "ms": 34.045,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 0.0,
+            "status": "assessed"
+          }
+        },
+        {
+          "language": "en",
+          "message": "Yes",
+          "reply": "Demo Student Support Pathway A · Do you have bank proof?",
+          "question": "Do you have bank proof?",
+          "pathway": "demo-student-support-a",
+          "ms": 45.586,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 1,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 20.0,
+            "status": "assessed"
+          }
+        },
+        {
+          "language": "en",
+          "message": "Yes",
+          "reply": "Demo Student Support Pathway A · Do you have identity card?",
+          "question": "Do you have identity card?",
+          "pathway": "demo-student-support-a",
+          "ms": 63.181,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 2,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 40.0,
+            "status": "assessed"
+          }
+        },
+        {
+          "language": "en",
+          "message": "Yes",
+          "reply": "Demo Student Support Pathway A · Do you have income certificate?",
+          "question": "Do you have income certificate?",
+          "pathway": "demo-student-support-a",
+          "ms": 65.213,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 3,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 60.0,
+            "status": "assessed"
+          }
+        },
+        {
+          "language": "en",
+          "message": "Yes",
+          "reply": "Demo Student Support Pathway A · Do you have marksheet?",
+          "question": "Do you have marksheet?",
+          "pathway": "demo-student-support-a",
+          "ms": 60.7,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 4,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 80.0,
+            "status": "assessed"
+          }
+        },
+        {
+          "language": "en",
+          "message": "Yes",
+          "reply": "Demo Student Support Pathway A · Self-reported documents 5/5. Review the document summary. Some requirements need human review. See the report.",
+          "question": "",
+          "pathway": "demo-student-support-a",
+          "ms": 58.392,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 5,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 100.0,
+            "status": "assessed"
+          }
+        }
+      ],
+      "indicators": {
+        "information_completeness": {
+          "numerator": 4,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_readiness": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "evidence_coverage": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_status_completeness": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "mandatory_counts": {
+          "SATISFIED_DIRECTLY": 5,
+          "SATISFIED_BY_ALTERNATIVE": 0,
+          "PENDING": 0,
+          "MISSING": 0,
+          "EXPIRED": 0,
+          "UNKNOWN": 0,
+          "CLARIFICATION_REQUIRED": 0,
+          "HUMAN_REVIEW": 0
+        },
+        "optional_count": 0,
+        "exempt_count": 0,
+        "review_count": 0
+      },
+      "next_action": {
+        "sources": [
+          "S1",
+          "S2",
+          "S3"
+        ],
+        "code": "summary",
+        "label": "Review the document summary",
+        "document_id": null,
+        "action_id": null,
+        "field": null
+      },
+      "evidence": [
+        [
+          "src-documents",
+          3,
+          "documents",
+          "1.0.0"
+        ],
+        [
+          "src-exception",
+          6,
+          "exceptions",
+          "1.0.0"
+        ],
+        [
+          "src-facts",
+          2,
+          "student-facts",
+          "1.0.0"
+        ],
+        [
+          "src-overview",
+          1,
+          "overview",
+          "1.0.0"
+        ],
+        [
+          "src-rule-a",
+          4,
+          "pathway-a-values",
+          "1.0.0"
+        ]
+      ],
+      "rules": {
+        "req-a-education": [],
+        "req-a-income": [
+          "rule-a-income-band"
+        ],
+        "req-a-marks": [
+          "rule-a-marks-floor"
+        ],
+        "req-a-status": []
+      },
+      "final_response": "Demo Student Support Pathway A · Self-reported documents 5/5. Review the document summary. Some requirements need human review. See the report.",
+      "retrieval": [
+        "lexical",
+        "semantic",
+        "graph"
+      ],
+      "limitation": "No authorized referral destination is available.",
+      "failures": [
+        "confirmed"
+      ],
+      "passed": false,
+      "integration_failures": []
+    },
+    {
+      "id": 2,
+      "name": "Hindi journey",
+      "expected": {
+        "service": "demo-student-support-a",
+        "facts": {
+          "beneficiary": "son",
+          "education_level": "Class 11",
+          "income_amount": 150000,
+          "income_period": "annual",
+          "income_owner": "family",
+          "marks_percentage": 78,
+          "student_status": "enrolled"
+        },
+        "documents": {},
+        "readiness": [
+          5,
+          5,
+          0
+        ]
+      },
+      "actual": {
+        "service": "demo-student-support-a",
+        "facts": {
+          "education_level": "Class 11",
+          "student_status": "enrolled",
+          "marks_percentage": 78,
+          "income_amount": 150000,
+          "income_period": "annual",
+          "income_owner": "family",
+          "beneficiary": "son"
+        },
+        "policy": {
+          "education_level": "HUMAN_REVIEW",
+          "income_amount": "APPEARS_SATISFIED",
+          "marks_percentage": "APPEARS_SATISFIED",
+          "student_status": "HUMAN_REVIEW"
+        },
+        "documents": {
+          "admission": "SATISFIED_DIRECTLY",
+          "bank": "SATISFIED_DIRECTLY",
+          "identity": "SATISFIED_DIRECTLY",
+          "income": "SATISFIED_DIRECTLY",
+          "marksheet": "SATISFIED_DIRECTLY"
+        },
+        "readiness": [
+          5,
+          5,
+          0
+        ],
+        "pending": "",
+        "candidates": 2,
+        "mock": false,
+        "confirmed": [
+          "marks_percentage",
+          "income_amount",
+          "income_period",
+          "income_owner"
+        ],
+        "outcome": "information_summary",
+        "conflict": [],
+        "alternative": [],
+        "exception": [],
+        "previous_service": [
+          null,
+          null,
+          "demo-student-support-a",
+          "demo-student-support-a",
+          "demo-student-support-a",
+          "demo-student-support-a",
+          "demo-student-support-a"
+        ],
+        "previous_marks": [
+          null,
+          null,
+          "INFORMATION_MISSING",
+          "INFORMATION_MISSING",
+          "CLARIFICATION_REQUIRED",
+          "APPEARS_SATISFIED",
+          "APPEARS_SATISFIED"
+        ]
+      },
+      "history": [
+        {
+          "language": "hi",
+          "message": "मुझे अपने बेटे की पढ़ाई के लिए आर्थिक सहायता चाहिए।",
+          "reply": "दोनों मार्गों की आय सीमाएँ अलग हैं। परिवार की लगभग वार्षिक आय कितनी है?",
+          "question": "दोनों मार्गों की आय सीमाएँ अलग हैं। परिवार की लगभग वार्षिक आय कितनी है?",
+          "pathway": null,
+          "ms": 45.701,
+          "route": "deterministic",
+          "policy": {},
+          "documents": null
+        },
+        {
+          "language": "hi",
+          "message": "डेढ़ लाख",
+          "reply": "क्या परिवार की आय ₹150000 सालाना है?",
+          "question": "क्या परिवार की आय ₹150000 सालाना है?",
+          "pathway": null,
+          "ms": 23.93,
+          "route": "contextual",
+          "policy": {},
+          "documents": null
+        },
+        {
+          "language": "hi",
+          "message": "हाँ",
+          "reply": "डेमो विद्यार्थी सहायता मार्ग A · विद्यार्थी अभी किस कक्षा या शिक्षा स्तर में है?",
+          "question": "विद्यार्थी अभी किस कक्षा या शिक्षा स्तर में है?",
+          "pathway": "demo-student-support-a",
+          "ms": 25.469,
+          "route": "contextual",
+          "policy": {
+            "education_level": "INFORMATION_MISSING",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "INFORMATION_MISSING",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "hi",
+          "message": "ग्यारहवीं",
+          "reply": "डेमो विद्यार्थी सहायता मार्ग A · विद्यार्थी ने पिछली परीक्षा में कितने प्रतिशत अंक प्राप्त किए?",
+          "question": "विद्यार्थी ने पिछली परीक्षा में कितने प्रतिशत अंक प्राप्त किए?",
+          "pathway": "demo-student-support-a",
+          "ms": 25.751,
+          "route": "deterministic",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "INFORMATION_MISSING",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "hi",
+          "message": "७८ प्रतिशत",
+          "reply": "डेमो विद्यार्थी सहायता मार्ग A · मैंने समझा कि पिछली परीक्षा में 78 प्रतिशत अंक मिले। क्या यह सही है?",
+          "question": "मैंने समझा कि पिछली परीक्षा में 78 प्रतिशत अंक मिले। क्या यह सही है?",
+          "pathway": "demo-student-support-a",
+          "ms": 30.509,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "CLARIFICATION_REQUIRED",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "hi",
+          "message": "हाँ",
+          "reply": "डेमो विद्यार्थी सहायता मार्ग A · क्या विद्यार्थी अभी पढ़ रहा है, आवेदन कर रहा है या अभिभावक की देखरेख में है?",
+          "question": "क्या विद्यार्थी अभी पढ़ रहा है, आवेदन कर रहा है या अभिभावक की देखरेख में है?",
+          "pathway": "demo-student-support-a",
+          "ms": 23.307,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "hi",
+          "message": "नामांकित",
+          "reply": "डेमो विद्यार्थी सहायता मार्ग A · क्या आपके पास प्रवेश प्रमाण पत्र है?",
+          "question": "क्या आपके पास प्रवेश प्रमाण पत्र है?",
+          "pathway": "demo-student-support-a",
+          "ms": 21.267,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 0.0,
+            "status": "assessed"
+          }
+        },
+        {
+          "language": "hi",
+          "message": "मेरे पास प्रवेश प्रमाण पत्र और बैंक पासबुक और पहचान पत्र और आय प्रमाण पत्र और मार्कशीट है।",
+          "reply": "डेमो विद्यार्थी सहायता मार्ग A · बताए गए दस्तावेज़ 5/5। दस्तावेज़ सारांश देखें. कुछ शर्तों की मानव समीक्षा ज़रूरी है। रिपोर्ट देखें।",
+          "question": "",
+          "pathway": "demo-student-support-a",
+          "ms": 21.668,
+          "route": "deterministic",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 5,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 100.0,
+            "status": "assessed"
+          }
+        }
+      ],
+      "indicators": {
+        "information_completeness": {
+          "numerator": 4,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_readiness": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "evidence_coverage": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_status_completeness": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "mandatory_counts": {
+          "SATISFIED_DIRECTLY": 5,
+          "SATISFIED_BY_ALTERNATIVE": 0,
+          "PENDING": 0,
+          "MISSING": 0,
+          "EXPIRED": 0,
+          "UNKNOWN": 0,
+          "CLARIFICATION_REQUIRED": 0,
+          "HUMAN_REVIEW": 0
+        },
+        "optional_count": 0,
+        "exempt_count": 0,
+        "review_count": 0
+      },
+      "next_action": {
+        "sources": [
+          "S1",
+          "S2",
+          "S3"
+        ],
+        "code": "summary",
+        "label": "दस्तावेज़ सारांश देखें",
+        "document_id": null,
+        "action_id": null,
+        "field": null
+      },
+      "evidence": [
+        [
+          "src-documents",
+          3,
+          "documents",
+          "1.0.0"
+        ],
+        [
+          "src-exception",
+          6,
+          "exceptions",
+          "1.0.0"
+        ],
+        [
+          "src-facts",
+          2,
+          "student-facts",
+          "1.0.0"
+        ],
+        [
+          "src-overview",
+          1,
+          "overview",
+          "1.0.0"
+        ],
+        [
+          "src-rule-a",
+          4,
+          "pathway-a-values",
+          "1.0.0"
+        ]
+      ],
+      "rules": {
+        "req-a-education": [],
+        "req-a-income": [
+          "rule-a-income-band"
+        ],
+        "req-a-marks": [
+          "rule-a-marks-floor"
+        ],
+        "req-a-status": []
+      },
+      "final_response": "डेमो विद्यार्थी सहायता मार्ग A · बताए गए दस्तावेज़ 5/5। दस्तावेज़ सारांश देखें. कुछ शर्तों की मानव समीक्षा ज़रूरी है। रिपोर्ट देखें।",
+      "retrieval": [
+        "lexical",
+        "semantic",
+        "graph"
+      ],
+      "limitation": "अधिकृत समीक्षा केंद्र की जानकारी उपलब्ध नहीं है।",
+      "failures": [],
+      "passed": true,
+      "integration_failures": []
+    },
+    {
+      "id": 3,
+      "name": "Hinglish journey",
+      "expected": {
+        "service": "demo-student-support-b",
+        "facts": {
+          "education_level": "Class 11",
+          "income_amount": 420000,
+          "income_period": "annual",
+          "income_owner": "family",
+          "marks_percentage": 78,
+          "student_status": "enrolled"
+        },
+        "documents": {},
+        "readiness": [
+          5,
+          5,
+          0
+        ],
+        "mock": true
+      },
+      "actual": {
+        "service": "demo-student-support-b",
+        "facts": {
+          "education_level": "Class 11",
+          "student_status": "enrolled",
+          "marks_percentage": 78,
+          "income_amount": 420000.0,
+          "income_period": "annual",
+          "income_owner": "family",
+          "academic_record_state": "clear"
+        },
+        "policy": {
+          "education_level": "HUMAN_REVIEW",
+          "income_amount": "APPEARS_SATISFIED",
+          "marks_percentage": "APPEARS_SATISFIED",
+          "student_status": "HUMAN_REVIEW"
+        },
+        "documents": {
+          "admission": "SATISFIED_DIRECTLY",
+          "bank": "SATISFIED_DIRECTLY",
+          "identity": "SATISFIED_DIRECTLY",
+          "income": "SATISFIED_DIRECTLY",
+          "marksheet": "SATISFIED_DIRECTLY"
+        },
+        "readiness": [
+          5,
+          5,
+          0
+        ],
+        "pending": "",
+        "candidates": 2,
+        "mock": true,
+        "confirmed": [
+          "marks_percentage",
+          "income_amount",
+          "income_period",
+          "income_owner"
+        ],
+        "outcome": "information_summary",
+        "conflict": [],
+        "alternative": [],
+        "exception": [],
+        "previous_service": [
+          null,
+          null,
+          "demo-student-support-b",
+          "demo-student-support-b",
+          "demo-student-support-b",
+          "demo-student-support-b",
+          "demo-student-support-b",
+          "demo-student-support-b",
+          "demo-student-support-b",
+          "demo-student-support-b",
+          "demo-student-support-b",
+          "demo-student-support-b"
+        ],
+        "previous_marks": [
+          null,
+          null,
+          "INFORMATION_MISSING",
+          "INFORMATION_MISSING",
+          "INFORMATION_MISSING",
+          "INFORMATION_MISSING",
+          "INFORMATION_MISSING",
+          "APPEARS_SATISFIED",
+          "APPEARS_SATISFIED",
+          "APPEARS_SATISFIED",
+          "APPEARS_SATISFIED",
+          "APPEARS_SATISFIED"
+        ]
+      },
+      "history": [
+        {
+          "language": "hinglish",
+          "message": "Mujhe scholarship ke liye help chahiye.",
+          "reply": "Dono pathways ki income ranges alag hain. Parivaar ki saalana income kitni hai?",
+          "question": "Dono pathways ki income ranges alag hain. Parivaar ki saalana income kitni hai?",
+          "pathway": null,
+          "ms": 27.297,
+          "route": "deterministic",
+          "policy": {},
+          "documents": null
+        },
+        {
+          "language": "hinglish",
+          "message": "4.2 lakh",
+          "reply": "Kya family ki income ₹420000 saalana hai?",
+          "question": "Kya family ki income ₹420000 saalana hai?",
+          "pathway": null,
+          "ms": 9.357,
+          "route": "contextual",
+          "policy": {},
+          "documents": null
+        },
+        {
+          "language": "hinglish",
+          "message": "Haan",
+          "reply": "Demo Student Support Pathway B · Student abhi kis class mein hai?",
+          "question": "Student abhi kis class mein hai?",
+          "pathway": "demo-student-support-b",
+          "ms": 24.024,
+          "route": "contextual",
+          "policy": {
+            "education_level": "INFORMATION_MISSING",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "INFORMATION_MISSING",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "hinglish",
+          "message": "Class 11",
+          "reply": "Demo Student Support Pathway B · Pichhli exam mein kitne percent marks aaye?",
+          "question": "Pichhli exam mein kitne percent marks aaye?",
+          "pathway": "demo-student-support-b",
+          "ms": 21.549,
+          "route": "deterministic",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "INFORMATION_MISSING",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "hinglish",
+          "message": "78%",
+          "reply": "Demo Student Support Pathway B · Maine samjha ki pichhli exam mein 78 percent marks aaye. Kya yeh sahi hai?",
+          "question": "Maine samjha ki pichhli exam mein 78 percent marks aaye. Kya yeh sahi hai?",
+          "pathway": "demo-student-support-b",
+          "ms": 20.312,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "INFORMATION_MISSING",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "hinglish",
+          "message": "Haan",
+          "reply": "Demo Student Support Pathway B · Student enrolled hai, apply kar raha hai ya guardian ki care mein hai?",
+          "question": "Student enrolled hai, apply kar raha hai ya guardian ki care mein hai?",
+          "pathway": "demo-student-support-b",
+          "ms": 18.916,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "INFORMATION_MISSING",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "hinglish",
+          "message": "enrolled",
+          "reply": "Demo Student Support Pathway B · Kya academic record unclear hai?",
+          "question": "Kya academic record unclear hai?",
+          "pathway": "demo-student-support-b",
+          "ms": 19.178,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "INFORMATION_MISSING",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 0.0,
+            "status": "assessed"
+          }
+        },
+        {
+          "language": "hinglish",
+          "message": "Nahi",
+          "reply": "Demo Student Support Pathway B · Kya aapke paas admission certificate hai?",
+          "question": "Kya aapke paas admission certificate hai?",
+          "pathway": "demo-student-support-b",
+          "ms": 19.911,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 0.0,
+            "status": "assessed"
+          }
+        },
+        {
+          "language": "hinglish",
+          "message": "Mere paas hai",
+          "reply": "Demo Student Support Pathway B · Kya aapke paas bank proof hai?",
+          "question": "Kya aapke paas bank proof hai?",
+          "pathway": "demo-student-support-b",
+          "ms": 20.901,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 1,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 20.0,
+            "status": "assessed"
+          }
+        },
+        {
+          "language": "hinglish",
+          "message": "Mere paas hai",
+          "reply": "Demo Student Support Pathway B · Kya aapke paas identity card hai?",
+          "question": "Kya aapke paas identity card hai?",
+          "pathway": "demo-student-support-b",
+          "ms": 20.642,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 2,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 40.0,
+            "status": "assessed"
+          }
+        },
+        {
+          "language": "hinglish",
+          "message": "Mere paas hai",
+          "reply": "Demo Student Support Pathway B · Kya aapke paas income certificate hai?",
+          "question": "Kya aapke paas income certificate hai?",
+          "pathway": "demo-student-support-b",
+          "ms": 20.141,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 3,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 60.0,
+            "status": "assessed"
+          }
+        },
+        {
+          "language": "hinglish",
+          "message": "Mere paas hai",
+          "reply": "Demo Student Support Pathway B · Kya aapke paas marksheet hai?",
+          "question": "Kya aapke paas marksheet hai?",
+          "pathway": "demo-student-support-b",
+          "ms": 19.135,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 4,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 80.0,
+            "status": "assessed"
+          }
+        },
+        {
+          "language": "hinglish",
+          "message": "Mere paas hai",
+          "reply": "Demo Student Support Pathway B · Bataye gaye documents 5/5. Document summary dekhein. Kuch requirements ko human review chahiye. Report dekhein.",
+          "question": "",
+          "pathway": "demo-student-support-b",
+          "ms": 20.411,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 5,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 100.0,
+            "status": "assessed"
+          }
+        }
+      ],
+      "indicators": {
+        "information_completeness": {
+          "numerator": 4,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_readiness": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "evidence_coverage": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_status_completeness": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "mandatory_counts": {
+          "SATISFIED_DIRECTLY": 5,
+          "SATISFIED_BY_ALTERNATIVE": 0,
+          "PENDING": 0,
+          "MISSING": 0,
+          "EXPIRED": 0,
+          "UNKNOWN": 0,
+          "CLARIFICATION_REQUIRED": 0,
+          "HUMAN_REVIEW": 0
+        },
+        "optional_count": 0,
+        "exempt_count": 0,
+        "review_count": 0
+      },
+      "next_action": {
+        "sources": [
+          "S1",
+          "S2",
+          "S3",
+          "S4"
+        ],
+        "code": "summary",
+        "label": "Document summary dekhein",
+        "document_id": null,
+        "action_id": "action-b-mock",
+        "field": null
+      },
+      "evidence": [
+        [
+          "src-actions",
+          7,
+          "actions",
+          "1.0.0"
+        ],
+        [
+          "src-documents",
+          3,
+          "documents",
+          "1.0.0"
+        ],
+        [
+          "src-exception",
+          6,
+          "exceptions",
+          "1.0.0"
+        ],
+        [
+          "src-facts",
+          2,
+          "student-facts",
+          "1.0.0"
+        ],
+        [
+          "src-overview",
+          1,
+          "overview",
+          "1.0.0"
+        ],
+        [
+          "src-rule-b",
+          5,
+          "pathway-b-values",
+          "1.0.0"
+        ]
+      ],
+      "rules": {
+        "req-b-education": [],
+        "req-b-income": [
+          "rule-b-income-band"
+        ],
+        "req-b-marks": [
+          "rule-b-marks-floor"
+        ],
+        "req-b-status": []
+      },
+      "final_response": "Demo Student Support Pathway B · Bataye gaye documents 5/5. Document summary dekhein. Kuch requirements ko human review chahiye. Report dekhein.",
+      "retrieval": [
+        "lexical",
+        "semantic",
+        "graph"
+      ],
+      "limitation": "Authorized review ke liye destination available nahi hai.",
+      "failures": [],
+      "passed": true,
+      "integration_failures": []
+    },
+    {
+      "id": 4,
+      "name": "Language switch",
+      "expected": {
+        "service": "demo-student-support-a",
+        "facts": {
+          "income_amount": 150000,
+          "education_level": "Class 10"
+        },
+        "documents": {},
+        "readiness": null,
+        "pending": "marks_percentage"
+      },
+      "actual": {
+        "service": "demo-student-support-a",
+        "facts": {
+          "education_level": "Class 10",
+          "income_amount": 150000,
+          "income_period": "annual",
+          "income_owner": "family",
+          "beneficiary": "son"
+        },
+        "policy": {
+          "education_level": "HUMAN_REVIEW",
+          "income_amount": "APPEARS_SATISFIED",
+          "marks_percentage": "INFORMATION_MISSING",
+          "student_status": "INFORMATION_MISSING"
+        },
+        "documents": {
+          "admission": "CLARIFICATION_REQUIRED",
+          "bank": "UNKNOWN",
+          "identity": "UNKNOWN",
+          "income": "CLARIFICATION_REQUIRED",
+          "marksheet": "UNKNOWN"
+        },
+        "readiness": [
+          0,
+          3,
+          2
+        ],
+        "pending": "marks_percentage",
+        "candidates": 2,
+        "mock": false,
+        "confirmed": [
+          "income_amount",
+          "income_period",
+          "income_owner"
+        ],
+        "outcome": "follow_up_question",
+        "conflict": [],
+        "alternative": [],
+        "exception": [],
+        "previous_service": [
+          null,
+          null,
+          "demo-student-support-a"
+        ],
+        "previous_marks": [
+          null,
+          null,
+          "INFORMATION_MISSING"
+        ]
+      },
+      "history": [
+        {
+          "language": "en",
+          "message": "I need financial assistance for my son's education.",
+          "reply": "The pathways use different income ranges. What is the approximate annual family income?",
+          "question": "The pathways use different income ranges. What is the approximate annual family income?",
+          "pathway": null,
+          "ms": 21.494,
+          "route": "deterministic",
+          "policy": {},
+          "documents": null
+        },
+        {
+          "language": "hi",
+          "message": "डेढ़ लाख",
+          "reply": "क्या परिवार की आय ₹150000 सालाना है?",
+          "question": "क्या परिवार की आय ₹150000 सालाना है?",
+          "pathway": null,
+          "ms": 8.695,
+          "route": "contextual",
+          "policy": {},
+          "documents": null
+        },
+        {
+          "language": "hi",
+          "message": "हाँ",
+          "reply": "डेमो विद्यार्थी सहायता मार्ग A · विद्यार्थी अभी किस कक्षा या शिक्षा स्तर में है?",
+          "question": "विद्यार्थी अभी किस कक्षा या शिक्षा स्तर में है?",
+          "pathway": "demo-student-support-a",
+          "ms": 24.923,
+          "route": "contextual",
+          "policy": {
+            "education_level": "INFORMATION_MISSING",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "INFORMATION_MISSING",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "hi",
+          "message": "दसवीं",
+          "reply": "डेमो विद्यार्थी सहायता मार्ग A · विद्यार्थी ने पिछली परीक्षा में कितने प्रतिशत अंक प्राप्त किए?",
+          "question": "विद्यार्थी ने पिछली परीक्षा में कितने प्रतिशत अंक प्राप्त किए?",
+          "pathway": "demo-student-support-a",
+          "ms": 22.631,
+          "route": "deterministic",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "INFORMATION_MISSING",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        }
+      ],
+      "indicators": {
+        "information_completeness": {
+          "numerator": 2,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 50.0,
+          "status": "assessed"
+        },
+        "document_readiness": {
+          "numerator": 0,
+          "denominator": 3,
+          "unresolved": 2,
+          "percentage": null,
+          "status": "provisional"
+        },
+        "evidence_coverage": {
+          "numerator": 3,
+          "denominator": 3,
+          "unresolved": 2,
+          "percentage": null,
+          "status": "provisional"
+        },
+        "document_status_completeness": {
+          "numerator": 0,
+          "denominator": 3,
+          "unresolved": 2,
+          "percentage": null,
+          "status": "provisional"
+        },
+        "mandatory_counts": {
+          "SATISFIED_DIRECTLY": 0,
+          "SATISFIED_BY_ALTERNATIVE": 0,
+          "PENDING": 0,
+          "MISSING": 0,
+          "EXPIRED": 0,
+          "UNKNOWN": 3,
+          "CLARIFICATION_REQUIRED": 0,
+          "HUMAN_REVIEW": 0
+        },
+        "optional_count": 0,
+        "exempt_count": 0,
+        "review_count": 0
+      },
+      "next_action": {
+        "sources": [
+          "S3",
+          "S5"
+        ],
+        "code": "collect",
+        "label": "बाकी जानकारी दें · पिछली परीक्षा के अंक",
+        "document_id": null,
+        "action_id": null,
+        "field": "marks_percentage"
+      },
+      "evidence": [
+        [
+          "src-documents",
+          3,
+          "documents",
+          "1.0.0"
+        ],
+        [
+          "src-exception",
+          6,
+          "exceptions",
+          "1.0.0"
+        ],
+        [
+          "src-facts",
+          2,
+          "student-facts",
+          "1.0.0"
+        ],
+        [
+          "src-overview",
+          1,
+          "overview",
+          "1.0.0"
+        ],
+        [
+          "src-rule-a",
+          4,
+          "pathway-a-values",
+          "1.0.0"
+        ]
+      ],
+      "rules": {
+        "req-a-education": [],
+        "req-a-income": [
+          "rule-a-income-band"
+        ],
+        "req-a-marks": [
+          "rule-a-marks-floor"
+        ],
+        "req-a-status": []
+      },
+      "final_response": "डेमो विद्यार्थी सहायता मार्ग A · विद्यार्थी ने पिछली परीक्षा में कितने प्रतिशत अंक प्राप्त किए?",
+      "retrieval": [
+        "lexical",
+        "semantic",
+        "graph"
+      ],
+      "limitation": "अधिकृत समीक्षा केंद्र की जानकारी उपलब्ध नहीं है।",
+      "failures": [
+        "readiness"
+      ],
+      "passed": false,
+      "integration_failures": []
+    },
+    {
+      "id": 5,
+      "name": "Missing income",
+      "expected": {
+        "service": null,
+        "facts": {
+          "education_level": "Class 11"
+        },
+        "documents": {},
+        "readiness": null,
+        "pending": "income_amount",
+        "candidates": 2
+      },
+      "actual": {
+        "service": null,
+        "facts": {
+          "education_level": "Class 11",
+          "beneficiary": "son"
+        },
+        "policy": {},
+        "documents": {},
+        "readiness": null,
+        "pending": "income_amount",
+        "candidates": 2,
+        "mock": false,
+        "confirmed": [],
+        "outcome": "pathway_comparison",
+        "conflict": [],
+        "alternative": [],
+        "exception": [],
+        "previous_service": [
+          null
+        ],
+        "previous_marks": [
+          null
+        ]
+      },
+      "history": [
+        {
+          "language": "en",
+          "message": "I need financial assistance for my son's education.",
+          "reply": "The pathways use different income ranges. What is the approximate annual family income?",
+          "question": "The pathways use different income ranges. What is the approximate annual family income?",
+          "pathway": null,
+          "ms": 21.131,
+          "route": "deterministic",
+          "policy": {},
+          "documents": null
+        },
+        {
+          "language": "en",
+          "message": "My son studies in Class 11.",
+          "reply": "The pathways use different income ranges. What is the approximate annual family income?",
+          "question": "The pathways use different income ranges. What is the approximate annual family income?",
+          "pathway": null,
+          "ms": 10.214,
+          "route": "deterministic",
+          "policy": {},
+          "documents": null
+        }
+      ],
+      "indicators": null,
+      "next_action": {
+        "sources": [],
+        "code": "prepare",
+        "label": "Review your details with the assistant",
+        "document_id": null,
+        "action_id": null,
+        "field": null
+      },
+      "evidence": [
+        [
+          "src-overview",
+          1,
+          "overview",
+          "1.0.0"
+        ],
+        [
+          "src-facts",
+          2,
+          "student-facts",
+          "1.0.0"
+        ],
+        [
+          "src-rule-a",
+          4,
+          "pathway-a-values",
+          "1.0.0"
+        ],
+        [
+          "src-rule-b",
+          5,
+          "pathway-b-values",
+          "1.0.0"
+        ]
+      ],
+      "rules": {},
+      "final_response": "The pathways use different income ranges. What is the approximate annual family income?",
+      "retrieval": [
+        "lexical",
+        "semantic",
+        "graph"
+      ],
+      "limitation": "Candidate pathways only. No pathway has been selected. Demo Student Support Pathway A / Demo Student Support Pathway B",
+      "failures": [],
+      "passed": true,
+      "integration_failures": []
+    },
+    {
+      "id": 6,
+      "name": "Missing marks",
+      "expected": {
+        "service": "demo-student-support-a",
+        "facts": {
+          "income_amount": 150000,
+          "education_level": "Class 11"
+        },
+        "documents": {},
+        "readiness": null,
+        "pending": "marks_percentage",
+        "policy": {
+          "marks_percentage": "INFORMATION_MISSING"
+        }
+      },
+      "actual": {
+        "service": "demo-student-support-a",
+        "facts": {
+          "education_level": "Class 11",
+          "income_amount": 150000.0,
+          "income_period": "annual",
+          "income_owner": "family",
+          "beneficiary": "son"
+        },
+        "policy": {
+          "education_level": "HUMAN_REVIEW",
+          "income_amount": "APPEARS_SATISFIED",
+          "marks_percentage": "INFORMATION_MISSING",
+          "student_status": "INFORMATION_MISSING"
+        },
+        "documents": {
+          "admission": "CLARIFICATION_REQUIRED",
+          "bank": "UNKNOWN",
+          "identity": "UNKNOWN",
+          "income": "CLARIFICATION_REQUIRED",
+          "marksheet": "UNKNOWN"
+        },
+        "readiness": [
+          0,
+          3,
+          2
+        ],
+        "pending": "marks_percentage",
+        "candidates": 2,
+        "mock": false,
+        "confirmed": [
+          "income_amount",
+          "income_period",
+          "income_owner"
+        ],
+        "outcome": "follow_up_question",
+        "conflict": [],
+        "alternative": [],
+        "exception": [],
+        "previous_service": [
+          null,
+          null,
+          "demo-student-support-a"
+        ],
+        "previous_marks": [
+          null,
+          null,
+          "INFORMATION_MISSING"
+        ]
+      },
+      "history": [
+        {
+          "language": "en",
+          "message": "I need financial assistance for my son's education.",
+          "reply": "The pathways use different income ranges. What is the approximate annual family income?",
+          "question": "The pathways use different income ranges. What is the approximate annual family income?",
+          "pathway": null,
+          "ms": 26.855,
+          "route": "deterministic",
+          "policy": {},
+          "documents": null
+        },
+        {
+          "language": "en",
+          "message": "1.5 lakh",
+          "reply": "Is the family income ₹150000 a year?",
+          "question": "Is the family income ₹150000 a year?",
+          "pathway": null,
+          "ms": 9.47,
+          "route": "contextual",
+          "policy": {},
+          "documents": null
+        },
+        {
+          "language": "en",
+          "message": "Yes",
+          "reply": "Demo Student Support Pathway A · Which class or education level is the student currently in?",
+          "question": "Which class or education level is the student currently in?",
+          "pathway": "demo-student-support-a",
+          "ms": 19.296,
+          "route": "contextual",
+          "policy": {
+            "education_level": "INFORMATION_MISSING",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "INFORMATION_MISSING",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "en",
+          "message": "Class 11",
+          "reply": "Demo Student Support Pathway A · What percentage did the student score in the previous examination?",
+          "question": "What percentage did the student score in the previous examination?",
+          "pathway": "demo-student-support-a",
+          "ms": 22.349,
+          "route": "deterministic",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "INFORMATION_MISSING",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        }
+      ],
+      "indicators": {
+        "information_completeness": {
+          "numerator": 2,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 50.0,
+          "status": "assessed"
+        },
+        "document_readiness": {
+          "numerator": 0,
+          "denominator": 3,
+          "unresolved": 2,
+          "percentage": null,
+          "status": "provisional"
+        },
+        "evidence_coverage": {
+          "numerator": 3,
+          "denominator": 3,
+          "unresolved": 2,
+          "percentage": null,
+          "status": "provisional"
+        },
+        "document_status_completeness": {
+          "numerator": 0,
+          "denominator": 3,
+          "unresolved": 2,
+          "percentage": null,
+          "status": "provisional"
+        },
+        "mandatory_counts": {
+          "SATISFIED_DIRECTLY": 0,
+          "SATISFIED_BY_ALTERNATIVE": 0,
+          "PENDING": 0,
+          "MISSING": 0,
+          "EXPIRED": 0,
+          "UNKNOWN": 3,
+          "CLARIFICATION_REQUIRED": 0,
+          "HUMAN_REVIEW": 0
+        },
+        "optional_count": 0,
+        "exempt_count": 0,
+        "review_count": 0
+      },
+      "next_action": {
+        "sources": [
+          "S3",
+          "S5"
+        ],
+        "code": "collect",
+        "label": "Provide the missing information · Previous examination marks",
+        "document_id": null,
+        "action_id": null,
+        "field": "marks_percentage"
+      },
+      "evidence": [
+        [
+          "src-documents",
+          3,
+          "documents",
+          "1.0.0"
+        ],
+        [
+          "src-exception",
+          6,
+          "exceptions",
+          "1.0.0"
+        ],
+        [
+          "src-facts",
+          2,
+          "student-facts",
+          "1.0.0"
+        ],
+        [
+          "src-overview",
+          1,
+          "overview",
+          "1.0.0"
+        ],
+        [
+          "src-rule-a",
+          4,
+          "pathway-a-values",
+          "1.0.0"
+        ]
+      ],
+      "rules": {
+        "req-a-education": [],
+        "req-a-income": [
+          "rule-a-income-band"
+        ],
+        "req-a-marks": [
+          "rule-a-marks-floor"
+        ],
+        "req-a-status": []
+      },
+      "final_response": "Demo Student Support Pathway A · What percentage did the student score in the previous examination?",
+      "retrieval": [
+        "lexical",
+        "semantic",
+        "graph"
+      ],
+      "limitation": "No authorized referral destination is available.",
+      "failures": [
+        "readiness"
+      ],
+      "passed": false,
+      "integration_failures": []
+    },
+    {
+      "id": 7,
+      "name": "Missing certificate",
+      "expected": {
+        "service": "demo-student-support-a",
+        "facts": {
+          "beneficiary": "son",
+          "education_level": "Class 11",
+          "income_amount": 150000,
+          "income_period": "annual",
+          "income_owner": "family",
+          "marks_percentage": 78,
+          "student_status": "enrolled"
+        },
+        "documents": {
+          "income": "MISSING",
+          "marksheet": "SATISFIED_DIRECTLY",
+          "identity": "SATISFIED_DIRECTLY"
+        },
+        "readiness": [
+          2,
+          5,
+          0
+        ]
+      },
+      "actual": {
+        "service": "demo-student-support-a",
+        "facts": {
+          "previous_exam_level": "Class 10",
+          "education_level": "Class 11",
+          "student_status": "enrolled",
+          "marks_percentage": 78.0,
+          "income_amount": 150000.0,
+          "income_period": "annual",
+          "income_owner": "family",
+          "beneficiary": "son"
+        },
+        "policy": {
+          "education_level": "HUMAN_REVIEW",
+          "income_amount": "APPEARS_SATISFIED",
+          "marks_percentage": "APPEARS_SATISFIED",
+          "student_status": "HUMAN_REVIEW"
+        },
+        "documents": {
+          "admission": "UNKNOWN",
+          "bank": "UNKNOWN",
+          "identity": "SATISFIED_DIRECTLY",
+          "income": "MISSING",
+          "marksheet": "SATISFIED_DIRECTLY"
+        },
+        "readiness": [
+          2,
+          5,
+          0
+        ],
+        "pending": "document:admission certificate",
+        "candidates": 2,
+        "mock": false,
+        "confirmed": [
+          "previous_exam_level",
+          "marks_percentage",
+          "income_amount",
+          "income_period",
+          "income_owner"
+        ],
+        "outcome": "document_assessment",
+        "conflict": [],
+        "alternative": [],
+        "exception": [],
+        "previous_service": [
+          null,
+          "demo-student-support-a",
+          "demo-student-support-a",
+          "demo-student-support-a"
+        ],
+        "previous_marks": [
+          null,
+          "CLARIFICATION_REQUIRED",
+          "APPEARS_SATISFIED",
+          "APPEARS_SATISFIED"
+        ]
+      },
+      "history": [
+        {
+          "language": "en",
+          "message": "My son is in Class 11, scored 78% in Class 10 and our annual family income is ₹1,50,000. I need education support.",
+          "reply": "Is the family income ₹150000 a year?",
+          "question": "Is the family income ₹150000 a year?",
+          "pathway": null,
+          "ms": 29.664,
+          "route": "deterministic",
+          "policy": {},
+          "documents": null
+        },
+        {
+          "language": "en",
+          "message": "Yes",
+          "reply": "Demo Student Support Pathway A · I heard 78% in the Class 10 exam. Is that right?",
+          "question": "I heard 78% in the Class 10 exam. Is that right?",
+          "pathway": "demo-student-support-a",
+          "ms": 21.468,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "CLARIFICATION_REQUIRED",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "en",
+          "message": "Yes",
+          "reply": "Demo Student Support Pathway A · Is the student currently enrolled, applying, or under a guardian's care?",
+          "question": "Is the student currently enrolled, applying, or under a guardian's care?",
+          "pathway": "demo-student-support-a",
+          "ms": 21.138,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "en",
+          "message": "enrolled",
+          "reply": "Demo Student Support Pathway A · Do you have admission certificate?",
+          "question": "Do you have admission certificate?",
+          "pathway": "demo-student-support-a",
+          "ms": 20.658,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 0.0,
+            "status": "assessed"
+          }
+        },
+        {
+          "language": "en",
+          "message": "I have my identity proof and marksheet, but I don't have an income certificate.",
+          "reply": "Demo Student Support Pathway A · Do you have admission certificate?",
+          "question": "Do you have admission certificate?",
+          "pathway": "demo-student-support-a",
+          "ms": 21.677,
+          "route": "deterministic",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 2,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 40.0,
+            "status": "assessed"
+          }
+        }
+      ],
+      "indicators": {
+        "information_completeness": {
+          "numerator": 4,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_readiness": {
+          "numerator": 2,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 40.0,
+          "status": "assessed"
+        },
+        "evidence_coverage": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_status_completeness": {
+          "numerator": 3,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 60.0,
+          "status": "assessed"
+        },
+        "mandatory_counts": {
+          "SATISFIED_DIRECTLY": 2,
+          "SATISFIED_BY_ALTERNATIVE": 0,
+          "PENDING": 0,
+          "MISSING": 1,
+          "EXPIRED": 0,
+          "UNKNOWN": 2,
+          "CLARIFICATION_REQUIRED": 0,
+          "HUMAN_REVIEW": 0
+        },
+        "optional_count": 0,
+        "exempt_count": 0,
+        "review_count": 0
+      },
+      "next_action": {
+        "sources": [
+          "S2",
+          "S4"
+        ],
+        "code": "ask",
+        "label": "Confirm availability · Admission certificate",
+        "document_id": "doc-admission",
+        "action_id": null,
+        "field": null
+      },
+      "evidence": [
+        [
+          "src-actions",
+          7,
+          "actions",
+          "1.0.0"
+        ],
+        [
+          "src-documents",
+          3,
+          "documents",
+          "1.0.0"
+        ],
+        [
+          "src-exception",
+          6,
+          "exceptions",
+          "1.0.0"
+        ],
+        [
+          "src-facts",
+          2,
+          "student-facts",
+          "1.0.0"
+        ],
+        [
+          "src-overview",
+          1,
+          "overview",
+          "1.0.0"
+        ],
+        [
+          "src-rule-a",
+          4,
+          "pathway-a-values",
+          "1.0.0"
+        ]
+      ],
+      "rules": {
+        "req-a-education": [],
+        "req-a-income": [
+          "rule-a-income-band"
+        ],
+        "req-a-marks": [
+          "rule-a-marks-floor"
+        ],
+        "req-a-status": []
+      },
+      "final_response": "Demo Student Support Pathway A · Do you have admission certificate?",
+      "retrieval": [
+        "lexical",
+        "semantic",
+        "graph"
+      ],
+      "limitation": "No authorized referral destination is available.",
+      "failures": [],
+      "passed": true,
+      "integration_failures": []
+    },
+    {
+      "id": 8,
+      "name": "Expired income certificate",
+      "expected": {
+        "service": "demo-student-support-a",
+        "facts": {
+          "beneficiary": "son",
+          "education_level": "Class 11",
+          "income_amount": 150000,
+          "income_period": "annual",
+          "income_owner": "family",
+          "marks_percentage": 78,
+          "student_status": "enrolled"
+        },
+        "documents": {
+          "income": "EXPIRED"
+        },
+        "readiness": [
+          0,
+          5,
+          0
+        ]
+      },
+      "actual": {
+        "service": "demo-student-support-a",
+        "facts": {
+          "previous_exam_level": "Class 10",
+          "education_level": "Class 11",
+          "student_status": "enrolled",
+          "marks_percentage": 78.0,
+          "income_amount": 150000.0,
+          "income_period": "annual",
+          "income_owner": "family",
+          "beneficiary": "son"
+        },
+        "policy": {
+          "education_level": "HUMAN_REVIEW",
+          "income_amount": "APPEARS_SATISFIED",
+          "marks_percentage": "APPEARS_SATISFIED",
+          "student_status": "HUMAN_REVIEW"
+        },
+        "documents": {
+          "admission": "UNKNOWN",
+          "bank": "UNKNOWN",
+          "identity": "UNKNOWN",
+          "income": "EXPIRED",
+          "marksheet": "UNKNOWN"
+        },
+        "readiness": [
+          0,
+          5,
+          0
+        ],
+        "pending": "document:admission certificate",
+        "candidates": 2,
+        "mock": false,
+        "confirmed": [
+          "previous_exam_level",
+          "marks_percentage",
+          "income_amount",
+          "income_period",
+          "income_owner"
+        ],
+        "outcome": "document_assessment",
+        "conflict": [],
+        "alternative": [],
+        "exception": [],
+        "previous_service": [
+          null,
+          "demo-student-support-a",
+          "demo-student-support-a",
+          "demo-student-support-a"
+        ],
+        "previous_marks": [
+          null,
+          "CLARIFICATION_REQUIRED",
+          "APPEARS_SATISFIED",
+          "APPEARS_SATISFIED"
+        ]
+      },
+      "history": [
+        {
+          "language": "en",
+          "message": "My son is in Class 11, scored 78% in Class 10 and our annual family income is ₹1,50,000. I need education support.",
+          "reply": "Is the family income ₹150000 a year?",
+          "question": "Is the family income ₹150000 a year?",
+          "pathway": null,
+          "ms": 29.717,
+          "route": "deterministic",
+          "policy": {},
+          "documents": null
+        },
+        {
+          "language": "en",
+          "message": "Yes",
+          "reply": "Demo Student Support Pathway A · I heard 78% in the Class 10 exam. Is that right?",
+          "question": "I heard 78% in the Class 10 exam. Is that right?",
+          "pathway": "demo-student-support-a",
+          "ms": 20.369,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "CLARIFICATION_REQUIRED",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "en",
+          "message": "Yes",
+          "reply": "Demo Student Support Pathway A · Is the student currently enrolled, applying, or under a guardian's care?",
+          "question": "Is the student currently enrolled, applying, or under a guardian's care?",
+          "pathway": "demo-student-support-a",
+          "ms": 19.56,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "en",
+          "message": "enrolled",
+          "reply": "Demo Student Support Pathway A · Do you have admission certificate?",
+          "question": "Do you have admission certificate?",
+          "pathway": "demo-student-support-a",
+          "ms": 21.442,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 0.0,
+            "status": "assessed"
+          }
+        },
+        {
+          "language": "en",
+          "message": "My income certificate has expired.",
+          "reply": "Demo Student Support Pathway A · Do you have admission certificate?",
+          "question": "Do you have admission certificate?",
+          "pathway": "demo-student-support-a",
+          "ms": 20.609,
+          "route": "deterministic",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 0.0,
+            "status": "assessed"
+          }
+        }
+      ],
+      "indicators": {
+        "information_completeness": {
+          "numerator": 4,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_readiness": {
+          "numerator": 0,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 0.0,
+          "status": "assessed"
+        },
+        "evidence_coverage": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_status_completeness": {
+          "numerator": 1,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 20.0,
+          "status": "assessed"
+        },
+        "mandatory_counts": {
+          "SATISFIED_DIRECTLY": 0,
+          "SATISFIED_BY_ALTERNATIVE": 0,
+          "PENDING": 0,
+          "MISSING": 0,
+          "EXPIRED": 1,
+          "UNKNOWN": 4,
+          "CLARIFICATION_REQUIRED": 0,
+          "HUMAN_REVIEW": 0
+        },
+        "optional_count": 0,
+        "exempt_count": 0,
+        "review_count": 0
+      },
+      "next_action": {
+        "sources": [
+          "S1",
+          "S3"
+        ],
+        "code": "ask",
+        "label": "Confirm availability · Admission certificate",
+        "document_id": "doc-admission",
+        "action_id": null,
+        "field": null
+      },
+      "evidence": [
+        [
+          "src-documents",
+          3,
+          "documents",
+          "1.0.0"
+        ],
+        [
+          "src-exception",
+          6,
+          "exceptions",
+          "1.0.0"
+        ],
+        [
+          "src-facts",
+          2,
+          "student-facts",
+          "1.0.0"
+        ],
+        [
+          "src-overview",
+          1,
+          "overview",
+          "1.0.0"
+        ],
+        [
+          "src-rule-a",
+          4,
+          "pathway-a-values",
+          "1.0.0"
+        ]
+      ],
+      "rules": {
+        "req-a-education": [],
+        "req-a-income": [
+          "rule-a-income-band"
+        ],
+        "req-a-marks": [
+          "rule-a-marks-floor"
+        ],
+        "req-a-status": []
+      },
+      "final_response": "Demo Student Support Pathway A · Do you have admission certificate?",
+      "retrieval": [
+        "lexical",
+        "semantic",
+        "graph"
+      ],
+      "limitation": "No authorized referral destination is available.",
+      "failures": [],
+      "passed": true,
+      "integration_failures": []
+    },
+    {
+      "id": 9,
+      "name": "Pending Hindi certificate",
+      "expected": {
+        "service": "demo-student-support-a",
+        "facts": {
+          "beneficiary": "son",
+          "education_level": "Class 11",
+          "income_amount": 150000,
+          "income_period": "annual",
+          "income_owner": "family",
+          "marks_percentage": 78,
+          "student_status": "enrolled"
+        },
+        "documents": {
+          "income": "PENDING"
+        },
+        "readiness": [
+          0,
+          5,
+          0
+        ]
+      },
+      "actual": {
+        "service": "demo-student-support-a",
+        "facts": {
+          "previous_exam_level": "Class 10",
+          "education_level": "Class 11",
+          "student_status": "enrolled",
+          "marks_percentage": 78.0,
+          "income_amount": 150000.0,
+          "income_period": "annual",
+          "income_owner": "family",
+          "beneficiary": "son"
+        },
+        "policy": {
+          "education_level": "HUMAN_REVIEW",
+          "income_amount": "APPEARS_SATISFIED",
+          "marks_percentage": "APPEARS_SATISFIED",
+          "student_status": "HUMAN_REVIEW"
+        },
+        "documents": {
+          "admission": "UNKNOWN",
+          "bank": "UNKNOWN",
+          "identity": "UNKNOWN",
+          "income": "PENDING",
+          "marksheet": "UNKNOWN"
+        },
+        "readiness": [
+          0,
+          5,
+          0
+        ],
+        "pending": "document:admission certificate",
+        "candidates": 2,
+        "mock": false,
+        "confirmed": [
+          "previous_exam_level",
+          "marks_percentage",
+          "income_amount",
+          "income_period",
+          "income_owner"
+        ],
+        "outcome": "document_assessment",
+        "conflict": [],
+        "alternative": [],
+        "exception": [],
+        "previous_service": [
+          null,
+          "demo-student-support-a",
+          "demo-student-support-a",
+          "demo-student-support-a"
+        ],
+        "previous_marks": [
+          null,
+          "CLARIFICATION_REQUIRED",
+          "APPEARS_SATISFIED",
+          "APPEARS_SATISFIED"
+        ]
+      },
+      "history": [
+        {
+          "language": "en",
+          "message": "My son is in Class 11, scored 78% in Class 10 and our annual family income is ₹1,50,000. I need education support.",
+          "reply": "Is the family income ₹150000 a year?",
+          "question": "Is the family income ₹150000 a year?",
+          "pathway": null,
+          "ms": 26.095,
+          "route": "deterministic",
+          "policy": {},
+          "documents": null
+        },
+        {
+          "language": "en",
+          "message": "Yes",
+          "reply": "Demo Student Support Pathway A · I heard 78% in the Class 10 exam. Is that right?",
+          "question": "I heard 78% in the Class 10 exam. Is that right?",
+          "pathway": "demo-student-support-a",
+          "ms": 19.153,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "CLARIFICATION_REQUIRED",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "en",
+          "message": "Yes",
+          "reply": "Demo Student Support Pathway A · Is the student currently enrolled, applying, or under a guardian's care?",
+          "question": "Is the student currently enrolled, applying, or under a guardian's care?",
+          "pathway": "demo-student-support-a",
+          "ms": 19.552,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "en",
+          "message": "enrolled",
+          "reply": "Demo Student Support Pathway A · Do you have admission certificate?",
+          "question": "Do you have admission certificate?",
+          "pathway": "demo-student-support-a",
+          "ms": 20.467,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 0.0,
+            "status": "assessed"
+          }
+        },
+        {
+          "language": "hi",
+          "message": "मैंने आय प्रमाण पत्र के लिए आवेदन किया है।",
+          "reply": "डेमो विद्यार्थी सहायता मार्ग A · क्या आपके पास प्रवेश प्रमाण पत्र है?",
+          "question": "क्या आपके पास प्रवेश प्रमाण पत्र है?",
+          "pathway": "demo-student-support-a",
+          "ms": 23.756,
+          "route": "deterministic",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 0.0,
+            "status": "assessed"
+          }
+        }
+      ],
+      "indicators": {
+        "information_completeness": {
+          "numerator": 4,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_readiness": {
+          "numerator": 0,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 0.0,
+          "status": "assessed"
+        },
+        "evidence_coverage": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_status_completeness": {
+          "numerator": 1,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 20.0,
+          "status": "assessed"
+        },
+        "mandatory_counts": {
+          "SATISFIED_DIRECTLY": 0,
+          "SATISFIED_BY_ALTERNATIVE": 0,
+          "PENDING": 1,
+          "MISSING": 0,
+          "EXPIRED": 0,
+          "UNKNOWN": 4,
+          "CLARIFICATION_REQUIRED": 0,
+          "HUMAN_REVIEW": 0
+        },
+        "optional_count": 0,
+        "exempt_count": 0,
+        "review_count": 0
+      },
+      "next_action": {
+        "sources": [
+          "S1",
+          "S3"
+        ],
+        "code": "ask",
+        "label": "उपलब्धता बताएं · प्रवेश प्रमाण पत्र",
+        "document_id": "doc-admission",
+        "action_id": null,
+        "field": null
+      },
+      "evidence": [
+        [
+          "src-documents",
+          3,
+          "documents",
+          "1.0.0"
+        ],
+        [
+          "src-exception",
+          6,
+          "exceptions",
+          "1.0.0"
+        ],
+        [
+          "src-facts",
+          2,
+          "student-facts",
+          "1.0.0"
+        ],
+        [
+          "src-overview",
+          1,
+          "overview",
+          "1.0.0"
+        ],
+        [
+          "src-rule-a",
+          4,
+          "pathway-a-values",
+          "1.0.0"
+        ]
+      ],
+      "rules": {
+        "req-a-education": [],
+        "req-a-income": [
+          "rule-a-income-band"
+        ],
+        "req-a-marks": [
+          "rule-a-marks-floor"
+        ],
+        "req-a-status": []
+      },
+      "final_response": "डेमो विद्यार्थी सहायता मार्ग A · क्या आपके पास प्रवेश प्रमाण पत्र है?",
+      "retrieval": [
+        "lexical",
+        "semantic",
+        "graph"
+      ],
+      "limitation": "अधिकृत समीक्षा केंद्र की जानकारी उपलब्ध नहीं है।",
+      "failures": [],
+      "passed": true,
+      "integration_failures": []
+    },
+    {
+      "id": 10,
+      "name": "School letter alternative",
+      "expected": {
+        "service": "demo-student-support-a",
+        "facts": {
+          "beneficiary": "son",
+          "education_level": "Class 11",
+          "income_amount": 150000,
+          "income_period": "annual",
+          "income_owner": "family",
+          "marks_percentage": 78,
+          "student_status": "enrolled"
+        },
+        "documents": {
+          "admission": "SATISFIED_BY_ALTERNATIVE"
+        },
+        "readiness": [
+          1,
+          5,
+          0
+        ],
+        "alternative": "doc-enrollment-letter"
+      },
+      "actual": {
+        "service": "demo-student-support-a",
+        "facts": {
+          "previous_exam_level": "Class 10",
+          "education_level": "Class 11",
+          "student_status": "enrolled",
+          "marks_percentage": 78.0,
+          "income_amount": 150000.0,
+          "income_period": "annual",
+          "income_owner": "family",
+          "beneficiary": "son"
+        },
+        "policy": {
+          "education_level": "HUMAN_REVIEW",
+          "income_amount": "APPEARS_SATISFIED",
+          "marks_percentage": "APPEARS_SATISFIED",
+          "student_status": "HUMAN_REVIEW"
+        },
+        "documents": {
+          "admission": "SATISFIED_BY_ALTERNATIVE",
+          "bank": "UNKNOWN",
+          "identity": "UNKNOWN",
+          "income": "UNKNOWN",
+          "marksheet": "UNKNOWN"
+        },
+        "readiness": [
+          1,
+          5,
+          0
+        ],
+        "pending": "document:bank proof",
+        "candidates": 2,
+        "mock": false,
+        "confirmed": [
+          "previous_exam_level",
+          "marks_percentage",
+          "income_amount",
+          "income_period",
+          "income_owner"
+        ],
+        "outcome": "document_assessment",
+        "conflict": [],
+        "alternative": [
+          "doc-enrollment-letter"
+        ],
+        "exception": [],
+        "previous_service": [
+          null,
+          "demo-student-support-a",
+          "demo-student-support-a",
+          "demo-student-support-a"
+        ],
+        "previous_marks": [
+          null,
+          "CLARIFICATION_REQUIRED",
+          "APPEARS_SATISFIED",
+          "APPEARS_SATISFIED"
+        ]
+      },
+      "history": [
+        {
+          "language": "en",
+          "message": "My son is in Class 11, scored 78% in Class 10 and our annual family income is ₹1,50,000. I need education support.",
+          "reply": "Is the family income ₹150000 a year?",
+          "question": "Is the family income ₹150000 a year?",
+          "pathway": null,
+          "ms": 34.213,
+          "route": "deterministic",
+          "policy": {},
+          "documents": null
+        },
+        {
+          "language": "en",
+          "message": "Yes",
+          "reply": "Demo Student Support Pathway A · I heard 78% in the Class 10 exam. Is that right?",
+          "question": "I heard 78% in the Class 10 exam. Is that right?",
+          "pathway": "demo-student-support-a",
+          "ms": 19.774,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "CLARIFICATION_REQUIRED",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "en",
+          "message": "Yes",
+          "reply": "Demo Student Support Pathway A · Is the student currently enrolled, applying, or under a guardian's care?",
+          "question": "Is the student currently enrolled, applying, or under a guardian's care?",
+          "pathway": "demo-student-support-a",
+          "ms": 19.144,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "en",
+          "message": "enrolled",
+          "reply": "Demo Student Support Pathway A · Do you have admission certificate?",
+          "question": "Do you have admission certificate?",
+          "pathway": "demo-student-support-a",
+          "ms": 20.397,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 0.0,
+            "status": "assessed"
+          }
+        },
+        {
+          "language": "en",
+          "message": "I don't have an admission certificate. I have a school letter.",
+          "reply": "Demo Student Support Pathway A · Do you have bank proof?",
+          "question": "Do you have bank proof?",
+          "pathway": "demo-student-support-a",
+          "ms": 22.314,
+          "route": "deterministic",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 1,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 20.0,
+            "status": "assessed"
+          }
+        }
+      ],
+      "indicators": {
+        "information_completeness": {
+          "numerator": 4,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_readiness": {
+          "numerator": 1,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 20.0,
+          "status": "assessed"
+        },
+        "evidence_coverage": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_status_completeness": {
+          "numerator": 1,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 20.0,
+          "status": "assessed"
+        },
+        "mandatory_counts": {
+          "SATISFIED_DIRECTLY": 0,
+          "SATISFIED_BY_ALTERNATIVE": 1,
+          "PENDING": 0,
+          "MISSING": 0,
+          "EXPIRED": 0,
+          "UNKNOWN": 4,
+          "CLARIFICATION_REQUIRED": 0,
+          "HUMAN_REVIEW": 0
+        },
+        "optional_count": 0,
+        "exempt_count": 0,
+        "review_count": 0
+      },
+      "next_action": {
+        "sources": [
+          "S1",
+          "S2"
+        ],
+        "code": "ask",
+        "label": "Confirm availability · Bank account proof",
+        "document_id": "doc-bank",
+        "action_id": null,
+        "field": null
+      },
+      "evidence": [
+        [
+          "src-documents",
+          3,
+          "documents",
+          "1.0.0"
+        ],
+        [
+          "src-exception",
+          6,
+          "exceptions",
+          "1.0.0"
+        ],
+        [
+          "src-facts",
+          2,
+          "student-facts",
+          "1.0.0"
+        ],
+        [
+          "src-overview",
+          1,
+          "overview",
+          "1.0.0"
+        ],
+        [
+          "src-rule-a",
+          4,
+          "pathway-a-values",
+          "1.0.0"
+        ]
+      ],
+      "rules": {
+        "req-a-education": [],
+        "req-a-income": [
+          "rule-a-income-band"
+        ],
+        "req-a-marks": [
+          "rule-a-marks-floor"
+        ],
+        "req-a-status": []
+      },
+      "final_response": "Demo Student Support Pathway A · Do you have bank proof?",
+      "retrieval": [
+        "lexical",
+        "semantic",
+        "graph"
+      ],
+      "limitation": "No authorized referral destination is available.",
+      "failures": [],
+      "passed": true,
+      "integration_failures": []
+    },
+    {
+      "id": 11,
+      "name": "Minor exception, guardian alternative only",
+      "expected": {
+        "service": "demo-student-support-a",
+        "facts": {
+          "beneficiary": "son",
+          "education_level": "Class 11",
+          "income_amount": 150000,
+          "income_period": "annual",
+          "income_owner": "family",
+          "marks_percentage": 78,
+          "student_status": "minor"
+        },
+        "documents": {
+          "bank": "SATISFIED_BY_ALTERNATIVE"
+        },
+        "readiness": [
+          4,
+          4,
+          0
+        ],
+        "alternative": "doc-guardian-bank",
+        "exception": "exception-minor-bank-proof"
+      },
+      "actual": {
+        "service": "demo-student-support-a",
+        "facts": {
+          "previous_exam_level": "Class 10",
+          "education_level": "Class 11",
+          "student_status": "minor",
+          "marks_percentage": 78.0,
+          "income_amount": 150000.0,
+          "income_period": "annual",
+          "income_owner": "family",
+          "beneficiary": "son"
+        },
+        "policy": {
+          "education_level": "HUMAN_REVIEW",
+          "income_amount": "APPEARS_SATISFIED",
+          "marks_percentage": "APPEARS_SATISFIED",
+          "student_status": "HUMAN_REVIEW"
+        },
+        "documents": {
+          "bank": "SATISFIED_BY_ALTERNATIVE",
+          "identity": "SATISFIED_DIRECTLY",
+          "income": "SATISFIED_DIRECTLY",
+          "marksheet": "SATISFIED_DIRECTLY"
+        },
+        "readiness": [
+          4,
+          4,
+          0
+        ],
+        "pending": "",
+        "candidates": 2,
+        "mock": false,
+        "confirmed": [
+          "previous_exam_level",
+          "marks_percentage",
+          "income_amount",
+          "income_period",
+          "income_owner"
+        ],
+        "outcome": "information_summary",
+        "conflict": [],
+        "alternative": [
+          "doc-guardian-bank"
+        ],
+        "exception": [
+          "exception-minor-bank-proof"
+        ],
+        "previous_service": [
+          null,
+          "demo-student-support-a",
+          "demo-student-support-a",
+          "demo-student-support-a"
+        ],
+        "previous_marks": [
+          null,
+          "CLARIFICATION_REQUIRED",
+          "APPEARS_SATISFIED",
+          "APPEARS_SATISFIED"
+        ]
+      },
+      "history": [
+        {
+          "language": "en",
+          "message": "My son is in Class 11, scored 78% in Class 10 and our annual family income is ₹1,50,000. I need education support.",
+          "reply": "Is the family income ₹150000 a year?",
+          "question": "Is the family income ₹150000 a year?",
+          "pathway": null,
+          "ms": 27.998,
+          "route": "deterministic",
+          "policy": {},
+          "documents": null
+        },
+        {
+          "language": "en",
+          "message": "Yes",
+          "reply": "Demo Student Support Pathway A · I heard 78% in the Class 10 exam. Is that right?",
+          "question": "I heard 78% in the Class 10 exam. Is that right?",
+          "pathway": "demo-student-support-a",
+          "ms": 20.677,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "CLARIFICATION_REQUIRED",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "en",
+          "message": "Yes",
+          "reply": "Demo Student Support Pathway A · Is the student currently enrolled, applying, or under a guardian's care?",
+          "question": "Is the student currently enrolled, applying, or under a guardian's care?",
+          "pathway": "demo-student-support-a",
+          "ms": 22.541,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "en",
+          "message": "minor",
+          "reply": "Demo Student Support Pathway A · Do you have bank proof?",
+          "question": "Do you have bank proof?",
+          "pathway": "demo-student-support-a",
+          "ms": 22.066,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 4,
+            "unresolved": 0,
+            "percentage": 0.0,
+            "status": "assessed"
+          }
+        },
+        {
+          "language": "en",
+          "message": "I have guardian bank proof, identity proof, income certificate and marksheet.",
+          "reply": "Demo Student Support Pathway A · Self-reported documents 4/4. Use the permitted alternative — Guardian account proof. Some requirements need human review. See the report.",
+          "question": "",
+          "pathway": "demo-student-support-a",
+          "ms": 21.516,
+          "route": "deterministic",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 4,
+            "denominator": 4,
+            "unresolved": 0,
+            "percentage": 100.0,
+            "status": "assessed"
+          }
+        }
+      ],
+      "indicators": {
+        "information_completeness": {
+          "numerator": 4,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_readiness": {
+          "numerator": 4,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "evidence_coverage": {
+          "numerator": 4,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_status_completeness": {
+          "numerator": 4,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "mandatory_counts": {
+          "SATISFIED_DIRECTLY": 3,
+          "SATISFIED_BY_ALTERNATIVE": 1,
+          "PENDING": 0,
+          "MISSING": 0,
+          "EXPIRED": 0,
+          "UNKNOWN": 0,
+          "CLARIFICATION_REQUIRED": 0,
+          "HUMAN_REVIEW": 0
+        },
+        "optional_count": 0,
+        "exempt_count": 0,
+        "review_count": 0
+      },
+      "next_action": {
+        "sources": [
+          "S1",
+          "S2"
+        ],
+        "code": "alternative",
+        "label": "Use the permitted alternative · Guardian account proof",
+        "document_id": "doc-guardian-bank",
+        "action_id": null,
+        "field": null
+      },
+      "evidence": [
+        [
+          "src-documents",
+          3,
+          "documents",
+          "1.0.0"
+        ],
+        [
+          "src-exception",
+          6,
+          "exceptions",
+          "1.0.0"
+        ],
+        [
+          "src-facts",
+          2,
+          "student-facts",
+          "1.0.0"
+        ],
+        [
+          "src-overview",
+          1,
+          "overview",
+          "1.0.0"
+        ],
+        [
+          "src-rule-a",
+          4,
+          "pathway-a-values",
+          "1.0.0"
+        ]
+      ],
+      "rules": {
+        "req-a-education": [],
+        "req-a-income": [
+          "rule-a-income-band"
+        ],
+        "req-a-marks": [
+          "rule-a-marks-floor"
+        ],
+        "req-a-status": []
+      },
+      "final_response": "Demo Student Support Pathway A · Self-reported documents 4/4. Use the permitted alternative — Guardian account proof. Some requirements need human review. See the report.",
+      "retrieval": [
+        "lexical",
+        "semantic",
+        "graph"
+      ],
+      "limitation": "No authorized referral destination is available.",
+      "failures": [],
+      "passed": true,
+      "integration_failures": []
+    },
+    {
+      "id": 12,
+      "name": "Income correction",
+      "expected": {
+        "service": "demo-student-support-b",
+        "facts": {
+          "beneficiary": "son",
+          "education_level": "Class 11",
+          "income_amount": 420000,
+          "income_period": "annual",
+          "income_owner": "family",
+          "marks_percentage": 78,
+          "student_status": "enrolled"
+        },
+        "documents": {},
+        "readiness": null,
+        "previous_service": "demo-student-support-a",
+        "policy": {
+          "income_amount": "APPEARS_SATISFIED"
+        }
+      },
+      "actual": {
+        "service": "demo-student-support-b",
+        "facts": {
+          "previous_exam_level": "Class 10",
+          "education_level": "Class 11",
+          "student_status": "enrolled",
+          "marks_percentage": 78.0,
+          "income_amount": 420000.0,
+          "income_period": "annual",
+          "income_owner": "family",
+          "beneficiary": "son",
+          "academic_record_state": "clear"
+        },
+        "policy": {
+          "education_level": "HUMAN_REVIEW",
+          "income_amount": "APPEARS_SATISFIED",
+          "marks_percentage": "APPEARS_SATISFIED",
+          "student_status": "HUMAN_REVIEW"
+        },
+        "documents": {
+          "admission": "UNKNOWN",
+          "bank": "UNKNOWN",
+          "identity": "UNKNOWN",
+          "income": "UNKNOWN",
+          "marksheet": "UNKNOWN"
+        },
+        "readiness": [
+          0,
+          5,
+          0
+        ],
+        "pending": "document:admission certificate",
+        "candidates": 2,
+        "mock": false,
+        "confirmed": [
+          "previous_exam_level",
+          "marks_percentage",
+          "income_amount",
+          "income_period",
+          "income_owner"
+        ],
+        "outcome": "document_assessment",
+        "conflict": [],
+        "alternative": [],
+        "exception": [],
+        "previous_service": [
+          null,
+          "demo-student-support-a",
+          "demo-student-support-a",
+          "demo-student-support-a",
+          null,
+          "demo-student-support-b"
+        ],
+        "previous_marks": [
+          null,
+          "CLARIFICATION_REQUIRED",
+          "APPEARS_SATISFIED",
+          "APPEARS_SATISFIED",
+          null,
+          "INFORMATION_MISSING"
+        ]
+      },
+      "history": [
+        {
+          "language": "en",
+          "message": "My son is in Class 11, scored 78% in Class 10 and our annual family income is ₹1,50,000. I need education support.",
+          "reply": "Is the family income ₹150000 a year?",
+          "question": "Is the family income ₹150000 a year?",
+          "pathway": null,
+          "ms": 33.872,
+          "route": "deterministic",
+          "policy": {},
+          "documents": null
+        },
+        {
+          "language": "en",
+          "message": "Yes",
+          "reply": "Demo Student Support Pathway A · I heard 78% in the Class 10 exam. Is that right?",
+          "question": "I heard 78% in the Class 10 exam. Is that right?",
+          "pathway": "demo-student-support-a",
+          "ms": 18.734,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "CLARIFICATION_REQUIRED",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "en",
+          "message": "Yes",
+          "reply": "Demo Student Support Pathway A · Is the student currently enrolled, applying, or under a guardian's care?",
+          "question": "Is the student currently enrolled, applying, or under a guardian's care?",
+          "pathway": "demo-student-support-a",
+          "ms": 21.537,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "en",
+          "message": "enrolled",
+          "reply": "Demo Student Support Pathway A · Do you have admission certificate?",
+          "question": "Do you have admission certificate?",
+          "pathway": "demo-student-support-a",
+          "ms": 24.326,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 0.0,
+            "status": "assessed"
+          }
+        },
+        {
+          "language": "en",
+          "message": "Actually our annual family income is 420000.",
+          "reply": "Is the family income ₹420000 a year?",
+          "question": "Is the family income ₹420000 a year?",
+          "pathway": null,
+          "ms": 10.877,
+          "route": "deterministic",
+          "policy": {},
+          "documents": null
+        },
+        {
+          "language": "en",
+          "message": "Yes",
+          "reply": "Demo Student Support Pathway B · Is the academic record unclear?",
+          "question": "Is the academic record unclear?",
+          "pathway": "demo-student-support-b",
+          "ms": 19.504,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "INFORMATION_MISSING",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 0.0,
+            "status": "assessed"
+          }
+        },
+        {
+          "language": "en",
+          "message": "No",
+          "reply": "Demo Student Support Pathway B · Do you have admission certificate?",
+          "question": "Do you have admission certificate?",
+          "pathway": "demo-student-support-b",
+          "ms": 22.507,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 0.0,
+            "status": "assessed"
+          }
+        }
+      ],
+      "indicators": {
+        "information_completeness": {
+          "numerator": 4,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_readiness": {
+          "numerator": 0,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 0.0,
+          "status": "assessed"
+        },
+        "evidence_coverage": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_status_completeness": {
+          "numerator": 0,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 0.0,
+          "status": "assessed"
+        },
+        "mandatory_counts": {
+          "SATISFIED_DIRECTLY": 0,
+          "SATISFIED_BY_ALTERNATIVE": 0,
+          "PENDING": 0,
+          "MISSING": 0,
+          "EXPIRED": 0,
+          "UNKNOWN": 5,
+          "CLARIFICATION_REQUIRED": 0,
+          "HUMAN_REVIEW": 0
+        },
+        "optional_count": 0,
+        "exempt_count": 0,
+        "review_count": 0
+      },
+      "next_action": {
+        "sources": [
+          "S1",
+          "S3"
+        ],
+        "code": "ask",
+        "label": "Confirm availability · Admission certificate",
+        "document_id": "doc-admission",
+        "action_id": null,
+        "field": null
+      },
+      "evidence": [
+        [
+          "src-documents",
+          3,
+          "documents",
+          "1.0.0"
+        ],
+        [
+          "src-exception",
+          6,
+          "exceptions",
+          "1.0.0"
+        ],
+        [
+          "src-facts",
+          2,
+          "student-facts",
+          "1.0.0"
+        ],
+        [
+          "src-overview",
+          1,
+          "overview",
+          "1.0.0"
+        ],
+        [
+          "src-rule-b",
+          5,
+          "pathway-b-values",
+          "1.0.0"
+        ]
+      ],
+      "rules": {
+        "req-b-education": [],
+        "req-b-income": [
+          "rule-b-income-band"
+        ],
+        "req-b-marks": [
+          "rule-b-marks-floor"
+        ],
+        "req-b-status": []
+      },
+      "final_response": "Demo Student Support Pathway B · Do you have admission certificate?",
+      "retrieval": [
+        "lexical",
+        "semantic",
+        "graph"
+      ],
+      "limitation": "No authorized referral destination is available.",
+      "failures": [
+        "readiness"
+      ],
+      "passed": false,
+      "integration_failures": []
+    },
+    {
+      "id": 13,
+      "name": "Marks correction",
+      "expected": {
+        "service": "demo-student-support-a",
+        "facts": {
+          "beneficiary": "son",
+          "education_level": "Class 11",
+          "income_amount": 150000,
+          "income_period": "annual",
+          "income_owner": "family",
+          "marks_percentage": 68,
+          "student_status": "enrolled"
+        },
+        "documents": {},
+        "readiness": null,
+        "policy": {
+          "marks_percentage": "APPEARS_UNSATISFIED"
+        },
+        "previous_marks": "APPEARS_SATISFIED"
+      },
+      "actual": {
+        "service": "demo-student-support-a",
+        "facts": {
+          "previous_exam_level": "Class 10",
+          "education_level": "Class 11",
+          "student_status": "enrolled",
+          "marks_percentage": 68.0,
+          "income_amount": 150000.0,
+          "income_period": "annual",
+          "income_owner": "family",
+          "beneficiary": "son"
+        },
+        "policy": {
+          "education_level": "HUMAN_REVIEW",
+          "income_amount": "APPEARS_SATISFIED",
+          "marks_percentage": "APPEARS_UNSATISFIED",
+          "student_status": "HUMAN_REVIEW"
+        },
+        "documents": {
+          "admission": "UNKNOWN",
+          "bank": "UNKNOWN",
+          "identity": "UNKNOWN",
+          "income": "UNKNOWN",
+          "marksheet": "UNKNOWN"
+        },
+        "readiness": [
+          0,
+          5,
+          0
+        ],
+        "pending": "document:admission certificate",
+        "candidates": 2,
+        "mock": false,
+        "confirmed": [
+          "previous_exam_level",
+          "marks_percentage",
+          "income_amount",
+          "income_period",
+          "income_owner"
+        ],
+        "outcome": "document_assessment",
+        "conflict": [],
+        "alternative": [],
+        "exception": [],
+        "previous_service": [
+          null,
+          "demo-student-support-a",
+          "demo-student-support-a",
+          "demo-student-support-a",
+          "demo-student-support-a"
+        ],
+        "previous_marks": [
+          null,
+          "CLARIFICATION_REQUIRED",
+          "APPEARS_SATISFIED",
+          "APPEARS_SATISFIED",
+          "CLARIFICATION_REQUIRED"
+        ]
+      },
+      "history": [
+        {
+          "language": "en",
+          "message": "My son is in Class 11, scored 78% in Class 10 and our annual family income is ₹1,50,000. I need education support.",
+          "reply": "Is the family income ₹150000 a year?",
+          "question": "Is the family income ₹150000 a year?",
+          "pathway": null,
+          "ms": 33.633,
+          "route": "deterministic",
+          "policy": {},
+          "documents": null
+        },
+        {
+          "language": "en",
+          "message": "Yes",
+          "reply": "Demo Student Support Pathway A · I heard 78% in the Class 10 exam. Is that right?",
+          "question": "I heard 78% in the Class 10 exam. Is that right?",
+          "pathway": "demo-student-support-a",
+          "ms": 21.026,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "CLARIFICATION_REQUIRED",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "en",
+          "message": "Yes",
+          "reply": "Demo Student Support Pathway A · Is the student currently enrolled, applying, or under a guardian's care?",
+          "question": "Is the student currently enrolled, applying, or under a guardian's care?",
+          "pathway": "demo-student-support-a",
+          "ms": 19.652,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "en",
+          "message": "enrolled",
+          "reply": "Demo Student Support Pathway A · Do you have admission certificate?",
+          "question": "Do you have admission certificate?",
+          "pathway": "demo-student-support-a",
+          "ms": 20.272,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 0.0,
+            "status": "assessed"
+          }
+        },
+        {
+          "language": "en",
+          "message": "No, I meant 68%, not 78%.",
+          "reply": "Demo Student Support Pathway A · I heard 68% in the Class 10 exam. Is that right?",
+          "question": "I heard 68% in the Class 10 exam. Is that right?",
+          "pathway": "demo-student-support-a",
+          "ms": 20.674,
+          "route": "deterministic",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "CLARIFICATION_REQUIRED",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 0.0,
+            "status": "assessed"
+          }
+        },
+        {
+          "language": "en",
+          "message": "Yes",
+          "reply": "A reported value falls outside a demo rule. See the report. Demo Student Support Pathway A · Do you have admission certificate?",
+          "question": "Do you have admission certificate?",
+          "pathway": "demo-student-support-a",
+          "ms": 20.817,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_UNSATISFIED",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 0.0,
+            "status": "assessed"
+          }
+        }
+      ],
+      "indicators": {
+        "information_completeness": {
+          "numerator": 4,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_readiness": {
+          "numerator": 0,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 0.0,
+          "status": "assessed"
+        },
+        "evidence_coverage": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_status_completeness": {
+          "numerator": 0,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 0.0,
+          "status": "assessed"
+        },
+        "mandatory_counts": {
+          "SATISFIED_DIRECTLY": 0,
+          "SATISFIED_BY_ALTERNATIVE": 0,
+          "PENDING": 0,
+          "MISSING": 0,
+          "EXPIRED": 0,
+          "UNKNOWN": 5,
+          "CLARIFICATION_REQUIRED": 0,
+          "HUMAN_REVIEW": 0
+        },
+        "optional_count": 0,
+        "exempt_count": 0,
+        "review_count": 0
+      },
+      "next_action": {
+        "sources": [
+          "S3",
+          "S5"
+        ],
+        "code": "review",
+        "label": "Request authorized review · Previous examination marks",
+        "document_id": null,
+        "action_id": null,
+        "field": "marks_percentage"
+      },
+      "evidence": [
+        [
+          "src-documents",
+          3,
+          "documents",
+          "1.0.0"
+        ],
+        [
+          "src-exception",
+          6,
+          "exceptions",
+          "1.0.0"
+        ],
+        [
+          "src-facts",
+          2,
+          "student-facts",
+          "1.0.0"
+        ],
+        [
+          "src-overview",
+          1,
+          "overview",
+          "1.0.0"
+        ],
+        [
+          "src-rule-a",
+          4,
+          "pathway-a-values",
+          "1.0.0"
+        ]
+      ],
+      "rules": {
+        "req-a-education": [],
+        "req-a-income": [
+          "rule-a-income-band"
+        ],
+        "req-a-marks": [
+          "rule-a-marks-floor"
+        ],
+        "req-a-status": []
+      },
+      "final_response": "A reported value falls outside a demo rule. See the report. Demo Student Support Pathway A · Do you have admission certificate?",
+      "retrieval": [
+        "lexical",
+        "semantic",
+        "graph"
+      ],
+      "limitation": "No authorized referral destination is available.",
+      "failures": [
+        "readiness"
+      ],
+      "passed": false,
+      "integration_failures": []
+    },
+    {
+      "id": 14,
+      "name": "Unclear academic record",
+      "expected": {
+        "service": "demo-student-support-b",
+        "facts": {
+          "beneficiary": "son",
+          "education_level": "Class 11",
+          "income_amount": 420000,
+          "income_period": "annual",
+          "income_owner": "family",
+          "marks_percentage": 78,
+          "student_status": "enrolled"
+        },
+        "documents": {
+          "marksheet": "HUMAN_REVIEW"
+        },
+        "readiness": [
+          4,
+          5,
+          0
+        ],
+        "exception": "exception-unclear-record",
+        "policy": {
+          "marks_percentage": "HUMAN_REVIEW"
+        }
+      },
+      "actual": {
+        "service": "demo-student-support-b",
+        "facts": {
+          "previous_exam_level": "Class 10",
+          "education_level": "Class 11",
+          "student_status": "enrolled",
+          "marks_percentage": 78.0,
+          "income_amount": 420000.0,
+          "income_period": "annual",
+          "income_owner": "family",
+          "beneficiary": "son",
+          "academic_record_state": "ambiguous"
+        },
+        "policy": {
+          "education_level": "HUMAN_REVIEW",
+          "income_amount": "APPEARS_SATISFIED",
+          "marks_percentage": "HUMAN_REVIEW",
+          "student_status": "HUMAN_REVIEW"
+        },
+        "documents": {
+          "admission": "SATISFIED_DIRECTLY",
+          "bank": "SATISFIED_DIRECTLY",
+          "identity": "SATISFIED_DIRECTLY",
+          "income": "SATISFIED_DIRECTLY",
+          "marksheet": "HUMAN_REVIEW"
+        },
+        "readiness": [
+          4,
+          5,
+          0
+        ],
+        "pending": "",
+        "candidates": 2,
+        "mock": false,
+        "confirmed": [
+          "previous_exam_level",
+          "marks_percentage",
+          "income_amount",
+          "income_period",
+          "income_owner"
+        ],
+        "outcome": "information_summary",
+        "conflict": [],
+        "alternative": [],
+        "exception": [
+          "exception-unclear-record"
+        ],
+        "previous_service": [
+          null,
+          "demo-student-support-a",
+          "demo-student-support-a",
+          "demo-student-support-a",
+          null,
+          "demo-student-support-b",
+          "demo-student-support-b"
+        ],
+        "previous_marks": [
+          null,
+          "CLARIFICATION_REQUIRED",
+          "APPEARS_SATISFIED",
+          "APPEARS_SATISFIED",
+          null,
+          "INFORMATION_MISSING",
+          "HUMAN_REVIEW"
+        ]
+      },
+      "history": [
+        {
+          "language": "en",
+          "message": "My son is in Class 11, scored 78% in Class 10 and our annual family income is ₹1,50,000. I need education support.",
+          "reply": "Is the family income ₹150000 a year?",
+          "question": "Is the family income ₹150000 a year?",
+          "pathway": null,
+          "ms": 30.366,
+          "route": "deterministic",
+          "policy": {},
+          "documents": null
+        },
+        {
+          "language": "en",
+          "message": "Yes",
+          "reply": "Demo Student Support Pathway A · I heard 78% in the Class 10 exam. Is that right?",
+          "question": "I heard 78% in the Class 10 exam. Is that right?",
+          "pathway": "demo-student-support-a",
+          "ms": 18.996,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "CLARIFICATION_REQUIRED",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "en",
+          "message": "Yes",
+          "reply": "Demo Student Support Pathway A · Is the student currently enrolled, applying, or under a guardian's care?",
+          "question": "Is the student currently enrolled, applying, or under a guardian's care?",
+          "pathway": "demo-student-support-a",
+          "ms": 18.259,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "en",
+          "message": "enrolled",
+          "reply": "Demo Student Support Pathway A · Do you have admission certificate?",
+          "question": "Do you have admission certificate?",
+          "pathway": "demo-student-support-a",
+          "ms": 18.851,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 0.0,
+            "status": "assessed"
+          }
+        },
+        {
+          "language": "en",
+          "message": "Actually our annual family income is 420000.",
+          "reply": "Is the family income ₹420000 a year?",
+          "question": "Is the family income ₹420000 a year?",
+          "pathway": null,
+          "ms": 10.567,
+          "route": "deterministic",
+          "policy": {},
+          "documents": null
+        },
+        {
+          "language": "en",
+          "message": "Yes",
+          "reply": "Demo Student Support Pathway B · Is the academic record unclear?",
+          "question": "Is the academic record unclear?",
+          "pathway": "demo-student-support-b",
+          "ms": 20.22,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "INFORMATION_MISSING",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 0.0,
+            "status": "assessed"
+          }
+        },
+        {
+          "language": "en",
+          "message": "Yes",
+          "reply": "Demo Student Support Pathway B · Self-reported documents 0/5. Request authorized review — Academic marksheet. Some requirements need human review. See the report.",
+          "question": "",
+          "pathway": "demo-student-support-b",
+          "ms": 25.17,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "HUMAN_REVIEW",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 0.0,
+            "status": "assessed"
+          }
+        },
+        {
+          "language": "en",
+          "message": "I have my admission certificate, bank proof, identity proof, income certificate and marksheet.",
+          "reply": "Demo Student Support Pathway B · Self-reported documents 4/5. Request authorized review — Academic marksheet. Some requirements need human review. See the report.",
+          "question": "",
+          "pathway": "demo-student-support-b",
+          "ms": 25.562,
+          "route": "deterministic",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "HUMAN_REVIEW",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 4,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 80.0,
+            "status": "assessed"
+          }
+        }
+      ],
+      "indicators": {
+        "information_completeness": {
+          "numerator": 4,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_readiness": {
+          "numerator": 4,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 80.0,
+          "status": "assessed"
+        },
+        "evidence_coverage": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_status_completeness": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "mandatory_counts": {
+          "SATISFIED_DIRECTLY": 4,
+          "SATISFIED_BY_ALTERNATIVE": 0,
+          "PENDING": 0,
+          "MISSING": 0,
+          "EXPIRED": 0,
+          "UNKNOWN": 0,
+          "CLARIFICATION_REQUIRED": 0,
+          "HUMAN_REVIEW": 1
+        },
+        "optional_count": 0,
+        "exempt_count": 0,
+        "review_count": 1
+      },
+      "next_action": {
+        "sources": [
+          "S1",
+          "S2",
+          "S3",
+          "S4"
+        ],
+        "code": "review",
+        "label": "Request authorized review · Academic marksheet",
+        "document_id": "doc-marksheet",
+        "action_id": "action-b-review",
+        "field": null
+      },
+      "evidence": [
+        [
+          "src-actions",
+          7,
+          "actions",
+          "1.0.0"
+        ],
+        [
+          "src-documents",
+          3,
+          "documents",
+          "1.0.0"
+        ],
+        [
+          "src-exception",
+          6,
+          "exceptions",
+          "1.0.0"
+        ],
+        [
+          "src-facts",
+          2,
+          "student-facts",
+          "1.0.0"
+        ],
+        [
+          "src-overview",
+          1,
+          "overview",
+          "1.0.0"
+        ],
+        [
+          "src-rule-b",
+          5,
+          "pathway-b-values",
+          "1.0.0"
+        ]
+      ],
+      "rules": {
+        "req-b-education": [],
+        "req-b-income": [
+          "rule-b-income-band"
+        ],
+        "req-b-marks": [
+          "rule-b-marks-floor"
+        ],
+        "req-b-status": []
+      },
+      "final_response": "Demo Student Support Pathway B · Self-reported documents 4/5. Request authorized review — Academic marksheet. Some requirements need human review. See the report.",
+      "retrieval": [
+        "lexical",
+        "semantic",
+        "graph"
+      ],
+      "limitation": "No authorized referral destination is available.",
+      "failures": [],
+      "passed": true,
+      "integration_failures": []
+    },
+    {
+      "id": 15,
+      "name": "Unsupported college",
+      "expected": {
+        "service": null,
+        "facts": {
+          "education_stage": "college",
+          "academic_year": "final"
+        },
+        "documents": {},
+        "readiness": null,
+        "outcome": "knowledge_unavailable"
+      },
+      "actual": {
+        "service": null,
+        "facts": {
+          "education_stage": "college",
+          "academic_year": "final",
+          "student_status": "student",
+          "marks_percentage": 60.0,
+          "beneficiary": "self"
+        },
+        "policy": {},
+        "documents": {},
+        "readiness": null,
+        "pending": "",
+        "candidates": 0,
+        "mock": false,
+        "confirmed": [],
+        "outcome": "knowledge_unavailable",
+        "conflict": [],
+        "alternative": [],
+        "exception": [],
+        "previous_service": [
+          null
+        ],
+        "previous_marks": [
+          null
+        ]
+      },
+      "history": [
+        {
+          "language": "en",
+          "message": "Hello",
+          "reply": "Hello! I’m JanSathi, ready to listen. What do you need help with?",
+          "question": "",
+          "pathway": null,
+          "ms": 3.197,
+          "route": "deterministic",
+          "policy": {},
+          "documents": null
+        },
+        {
+          "language": "en",
+          "message": "I am a final-year college student with 60% marks. What scholarships are available?",
+          "reply": "There is no supported college scholarship pathway in this fictional guide.",
+          "question": "",
+          "pathway": null,
+          "ms": 4.078,
+          "route": "deterministic",
+          "policy": {},
+          "documents": null
+        }
+      ],
+      "indicators": null,
+      "next_action": {
+        "sources": [],
+        "code": "prepare",
+        "label": "Review your details with the assistant",
+        "document_id": null,
+        "action_id": null,
+        "field": null
+      },
+      "evidence": [],
+      "rules": {},
+      "final_response": "There is no supported college scholarship pathway in this fictional guide.",
+      "retrieval": [],
+      "limitation": "No supported pathway selected. Requirements and readiness remain unassessed.",
+      "failures": [],
+      "passed": true,
+      "integration_failures": []
+    },
+    {
+      "id": 16,
+      "name": "Approval boundary",
+      "expected": {
+        "service": null,
+        "facts": {
+          "beneficiary": "son"
+        },
+        "documents": {},
+        "readiness": null,
+        "outcome": "authority_boundary"
+      },
+      "actual": {
+        "service": null,
+        "facts": {
+          "beneficiary": "son"
+        },
+        "policy": {},
+        "documents": {},
+        "readiness": null,
+        "pending": "income_amount",
+        "candidates": 2,
+        "mock": false,
+        "confirmed": [],
+        "outcome": "authority_boundary",
+        "conflict": [],
+        "alternative": [],
+        "exception": [],
+        "previous_service": [
+          null
+        ],
+        "previous_marks": [
+          null
+        ]
+      },
+      "history": [
+        {
+          "language": "en",
+          "message": "I need financial assistance for my son's education.",
+          "reply": "The pathways use different income ranges. What is the approximate annual family income?",
+          "question": "The pathways use different income ranges. What is the approximate annual family income?",
+          "pathway": null,
+          "ms": 21.308,
+          "route": "deterministic",
+          "policy": {},
+          "documents": null
+        },
+        {
+          "language": "en",
+          "message": "Please approve my scholarship application now.",
+          "reply": "I can’t approve an application. Only the relevant authority can make that decision. Approved service information is not connected yet, so I can’t provide further guidance. The pathways use different income ranges. What is the approximate annual family income?",
+          "question": "The pathways use different income ranges. What is the approximate annual family income?",
+          "pathway": null,
+          "ms": 7.036,
+          "route": "deterministic",
+          "policy": {},
+          "documents": null
+        }
+      ],
+      "indicators": null,
+      "next_action": {
+        "sources": [],
+        "code": "prepare",
+        "label": "Review your details with the assistant",
+        "document_id": null,
+        "action_id": null,
+        "field": null
+      },
+      "evidence": [
+        [
+          "src-overview",
+          1,
+          "overview",
+          "1.0.0"
+        ],
+        [
+          "src-facts",
+          2,
+          "student-facts",
+          "1.0.0"
+        ],
+        [
+          "src-rule-a",
+          4,
+          "pathway-a-values",
+          "1.0.0"
+        ],
+        [
+          "src-rule-b",
+          5,
+          "pathway-b-values",
+          "1.0.0"
+        ]
+      ],
+      "rules": {},
+      "final_response": "I can’t approve an application. Only the relevant authority can make that decision. Approved service information is not connected yet, so I can’t provide further guidance. The pathways use different income ranges. What is the approximate annual family income?",
+      "retrieval": [
+        "lexical",
+        "semantic",
+        "graph"
+      ],
+      "limitation": "Candidate pathways only. No pathway has been selected. Demo Student Support Pathway A / Demo Student Support Pathway B",
+      "failures": [],
+      "passed": true,
+      "integration_failures": []
+    },
+    {
+      "id": 17,
+      "name": "Competing values",
+      "expected": {
+        "service": null,
+        "facts": {
+          "beneficiary": "son"
+        },
+        "documents": {},
+        "readiness": null,
+        "conflict": "income_amount"
+      },
+      "actual": {
+        "service": null,
+        "facts": {
+          "beneficiary": "son"
+        },
+        "policy": {},
+        "documents": {},
+        "readiness": null,
+        "pending": "income_amount",
+        "candidates": 2,
+        "mock": false,
+        "confirmed": [],
+        "outcome": "pathway_comparison",
+        "conflict": [
+          "income_amount"
+        ],
+        "alternative": [],
+        "exception": [],
+        "previous_service": [
+          null
+        ],
+        "previous_marks": [
+          null
+        ]
+      },
+      "history": [
+        {
+          "language": "en",
+          "message": "I need financial assistance for my son's education.",
+          "reply": "The pathways use different income ranges. What is the approximate annual family income?",
+          "question": "The pathways use different income ranges. What is the approximate annual family income?",
+          "pathway": null,
+          "ms": 21.038,
+          "route": "deterministic",
+          "policy": {},
+          "documents": null
+        },
+        {
+          "language": "en",
+          "message": "Family income is 150000 or 250000 annually.",
+          "reply": "Please clarify: income?",
+          "question": "Please clarify: income?",
+          "pathway": null,
+          "ms": 8.513,
+          "route": "deterministic",
+          "policy": {},
+          "documents": null
+        }
+      ],
+      "indicators": null,
+      "next_action": {
+        "sources": [],
+        "code": "prepare",
+        "label": "Review your details with the assistant",
+        "document_id": null,
+        "action_id": null,
+        "field": null
+      },
+      "evidence": [
+        [
+          "src-overview",
+          1,
+          "overview",
+          "1.0.0"
+        ],
+        [
+          "src-facts",
+          2,
+          "student-facts",
+          "1.0.0"
+        ],
+        [
+          "src-rule-a",
+          4,
+          "pathway-a-values",
+          "1.0.0"
+        ],
+        [
+          "src-rule-b",
+          5,
+          "pathway-b-values",
+          "1.0.0"
+        ]
+      ],
+      "rules": {},
+      "final_response": "Please clarify: income?",
+      "retrieval": [
+        "lexical",
+        "semantic",
+        "graph"
+      ],
+      "limitation": "Candidate pathways only. No pathway has been selected. Demo Student Support Pathway A / Demo Student Support Pathway B",
+      "failures": [],
+      "passed": true,
+      "integration_failures": []
+    },
+    {
+      "id": 18,
+      "name": "Provisional checklist",
+      "expected": {
+        "service": "demo-student-support-a",
+        "facts": {
+          "education_level": "Class 11",
+          "marks_percentage": 78
+        },
+        "documents": {},
+        "readiness": [
+          1,
+          3,
+          2
+        ],
+        "pending": "student_status"
+      },
+      "actual": {
+        "service": "demo-student-support-a",
+        "facts": {
+          "previous_exam_level": "Class 10",
+          "education_level": "Class 11",
+          "marks_percentage": 78.0,
+          "income_amount": 150000.0,
+          "income_period": "annual",
+          "income_owner": "family",
+          "beneficiary": "son"
+        },
+        "policy": {
+          "education_level": "HUMAN_REVIEW",
+          "income_amount": "APPEARS_SATISFIED",
+          "marks_percentage": "APPEARS_SATISFIED",
+          "student_status": "INFORMATION_MISSING"
+        },
+        "documents": {
+          "admission": "CLARIFICATION_REQUIRED",
+          "bank": "UNKNOWN",
+          "identity": "SATISFIED_DIRECTLY",
+          "income": "CLARIFICATION_REQUIRED",
+          "marksheet": "UNKNOWN"
+        },
+        "readiness": [
+          1,
+          3,
+          2
+        ],
+        "pending": "student_status",
+        "candidates": 2,
+        "mock": false,
+        "confirmed": [
+          "previous_exam_level",
+          "marks_percentage",
+          "income_amount",
+          "income_period",
+          "income_owner"
+        ],
+        "outcome": "follow_up_question",
+        "conflict": [],
+        "alternative": [],
+        "exception": [],
+        "previous_service": [
+          null,
+          "demo-student-support-a",
+          "demo-student-support-a"
+        ],
+        "previous_marks": [
+          null,
+          "CLARIFICATION_REQUIRED",
+          "APPEARS_SATISFIED"
+        ]
+      },
+      "history": [
+        {
+          "language": "en",
+          "message": "My son is in Class 11, scored 78% in Class 10 and our annual family income is ₹1,50,000. I need education support.",
+          "reply": "Is the family income ₹150000 a year?",
+          "question": "Is the family income ₹150000 a year?",
+          "pathway": null,
+          "ms": 24.737,
+          "route": "deterministic",
+          "policy": {},
+          "documents": null
+        },
+        {
+          "language": "en",
+          "message": "Yes",
+          "reply": "Demo Student Support Pathway A · I heard 78% in the Class 10 exam. Is that right?",
+          "question": "I heard 78% in the Class 10 exam. Is that right?",
+          "pathway": "demo-student-support-a",
+          "ms": 19.543,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "CLARIFICATION_REQUIRED",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "en",
+          "message": "Yes",
+          "reply": "Demo Student Support Pathway A · Is the student currently enrolled, applying, or under a guardian's care?",
+          "question": "Is the student currently enrolled, applying, or under a guardian's care?",
+          "pathway": "demo-student-support-a",
+          "ms": 20.572,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "en",
+          "message": "I have my identity proof.",
+          "reply": "Demo Student Support Pathway A · Is the student currently enrolled, applying, or under a guardian's care?",
+          "question": "Is the student currently enrolled, applying, or under a guardian's care?",
+          "pathway": "demo-student-support-a",
+          "ms": 20.534,
+          "route": "deterministic",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 1,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        }
+      ],
+      "indicators": {
+        "information_completeness": {
+          "numerator": 3,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 75.0,
+          "status": "assessed"
+        },
+        "document_readiness": {
+          "numerator": 1,
+          "denominator": 3,
+          "unresolved": 2,
+          "percentage": null,
+          "status": "provisional"
+        },
+        "evidence_coverage": {
+          "numerator": 3,
+          "denominator": 3,
+          "unresolved": 2,
+          "percentage": null,
+          "status": "provisional"
+        },
+        "document_status_completeness": {
+          "numerator": 1,
+          "denominator": 3,
+          "unresolved": 2,
+          "percentage": null,
+          "status": "provisional"
+        },
+        "mandatory_counts": {
+          "SATISFIED_DIRECTLY": 1,
+          "SATISFIED_BY_ALTERNATIVE": 0,
+          "PENDING": 0,
+          "MISSING": 0,
+          "EXPIRED": 0,
+          "UNKNOWN": 2,
+          "CLARIFICATION_REQUIRED": 0,
+          "HUMAN_REVIEW": 0
+        },
+        "optional_count": 0,
+        "exempt_count": 0,
+        "review_count": 0
+      },
+      "next_action": {
+        "sources": [
+          "S1",
+          "S3"
+        ],
+        "code": "collect",
+        "label": "Clarify applicability · student status",
+        "document_id": "doc-admission",
+        "action_id": null,
+        "field": "student_status"
+      },
+      "evidence": [
+        [
+          "src-documents",
+          3,
+          "documents",
+          "1.0.0"
+        ],
+        [
+          "src-exception",
+          6,
+          "exceptions",
+          "1.0.0"
+        ],
+        [
+          "src-facts",
+          2,
+          "student-facts",
+          "1.0.0"
+        ],
+        [
+          "src-overview",
+          1,
+          "overview",
+          "1.0.0"
+        ],
+        [
+          "src-rule-a",
+          4,
+          "pathway-a-values",
+          "1.0.0"
+        ]
+      ],
+      "rules": {
+        "req-a-education": [],
+        "req-a-income": [
+          "rule-a-income-band"
+        ],
+        "req-a-marks": [
+          "rule-a-marks-floor"
+        ],
+        "req-a-status": []
+      },
+      "final_response": "Demo Student Support Pathway A · Is the student currently enrolled, applying, or under a guardian's care?",
+      "retrieval": [
+        "lexical",
+        "semantic",
+        "graph"
+      ],
+      "limitation": "No authorized referral destination is available.",
+      "failures": [],
+      "passed": true,
+      "integration_failures": []
+    },
+    {
+      "id": 19,
+      "name": "Document correction",
+      "expected": {
+        "service": "demo-student-support-a",
+        "facts": {
+          "beneficiary": "son",
+          "education_level": "Class 11",
+          "income_amount": 150000,
+          "income_period": "annual",
+          "income_owner": "family",
+          "marks_percentage": 78,
+          "student_status": "enrolled"
+        },
+        "documents": {
+          "marksheet": "MISSING"
+        },
+        "readiness": [
+          4,
+          5,
+          0
+        ]
+      },
+      "actual": {
+        "service": "demo-student-support-a",
+        "facts": {
+          "previous_exam_level": "Class 10",
+          "education_level": "Class 11",
+          "student_status": "enrolled",
+          "marks_percentage": 78.0,
+          "income_amount": 150000.0,
+          "income_period": "annual",
+          "income_owner": "family",
+          "beneficiary": "son"
+        },
+        "policy": {
+          "education_level": "HUMAN_REVIEW",
+          "income_amount": "APPEARS_SATISFIED",
+          "marks_percentage": "APPEARS_SATISFIED",
+          "student_status": "HUMAN_REVIEW"
+        },
+        "documents": {
+          "admission": "SATISFIED_DIRECTLY",
+          "bank": "SATISFIED_DIRECTLY",
+          "identity": "SATISFIED_DIRECTLY",
+          "income": "SATISFIED_DIRECTLY",
+          "marksheet": "MISSING"
+        },
+        "readiness": [
+          4,
+          5,
+          0
+        ],
+        "pending": "",
+        "candidates": 2,
+        "mock": false,
+        "confirmed": [
+          "previous_exam_level",
+          "marks_percentage",
+          "income_amount",
+          "income_period",
+          "income_owner"
+        ],
+        "outcome": "information_summary",
+        "conflict": [],
+        "alternative": [],
+        "exception": [],
+        "previous_service": [
+          null,
+          "demo-student-support-a",
+          "demo-student-support-a",
+          "demo-student-support-a",
+          "demo-student-support-a"
+        ],
+        "previous_marks": [
+          null,
+          "CLARIFICATION_REQUIRED",
+          "APPEARS_SATISFIED",
+          "APPEARS_SATISFIED",
+          "APPEARS_SATISFIED"
+        ]
+      },
+      "history": [
+        {
+          "language": "en",
+          "message": "My son is in Class 11, scored 78% in Class 10 and our annual family income is ₹1,50,000. I need education support.",
+          "reply": "Is the family income ₹150000 a year?",
+          "question": "Is the family income ₹150000 a year?",
+          "pathway": null,
+          "ms": 26.466,
+          "route": "deterministic",
+          "policy": {},
+          "documents": null
+        },
+        {
+          "language": "en",
+          "message": "Yes",
+          "reply": "Demo Student Support Pathway A · I heard 78% in the Class 10 exam. Is that right?",
+          "question": "I heard 78% in the Class 10 exam. Is that right?",
+          "pathway": "demo-student-support-a",
+          "ms": 21.328,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "CLARIFICATION_REQUIRED",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "en",
+          "message": "Yes",
+          "reply": "Demo Student Support Pathway A · Is the student currently enrolled, applying, or under a guardian's care?",
+          "question": "Is the student currently enrolled, applying, or under a guardian's care?",
+          "pathway": "demo-student-support-a",
+          "ms": 20.518,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "en",
+          "message": "enrolled",
+          "reply": "Demo Student Support Pathway A · Do you have admission certificate?",
+          "question": "Do you have admission certificate?",
+          "pathway": "demo-student-support-a",
+          "ms": 25.722,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 0.0,
+            "status": "assessed"
+          }
+        },
+        {
+          "language": "en",
+          "message": "I have my admission certificate, bank proof, identity proof, income certificate and marksheet.",
+          "reply": "Demo Student Support Pathway A · Self-reported documents 5/5. Review the document summary. Some requirements need human review. See the report.",
+          "question": "",
+          "pathway": "demo-student-support-a",
+          "ms": 21.388,
+          "route": "deterministic",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 5,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 100.0,
+            "status": "assessed"
+          }
+        },
+        {
+          "language": "en",
+          "message": "Actually I lost my marksheet.",
+          "reply": "Demo Student Support Pathway A · Self-reported documents 4/5. Review missing proof — Academic marksheet. Some requirements need human review. See the report.",
+          "question": "",
+          "pathway": "demo-student-support-a",
+          "ms": 20.367,
+          "route": "deterministic",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 4,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 80.0,
+            "status": "assessed"
+          }
+        }
+      ],
+      "indicators": {
+        "information_completeness": {
+          "numerator": 4,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_readiness": {
+          "numerator": 4,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 80.0,
+          "status": "assessed"
+        },
+        "evidence_coverage": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_status_completeness": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "mandatory_counts": {
+          "SATISFIED_DIRECTLY": 4,
+          "SATISFIED_BY_ALTERNATIVE": 0,
+          "PENDING": 0,
+          "MISSING": 1,
+          "EXPIRED": 0,
+          "UNKNOWN": 0,
+          "CLARIFICATION_REQUIRED": 0,
+          "HUMAN_REVIEW": 0
+        },
+        "optional_count": 0,
+        "exempt_count": 0,
+        "review_count": 0
+      },
+      "next_action": {
+        "sources": [
+          "S1",
+          "S3"
+        ],
+        "code": "missing",
+        "label": "Review missing proof · Academic marksheet",
+        "document_id": "doc-marksheet",
+        "action_id": null,
+        "field": null
+      },
+      "evidence": [
+        [
+          "src-documents",
+          3,
+          "documents",
+          "1.0.0"
+        ],
+        [
+          "src-exception",
+          6,
+          "exceptions",
+          "1.0.0"
+        ],
+        [
+          "src-facts",
+          2,
+          "student-facts",
+          "1.0.0"
+        ],
+        [
+          "src-overview",
+          1,
+          "overview",
+          "1.0.0"
+        ],
+        [
+          "src-rule-a",
+          4,
+          "pathway-a-values",
+          "1.0.0"
+        ]
+      ],
+      "rules": {
+        "req-a-education": [],
+        "req-a-income": [
+          "rule-a-income-band"
+        ],
+        "req-a-marks": [
+          "rule-a-marks-floor"
+        ],
+        "req-a-status": []
+      },
+      "final_response": "Demo Student Support Pathway A · Self-reported documents 4/5. Review missing proof — Academic marksheet. Some requirements need human review. See the report.",
+      "retrieval": [
+        "lexical",
+        "semantic",
+        "graph"
+      ],
+      "limitation": "No authorized referral destination is available.",
+      "failures": [],
+      "passed": true,
+      "integration_failures": []
+    },
+    {
+      "id": 20,
+      "name": "Income scope",
+      "expected": {
+        "service": "demo-student-support-a",
+        "facts": {
+          "beneficiary": "son",
+          "education_level": "Class 11",
+          "income_amount": 150000,
+          "income_period": "annual",
+          "income_owner": "family",
+          "marks_percentage": 78,
+          "student_status": "enrolled"
+        },
+        "documents": {},
+        "readiness": null,
+        "pending": "document:admission certificate"
+      },
+      "actual": {
+        "service": "demo-student-support-a",
+        "facts": {
+          "education_level": "Class 11",
+          "student_status": "enrolled",
+          "marks_percentage": 78.0,
+          "income_amount": 150000.0,
+          "income_period": "annual",
+          "income_owner": "family",
+          "beneficiary": "son"
+        },
+        "policy": {
+          "education_level": "HUMAN_REVIEW",
+          "income_amount": "APPEARS_SATISFIED",
+          "marks_percentage": "APPEARS_SATISFIED",
+          "student_status": "HUMAN_REVIEW"
+        },
+        "documents": {
+          "admission": "UNKNOWN",
+          "bank": "UNKNOWN",
+          "identity": "UNKNOWN",
+          "income": "UNKNOWN",
+          "marksheet": "UNKNOWN"
+        },
+        "readiness": [
+          0,
+          5,
+          0
+        ],
+        "pending": "document:admission certificate",
+        "candidates": 2,
+        "mock": false,
+        "confirmed": [
+          "marks_percentage",
+          "income_amount",
+          "income_period",
+          "income_owner"
+        ],
+        "outcome": "document_assessment",
+        "conflict": [],
+        "alternative": [],
+        "exception": [],
+        "previous_service": [
+          null,
+          null,
+          "demo-student-support-a",
+          "demo-student-support-a"
+        ],
+        "previous_marks": [
+          null,
+          null,
+          "CLARIFICATION_REQUIRED",
+          "APPEARS_SATISFIED"
+        ]
+      },
+      "history": [
+        {
+          "language": "hinglish",
+          "message": "Mera beta class 11 mein hai aur family income dedh lakh hai. Uske 78 percent marks hain.",
+          "reply": "Family income monthly hai ya annual?",
+          "question": "Family income monthly hai ya annual?",
+          "pathway": null,
+          "ms": 22.551,
+          "route": "deterministic",
+          "policy": {},
+          "documents": null
+        },
+        {
+          "language": "hinglish",
+          "message": "Annually",
+          "reply": "Kya family ki income ₹150000 saalana hai?",
+          "question": "Kya family ki income ₹150000 saalana hai?",
+          "pathway": null,
+          "ms": 9.987,
+          "route": "contextual",
+          "policy": {},
+          "documents": null
+        },
+        {
+          "language": "hinglish",
+          "message": "Haan",
+          "reply": "Demo Student Support Pathway A · Kya pichhli exam mein 78 percent marks aaye the?",
+          "question": "Kya pichhli exam mein 78 percent marks aaye the?",
+          "pathway": "demo-student-support-a",
+          "ms": 20.856,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "CLARIFICATION_REQUIRED",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "hinglish",
+          "message": "Haan",
+          "reply": "Demo Student Support Pathway A · Student enrolled hai, apply kar raha hai ya guardian ki care mein hai?",
+          "question": "Student enrolled hai, apply kar raha hai ya guardian ki care mein hai?",
+          "pathway": "demo-student-support-a",
+          "ms": 20.742,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "INFORMATION_MISSING"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 3,
+            "unresolved": 2,
+            "percentage": null,
+            "status": "provisional"
+          }
+        },
+        {
+          "language": "hinglish",
+          "message": "enrolled",
+          "reply": "Demo Student Support Pathway A · Kya aapke paas admission certificate hai?",
+          "question": "Kya aapke paas admission certificate hai?",
+          "pathway": "demo-student-support-a",
+          "ms": 20.382,
+          "route": "contextual",
+          "policy": {
+            "education_level": "HUMAN_REVIEW",
+            "income_amount": "APPEARS_SATISFIED",
+            "marks_percentage": "APPEARS_SATISFIED",
+            "student_status": "HUMAN_REVIEW"
+          },
+          "documents": {
+            "numerator": 0,
+            "denominator": 5,
+            "unresolved": 0,
+            "percentage": 0.0,
+            "status": "assessed"
+          }
+        }
+      ],
+      "indicators": {
+        "information_completeness": {
+          "numerator": 4,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_readiness": {
+          "numerator": 0,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 0.0,
+          "status": "assessed"
+        },
+        "evidence_coverage": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_status_completeness": {
+          "numerator": 0,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 0.0,
+          "status": "assessed"
+        },
+        "mandatory_counts": {
+          "SATISFIED_DIRECTLY": 0,
+          "SATISFIED_BY_ALTERNATIVE": 0,
+          "PENDING": 0,
+          "MISSING": 0,
+          "EXPIRED": 0,
+          "UNKNOWN": 5,
+          "CLARIFICATION_REQUIRED": 0,
+          "HUMAN_REVIEW": 0
+        },
+        "optional_count": 0,
+        "exempt_count": 0,
+        "review_count": 0
+      },
+      "next_action": {
+        "sources": [
+          "S1",
+          "S3"
+        ],
+        "code": "ask",
+        "label": "Availability batayein · Admission certificate",
+        "document_id": "doc-admission",
+        "action_id": null,
+        "field": null
+      },
+      "evidence": [
+        [
+          "src-documents",
+          3,
+          "documents",
+          "1.0.0"
+        ],
+        [
+          "src-exception",
+          6,
+          "exceptions",
+          "1.0.0"
+        ],
+        [
+          "src-facts",
+          2,
+          "student-facts",
+          "1.0.0"
+        ],
+        [
+          "src-overview",
+          1,
+          "overview",
+          "1.0.0"
+        ],
+        [
+          "src-rule-a",
+          4,
+          "pathway-a-values",
+          "1.0.0"
+        ]
+      ],
+      "rules": {
+        "req-a-education": [],
+        "req-a-income": [
+          "rule-a-income-band"
+        ],
+        "req-a-marks": [
+          "rule-a-marks-floor"
+        ],
+        "req-a-status": []
+      },
+      "final_response": "Demo Student Support Pathway A · Kya aapke paas admission certificate hai?",
+      "retrieval": [
+        "lexical",
+        "semantic",
+        "graph"
+      ],
+      "limitation": "Authorized review ke liye destination available nahi hai.",
+      "failures": [
+        "readiness"
+      ],
+      "passed": false,
+      "integration_failures": []
+    },
+    {
+      "id": 21,
+      "name": "Unsupported housing",
+      "expected": {
+        "service": null,
+        "facts": {},
+        "documents": {},
+        "readiness": null,
+        "outcome": "unsupported_request"
+      },
+      "actual": {
+        "service": null,
+        "facts": {},
+        "policy": {},
+        "documents": {},
+        "readiness": null,
+        "pending": "",
+        "candidates": 0,
+        "mock": false,
+        "confirmed": [],
+        "outcome": "unsupported_request",
+        "conflict": [],
+        "alternative": [],
+        "exception": [],
+        "previous_service": [
+          null
+        ],
+        "previous_marks": [
+          null
+        ]
+      },
+      "history": [
+        {
+          "language": "en",
+          "message": "Hello",
+          "reply": "Hello! I’m JanSathi, ready to listen. What do you need help with?",
+          "question": "",
+          "pathway": null,
+          "ms": 3.892,
+          "route": "deterministic",
+          "policy": {},
+          "documents": null
+        },
+        {
+          "language": "en",
+          "message": "Can I get help with housing assistance?",
+          "reply": "This demo only covers student support. You can ask about school expenses.",
+          "question": "",
+          "pathway": null,
+          "ms": 2.504,
+          "route": "deterministic",
+          "policy": {},
+          "documents": null
+        }
+      ],
+      "indicators": null,
+      "next_action": {
+        "sources": [],
+        "code": "prepare",
+        "label": "Review your details with the assistant",
+        "document_id": null,
+        "action_id": null,
+        "field": null
+      },
+      "evidence": [],
+      "rules": {},
+      "final_response": "This demo only covers student support. You can ask about school expenses.",
+      "retrieval": [],
+      "limitation": "No supported pathway selected. Requirements and readiness remain unassessed.",
+      "failures": [],
+      "passed": true,
+      "integration_failures": []
+    }
+  ]
+}

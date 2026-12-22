@@ -14,6 +14,7 @@ from fastapi.responses import JSONResponse
 from backend.database.schemas import InvalidProgress, RevisionConflict, SavedUnavailable
 from backend.database.migrations import MigrationError
 from backend.api.routes import router, workflow
+from backend.api import demo
 from backend.evaluation.routes import router as evaluation_router
 from backend.config import APP_DESCRIPTION, APP_NAME, APP_VERSION, CORS_ORIGINS
 from backend.intelligence.llm import close_groq_client
@@ -27,6 +28,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         while True:
             await asyncio.sleep(min(60, workflow.memory.timeout))
             workflow.memory.expire()
+            demo.workflow.memory.expire()
             if workflow.repository:
                 try:
                     await asyncio.to_thread(workflow.repository.expire_sessions)
@@ -60,6 +62,7 @@ app.add_middleware(
 )
 app.include_router(router)
 app.include_router(evaluation_router)
+app.include_router(demo.router)
 
 
 @app.exception_handler(SavedUnavailable)

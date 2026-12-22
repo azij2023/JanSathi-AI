@@ -365,7 +365,9 @@ def extract_document_states(message: str, matches=None):
                 state = "missing"
             elif nearest_positive is not None:
                 state = "available"
-            elif re.search(r"\b(?:and|aur)\s*$|और\s*$", message[:clause_start], re.IGNORECASE):
+            elif (re.search(r"\b(?:and|aur)\s*$|और\s*$", message[:clause_start], re.IGNORECASE)
+                  or (message[clause_start-1:clause_start] == "," and not clause[:local_document_start].strip()
+                      and any(previous.end() == clause_start-1 for _, previous in document_matches))):
                 prior = next(reversed(document_states.values()), "unknown")
                 state = prior if prior in {"missing", "available"} else "unknown"
             else:

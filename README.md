@@ -6,6 +6,12 @@
 
 JanSathi AI is a voice-first citizen service assistant designed to guide people through one organizer-selected essential service journey using approved information. It supports Hindi, English, and Hinglish and provides guidance—not official eligibility decisions or live government integration.
 
+## Interactive demonstration
+
+[Step 19.3 setup, examples and screenshots](docs/INTERACTIVE_DEMO.md) cover the local [interactive demo](http://127.0.0.1:5173/demo). Start an empty conversation with **Try interactive demo**, use synthetic details, answer one question at a time and open the live readiness report to inspect citations or print a fictional PDF. The two student pathways require development mode, loopback access and `DEMO_JOURNEY_ENABLED=true`. The flag defaults to false. Demo turns use a separate temporary session with no provider or database access. Public chat still requires approved knowledge.
+
+The [21 synthetic journeys](evaluation/step19_3_results.json) matched 15 original expectations across 112 turns. Six mismatches concern the confirmation list and partial readiness. See the [benchmark notes](docs/INTERACTIVE_DEMO.md#verification) for the original failures and follow-up checks.
+
 ## Multilingual understanding
 
 [Step 19.2](docs/SEMANTIC_UNDERSTANDING.md) separates exam results from goals, attendance and aid percentages. It tracks current studies, prior exams and income scope across English, Hindi and Hinglish. Short answers apply to the pending question. Public chat continues to withhold service guidance when approved knowledge is unavailable.
@@ -40,7 +46,7 @@ To enable Groq locally, copy `backend/.env.example` to `backend/.env`, then set 
 
 ## Development progress
 
-Current status: **Step 18 — interactive evaluation dashboard implemented**. Faster-Whisper Base on CPU INT8 puts transcription in an editable draft; browser speech synthesis uses installed voices. A source-traceable knowledge loader and fictional-only demonstration pack are available for development, but the pack is not connected to chat. No organizer-approved information pack is connected, so responses are not official service guidance or eligibility decisions.
+**Step 19.3 is available for local development.** Faster-Whisper Base on CPU INT8 puts transcription in an editable draft. Browser speech synthesis uses installed voices. No organizer-approved information pack is connected. Only the explicitly enabled demonstration can use fictional pathways in conversation.
 
 ## Start the backend
 
@@ -338,7 +344,7 @@ Verification: **112 backend tests passed**, `pip check` is clean, and frontend b
 
 ## Step 10: Validated knowledge base foundation
 
-The knowledge package uses strict Pydantic records, cross-reference validation, source/page evidence, and cached dictionary indexes. Its two configured modes are `demo` and `approved`. Demo mode loads only the bundled synthetic pack; approved mode requires a complete local directory selected with `KNOWLEDGE_PACK_PATH` and never silently falls back to demo. Current chat routes are not connected to this pack.
+The knowledge package uses strict Pydantic records, cross-reference validation, source/page evidence, and cached dictionary indexes. Its two configured modes are `demo` and `approved`. Demo mode loads only the bundled synthetic pack; approved mode requires a complete local directory selected with `KNOWLEDGE_PACK_PATH` and never silently falls back to demo. Only the isolated demo chat can use the bundled pack.
 
 The fictional pack includes two related student-support pathways for software testing only. Every manifest/source is marked fictional and `demo_only`; it is not official policy or eligibility information. PDF text extraction is page-level with metadata and OCR-candidate flags, but no OCR or policy inference is performed and extracted sources stay unapproved.
 
@@ -353,11 +359,11 @@ See [docs/KNOWLEDGE_ARCHITECTURE.md](./docs/KNOWLEDGE_ARCHITECTURE.md) for recor
 
 ## Step 11: Offline knowledge graph
 
-See [knowledge graph documentation](docs/KNOWLEDGE_GRAPH.md) for typed relationships, bounded traversal and evidence tracing. Run `python -m evaluation.run_step11_graph_demo` in demo mode. The fictional graph is not connected to chat and does not evaluate rules.
+See [knowledge graph documentation](docs/KNOWLEDGE_GRAPH.md) for typed relationships, bounded traversal and evidence tracing. Run `python -m evaluation.run_step11_graph_demo` in demo mode. The interactive demo traces evidence through the fictional graph. Policy evaluation runs separately.
 
 ## Step 12: Offline hybrid retrieval
 
-See [hybrid retrieval](docs/HYBRID_RETRIEVAL.md) for CPU-only E5 provisioning, evidence checks and evaluation. Run `python -m evaluation.run_step12_retrieval_benchmark` in demo mode. The internal retriever combines BM25, optional local E5 and graph paths with reciprocal rank fusion. No answer generation or chat integration.
+See [hybrid retrieval](docs/HYBRID_RETRIEVAL.md) for CPU-only E5 provisioning, evidence checks and evaluation. Run `python -m evaluation.run_step12_retrieval_benchmark` in demo mode. The internal retriever combines BM25, optional local E5 and graph paths with reciprocal rank fusion. The interactive demo uses retrieved sources to identify candidate pathways.
 
 ## Step 13: Stateful LangGraph workflow
 

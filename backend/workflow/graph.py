@@ -1,7 +1,7 @@
 """Compiled once per workflow. Every branch ends before another user turn."""
 from langgraph.graph import StateGraph, START, END
 
-from . import nodes
+from . import nodes, interactive
 from .state import Flow
 
 ROUTES = {
@@ -24,6 +24,8 @@ def compile_graph(generator, *, instrument=None):
             t.nodes.append(name)
             if name == "extract":
                 dest = await nodes.extract(t, generator)
+            elif name == "knowledge" and t.interactive:
+                dest = await interactive.identify(t)
             elif name == "retrieve":
                 dest = await nodes.retrieve(t)
             else:

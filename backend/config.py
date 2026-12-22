@@ -22,6 +22,8 @@ GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b").strip() or "openai/gp
 # read the demonstration pack, so fictional content cannot become guidance.
 KNOWLEDGE_MODE = os.getenv("KNOWLEDGE_MODE", "demo").strip().casefold()
 KNOWLEDGE_PACK_PATH = os.getenv("KNOWLEDGE_PACK_PATH", "").strip() or None
+APP_ENV = os.getenv("APP_ENV", "production").strip().casefold()
+DEMO_JOURNEY_ENABLED = os.getenv("DEMO_JOURNEY_ENABLED", "").strip().lower() in {"true", "1", "yes"}
 EVALUATION_ENABLED = os.getenv("EVALUATION_ENABLED", "").strip().lower() in {"true", "1", "yes"}
 
 

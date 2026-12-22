@@ -17,7 +17,7 @@ def confirm(t, key):
     fields = [key]
     if key == "marks_percentage":
         n = f"{value:g}"
-        if facts.get("marks_context") == "reported":
+        if facts.get("marks_context") == "reported" or (t.interactive and facts.get("marks_context") != "previous"):
             ask(t, "exam_context", local(t,
                 f"Was {n}% the result of the most recent exam?",
                 f"क्या पिछली परीक्षा में {n} प्रतिशत अंक मिले थे?",

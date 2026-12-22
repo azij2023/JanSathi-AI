@@ -41,7 +41,7 @@ def _assess(state, m):
                     knowledge_mode="demo", fictional=True, approval_status="demo_only")
     if state.knowledge_mode != "demo" or any(g.graph.get(k) != v for k, v in expected.items()):
         raise KnowledgeUnavailableError("Pack changed")
-    conflicts = set(state.conflicting_facts) | (state.uncertain_facts - state.deferred_fields)
+    conflicts = state.assessment_conflicts()
     policy = evaluate_service_requirements(service, state.collected_facts, conflicts=conflicts, development=True)
     checklist = checklist_for_state(state, policy, conflicts, get_candidate_documents(service), development=True)
     evidence, links, service_refs = get_report_evidence(policy, checklist)

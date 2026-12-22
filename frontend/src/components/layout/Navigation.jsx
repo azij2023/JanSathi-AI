@@ -1,8 +1,9 @@
 import { Activity, FileText, MessageSquareText } from 'lucide-react'
-import { NavLink } from 'react-router-dom'
+import { NavLink, useLocation } from 'react-router-dom'
 
 function Navigation({ t }) {
-  const items = [
+  const demo = useLocation().pathname === '/demo'
+  const items = demo ? [] : [
     { to: '/', label: t.navAssistant, Icon: MessageSquareText, end: true },
     { to: '/report', label: t.navReport, Icon: FileText },
     { to: '/evaluation', label: t.navEvaluation, Icon: Activity },

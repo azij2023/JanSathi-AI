@@ -1,0 +1,32 @@
+.demo-bar { position: sticky; top: 0; z-index: 5; background: #fff7df; border-block: 1px solid #efd690; padding: 13px max(18px, (100% - 1100px) / 2); }
+.demo-bar, .demo-warning, .demo-actions, .demo-actions :is(a,button) { display: flex; align-items: center; gap: 10px; }
+.demo-bar { justify-content: space-between; gap: 24px; }
+.demo-warning { color: #704007; font-size: 13px; line-height: 1.5; }
+.demo-warning svg { flex: none; }
+.demo-actions :is(button,a) { padding: 10px 14px; font-size: 13px; font-weight: 650; border-radius: 9px; white-space: nowrap; text-decoration: none; cursor: pointer; }
+.demo-actions button { background: var(--teal); color: white; }
+.demo-actions button:disabled { background: #607276; cursor: default; }
+.demo-actions a { color: var(--navy); background: white; border: 1px solid var(--line); }
+.demo-layout { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(290px, 1fr); max-width: 1100px; align-items: start; gap: 22px; padding-top: 22px; }
+.demo-layout .assistant-panel { grid-area: auto; }
+.demo-overview { padding: 22px; color: var(--navy); font-size: 14px; line-height: 1.55; }
+.demo-overview h2 { font-size: 20px; font-weight: 740; }
+.demo-overview h3, .demo-evidence summary { margin-top: 16px; font-weight: 650; }
+.demo-overview p { margin: 8px 0; color: #45596b; }
+.demo-overview blockquote, .demo-path { display: block; border-left: 3px solid var(--teal); padding: 12px; background: #eff9f7; margin-top: 14px; }
+.demo-proof { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.demo-evidence summary { color: var(--teal); cursor: pointer; }
+.demo-evidence article { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; font-size: 13px; }
+.demo-evidence small { display: block; }
+.demo-print-note { display: none; }
+.demo-bar ~ .case-wrap :is([id], section) { scroll-margin-top: 150px; }
+@media (max-width: 850px) {
+  .demo-layout { grid-template-columns: minmax(0, 1fr); }
+  .demo-bar { flex-direction: column; gap: 6px; padding: 8px 12px; }
+  .demo-warning, .demo-actions :is(button,a) { font-size: 12px; }
+  .demo-actions :is(button,a) { padding: 7px 8px; white-space: normal; }
+}
+@media print {
+  .demo-bar { display: none; }
+  .demo-print-note { display: block; color: #703a05; font-weight: bold; font-size: 9pt; }
+}

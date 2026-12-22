@@ -15,6 +15,34 @@ INCOME = {"income_amount", "income_owner", "income_period", "income_approximate"
 def answer(t: Turn) -> bool:
     text = t.current_message.casefold().strip(" \n\t.!?।")
     key = t.pending_field
+    if t.interactive and key.startswith("document:"):
+        if text in {"mere paas hai", "hai", "मेरे पास है", "है", "i have it", "available"}:
+            text = "yes"
+        elif text in {"abhi nahi hai", "nahi hai", "नहीं है", "अभी नहीं है", "missing", "i don't have it"}:
+            text = "no"
+        elif text in {"expired", "pending", "expire ho gaya", "लंबित", "समाप्त"}:
+            t.documents[key[9:]] = "pending" if text in {"pending", "लंबित"} else "expired"
+            t.operation = "document"
+            t.pending_field = t.pending_question = ""
+            return True
+    if t.interactive and key == "income_period":
+        if text in {"annual", "annually", "yearly", "per year", "सालाना", "वार्षिक", "saalana", "salana"}:
+            t.incoming["income_period"] = "annual"
+        elif text in {"monthly", "per month", "मासिक", "har mahine"}:
+            t.incoming["income_period"] = "monthly"
+        if t.incoming:
+            t.operation = "period"
+            t.pending_field = t.pending_question = ""
+            return True
+    if t.interactive and key == "income_owner" and text in YES | NO:
+        if text in YES:
+            t.incoming["income_owner"] = "family"
+            t.correction = True
+        else:
+            t.deferred_fields.add("income_amount")
+        t.operation = "owner"
+        t.pending_field = t.pending_question = ""
+        return True
     if text in REPEAT and t.pending_question:
         t.operation = "repeat"
         t.assistant_response = t.pending_question
@@ -95,7 +123,7 @@ def answer(t: Turn) -> bool:
                     t.incoming["conversion_confirmed"] = True
                 else:
                     t.deferred_fields.add(key)
-            elif key == "income_amount" and key in t.uncertain_facts and t.selected_service_id:
+            elif key == "income_amount" and key in t.uncertain_facts and t.selected_service_id and not t.interactive:
                 if yes:
                     t.incoming = {"income_owner": "family", "income_period": "annual"}
                     t.correction = True
@@ -133,7 +161,7 @@ def answer(t: Turn) -> bool:
             if t.collected_facts.get("income_approximate"):
                 t.incoming["income_approximate"] = False
                 t.correction = True
-            if t.selected_service_id and not t.confirmation_fields and key not in t.conflicting_facts:
+            if (t.selected_service_id or t.interactive) and not t.confirmation_fields and key not in t.conflicting_facts:
                 t.incoming.update(income_owner="family", income_period="annual")
         elif key == "marks_percentage" and number.unit != "rupees" and 0 <= number.value <= 100:
             t.incoming[key] = number.value
@@ -146,7 +174,7 @@ def answer(t: Turn) -> bool:
             t.operation = "ambiguous"
             return True
         t.operation = "number"
-        t.correction = t.correction or key in t.conflicting_facts
+        t.correction = t.correction or key in t.conflicting_facts or (t.interactive and key in t.uncertain_facts)
     t.pending_percentage = None
     t.pending_field = t.pending_question = ""
     t.confirmation_fields = []
@@ -159,6 +187,20 @@ def merge(t: Turn):
             and ("beneficiary" in old or set(old) - INCOME)):
         t.conflicting_facts["beneficiary"] = {"beneficiary": new["beneficiary"]}
         return
+    if t.interactive and t.correction:
+        # Replace mutually exclusive current study descriptions. Keep previous exam history.
+        superseded = set()
+        if "education_level" in new and not ({"education_stage", "course"} & new.keys()):
+            superseded = {"education_stage", "academic_year", "semester", "course"}
+        elif "education_stage" in new and "education_level" not in new:
+            superseded = {"education_level"}
+        for key in superseded & old.keys():
+            t.changed.add(key)
+            old.pop(key)
+            t.fact_provenance.pop(key, None)
+            t.confirmed_facts.discard(key)
+            t.uncertain_facts.discard(key)
+            t.conflicting_facts.pop(key, None)
     if (t.correction and len(t.percentages) == 1 and t.percentages[0].kind in
             {"target", "expected", "predicted", "attendance", "scholarship", "fee_concession", "threshold"}
             and old.get("marks_percentage") == t.percentages[0].mention.value):

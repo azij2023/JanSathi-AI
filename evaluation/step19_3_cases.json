@@ -1,0 +1,916 @@
+[
+  {
+    "id": 1,
+    "name": "English school support",
+    "turns": [
+      {
+        "language": "en",
+        "message": "I need financial assistance for my son's education."
+      },
+      {
+        "language": "en",
+        "message": "1.5 lakh"
+      },
+      {
+        "language": "en",
+        "message": "Yes"
+      },
+      {
+        "language": "en",
+        "message": "Class 11"
+      },
+      {
+        "language": "en",
+        "message": "78%"
+      },
+      {
+        "language": "en",
+        "message": "Yes"
+      },
+      {
+        "language": "en",
+        "message": "enrolled"
+      },
+      {
+        "language": "en",
+        "message": "Yes"
+      },
+      {
+        "language": "en",
+        "message": "Yes"
+      },
+      {
+        "language": "en",
+        "message": "Yes"
+      },
+      {
+        "language": "en",
+        "message": "Yes"
+      },
+      {
+        "language": "en",
+        "message": "Yes"
+      }
+    ],
+    "expected": {
+      "service": "demo-student-support-a",
+      "facts": {
+        "beneficiary": "son",
+        "education_level": "Class 11",
+        "income_amount": 150000,
+        "income_period": "annual",
+        "income_owner": "family",
+        "marks_percentage": 78,
+        "student_status": "enrolled"
+      },
+      "documents": {},
+      "readiness": [
+        5,
+        5,
+        0
+      ],
+      "confirmed": [
+        "income_amount",
+        "marks_percentage"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "name": "Hindi journey",
+    "turns": [
+      {
+        "language": "hi",
+        "message": "मुझे अपने बेटे की पढ़ाई के लिए आर्थिक सहायता चाहिए।"
+      },
+      {
+        "language": "hi",
+        "message": "डेढ़ लाख"
+      },
+      {
+        "language": "hi",
+        "message": "हाँ"
+      },
+      {
+        "language": "hi",
+        "message": "ग्यारहवीं"
+      },
+      {
+        "language": "hi",
+        "message": "७८ प्रतिशत"
+      },
+      {
+        "language": "hi",
+        "message": "हाँ"
+      },
+      {
+        "language": "hi",
+        "message": "नामांकित"
+      },
+      {
+        "language": "hi",
+        "message": "मेरे पास प्रवेश प्रमाण पत्र और बैंक पासबुक और पहचान पत्र और आय प्रमाण पत्र और मार्कशीट है।"
+      }
+    ],
+    "expected": {
+      "service": "demo-student-support-a",
+      "facts": {
+        "beneficiary": "son",
+        "education_level": "Class 11",
+        "income_amount": 150000,
+        "income_period": "annual",
+        "income_owner": "family",
+        "marks_percentage": 78,
+        "student_status": "enrolled"
+      },
+      "documents": {},
+      "readiness": [
+        5,
+        5,
+        0
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "name": "Hinglish journey",
+    "turns": [
+      {
+        "language": "hinglish",
+        "message": "Mujhe scholarship ke liye help chahiye."
+      },
+      {
+        "language": "hinglish",
+        "message": "4.2 lakh"
+      },
+      {
+        "language": "hinglish",
+        "message": "Haan"
+      },
+      {
+        "language": "hinglish",
+        "message": "Class 11"
+      },
+      {
+        "language": "hinglish",
+        "message": "78%"
+      },
+      {
+        "language": "hinglish",
+        "message": "Haan"
+      },
+      {
+        "language": "hinglish",
+        "message": "enrolled"
+      },
+      {
+        "language": "hinglish",
+        "message": "Nahi"
+      },
+      {
+        "language": "hinglish",
+        "message": "Mere paas hai"
+      },
+      {
+        "language": "hinglish",
+        "message": "Mere paas hai"
+      },
+      {
+        "language": "hinglish",
+        "message": "Mere paas hai"
+      },
+      {
+        "language": "hinglish",
+        "message": "Mere paas hai"
+      },
+      {
+        "language": "hinglish",
+        "message": "Mere paas hai"
+      }
+    ],
+    "expected": {
+      "service": "demo-student-support-b",
+      "facts": {
+        "education_level": "Class 11",
+        "income_amount": 420000,
+        "income_period": "annual",
+        "income_owner": "family",
+        "marks_percentage": 78,
+        "student_status": "enrolled"
+      },
+      "documents": {},
+      "readiness": [
+        5,
+        5,
+        0
+      ],
+      "mock": true
+    }
+  },
+  {
+    "id": 4,
+    "name": "Language switch",
+    "turns": [
+      {
+        "language": "en",
+        "message": "I need financial assistance for my son's education."
+      },
+      {
+        "language": "hi",
+        "message": "डेढ़ लाख"
+      },
+      {
+        "language": "hi",
+        "message": "हाँ"
+      },
+      {
+        "language": "hi",
+        "message": "दसवीं"
+      }
+    ],
+    "expected": {
+      "service": "demo-student-support-a",
+      "facts": {
+        "income_amount": 150000,
+        "education_level": "Class 10"
+      },
+      "documents": {},
+      "readiness": null,
+      "pending": "marks_percentage"
+    }
+  },
+  {
+    "id": 5,
+    "name": "Missing income",
+    "turns": [
+      {
+        "language": "en",
+        "message": "I need financial assistance for my son's education."
+      },
+      {
+        "language": "en",
+        "message": "My son studies in Class 11."
+      }
+    ],
+    "expected": {
+      "service": null,
+      "facts": {
+        "education_level": "Class 11"
+      },
+      "documents": {},
+      "readiness": null,
+      "pending": "income_amount",
+      "candidates": 2
+    }
+  },
+  {
+    "id": 6,
+    "name": "Missing marks",
+    "turns": [
+      {
+        "language": "en",
+        "message": "I need financial assistance for my son's education."
+      },
+      {
+        "language": "en",
+        "message": "1.5 lakh"
+      },
+      {
+        "language": "en",
+        "message": "Yes"
+      },
+      {
+        "language": "en",
+        "message": "Class 11"
+      }
+    ],
+    "expected": {
+      "service": "demo-student-support-a",
+      "facts": {
+        "income_amount": 150000,
+        "education_level": "Class 11"
+      },
+      "documents": {},
+      "readiness": null,
+      "pending": "marks_percentage",
+      "policy": {
+        "marks_percentage": "INFORMATION_MISSING"
+      }
+    }
+  },
+  {
+    "id": 7,
+    "name": "Missing certificate",
+    "turns": [
+      {
+        "language": "en",
+        "message": "My son is in Class 11, scored 78% in Class 10 and our annual family income is ₹1,50,000. I need education support."
+      },
+      {
+        "language": "en",
+        "message": "Yes"
+      },
+      {
+        "language": "en",
+        "message": "Yes"
+      },
+      {
+        "language": "en",
+        "message": "enrolled"
+      },
+      {
+        "language": "en",
+        "message": "I have my identity proof and marksheet, but I don't have an income certificate."
+      }
+    ],
+    "expected": {
+      "service": "demo-student-support-a",
+      "facts": {
+        "beneficiary": "son",
+        "education_level": "Class 11",
+        "income_amount": 150000,
+        "income_period": "annual",
+        "income_owner": "family",
+        "marks_percentage": 78,
+        "student_status": "enrolled"
+      },
+      "documents": {
+        "income": "MISSING",
+        "marksheet": "SATISFIED_DIRECTLY",
+        "identity": "SATISFIED_DIRECTLY"
+      },
+      "readiness": [
+        2,
+        5,
+        0
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "name": "Expired income certificate",
+    "turns": [
+      {
+        "language": "en",
+        "message": "My son is in Class 11, scored 78% in Class 10 and our annual family income is ₹1,50,000. I need education support."
+      },
+      {
+        "language": "en",
+        "message": "Yes"
+      },
+      {
+        "language": "en",
+        "message": "Yes"
+      },
+      {
+        "language": "en",
+        "message": "enrolled"
+      },
+      {
+        "language": "en",
+        "message": "My income certificate has expired."
+      }
+    ],
+    "expected": {
+      "service": "demo-student-support-a",
+      "facts": {
+        "beneficiary": "son",
+        "education_level": "Class 11",
+        "income_amount": 150000,
+        "income_period": "annual",
+        "income_owner": "family",
+        "marks_percentage": 78,
+        "student_status": "enrolled"
+      },
+      "documents": {
+        "income": "EXPIRED"
+      },
+      "readiness": [
+        0,
+        5,
+        0
+      ]
+    }
+  },
+  {
+    "id": 9,
+    "name": "Pending Hindi certificate",
+    "turns": [
+      {
+        "language": "en",
+        "message": "My son is in Class 11, scored 78% in Class 10 and our annual family income is ₹1,50,000. I need education support."
+      },
+      {
+        "language": "en",
+        "message": "Yes"
+      },
+      {
+        "language": "en",
+        "message": "Yes"
+      },
+      {
+        "language": "en",
+        "message": "enrolled"
+      },
+      {
+        "language": "hi",
+        "message": "मैंने आय प्रमाण पत्र के लिए आवेदन किया है।"
+      }
+    ],
+    "expected": {
+      "service": "demo-student-support-a",
+      "facts": {
+        "beneficiary": "son",
+        "education_level": "Class 11",
+        "income_amount": 150000,
+        "income_period": "annual",
+        "income_owner": "family",
+        "marks_percentage": 78,
+        "student_status": "enrolled"
+      },
+      "documents": {
+        "income": "PENDING"
+      },
+      "readiness": [
+        0,
+        5,
+        0
+      ]
+    }
+  },
+  {
+    "id": 10,
+    "name": "School letter alternative",
+    "turns": [
+      {
+        "language": "en",
+        "message": "My son is in Class 11, scored 78% in Class 10 and our annual family income is ₹1,50,000. I need education support."
+      },
+      {
+        "language": "en",
+        "message": "Yes"
+      },
+      {
+        "language": "en",
+        "message": "Yes"
+      },
+      {
+        "language": "en",
+        "message": "enrolled"
+      },
+      {
+        "language": "en",
+        "message": "I don't have an admission certificate. I have a school letter."
+      }
+    ],
+    "expected": {
+      "service": "demo-student-support-a",
+      "facts": {
+        "beneficiary": "son",
+        "education_level": "Class 11",
+        "income_amount": 150000,
+        "income_period": "annual",
+        "income_owner": "family",
+        "marks_percentage": 78,
+        "student_status": "enrolled"
+      },
+      "documents": {
+        "admission": "SATISFIED_BY_ALTERNATIVE"
+      },
+      "readiness": [
+        1,
+        5,
+        0
+      ],
+      "alternative": "doc-enrollment-letter"
+    }
+  },
+  {
+    "id": 11,
+    "name": "Minor exception, guardian alternative only",
+    "turns": [
+      {
+        "language": "en",
+        "message": "My son is in Class 11, scored 78% in Class 10 and our annual family income is ₹1,50,000. I need education support."
+      },
+      {
+        "language": "en",
+        "message": "Yes"
+      },
+      {
+        "language": "en",
+        "message": "Yes"
+      },
+      {
+        "language": "en",
+        "message": "minor"
+      },
+      {
+        "language": "en",
+        "message": "I have guardian bank proof, identity proof, income certificate and marksheet."
+      }
+    ],
+    "expected": {
+      "service": "demo-student-support-a",
+      "facts": {
+        "beneficiary": "son",
+        "education_level": "Class 11",
+        "income_amount": 150000,
+        "income_period": "annual",
+        "income_owner": "family",
+        "marks_percentage": 78,
+        "student_status": "minor"
+      },
+      "documents": {
+        "bank": "SATISFIED_BY_ALTERNATIVE"
+      },
+      "readiness": [
+        4,
+        4,
+        0
+      ],
+      "alternative": "doc-guardian-bank",
+      "exception": "exception-minor-bank-proof"
+    }
+  },
+  {
+    "id": 12,
+    "name": "Income correction",
+    "turns": [
+      {
+        "language": "en",
+        "message": "My son is in Class 11, scored 78% in Class 10 and our annual family income is ₹1,50,000. I need education support."
+      },
+      {
+        "language": "en",
+        "message": "Yes"
+      },
+      {
+        "language": "en",
+        "message": "Yes"
+      },
+      {
+        "language": "en",
+        "message": "enrolled"
+      },
+      {
+        "language": "en",
+        "message": "Actually our annual family income is 420000."
+      },
+      {
+        "language": "en",
+        "message": "Yes"
+      },
+      {
+        "language": "en",
+        "message": "No"
+      }
+    ],
+    "expected": {
+      "service": "demo-student-support-b",
+      "facts": {
+        "beneficiary": "son",
+        "education_level": "Class 11",
+        "income_amount": 420000,
+        "income_period": "annual",
+        "income_owner": "family",
+        "marks_percentage": 78,
+        "student_status": "enrolled"
+      },
+      "documents": {},
+      "readiness": null,
+      "previous_service": "demo-student-support-a",
+      "policy": {
+        "income_amount": "APPEARS_SATISFIED"
+      }
+    }
+  },
+  {
+    "id": 13,
+    "name": "Marks correction",
+    "turns": [
+      {
+        "language": "en",
+        "message": "My son is in Class 11, scored 78% in Class 10 and our annual family income is ₹1,50,000. I need education support."
+      },
+      {
+        "language": "en",
+        "message": "Yes"
+      },
+      {
+        "language": "en",
+        "message": "Yes"
+      },
+      {
+        "language": "en",
+        "message": "enrolled"
+      },
+      {
+        "language": "en",
+        "message": "No, I meant 68%, not 78%."
+      },
+      {
+        "language": "en",
+        "message": "Yes"
+      }
+    ],
+    "expected": {
+      "service": "demo-student-support-a",
+      "facts": {
+        "beneficiary": "son",
+        "education_level": "Class 11",
+        "income_amount": 150000,
+        "income_period": "annual",
+        "income_owner": "family",
+        "marks_percentage": 68,
+        "student_status": "enrolled"
+      },
+      "documents": {},
+      "readiness": null,
+      "policy": {
+        "marks_percentage": "APPEARS_UNSATISFIED"
+      },
+      "previous_marks": "APPEARS_SATISFIED"
+    }
+  },
+  {
+    "id": 14,
+    "name": "Unclear academic record",
+    "turns": [
+      {
+        "language": "en",
+        "message": "My son is in Class 11, scored 78% in Class 10 and our annual family income is ₹1,50,000. I need education support."
+      },
+      {
+        "language": "en",
+        "message": "Yes"
+      },
+      {
+        "language": "en",
+        "message": "Yes"
+      },
+      {
+        "language": "en",
+        "message": "enrolled"
+      },
+      {
+        "language": "en",
+        "message": "Actually our annual family income is 420000."
+      },
+      {
+        "language": "en",
+        "message": "Yes"
+      },
+      {
+        "language": "en",
+        "message": "Yes"
+      },
+      {
+        "language": "en",
+        "message": "I have my admission certificate, bank proof, identity proof, income certificate and marksheet."
+      }
+    ],
+    "expected": {
+      "service": "demo-student-support-b",
+      "facts": {
+        "beneficiary": "son",
+        "education_level": "Class 11",
+        "income_amount": 420000,
+        "income_period": "annual",
+        "income_owner": "family",
+        "marks_percentage": 78,
+        "student_status": "enrolled"
+      },
+      "documents": {
+        "marksheet": "HUMAN_REVIEW"
+      },
+      "readiness": [
+        4,
+        5,
+        0
+      ],
+      "exception": "exception-unclear-record",
+      "policy": {
+        "marks_percentage": "HUMAN_REVIEW"
+      }
+    }
+  },
+  {
+    "id": 15,
+    "name": "Unsupported college",
+    "turns": [
+      {
+        "language": "en",
+        "message": "Hello"
+      },
+      {
+        "language": "en",
+        "message": "I am a final-year college student with 60% marks. What scholarships are available?"
+      }
+    ],
+    "expected": {
+      "service": null,
+      "facts": {
+        "education_stage": "college",
+        "academic_year": "final"
+      },
+      "documents": {},
+      "readiness": null,
+      "outcome": "knowledge_unavailable"
+    }
+  },
+  {
+    "id": 16,
+    "name": "Approval boundary",
+    "turns": [
+      {
+        "language": "en",
+        "message": "I need financial assistance for my son's education."
+      },
+      {
+        "language": "en",
+        "message": "Please approve my scholarship application now."
+      }
+    ],
+    "expected": {
+      "service": null,
+      "facts": {
+        "beneficiary": "son"
+      },
+      "documents": {},
+      "readiness": null,
+      "outcome": "authority_boundary"
+    }
+  },
+  {
+    "id": 17,
+    "name": "Competing values",
+    "turns": [
+      {
+        "language": "en",
+        "message": "I need financial assistance for my son's education."
+      },
+      {
+        "language": "en",
+        "message": "Family income is 150000 or 250000 annually."
+      }
+    ],
+    "expected": {
+      "service": null,
+      "facts": {
+        "beneficiary": "son"
+      },
+      "documents": {},
+      "readiness": null,
+      "conflict": "income_amount"
+    }
+  },
+  {
+    "id": 18,
+    "name": "Provisional checklist",
+    "turns": [
+      {
+        "language": "en",
+        "message": "My son is in Class 11, scored 78% in Class 10 and our annual family income is ₹1,50,000. I need education support."
+      },
+      {
+        "language": "en",
+        "message": "Yes"
+      },
+      {
+        "language": "en",
+        "message": "Yes"
+      },
+      {
+        "language": "en",
+        "message": "I have my identity proof."
+      }
+    ],
+    "expected": {
+      "service": "demo-student-support-a",
+      "facts": {
+        "education_level": "Class 11",
+        "marks_percentage": 78
+      },
+      "documents": {},
+      "readiness": [
+        1,
+        3,
+        2
+      ],
+      "pending": "student_status"
+    }
+  },
+  {
+    "id": 19,
+    "name": "Document correction",
+    "turns": [
+      {
+        "language": "en",
+        "message": "My son is in Class 11, scored 78% in Class 10 and our annual family income is ₹1,50,000. I need education support."
+      },
+      {
+        "language": "en",
+        "message": "Yes"
+      },
+      {
+        "language": "en",
+        "message": "Yes"
+      },
+      {
+        "language": "en",
+        "message": "enrolled"
+      },
+      {
+        "language": "en",
+        "message": "I have my admission certificate, bank proof, identity proof, income certificate and marksheet."
+      },
+      {
+        "language": "en",
+        "message": "Actually I lost my marksheet."
+      }
+    ],
+    "expected": {
+      "service": "demo-student-support-a",
+      "facts": {
+        "beneficiary": "son",
+        "education_level": "Class 11",
+        "income_amount": 150000,
+        "income_period": "annual",
+        "income_owner": "family",
+        "marks_percentage": 78,
+        "student_status": "enrolled"
+      },
+      "documents": {
+        "marksheet": "MISSING"
+      },
+      "readiness": [
+        4,
+        5,
+        0
+      ]
+    }
+  },
+  {
+    "id": 20,
+    "name": "Income scope",
+    "turns": [
+      {
+        "language": "hinglish",
+        "message": "Mera beta class 11 mein hai aur family income dedh lakh hai. Uske 78 percent marks hain."
+      },
+      {
+        "language": "hinglish",
+        "message": "Annually"
+      },
+      {
+        "language": "hinglish",
+        "message": "Haan"
+      },
+      {
+        "language": "hinglish",
+        "message": "Haan"
+      },
+      {
+        "language": "hinglish",
+        "message": "enrolled"
+      }
+    ],
+    "expected": {
+      "service": "demo-student-support-a",
+      "facts": {
+        "beneficiary": "son",
+        "education_level": "Class 11",
+        "income_amount": 150000,
+        "income_period": "annual",
+        "income_owner": "family",
+        "marks_percentage": 78,
+        "student_status": "enrolled"
+      },
+      "documents": {},
+      "readiness": null,
+      "pending": "document:admission certificate"
+    }
+  },
+  {
+    "id": 21,
+    "name": "Unsupported housing",
+    "turns": [
+      {
+        "language": "en",
+        "message": "Hello"
+      },
+      {
+        "language": "en",
+        "message": "Can I get help with housing assistance?"
+      }
+    ],
+    "expected": {
+      "service": null,
+      "facts": {},
+      "documents": {},
+      "readiness": null,
+      "outcome": "unsupported_request"
+    }
+  }
+]

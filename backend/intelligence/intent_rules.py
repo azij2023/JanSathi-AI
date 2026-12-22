@@ -36,7 +36,7 @@ _EDUCATION_SUPPORT = re.compile(
     r"(?:struggling|unable|hard|difficult|difficulty|cannot|can't|can’t).{0,45}(?:afford|pay|manage).{0,45}(?:education|school|child|tuition|fees?)|"
     r"(?:education|school|child|tuition|fees?).{0,45}(?:cost|expense|fee|kharcha).{0,45}(?:difficult|hard|mushkil|manage)|"
     r"(?:looking for|need|want).{0,30}(?:help|support|assistance).{0,30}(?:education|school|tuition|expenses)|"
-    r"छात्रवृत्ति|शिक्षा.{0,24}(?:आर्थिक सहायता|मदद|खर्च)|पढ़ाई.{0,28}(?:मदद|खर्च|मुश्किल)|"
+    r"छात्रवृत्ति|शिक्षा.{0,24}(?:आर्थिक सहायता|मदद|खर्च)|पढ़ाई.{0,28}(?:मदद|खर्च|मुश्किल|सहायता)|"
     r"स्कूल.{0,18}फीस.{0,30}(?:मुश्किल|कठिन|मदद)|"
     r"(?:padhai|school|bachche|beta|beti).{0,40}(?:kharcha|fees?|madad|help|support).{0,35}(?:mushkil|manage|nahi ho raha|chahiye|mile)",
     re.IGNORECASE,

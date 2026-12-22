@@ -60,6 +60,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, textarea:focus-visi
 .prototype-pill > span, .conversation-local > span { width: 7px; height: 7px; background: #cf9f13; border-radius: 50%; }
 .main-content { flex: 1; }
 .page-wrap { width: min(100% - 56px, 1392px); margin: 0 auto; padding: 38px 0 52px; }
+.demo-entry { display: inline-block; margin-top: 12px; padding: 10px 16px; color: white; background: var(--teal); border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 650; }
 .page-intro { max-width: 790px; margin: 0 0 26px 4px; }
 .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--teal); font-size: 10px; font-weight: 800; letter-spacing: 1.05px; text-transform: uppercase; }
 .eyebrow-line { width: 19px; height: 2px; background: var(--yellow); }
@@ -227,7 +228,8 @@ button:focus-visible, a:focus-visible, select:focus-visible, textarea:focus-visi
   .nav-link { min-height: 44px; flex: 1; justify-content: center; gap: 5px; padding: 0 4px; font-size: 9px; }
   .nav-link svg { width: 15px; }.nav-link.is-active::after { right: 8px; left: 8px; }
   .page-wrap { width: min(100% - 24px, 540px); padding: 25px 0 35px; }
-  .page-intro { margin: 0 2px 17px; }.page-intro h1 { font-size: 25px; letter-spacing: -0.65px; }.page-intro > p, .page-title-row p { font-size: 12px; }
+  .demo-entry { display: inline-block; margin-top: 12px; padding: 10px 16px; color: white; background: var(--teal); border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 650; }
+.page-intro { margin: 0 2px 17px; }.page-intro h1 { font-size: 25px; letter-spacing: -0.65px; }.page-intro > p, .page-title-row p { font-size: 12px; }
   .assistant-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "voice" "journey" "readiness"; gap: 11px; }
   .assistant-panel { padding: 15px 13px; }.assistant-topline { margin-bottom: 2px; }.restart-button { font-size: 9px; }
   .voice-control { min-height: 145px; }.voice-welcome h2 { font-size: 18px; }.voice-welcome p { font-size: 10px; }

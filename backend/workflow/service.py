@@ -22,9 +22,12 @@ async def offline(message, language):
 
 
 class Workflow:
-    def __init__(self, generator=offline, *, development=False, memory=None, repository: Repository | None = None):
+    def __init__(self, generator=offline, *, development=False, interactive=False, memory=None, repository: Repository | None = None):
         if repository and repository.scope != ("demo" if development else "public"):
             raise ValueError("Workflow and storage scopes differ")
+        if interactive and (not development or repository is not None):
+            raise ValueError("Interactive demonstrations require temporary development storage")
+        self.interactive = interactive
         self.repository = repository
         self.memory = memory or Sessions(config.SESSION_MAX_COUNT, config.SESSION_TIMEOUT_SECONDS)
         self.development = development
@@ -106,8 +109,9 @@ class Workflow:
             return t
 
     async def _turn(self, session, message, language, start, service_id=None):
-        t = Turn(**session.model_dump(exclude={"preferred_language"}), preferred_language=language,
-                 current_message=message, development=self.development)
+        t = Turn(**session.model_dump(exclude={"preferred_language", "interactive"}), preferred_language=language,
+                 current_message=message, development=self.development, interactive=self.interactive,
+                 previous_question_field=session.pending_field)
         if service_id and self.development and not session.turn_id:
             t.selected_service_id = service_id
         with tracing_context(enabled=False):

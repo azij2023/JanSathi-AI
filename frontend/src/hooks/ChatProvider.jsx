@@ -6,7 +6,8 @@ function newMessageId() {
   return crypto.randomUUID()
 }
 
-export function ChatProvider({ children, onLanguageChange }) {
+export function ChatProvider({ children, onLanguageChange, demo = null }) {
+  const [journey, setJourney] = useState(null)
   const [workspaceKey, setWorkspaceKey] = useState(0)
   const [saved, setSaved] = useState(null)
   const [progressBusy, setProgressBusy] = useState(false)
@@ -27,6 +28,7 @@ export function ChatProvider({ children, onLanguageChange }) {
     processingRef.current = false
     setIsProcessing(false)
     setMessages([])
+    setJourney(null)
     setSaved(null)
     setProgressBusy(false)
     setSessionId(null)
@@ -51,6 +53,15 @@ export function ChatProvider({ children, onLanguageChange }) {
     }
   }, [saved, clearActive])
 
+  useEffect(() => {
+    if (!demo) return
+    return () => {
+      generationRef.current += 1
+      controllerRef.current?.abort()
+      demo.clear()
+    }
+  }, [demo])
+
   const runRequest = useCallback(async ({ message, language, citizenMessageId }) => {
     const generation = generationRef.current
     const controller = new AbortController()
@@ -60,7 +71,8 @@ export function ChatProvider({ children, onLanguageChange }) {
     setErrorCode(null)
 
     try {
-      const response = await sendChatMessage({
+      if (demo) setJourney(null)
+      const response = await (demo?.send ?? sendChatMessage)({
         message,
         language,
         session_id: sessionId,
@@ -70,6 +82,7 @@ export function ChatProvider({ children, onLanguageChange }) {
       if (generation !== generationRef.current) return
 
       if (response.revision) setSaved(previous => ({ ...previous, revision: response.revision }))
+      if (demo) setJourney(response.journey)
       setSessionId(response.session_id)
       setMessages((current) => [
         ...current.map((item) => (
@@ -80,6 +93,7 @@ export function ChatProvider({ children, onLanguageChange }) {
           role: 'assistant',
           text: response.response,
           isMock: response.is_mock,
+          route: response.journey?.processing_route,
           language: response.language,
         },
       ])
@@ -90,7 +104,8 @@ export function ChatProvider({ children, onLanguageChange }) {
         item.id === citizenMessageId ? { ...item, delivery: 'failed' } : item
       )))
       setRetryDraft({ id: citizenMessageId, message, language })
-      if (saved && [404, 409].includes(error.status)) {
+      if ((demo || saved) && [404, 409].includes(error.status)) {
+        demo?.clear()
         clearActive(error.status === 404 ? 'expired' : 'stale')
       } else setErrorCode(error.kind || 'unknown')
     } finally {
@@ -100,7 +115,7 @@ export function ChatProvider({ children, onLanguageChange }) {
         controllerRef.current = null
       }
     }
-  }, [sessionId, saved, clearActive])
+  }, [sessionId, saved, clearActive, demo])
 
   const sendMessage = useCallback((message, language) => {
     if (processingRef.current) return false
@@ -137,12 +152,14 @@ export function ChatProvider({ children, onLanguageChange }) {
 
   const restartConversation = useCallback(() => {
     clearActive()
-    if (sessionId) void resetChat(sessionId, saved?.revision).catch(() => {
+    if (demo) demo.clear()
+    else if (sessionId) void resetChat(sessionId, saved?.revision).catch(() => {
       // An abandoned temporary session expires on the server.
     })
-  }, [sessionId, saved, clearActive])
+  }, [sessionId, saved, clearActive, demo])
 
   const changeProgress = useCallback(async (action, id) => {
+    if (demo) return false
     if (processingRef.current) return false
     const generation = generationRef.current
     const controller = new AbortController()
@@ -176,11 +193,11 @@ export function ChatProvider({ children, onLanguageChange }) {
         setProgressBusy(false)
       }
     }
-  }, [sessionId, saved, onLanguageChange])
+  }, [sessionId, saved, onLanguageChange, demo])
 
   const clearError = useCallback(() => setErrorCode(null), [])
   const value = useMemo(() => ({
-    messages,
+    messages, demo, journey,
     saved, progressBusy, changeProgress, workspaceKey,
     sessionId,
     isProcessing,
@@ -190,7 +207,7 @@ export function ChatProvider({ children, onLanguageChange }) {
     retryMessage,
     restartConversation,
     clearError,
-  }), [messages, workspaceKey, saved, progressBusy, changeProgress, sessionId, isProcessing, errorCode, retryDraft, sendMessage, retryMessage, restartConversation, clearError])
+  }), [messages, demo, journey, workspaceKey, saved, progressBusy, changeProgress, sessionId, isProcessing, errorCode, retryDraft, sendMessage, retryMessage, restartConversation, clearError])
 
   return <ChatContext.Provider value={value}>{children}</ChatContext.Provider>
 }
