@@ -120,9 +120,14 @@ button:focus-visible, a:focus-visible, select:focus-visible, textarea:focus-visi
 .voice-notice p { margin: 0; }.voice-notice blockquote { margin: 7px 0; color: #344f5d; font-weight: 650; }.transcript-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 7px; }.transcript-actions .button { min-height: 34px; padding: 0 9px; font-size: 9px; }
 .voice-cancel-button, .voice-retry-button { min-height: 34px; margin-top: 5px; padding: 0 9px; font-size: 9px; }
 .conversation-section { padding-top: 15px; border-top: 1px solid #edf1f4; }
-.conversation-heading-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.conversation-heading-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.conversation-copy { display: inline-flex; align-items: center; gap: 5px; min-height: 34px; padding: 0 9px; border: 1px solid #cbe4e1; border-radius: 7px; background: #f4fbfa; color: #086d67; font-size: 11px; font-weight: 600; cursor: pointer; }
+.conversation-copy:hover { background: #e3f5f2; }
+.conversation-copy:focus-visible { outline: 2px solid #d4a900; outline-offset: 2px; }
+.conversation-manual { display: grid; gap: 6px; margin-top: 8px; color: var(--navy); font-size: 12px; }
+.conversation-manual textarea { width: 100%; padding: 8px; border: 1px solid #cbe4e1; border-radius: 7px; resize: vertical; font: inherit; }
 .conversation-heading-row h3 { margin: 0; color: var(--navy); font-size: 12px; font-weight: 750; }
-.conversation-local { display: inline-flex; align-items: center; gap: 5px; color: #778697; font-size: 8px; }
+.conversation-local { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; color: #778697; font-size: 8px; }
 .conversation-local > span { width: 5px; height: 5px; background: var(--teal); }
 .conversation-history { max-height: 230px; overflow: auto; display: grid; align-content: start; gap: 13px; padding: 13px 2px 9px; scrollbar-color: #c8d7d9 transparent; scrollbar-width: thin; }
 .message-row { display: grid; grid-template-columns: 27px minmax(0, 1fr); align-items: start; gap: 9px; }
@@ -233,7 +238,9 @@ button:focus-visible, a:focus-visible, select:focus-visible, textarea:focus-visi
   .assistant-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "voice" "journey" "readiness"; gap: 11px; }
   .assistant-panel { padding: 15px 13px; }.assistant-topline { margin-bottom: 2px; }.restart-button { font-size: 9px; }
   .voice-control { min-height: 145px; }.voice-welcome h2 { font-size: 18px; }.voice-welcome p { font-size: 10px; }
-  .conversation-heading-row { align-items: flex-start; flex-direction: column; gap: 4px; }.conversation-history { max-height: 205px; }
+  .conversation-heading-row { justify-content: space-between; }
+  .conversation-local { width: 100%; }
+  .conversation-history { max-height: 205px; }
   .speech-toolbar { align-items: flex-start; }.speech-settings { grid-template-columns: 1fr; }.speech-remote-toggle, .speech-privacy-note { grid-column: auto; }
   .message-form-footer { align-items: flex-end; }.input-hints { max-width: 105px; display: grid; gap: 3px; }.send-controls { flex-direction: column-reverse; align-items: flex-end; gap: 3px; }.send-button { min-height: 39px; }
   .journey-panel, .readiness-panel { padding: 17px 15px; }.journey-stage { min-height: 43px; }.journey-legend { margin-top: 12px; }

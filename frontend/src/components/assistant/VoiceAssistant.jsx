@@ -295,7 +295,6 @@ function VoiceAssistant({ language, t }) {
       </div>
       <ConversationHistory
         messages={messages}
-        welcome={t.welcome}
         isProcessing={isProcessing}
         t={t}
         onReplay={replayMessage}
