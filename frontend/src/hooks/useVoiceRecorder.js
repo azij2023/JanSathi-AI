@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { microphoneConstraints, recognitionDetails } from '../utils/recognition'
 import { transcribeAudio } from '../services/api'
 
 const MAX_RECORDING_SECONDS = 30
@@ -13,7 +14,7 @@ function supportedRecorderOptions() {
     'audio/mp4',
   ]
   const mimeType = candidates.find((candidate) => MediaRecorder.isTypeSupported(candidate))
-  return mimeType ? { mimeType } : undefined
+  return mimeType ? { mimeType, audioBitsPerSecond: 96000 } : undefined
 }
 
 function recordingError(error) {
@@ -44,7 +45,16 @@ export function useVoiceRecorder() {
   const requestControllerRef = useRef(null)
   const generationRef = useRef(0)
   const startedAtRef = useRef(0)
-  const cancelledRef = useRef(false)
+  const [details, setDetails] = useState(null)
+  const [canRetryHindi, setCanRetryHindi] = useState(false)
+  const retryClip = useRef(null)
+  const retryTimer = useRef(null)
+
+  const forgetClip = useCallback(() => {
+    window.clearTimeout(retryTimer.current)
+    retryClip.current = null
+    setCanRetryHindi(false)
+  }, [])
 
   const updateStatus = useCallback((nextStatus) => {
     statusRef.current = nextStatus
@@ -105,12 +115,12 @@ export function useVoiceRecorder() {
 
   const cancelRecording = useCallback(() => {
     generationRef.current += 1
-    cancelledRef.current = true
+    forgetClip()
     requestControllerRef.current?.abort()
     requestControllerRef.current = null
     const recorder = recorderRef.current
+    if (recorder) recorder.ondataavailable = recorder.onstop = recorder.onerror = null
     if (recorder && recorder.state !== 'inactive') {
-      recorder.onstop = null
       try { recorder.stop() } catch { /* the browser may already have stopped it */ }
     }
     chunksRef.current = []
@@ -118,8 +128,48 @@ export function useVoiceRecorder() {
     setDurationSeconds(0)
     setTranscript(null)
     setErrorCode(null)
+    setDetails(null)
     updateStatus('idle')
-  }, [cleanupMedia, updateStatus])
+  }, [cleanupMedia, forgetClip, updateStatus])
+
+  const recognize = useCallback(async (blob, selected, generation, retry = false) => {
+    const controller = new AbortController()
+    requestControllerRef.current = controller
+    setTranscript(null)
+    setDetails(null)
+    updateStatus('processing')
+    try {
+      const response = await transcribeAudio(blob, retry ? 'hi' : selected, controller.signal, retry)
+      if (generation !== generationRef.current || controller.signal.aborted) return
+      setDetails(recognitionDetails(response, selected))
+      if (!response.speech_detected || !response.transcript.trim()) {
+        setErrorCode('noSpeech')
+        updateStatus('error')
+        return
+      }
+      // Offer one user-initiated local re-decode. Never persist or silently resend audio.
+      if (!retry && (selected !== 'hi' || response.review_reasons.length)) {
+        retryClip.current = { blob, selected }
+        setCanRetryHindi(true)
+        retryTimer.current = window.setTimeout(forgetClip, 60000)
+      }
+      setTranscript(response.transcript)
+      updateStatus('transcribed')
+    } catch (error) {
+      if (generation !== generationRef.current || controller.signal.aborted) return
+      setErrorCode(recordingError(error))
+      updateStatus('error')
+    } finally {
+      if (generation === generationRef.current) requestControllerRef.current = null
+    }
+  }, [forgetClip, updateStatus])
+
+  const retryHindi = useCallback(() => {
+    const clip = retryClip.current
+    if (!clip || statusRef.current !== 'transcribed') return
+    forgetClip()
+    void recognize(clip.blob, clip.selected, ++generationRef.current, true)
+  }, [forgetClip, recognize])
 
   const startRecording = useCallback(async (language) => {
     if (statusRef.current === 'requesting' || statusRef.current === 'recording' || statusRef.current === 'processing') return false
@@ -131,7 +181,8 @@ export function useVoiceRecorder() {
 
     const generation = generationRef.current + 1
     generationRef.current = generation
-    cancelledRef.current = false
+    forgetClip()
+    setDetails(null)
     chunksRef.current = []
     setTranscript(null)
     setErrorCode(null)
@@ -140,7 +191,7 @@ export function useVoiceRecorder() {
 
     let stream
     try {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+      stream = await navigator.mediaDevices.getUserMedia({ audio: microphoneConstraints })
       if (generation !== generationRef.current) {
         stream.getTracks().forEach((track) => track.stop())
         return false
@@ -153,13 +204,13 @@ export function useVoiceRecorder() {
       startedAtRef.current = Date.now()
       startMeter(stream)
       recorder.ondataavailable = (event) => {
-        if (event.data?.size) chunksRef.current.push(event.data)
+        if (generation === generationRef.current && event.data?.size) chunksRef.current.push(event.data)
       }
-      recorder.onstop = async () => {
+      recorder.onstop = () => {
+        if (generation !== generationRef.current) return
         const chunks = chunksRef.current
         chunksRef.current = []
         cleanupMedia()
-        if (generation !== generationRef.current || cancelledRef.current) return
         const blob = new Blob(chunks, { type: recorder.mimeType || chunks[0]?.type || 'application/octet-stream' })
         if (!blob.size) {
           setErrorCode('recordingFailed')
@@ -167,29 +218,12 @@ export function useVoiceRecorder() {
           return
         }
 
-        updateStatus('processing')
-        const controller = new AbortController()
-        requestControllerRef.current = controller
-        try {
-          const response = await transcribeAudio(blob, language, controller.signal)
-          if (generation !== generationRef.current || controller.signal.aborted) return
-          if (!response.speech_detected || !response.transcript.trim()) {
-            setErrorCode('noSpeech')
-            updateStatus('error')
-            return
-          }
-          setTranscript(response.transcript)
-          updateStatus('transcribed')
-        } catch (error) {
-          if (generation !== generationRef.current || controller.signal.aborted) return
-          setErrorCode(recordingError(error))
-          updateStatus('error')
-        } finally {
-          if (generation === generationRef.current) requestControllerRef.current = null
-        }
+        void recognize(blob, language, generation)
       }
       recorder.onerror = () => {
         if (generation !== generationRef.current) return
+        generationRef.current += 1
+        chunksRef.current = []
         cleanupMedia()
         setErrorCode('recordingFailed')
         updateStatus('error')
@@ -204,32 +238,15 @@ export function useVoiceRecorder() {
       return true
     } catch (error) {
       stream?.getTracks().forEach((track) => track.stop())
-      cleanupMedia()
       if (generation !== generationRef.current) return false
+      cleanupMedia()
       setErrorCode(recordingError(error))
       updateStatus('error')
       return false
     }
-  }, [cleanupMedia, startMeter, stopRecording, updateStatus])
+  }, [cleanupMedia, forgetClip, recognize, startMeter, stopRecording, updateStatus])
 
-  const clearTranscript = useCallback(() => {
-    setTranscript(null)
-    setErrorCode(null)
-    setDurationSeconds(0)
-    updateStatus('idle')
-  }, [updateStatus])
-
-  useEffect(() => () => {
-    generationRef.current += 1
-    cancelledRef.current = true
-    requestControllerRef.current?.abort()
-    const recorder = recorderRef.current
-    if (recorder && recorder.state !== 'inactive') {
-      recorder.onstop = null
-      try { recorder.stop() } catch { /* already stopped */ }
-    }
-    cleanupMedia()
-  }, [cleanupMedia])
+  useEffect(() => cancelRecording, [cancelRecording])
 
   return {
     status,
@@ -240,7 +257,10 @@ export function useVoiceRecorder() {
     startRecording,
     stopRecording,
     cancelRecording,
-    clearTranscript,
+    clearTranscript: cancelRecording,
+    details,
+    canRetryHindi,
+    retryHindi,
     maxRecordingSeconds: MAX_RECORDING_SECONDS,
   }
 }

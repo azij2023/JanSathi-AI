@@ -2,6 +2,7 @@
 
 import asyncio
 from datetime import datetime, timezone
+from typing import Annotated
 from uuid import UUID, uuid4
 from hashlib import sha256
 
@@ -311,9 +312,12 @@ def _transcription_http_error(kind: str, language: str) -> tuple[int, str]:
 )
 async def transcribe(
     audio: UploadFile = File(..., description="Browser-recorded audio; decoder verifies the actual contents."),
-    language: TranscriptionLanguage = Form("auto", description="Optional language hint: hi, en, hinglish, or auto."),
+    language: TranscriptionLanguage = Form("auto", description="Force hi or en. Auto and legacy hinglish detect the language."),
+    retry_hindi: Annotated[bool, Form()] = False,
 ) -> TranscriptionResponse:
     try:
+        if retry_hindi and language != "hi":
+            raise HTTPException(422, "Hindi retry requires language hi.")
         payload = await audio.read(config.WHISPER_MAX_FILE_BYTES + 1)
         if len(payload) > config.WHISPER_MAX_FILE_BYTES:
             status_code, detail = _transcription_http_error("too_large", language)
@@ -326,7 +330,7 @@ async def transcribe(
 
         try:
             result = await asyncio.wait_for(
-                transcribe_audio(decoded, language),
+                transcribe_audio(decoded, language, True) if retry_hindi else transcribe_audio(decoded, language),
                 timeout=config.WHISPER_TIMEOUT_SECONDS,
             )
         except asyncio.TimeoutError:
@@ -340,6 +344,10 @@ async def transcribe(
             success=True,
             transcript=result.transcript,
             detected_language=result.detected_language,
+            effective_language=result.effective_language,
+            output_script=result.output_script,
+            review_reasons=result.review_reasons,
+            hindi_retry=result.hindi_retry,
             requested_language=language,
             audio_duration_seconds=result.audio_duration_seconds,
             processing_time_ms=result.processing_time_ms,

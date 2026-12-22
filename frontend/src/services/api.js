@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { matchesRecording } from '../utils/recognition'
 
 const fallbackBaseUrl = 'http://127.0.0.1:8000'
 const configuredBaseUrl = import.meta.env.VITE_API_BASE_URL?.trim()
@@ -147,7 +148,7 @@ export async function sendChatMessage(request, { signal } = {}) {
   return data
 }
 
-export async function transcribeAudio(audioBlob, language = 'auto', signal) {
+export async function transcribeAudio(audioBlob, language, signal, retryHindi = false) {
   const supportedIds = ['en', 'hi', 'hinglish', 'auto']
   if (!(audioBlob instanceof Blob) || audioBlob.size === 0 || !supportedIds.includes(language)) {
     throw apiError('validation')
@@ -163,13 +164,14 @@ export async function transcribeAudio(audioBlob, language = 'auto', signal) {
   const body = new FormData()
   body.append('audio', audioBlob, `recording.${extension}`)
   body.append('language', language)
+  if (retryHindi) body.append('retry_hindi', 'true')
 
   const { data } = await speechClient.post('/api/v1/transcribe', body, { signal })
   validateResponse(
     data?.success === true
       && typeof data.transcript === 'string'
       && (data.detected_language === null || typeof data.detected_language === 'string')
-      && data.requested_language === language
+      && matchesRecording(data, language, retryHindi)
       && Number.isFinite(data.audio_duration_seconds)
       && Number.isFinite(data.processing_time_ms)
       && typeof data.speech_detected === 'boolean'

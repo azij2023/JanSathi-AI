@@ -80,7 +80,7 @@ function Overview({ journey, lang, text }) {
   </section>
 }
 
-function Workspace({ language, t }) {
+function Workspace({ language, t, settings }) {
   const { journey, workspaceKey, isProcessing, restartConversation } = useChat()
   const [show, setShow] = useState(false)
   const text = copy[language]
@@ -100,7 +100,7 @@ function Workspace({ language, t }) {
     {show && journey
       ? <Report key={language} language={language} revision={journey.report.metadata.report_revision} warning={text.warning} />
       : <div className="page-wrap demo-layout">
-        <VoiceAssistant key={workspaceKey} language={language} t={{ ...t, ...text, routes }} />
+        <VoiceAssistant settings={settings} key={workspaceKey} language={language} t={{ ...t, ...text, routes }} />
         <Overview journey={journey} lang={language} text={text} />
       </div>}
   </>

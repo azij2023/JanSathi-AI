@@ -6,6 +6,8 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
 
+from backend.voice.quality import Issue, Script
+
 LanguageId = Literal["hi", "en", "hinglish"]
 TranscriptionLanguage = Literal["hi", "en", "hinglish", "auto"]
 ChatMessage = Annotated[str, StringConstraints(min_length=1, max_length=2000)]
@@ -85,6 +87,11 @@ class TranscriptionResponse(BaseModel):
     transcript: str
     detected_language: str | None
     requested_language: TranscriptionLanguage
+    effective_language: str | None
+    task: Literal["transcribe"] = "transcribe"
+    output_script: Script
+    review_reasons: tuple[Issue, ...]
+    hindi_retry: bool
     audio_duration_seconds: float = Field(ge=0)
     processing_time_ms: int = Field(ge=0)
     speech_detected: bool

@@ -20,6 +20,9 @@ const fallbackLanguages = [
 
 function App() {
   const [language, setLanguage] = useState('en')
+  const [mic, setMic] = useState('auto')
+  const [reply, setReply] = useState('follow')
+  const settings = { mic, setMic, reply, setReply }
   const [backendStatus, setBackendStatus] = useState('checking')
   const [demoEnabled, setDemoEnabled] = useState(null)
   const [languageOptions, setLanguageOptions] = useState(fallbackLanguages)
@@ -73,9 +76,9 @@ function App() {
           />
           <main id="main-content" className="main-content">
             <Routes>
-              <Route path="/" element={<AssistantPage language={language} t={t} demoEnabled={demoEnabled} />} />
+              <Route path="/" element={<AssistantPage settings={settings} language={language} t={t} demoEnabled={demoEnabled} />} />
               {DemoPage && <Route path="/demo" element={<Suspense fallback={<p role="status">…</p>}>
-                {demoEnabled ? <DemoPage language={language} t={t} /> :
+                {demoEnabled ? <DemoPage settings={settings} language={language} t={t} /> :
                   <p className="page-wrap" role="status">{demoEnabled === null ? '…' : t.notEvaluated}</p>}
               </Suspense>} />}
               <Route path="/report" element={<ReportPage language={language} />} />

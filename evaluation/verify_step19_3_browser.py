@@ -59,7 +59,8 @@ def run(browser):
             # Chrome generates synthetic audio and the transcript is stubbed in the browser.
             # Edit this draft into the actual first scenario message before submitting.
             page.route("**/api/v1/transcribe", lambda route: route.fulfill(json=dict(
-                success=True, transcript="A synthetic draft", detected_language="en", requested_language="en",
+                success=True, transcript="A synthetic draft", detected_language="en", requested_language="auto",
+                effective_language="en", output_script="Latin", task="transcribe", hindi_retry=False, review_reasons=[],
                 audio_duration_seconds=1, processing_time_ms=10, speech_detected=True, model="stub",
                 language_probability=None)))
             mic = page.locator(".microphone-wrap button")

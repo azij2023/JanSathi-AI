@@ -46,7 +46,7 @@ To enable Groq locally, copy `backend/.env.example` to `backend/.env`, then set 
 
 ## Development progress
 
-**Step 19.3 is available for local development.** Faster-Whisper Base on CPU INT8 puts transcription in an editable draft. Browser speech synthesis uses installed voices. No organizer-approved information pack is connected. Only the explicitly enabled demonstration can use fictional pathways in conversation.
+**Step 19.4 separates microphone, interface and reply languages.** For Hindi speech, choose **Hindi · हिन्दी** under **Microphone language** on [the assistant](http://127.0.0.1:5173/) or [the demo](http://127.0.0.1:5173/demo). See [speech recognition](#speech-recognition) for the microphone check. Faster-Whisper Base on CPU INT8 puts transcription in an editable draft. Browser speech synthesis uses installed voices. No organizer-approved information pack is connected. Only the explicitly enabled demonstration can use fictional pathways in conversation.
 
 ## Start the backend
 
@@ -192,27 +192,51 @@ npm run lint
 
 ### Speech recognition
 
-The backend lazily loads the multilingual `base` model with `device=cpu`, `compute_type=int8`, four CPU threads by default, and one concurrent inference slot. Public model files are fetched into the user-level Hugging Face cache, not the repository. Model choice (`tiny`, `base`, or `small`), upload size, decoded duration, CPU threads, and inference timeout are configured in `backend/.env.example`. Audio is decoded and resampled to mono 16 kHz in memory, then transcribed in the original language with voice-activity filtering; Hinglish is treated as multilingual audio rather than passed as a Whisper language code.
+The interface, microphone and assistant reply settings are independent. The header changes the interface. **Microphone language** starts on Automatic and locks for the current recording. **Assistant replies** follows the interface by default, with explicit English, Hindi and Hinglish choices. Preferences stay in React memory across route changes and reset on a page reload.
 
-To manually test voice input, start both servers, select Hindi, English, or Hinglish, click **Tap to speak**, grant microphone access in the browser, speak for up to 30 seconds, then click **Stop recording**. Review and edit the inserted draft before pressing **Send**. Use **Cancel recording** to discard it. The first transcription may take longer while model weights are downloaded and initialized. The endpoint is `POST /api/v1/transcribe` with multipart fields `audio` and optional `language`; a silence response has `speech_detected: false` and is never automatically submitted to chat.
+| Microphone choice in either assistant | Multipart `language` and FastAPI value | Faster-Whisper language | Language detection |
+| --- | --- | --- | --- |
+| Hindi | `hi` | `hi` | Off |
+| English | `en` | `en` | Off |
+| Automatic | `auto` | `None` | On |
+| Legacy API client sending Hinglish | `hinglish` | `None` | On |
 
-Example response (measured fields vary):
+All routes use `task="transcribe"`, beam size 5, voice activity filtering and no previous-window text conditioning. The local service uses multilingual Base on CPU INT8, four threads by default and one concurrent inference slot. The browser requests echo cancellation, noise suppression, automatic gain and mono capture as preferences, with a 96 kbps target for supported formats. PyAV decodes and resamples to 16 kHz mono. The upload limits remain 5 MB and 30 decoded seconds.
+
+#### Physical microphone check
+
+1. Use the [local development setup](docs/INTERACTIVE_DEMO.md#local-startup) with cached models. Keep the header in English. Choose **Hindi · हिन्दी** for the microphone and **Follow interface** for replies.
+2. Click the microphone, grant permission, speak a short fictional sentence and stop. Try “मेरा बेटा ग्यारहवीं कक्षा में पढ़ता है। मेरे परिवार की सालाना आय डेढ़ लाख रुपये है।”
+3. Before sending, open **Speech diagnostics** below the microphone in local Vite development. Check that selected, requested and effective languages are all `hi`, the task is `transcribe`, and the script is Devanagari or a reasonable mixture for your words. A dash under auto-detection is expected for forced languages. Changing the header or reply language leaves the microphone setting intact.
+4. Check names, classes and amounts yourself. If needed, use **Retry this recording in Hindi** once, then compare the new text with the editable draft. Choose which to keep. A retry uses forced Hindi, zero temperature and a repeated six-token sequence limit. A retry can still be wrong. Re-record or type corrections before pressing Send.
+5. Repeat in Automatic mode to see the detected language. Automatic recognition may choose Urdu. An explicit English decoder may produce English-sounding words from Hindi speech. No automatic conversion of misheard words into facts is performed.
+
+The browser sends `audio` and `language` to `POST /api/v1/transcribe`. Only an explicit retry adds `retry_hindi=true` with `language=hi`. The UI temporarily retains the last nonempty Automatic or English clip, or a flagged Hindi clip, in memory for up to 60 seconds. Retry, clearing, sending, cancellation, a new recording and unmounting release the retry reference. No recording or transcript goes into diagnostic logs. Existing drafts require explicit replacement. The development panel shows metadata for the last completed decode. The selected language refers to recording start, while the request and decoder fields reflect any retry.
+
+Review flags cover unexpected scripts, repetition, empty speech, uncertain automatic detection and weak decoder signals. They can miss errors or flag valid code-switching. The service preserves the model text for editing. Forced requests return null for `detected_language` and `language_probability` because Whisper did not run independent detection. Automatic language probability measures language identification only.
+
+Example from real Base INT8 inference on a 7.208-second synthetic English Windows voice sample, with timing specific to this machine.
 
 ```json
 {
   "success": true,
-  "transcript": "Jansath a local end point speech test.",
-  "detected_language": "en",
+  "transcript": "My son is in class 11. Our annual family income is 150,000 rupees.",
   "requested_language": "en",
-  "audio_duration_seconds": 3.119,
-  "processing_time_ms": 692,
-  "speech_detected": true,
+  "effective_language": "en",
+  "detected_language": null,
+  "language_probability": null,
+  "task": "transcribe",
   "model": "base",
-  "language_probability": 1.0
+  "audio_duration_seconds": 7.208,
+  "processing_time_ms": 800,
+  "speech_detected": true,
+  "output_script": "Latin",
+  "review_reasons": [],
+  "hindi_retry": false
 }
 ```
 
-`language_probability` is Whisper's language-identification probability, not transcription accuracy. This synthetic Windows speech sample was only a local wiring smoke test and misrecognized the proper name; it is not an accuracy benchmark.
+With both servers running offline and Groq disabled, use `python evaluation/verify_step19_4_browser.py` to exercise both pages with a simulated device and stubbed transcriptions. Use `python evaluation/verify_step19_4_inference.py` to send local synthetic English speech through Chrome MediaRecorder and the real FastAPI model. Both checks need Playwright and Chrome. The second also requires Windows System.Speech and Microsoft David Desktop. Neither test establishes physical Hindi microphone accuracy.
 
 ### Speech synthesis
 

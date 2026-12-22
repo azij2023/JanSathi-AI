@@ -98,6 +98,17 @@ button:focus-visible, a:focus-visible, select:focus-visible, textarea:focus-visi
 .voice-icon { display: grid; place-items: center; width: 38px; height: 38px; margin: 0 auto 8px; color: var(--teal); background: #ecf7f5; border: 1px solid #dcefeb; border-radius: 12px; }
 .voice-welcome h2 { margin: 0; color: var(--navy); font-size: clamp(17px, 1.5vw, 20px); font-weight: 700; letter-spacing: -0.4px; }
 .voice-welcome p { margin: 7px auto 0; max-width: 440px; color: var(--muted); font-size: 11px; line-height: 1.55; }
+.recognition-settings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 400px; margin: 14px auto 0; }
+.recognition-settings label { display: grid; gap: 4px; min-width: 0; font-size: 11px; font-weight: 650; color: var(--navy); }
+.recognition-settings select { width: 100%; min-width: 0; min-height: 36px; padding: 4px 6px; border-radius: 8px; border: 1px solid var(--line); background: white; color: var(--navy); font-size: 12px; cursor: pointer; }
+.recognition-settings select:disabled { cursor: wait; }
+.recognition-settings select:focus-visible, .recognition-details summary:focus-visible { outline: 2px solid #d4a900; outline-offset: 2px; }
+.recognition-details, .hindi-retry { margin-top: 7px; }
+.recognition-details { font-size: 11px; color: var(--navy); max-width: 100%; }
+.recognition-details summary { text-align: center; color: var(--teal); cursor: pointer; }
+.recognition-details dl { padding: 8px; background: #f4faf9; border-radius: 8px; }
+.recognition-details dl div { display: flex; justify-content: space-between; gap: 12px; }
+.recognition-details dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
 .voice-control { min-height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 11px 0 7px; }
 .microphone-wrap { position: relative; width: 88px; height: 88px; display: grid; place-items: center; }
 .microphone-button { width: 76px; height: 76px; display: grid; place-items: center; padding: 0; color: #fff; background: var(--navy); border: 0; border-radius: 50%; box-shadow: 0 8px 16px rgba(16, 42, 67, 0.16), 0 0 0 8px #f0f5f7; cursor: pointer; transition: transform 130ms ease, box-shadow 130ms ease; }
@@ -117,7 +128,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, textarea:focus-visi
 .voice-status-dot { width: 6px; height: 6px; background: #dda914; border-radius: 50%; }
 .voice-status--recording .voice-status-dot { background: #c44e4e; }.voice-status--processing .voice-status-dot { background: #488fbd; }.voice-status--error { color: #9b403d; }.voice-status--error .voice-status-dot { background: #c44e4e; }.voice-status--transcribed .voice-status-dot { background: #19826f; }
 .voice-notice { margin: 8px 12px 0; padding: 8px 11px; color: #6a5310; background: #fff8df; border: 1px solid #f2e3ad; border-radius: 8px; font-size: 10px; line-height: 1.45; text-align: center; }
-.voice-notice p { margin: 0; }.voice-notice blockquote { margin: 7px 0; color: #344f5d; font-weight: 650; }.transcript-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 7px; }.transcript-actions .button { min-height: 34px; padding: 0 9px; font-size: 9px; }
+.voice-notice { max-width: 100%; overflow-wrap: anywhere; }.voice-notice p { margin: 0; }.voice-notice blockquote { margin: 7px 0; color: #344f5d; font-weight: 650; }.transcript-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 7px; }.transcript-actions .button { min-height: 34px; padding: 0 9px; font-size: 9px; }
 .voice-cancel-button, .voice-retry-button { min-height: 34px; margin-top: 5px; padding: 0 9px; font-size: 9px; }
 .conversation-section { padding-top: 15px; border-top: 1px solid #edf1f4; }
 .conversation-heading-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }

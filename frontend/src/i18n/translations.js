@@ -1,6 +1,6 @@
 export const translations = {
   en: {
-    languageName: 'English', tagline: 'Speak your need. Know your next step.', languageNameLabel: 'Choose language', navAssistant: 'Assistant', navReport: 'Readiness report', navEvaluation: 'System evaluation',
+    languageName: 'English', tagline: 'Speak your need. Know your next step.', languageNameLabel: 'Interface language', navAssistant: 'Assistant', navReport: 'Readiness report', navEvaluation: 'System evaluation',
     prototype: 'Prototype', prototypeNotice: 'Prototype · guidance only', footer: 'Designed for clarity and access',
     pageEyebrow: 'YOUR CITIZEN SERVICE COMPANION', assistantTitle: 'A good next step starts with a conversation.',
     assistantIntro: 'Tell JanSathi what you are trying to do. We will help organise the journey, one step at a time.',
@@ -25,7 +25,7 @@ export const translations = {
     noAffiliation: 'Independent prototype · no government affiliation', clear: 'Clear',
   },
   hi: {
-    languageName: 'हिन्दी', tagline: 'अपनी ज़रूरत बताइए। अगला कदम जानिए।', languageNameLabel: 'भाषा चुनें', navAssistant: 'सहायक', navReport: 'तैयारी रिपोर्ट', navEvaluation: 'सिस्टम मूल्यांकन',
+    languageName: 'हिन्दी', tagline: 'अपनी ज़रूरत बताइए। अगला कदम जानिए।', languageNameLabel: 'इंटरफ़ेस की भाषा', navAssistant: 'सहायक', navReport: 'तैयारी रिपोर्ट', navEvaluation: 'सिस्टम मूल्यांकन',
     prototype: 'प्रोटोटाइप', prototypeNotice: 'प्रोटोटाइप · केवल मार्गदर्शन', footer: 'स्पष्टता और पहुँच के लिए बनाया गया',
     pageEyebrow: 'आपकी नागरिक सेवा सहयोगी', assistantTitle: 'अगला सही कदम बातचीत से शुरू होता है।',
     assistantIntro: 'जनसाथी को बताइए कि आप क्या करना चाहते हैं। हम यात्रा को एक-एक कदम में व्यवस्थित करने में मदद करेंगे।',
@@ -50,7 +50,7 @@ export const translations = {
     noAffiliation: 'स्वतंत्र प्रोटोटाइप · सरकारी संबंध नहीं', clear: 'साफ़ करें',
   },
   hinglish: {
-    languageName: 'Hinglish', tagline: 'Apni need bataiye. Agla step jaaniye.', languageNameLabel: 'Language choose karein', navAssistant: 'Assistant', navReport: 'Readiness report', navEvaluation: 'System evaluation',
+    languageName: 'Hinglish', tagline: 'Apni need bataiye. Agla step jaaniye.', languageNameLabel: 'Interface ki language', navAssistant: 'Assistant', navReport: 'Readiness report', navEvaluation: 'System evaluation',
     prototype: 'Prototype', prototypeNotice: 'Prototype · sirf guidance', footer: 'Clarity aur access ke liye banaya gaya',
     pageEyebrow: 'AAPKA CITIZEN SERVICE COMPANION', assistantTitle: 'Agla sahi step ek conversation se shuru hota hai.',
     assistantIntro: 'JanSathi ko bataiye aap kya karna chahte hain. Hum journey ko ek-ek step mein organise karne mein help karenge.',
@@ -102,7 +102,7 @@ export const integrationTranslations = {
 
 export const voiceTranslations = {
   en: {
-    hint: 'Audio is transcribed locally and added to the editable message box. It is not sent until you press Send.',
+    hint: 'For Hindi speech, choose Hindi below. Audio is transcribed locally. Edit the draft before sending it.',
     tapToSpeak: 'Tap to speak', requesting: 'Requesting microphone permission…', listening: 'Listening…',
     stopRecording: 'Stop recording', transcribing: 'Transcribing your voice…', review: 'Review your message',
     cancel: 'Cancel recording', retry: 'Please try again', useTranscript: 'Replace draft with transcript', keepDraft: 'Keep current draft',
@@ -116,7 +116,7 @@ export const voiceTranslations = {
     generic: 'Something went wrong while recording. Please try again.', recordingTime: 'Recording',
   },
   hi: {
-    hint: 'आवाज़ को स्थानीय रूप से टेक्स्ट में बदला जाएगा और संपादन योग्य संदेश बॉक्स में रखा जाएगा। Send दबाने तक यह चैट में नहीं भेजी जाएगी।',
+    hint: 'हिंदी में बोलने के लिए नीचे हिन्दी चुनें। आवाज़ इसी डिवाइस पर टेक्स्ट में बदलेगी। भेजने से पहले संदेश जाँचें।',
     tapToSpeak: 'बोलने के लिए दबाएँ', requesting: 'माइक्रोफ़ोन की अनुमति माँगी जा रही है…', listening: 'सुन रहा हूँ…',
     stopRecording: 'रिकॉर्डिंग रोकें', transcribing: 'आपकी आवाज़ को टेक्स्ट में बदला जा रहा है…', review: 'अपना संदेश जाँचें',
     cancel: 'रिकॉर्डिंग रद्द करें', retry: 'कृपया फिर कोशिश करें', useTranscript: 'मौजूदा ड्राफ़्ट की जगह ट्रांसक्रिप्ट रखें', keepDraft: 'मौजूदा ड्राफ़्ट रखें',
@@ -130,7 +130,7 @@ export const voiceTranslations = {
     generic: 'रिकॉर्डिंग में कुछ समस्या हुई। कृपया फिर कोशिश करें।', recordingTime: 'रिकॉर्डिंग',
   },
   hinglish: {
-    hint: 'Audio local machine par text mein badlega aur editable message box mein aayega. Send dabane tak chat mein nahi jayega.',
+    hint: 'Hindi mein bolne ke liye neeche Hindi choose karein. Audio locally text mein badlega. Send karne se pehle draft check karein.',
     tapToSpeak: 'Bolne ke liye tap karein', requesting: 'Microphone permission maangi ja rahi hai…', listening: 'Sun raha hoon…',
     stopRecording: 'Recording rokein', transcribing: 'Aapki voice text mein badal rahi hai…', review: 'Apna message check karein',
     cancel: 'Recording cancel karein', retry: 'Please dobara try karein', useTranscript: 'Current draft ki jagah transcript rakhein', keepDraft: 'Current draft rakhein',

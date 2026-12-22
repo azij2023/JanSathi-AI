@@ -12,6 +12,7 @@ from starlette.concurrency import run_in_threadpool
 
 from backend import config
 from backend.voice.audio_validation import DecodedAudio
+from backend.voice.quality import Issue, Script, assess_output
 
 logger = logging.getLogger("jansathi.voice")
 _MODEL: WhisperModel | None = None
@@ -38,6 +39,10 @@ class TranscriptionResult:
     speech_detected: bool
     model: str
     language_probability: float | None
+    effective_language: str | None = None
+    output_script: Script = "none"
+    review_reasons: tuple[Issue, ...] = ()
+    hindi_retry: bool = False
 
 
 def _get_model() -> WhisperModel:
@@ -80,10 +85,14 @@ def model_initialization_ms() -> int | None:
     return _MODEL_INITIALIZATION_MS
 
 
-def _transcribe_sync(audio: DecodedAudio, requested_language: str) -> TranscriptionResult:
+def _transcribe_sync(audio: DecodedAudio, requested_language: str, hindi_retry: bool = False) -> TranscriptionResult:
+    if requested_language not in {"en", "hi", "auto", "hinglish"} or (hindi_retry and requested_language != "hi"):
+        raise TranscriptionServiceError("invalid")
     with _INFERENCE_SLOTS:
         model = _get_model()
         language_hint = requested_language if requested_language in {"hi", "en"} else None
+        # A one-off user-requested retry uses a different decode, without a text prompt.
+        retry_options = dict(temperature=0.0, no_repeat_ngram_size=6) if hindi_retry else {}
         started = perf_counter()
         try:
             segments, info = model.transcribe(
@@ -92,16 +101,29 @@ def _transcribe_sync(audio: DecodedAudio, requested_language: str) -> Transcript
                 task="transcribe",
                 vad_filter=True,
                 beam_size=5,
+                condition_on_previous_text=False,
+                **retry_options,
             )
             # Faster-Whisper starts work while its segment generator is consumed.
+            effective = info.language
+            if language_hint and effective != language_hint:
+                raise ValueError("Decoder changed the requested language")
+            segments = list(segments)
             transcript = "".join(segment.text for segment in segments).strip()
         except Exception:
             logger.error("Faster-Whisper transcription failed")
             raise TranscriptionServiceError("transcription_failed") from None
-        probability = getattr(info, "language_probability", None)
+        # Forced decoding returns the supplied code and 1.0 without language detection.
+        detected = effective if language_hint is None and transcript else None
+        probability = getattr(info, "language_probability", None) if detected else None
+        script, reasons = assess_output(transcript, effective, probability, segments)
         return TranscriptionResult(
             transcript=transcript,
-            detected_language=getattr(info, "language", None),
+            detected_language=detected,
+            effective_language=language_hint or detected,
+            output_script=script,
+            review_reasons=reasons,
+            hindi_retry=hindi_retry,
             requested_language=requested_language,
             audio_duration_seconds=audio.duration_seconds,
             processing_time_ms=round((perf_counter() - started) * 1000),
@@ -111,7 +133,7 @@ def _transcribe_sync(audio: DecodedAudio, requested_language: str) -> Transcript
         )
 
 
-async def transcribe_audio(audio: DecodedAudio, requested_language: str) -> TranscriptionResult:
+async def transcribe_audio(audio: DecodedAudio, requested_language: str, hindi_retry: bool = False) -> TranscriptionResult:
     """Run CPU-bound local decoding/transcription away from the event loop."""
 
-    return await run_in_threadpool(_transcribe_sync, audio, requested_language)
+    return await run_in_threadpool(_transcribe_sync, audio, requested_language, hindi_retry)

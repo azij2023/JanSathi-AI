@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AudioLines, Pause, Play, RotateCcw, RotateCw, Settings2, Square, Volume2, X } from 'lucide-react'
+import { RecognitionSettings, RecognitionReview } from './RecognitionSettings'
 import SavedSessionsPanel from './SavedSessionsPanel'
 import { progressTranslations } from '../../i18n/progress'
 import AudioWaveform from './AudioWaveform'
@@ -17,7 +18,8 @@ function formatDuration(totalSeconds) {
   return `00:${String(totalSeconds).padStart(2, '0')}`
 }
 
-function VoiceAssistant({ language, t }) {
+function VoiceAssistant({ language, t, settings }) {
+  const replyLanguage = settings.reply === 'follow' ? language : settings.reply
   const [draft, setDraft] = useState('')
   const [pendingTranscript, setPendingTranscript] = useState(null)
   const [showSpeechSettings, setShowSpeechSettings] = useState(false)
@@ -36,6 +38,7 @@ function VoiceAssistant({ language, t }) {
   const pendingAutoSpeechRef = useRef(null)
   const previousLanguageRef = useRef(language)
   const voice = useVoiceRecorder()
+  const busy = ['requesting', 'recording', 'processing'].includes(voice.status)
   const speech = useSpeechSynthesis()
   const stopSpeech = speech.stop
   const speakSpeech = speech.speak
@@ -103,7 +106,7 @@ function VoiceAssistant({ language, t }) {
 
   function handleSubmit(event) {
     event?.preventDefault()
-    if (sendMessage(draft, language)) {
+    if (sendMessage(draft, replyLanguage)) {
       draftRef.current = ''
       setDraft('')
       setPendingTranscript(null)
@@ -143,7 +146,6 @@ function VoiceAssistant({ language, t }) {
     draftRef.current = pendingTranscript
     setDraft(pendingTranscript)
     setPendingTranscript(null)
-    voice.clearTranscript()
   }
 
   function keepCurrentDraft() {
@@ -205,6 +207,7 @@ function VoiceAssistant({ language, t }) {
         <h2 id="voice-title">{t.voiceTitle}</h2>
         <p>{voiceT.hint}</p>
       </div>
+      <RecognitionSettings settings={settings} language={language} busy={busy} />
       <div className="voice-control">
         <div className="microphone-wrap">
           <MicrophoneButton
@@ -214,7 +217,8 @@ function VoiceAssistant({ language, t }) {
               if (voice.status === 'recording') voice.stopRecording()
               else {
                 speech.stop()
-                void voice.startRecording(language)
+                setPendingTranscript(null)
+                void voice.startRecording(settings.mic)
               }
             }}
           />
@@ -225,7 +229,8 @@ function VoiceAssistant({ language, t }) {
         <span className={`voice-status voice-status--${voice.status}`} role="status" aria-live="polite">
           <span className="voice-status-dot" aria-hidden="true" />{statusText}
         </span>
-        {(voice.status === 'recording' || voice.status === 'requesting' || voice.status === 'processing') && (
+        <RecognitionReview language={language} voice={voice} pending={pendingTranscript} />
+        {busy && (
           <Button className="voice-cancel-button" icon={X} onClick={voice.cancelRecording}>{voiceT.cancel}</Button>
         )}
         {pendingTranscript && (
