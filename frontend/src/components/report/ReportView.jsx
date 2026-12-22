@@ -4,7 +4,7 @@ import { reportLabels } from '../../i18n/report'
 import { speechTranslations } from '../../i18n/translations'
 import ReportSheet from './ReportSheet'
 
-export default function ReportView({ data }) {
+export default function ReportView({ data, includeIndex = false }) {
   const language = data.metadata.preferred_language
   const t = reportLabels(language)
   const speech = useSpeechSynthesis()
@@ -18,6 +18,6 @@ export default function ReportView({ data }) {
       <span role="status">{!speech.isSupported ? voice.unsupported
         : speech.error === 'remoteConsentRequired' ? voice.voiceUnavailable : voice[speech.error]}</span>
     </div>
-    <ReportSheet data={data} />
+    <ReportSheet data={data} includeIndex={includeIndex} />
   </>
 }

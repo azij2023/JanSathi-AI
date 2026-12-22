@@ -156,9 +156,15 @@ The [predefined cases](../evaluation/step17_report_cases.json) use hand-authored
 
 These finite checks measure synthetic output consistency. They cannot establish real-world accuracy or guarantee absence of privacy issues.
 
-### PDF quality and interaction
+### Step 17.1 print integration
 
-Chrome produced nine A4 PDFs. All 28 rendered pages were visually inspected. The English, Hindi, Hinglish, incomplete, multiple-gap, alternative, waiver and academic-review samples each used three pages. A layout-only stress test repeated a source passage six times and used four pages. Initial fixed-position disclaimers overlapped content. Moving repeated text into page margins corrected this. The final run matched the inspected page pixels. Checks covered boundaries, tables, source sections, warning and disclaimer on each page, selectable text, ₹3,50,000 grouping, percentages and Devanagari shaping. No visible clipping, overlap or blank pages remained. Temporary PDFs and rendered pages stay under ignored `evaluation/exports/`.
+The current [React print view](../frontend/src/components/report/ReportSheet.jsx) uses a [localized presentation plan](../frontend/src/components/report/plan.js) to group related recommendations, show reported values and link each step to its sources. Assessed bars use the exact percentage supplied with the indicator. Optional and exempt obligations retain the existing assessment outcomes. The fixed footer links to named HTML destinations, and the print margins provide localized page counters. The pilot report remains a preparation summary when approved knowledge is unavailable.
+
+The Chrome generator uses the same view and explicitly requests tagged headings and a PDF outline. It prints all nine choices from the eight synthetic inputs, including a longer version of the English example with an extra cross-reference index. The [output directory](../artifacts/sample_reports/) contains only the nine named synthetic reports. The development preview never accepts arbitrary citizen data. Use the [regeneration commands](../README.md#step-171--interactive-pdf-reports) for reproducible bookmarks. Manual PDF print drivers can vary.
+
+### Original Step 17 PDF quality and interaction
+
+Chrome produced nine A4 PDFs. All 28 rendered pages were visually inspected. The English, Hindi, Hinglish, incomplete, multiple-gap, alternative, waiver and academic-review samples each used three pages. A layout-only stress test repeated a source passage six times and used four pages. Initial fixed-position disclaimers overlapped content. Moving repeated text into page margins corrected this. The final run matched the inspected page pixels. Checks covered boundaries, tables, source sections, warning and disclaimer on each page, selectable text, ₹3,50,000 grouping, percentages and Devanagari shaping. No visible clipping, overlap or blank pages remained. The temporary Step 17 PDFs were removed after Step 17.1 verification. Rendered inspection images remain ignored under `evaluation/exports/`.
 
 At 360 and 1200 CSS pixels the preview fit the screen. A separate 390-pixel Chrome test exercised the normal assistant, Hindi report, saving, reloading, resuming, changing marks from 78% to 88% and deleting the report's source application. Speech start and stop used a mocked local voice. Chrome exposed three local English voices and no local Hindi voice. Audible Hindi was not verified.
 

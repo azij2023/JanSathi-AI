@@ -95,3 +95,58 @@ test('print and narrow layout retain wrapping, row boundaries and A4', () => {
   assert.match(css, /break-inside: avoid/)
   assert.match(css, /table-header-group/)
 })
+
+test('progress bars render only supplied assessed percentages', () => {
+  const data = example('missing')
+  data.readiness.document_readiness.percentage = 21.75
+  const html = render({ data })
+  assert.ok(html.includes('aria-valuenow="21.75"') && html.includes('width:21.75%'))
+  assert.equal(html.match(/role="progressbar"/g).length, 4)
+  const incomplete = render({ data: example('incomplete') })
+  assert.equal(incomplete.match(/role="progressbar"/g).length, 1)
+  assert.equal(incomplete.match(/track undefined/g).length, 3)
+})
+
+test('personalized steps reflect changing facts and group missing proof actions without changing statuses', () => {
+  const data = example('en')
+  data.citizen_information.find(f => f.field === 'income_amount').value = 412000
+  data.citizen_information.find(f => f.field === 'marks_percentage').value = 83
+  const plan = render({ data }).split('<ol>')[1].split('</ol>')[0]
+  assert.match(plan, /83%.*₹4,12,000/)
+  assert.doesNotMatch(plan, /78%|₹3,50,000/)
+  const missing = render({ data: example('missing') }).split('<ol>')[1]
+  assert.equal(missing.match(/<li>/g).length, 3)
+  assert.match(missing, /identity proof and income certificate.*academic marksheet.*bank account proof/)
+})
+
+test('document outcomes and source links remain distinct from citizen observations', () => {
+  assert.match(render({ data: example('alternative') }), /Use the school enrollment letter as the permitted alternative/)
+  assert.match(render({ data: example('exemption') }), /Only 4 required proofs count/)
+  assert.match(render({ data: example('review') }), /needs authorized review before it can count/)
+  for (const key of ['en', 'hi', 'hinglish']) {
+    const data = example(key)
+    const html = render({ data })
+    for (const id of ['overview', 'checklist', 'steps', 'sources', ...data.evidence.map(s => s.reference)]) {
+      assert.ok(html.includes('href="#' + id + '"') && html.includes('id="' + id + '"'))
+    }
+    assert.match(html, /counter\(page\).*counter\(pages\)/)
+    assert.match(html, /class="mock".*<dl>/)
+    assert.equal(html.match(/<li>/g).length, 3)
+  }
+})
+
+test('a public preparation report stays unscored and contains no demo material', () => {
+  const data = {
+    metadata: { preferred_language: 'en', generated_at: '2026-12-21T09:00:00Z', fictional: false },
+    primary_action: { code: 'prepare', label: 'Review your details', sources: [] },
+    citizen_information: [{ field: 'education_level', label: 'class', value: 'Class 9', status: 'self_reported' }],
+    observations: [{ name: 'marksheet', citizen_reported_status: 'missing' }],
+    limitation: 'No approved information available.', authority_disclaimer: 'Self-reported details',
+    requirements: [], remaining_actions: [], applicable_exceptions: [], checklist: [], evidence: [],
+  }
+  const html = render({ data })
+  assert.match(html, /Class 9/)
+  assert.match(html, /marksheet · Missing/)
+  assert.match(html, /Not assessed/)
+  assert.doesNotMatch(html, /progressbar|FICTIONAL|MOCK APPLICATION|href="#sources"/)
+})

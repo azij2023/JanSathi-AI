@@ -2,6 +2,14 @@ import { translations } from './translations'
 
 const copy = {
   noCollected: ['No personal details recorded yet.', 'अभी कोई जानकारी दर्ज नहीं है।', 'Abhi koi details record nahi hui hain.'],
+  overview: ['Overview', 'सारांश', 'Summary'],
+  proofs: ['Checklist', 'दस्तावेज़ सूची', 'Checklist'],
+  sources: ['Sources', 'स्रोत', 'Sources'],
+  steps: ['Your next steps', 'आपके अगले कदम', 'Aapke agle kadam'],
+  navigation: ['Report sections', 'रिपोर्ट के भाग', 'Report ke sections'],
+  indexTitle: ['Evidence index', 'स्रोत सूचकांक', 'Sources ki list'],
+  statusNote: ['Includes missing or expired items', 'छूटे और अवधि समाप्त दस्तावेज़ भी शामिल हैं', 'Missing aur expired documents bhi gine gaye'],
+  awaiting: ['Waiting for clarification', 'स्पष्टीकरण बाकी है', 'Details clear hona baaki hai'],
   print: ['Print / Save as PDF', 'प्रिंट करें / PDF सहेजें', 'Print karein / PDF save karein'],
   read: ['Read summary aloud', 'सारांश सुनें', 'Summary sunein'],
   refresh: ['Refresh report', 'रिपोर्ट फिर लोड करें', 'Report refresh karein'],

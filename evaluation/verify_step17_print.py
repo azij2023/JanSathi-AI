@@ -1,18 +1,21 @@
-"""Optional local Chrome check. Only the explicit loopback synthetic preview is printed."""
+"""Regenerate the nine synthetic reports through the development-only React print view."""
 import socket
 import subprocess
 import time
 from pathlib import Path
+from tempfile import TemporaryDirectory
+import sys
+
+from evaluation.sample_reports import SAMPLES
 
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT / "exports" / "step17"
+OUT = ROOT.parent / "artifacts" / "sample_reports"
 PORT = 5189
 
 
-def exercise():
-    OUT.mkdir(parents=True, exist_ok=True)
+def exercise(folder):
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel="chrome", headless=True)
         page = browser.new_page()
@@ -23,18 +26,18 @@ def exercise():
         page.goto(f"http://127.0.0.1:{PORT}/?report=fictional")
         page.locator(".print-report").click()
         assert page.evaluate("window.printCalled")
-        for key in ("en", "hi", "hinglish", "incomplete", "missing", "review", "alternative", "exemption", "long"):
-            page.select_option("select", "en" if key == "long" else key)
+        for key, filename in SAMPLES.items():
+            page.select_option("select", key)
             page.wait_for_selector(".case-sheet")
-            if key == "long":
-                # Layout stress only. Repeat a real fictional quote without modifying the case file.
-                page.eval_on_selector(".case-evidence blockquote", "el => el.textContent = (el.textContent + ' ').repeat(6)")
+            assert "DEMONSTRATION ONLY" in page.locator(".case-banner").inner_text()
+            assert page.locator(".case-tools select").input_value() == key
             for width in (360, 1200):
                 page.set_viewport_size({"width": width, "height": 850})
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (key, width)
             page.evaluate("document.fonts.ready")
             started = time.perf_counter()
-            page.pdf(path=OUT / f"{key}.pdf", format="A4", prefer_css_page_size=True, print_background=True)
+            page.pdf(path=folder / filename, format="A4", prefer_css_page_size=True, print_background=True,
+                     tagged=True, outline=True)
             print(key, round(1000 * (time.perf_counter() - started), 1), "ms")
         print("Local voices", page.evaluate("speechSynthesis.getVoices().filter(v=>v.localService).map(v=>v.lang)"))
         browser.close()
@@ -53,7 +56,16 @@ if __name__ == "__main__":
                     break
             except OSError:
                 time.sleep(.1)
-        exercise()
+        with TemporaryDirectory() as tmp:
+            staging = Path(tmp)
+            exercise(staging)
+            venv = ROOT.parent / "backend" / ".venv"
+            python = venv / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
+            subprocess.run([str(python) if python.exists() else sys.executable, "-m", "evaluation.sample_reports",
+                            str(staging)], check=True, cwd=ROOT.parent)
+            OUT.mkdir(parents=True, exist_ok=True)
+            for filename in SAMPLES.values():
+                (OUT / filename).write_bytes((staging / filename).read_bytes())
     finally:
         process.terminate()
         process.wait()

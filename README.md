@@ -388,3 +388,18 @@ Open **Readiness report** after a conversation or resume a saved application. Us
 For the separate fictional demonstration, run `npm.cmd --prefix frontend run dev -- --host 127.0.0.1 --port 5173 --strictPort` from the repository root. Open [the local fictional report](http://127.0.0.1:5173/?report=fictional), choose a sample, then select **Print / Save as PDF** and choose Save as PDF with A4 portrait in Chrome. This preview uses sanitized examples and needs no backend.
 
 See the [case file guide](docs/CASE_FILE_GENERATION.md) for API ownership, multilingual templates, PDF checks, the 20-scenario demonstration and [40 synthetic results](evaluation/step17_report_results.json). No application is submitted, no document is authenticated and no eligibility decision is made.
+
+## Step 17.1 — Interactive PDF reports
+
+[Browse all nine fictional PDFs](artifacts/sample_reports/) or open the [English](artifacts/sample_reports/01_English_Report.pdf), [Hindi](artifacts/sample_reports/02_Hindi_Report.pdf), [Hinglish](artifacts/sample_reports/03_Hinglish_Report.pdf) and [extended](artifacts/sample_reports/09_Long_Report.pdf) reports. Open a PDF in a viewer with a bookmarks panel to navigate its sections. Select a numbered citation to read the original source. The footer links return to the overview, checklist and action plan.
+
+The React report builds the summary and numbered steps from the current case file. Readiness bars use the percentages supplied by the backend. A dashed track indicates an unavailable or unresolved percentage. A reported missing proof may still have an accepted alternative or exemption. The extended example includes a source index on page four. Normal report access still requires the owning browser and never loads these examples.
+
+To regenerate the samples, run the following from the repository root with the frontend dependencies installed, Chrome and Python Playwright available, and the backend virtual environment set up.
+
+```powershell
+python -m evaluation.verify_step17_print
+& .\backend\.venv\Scripts\python.exe -m evaluation.sample_reports
+```
+
+The generator starts a temporary loopback Vite server on port 5189, prints the development preview, validates all nine PDFs and replaces the named synthetic samples. It uses no citizen sessions, API keys or external PDF services. The generator explicitly enables tagged PDFs and bookmarks. The interactive **Print / Save as PDF** button uses the same HTML and CSS. Bookmark retention in that dialog depends on the browser and print driver.
