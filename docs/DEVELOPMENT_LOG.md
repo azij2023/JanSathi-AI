@@ -580,3 +580,9 @@ Reproduced the dropped Rs. prefix and a zero from the final 000 in a mixed-separ
 All 150 synthetic numerical cases matched, including 30 held out. The 537 stored decodes had unchanged numerical hits and lower critical F1 after unsafe partial values were withheld. See [currency normalization](CURRENCY_NORMALIZATION.md) for counts, limitations and screenshots.
 
 752 backend and 48 frontend tests passed. Build, lint, pip check, npm dependency checks, Edge A–J, lab, evaluation dashboard and corrected PDF passed. Semantic checks matched 85/90. Original journeys matched 15/21 strict, 21/21 consistency and 21/21 revised. Multilingual, policy, document and report checks matched 120/120, 54/54, 48/48 and 40/40. No Whisper changes, model downloads or Groq calls.
+
+## Step 19.7B — Indian speech benchmarking, partial
+
+Both official AI4Bharat assets returned HTTP 401. No consent was granted or custom model code run. Completed 112 new Whisper trials and 61 isolated Vosk trials. The paired corpus contains 90 recordings. Vosk Hindi recovered 15/16 numbers and 0/3 negative document states. Keep Base as the default and Vosk optional in development. See [measurements, dependencies, reproduction and screenshots](INDIAN_SPEECH_BENCHMARK.md).
+
+Chrome desktop and mobile analytics and Edge's three-model comparison passed. All eight reviewed demo turns matched typed state with two edited drafts. The revised PDF, human review and approval boundary were verified. 767 backend and 49 frontend tests passed, along with production build, lint, pip check and npm dependency checks. Currency 150/150, multilingual 120/120, policy 54/54, documents 48/48 and reports 40/40. Historical semantic 85/90, original journeys 15/21 strict and 21/21 consistent, revised 21/21. No live provider calls or paid service usage.

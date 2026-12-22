@@ -21,6 +21,7 @@ _MODEL: WhisperModel | None = None
 _MODEL_LOCK = Lock()
 # Only the development comparator switches sizes. Hold across initialization and decoding.
 _COMPARISON_LOCK = RLock()
+_LOAD_COUNT = 0
 _TARGET: str | None = None
 _EFFECTIVE: str | None = None
 _INFERENCE_SLOTS = BoundedSemaphore(config.WHISPER_MAX_CONCURRENT)
@@ -54,6 +55,8 @@ class TranscriptionResult:
     signal_warnings: tuple[Issue, ...] = ()
     requested_model: str | None = None
     hindi_retry_model: str | None = None
+    initialization_ms: int | None = None
+    fallback_reason: str | None = None
 
 
 def small_retry_enabled():
@@ -63,7 +66,7 @@ def small_retry_enabled():
 
 def _get_model(size: str | None = None, *, manual_retry: bool = False) -> WhisperModel:
     """One active model. Development comparisons never substitute a different size."""
-    global _MODEL, _TARGET, _EFFECTIVE, _MODEL_INITIALIZATION_MS
+    global _MODEL, _LOAD_COUNT, _TARGET, _EFFECTIVE, _MODEL_INITIALIZATION_MS
     requested = size or config.WHISPER_MODEL
     if size is not None and size not in {"base", "small"}:
         raise TranscriptionServiceError("invalid")
@@ -87,6 +90,7 @@ def _get_model(size: str | None = None, *, manual_retry: bool = False) -> Whispe
             except Exception:
                 logger.warning("Speech model unavailable size=%s", choice)
                 continue
+            _LOAD_COUNT += 1
             _TARGET, _EFFECTIVE = requested, choice
             _MODEL_INITIALIZATION_MS = round((perf_counter() - started) * 1000)
             logger.info("Speech model requested=%s effective=%s initialization_ms=%d",
@@ -109,6 +113,7 @@ def _transcribe_sync(audio: DecodedAudio, requested_language: str, hindi_retry: 
     alternate = hindi_retry and use_small and size is None
     lock = _COMPARISON_LOCK if config.SPEECH_TEST_ENABLED or use_small or size else nullcontext()
     with lock, _INFERENCE_SLOTS:
+        previous = _LOAD_COUNT
         if alternate:
             model = _get_model("small", manual_retry=True)
         else:
@@ -162,6 +167,8 @@ def _transcribe_sync(audio: DecodedAudio, requested_language: str, hindi_retry: 
             processing_time_ms=round((perf_counter() - started) * 1000),
             speech_detected=bool(transcript),
             model=_EFFECTIVE or size or config.WHISPER_MODEL,
+            initialization_ms=0 if previous == _LOAD_COUNT else _MODEL_INITIALIZATION_MS,
+            fallback_reason="small_initialization_failed" if _TARGET == "small" and _EFFECTIVE == "base" else None,
             requested_model="small" if alternate else size or config.WHISPER_MODEL,
             hindi_retry_model="small" if use_small else None,
             language_probability=float(probability) if probability is not None else None,

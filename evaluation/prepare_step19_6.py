@@ -45,7 +45,7 @@ def human(lang):
     print(lang, [(r["sentence"], r["filename"]) for r in records], flush=True)
 
 
-def synthetic():
+def synthetic(references='step19_6_references.json'):
     sys.path.insert(0, str(CACHE / "tools"))
     sys.path.insert(0, str(ROOT.parent))
     from huggingface_hub import hf_hub_download
@@ -57,7 +57,7 @@ def synthetic():
     for ext in [".json", ""]:
         model = hf_hub_download("rhasspy/piper-voices", name + ext, revision=PIPER, local_files_only=True)
     voice = PiperVoice.load(model)
-    for case in json.loads((ROOT / "step19_6_references.json").read_text(encoding="utf8")):
+    for case in json.loads((ROOT / references).read_text(encoding="utf8")):
         path = CACHE / (case["id"] + ".wav")
         if path.exists():
             continue

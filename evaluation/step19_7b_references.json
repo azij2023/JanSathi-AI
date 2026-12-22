@@ -1,0 +1,245 @@
+[
+  {
+    "id": "b_hi1",
+    "language": "hi",
+    "roman": "Mujhe apne bete ki padhai ke liye aarthik sahayata chahiye.",
+    "reference": "मुझे अपने बेटे की पढ़ाई के लिए आर्थिक सहायता चाहिए।",
+    "synthesis": "मुझे अपने बेटे की पढ़ाई के लिए आर्थिक सहायता चाहिए।",
+    "expected": {
+      "beneficiary": "son",
+      "intent": "education_financial_assistance"
+    },
+    "split": "development"
+  },
+  {
+    "id": "b_hi2",
+    "language": "hi",
+    "roman": "Mere paas marksheet nahi hai lekin aay pramaan patra hai.",
+    "reference": "मेरे पास मार्कशीट नहीं है लेकिन आय प्रमाण पत्र है।",
+    "synthesis": "मेरे पास मार्कशीट नहीं है लेकिन आय प्रमाण पत्र है।",
+    "expected": {
+      "doc:marksheet": "missing",
+      "doc:income certificate": "available"
+    },
+    "split": "development"
+  },
+  {
+    "id": "b_hi3",
+    "language": "hi",
+    "roman": "Parivaar ki saalana aay do lakh hai.",
+    "reference": "परिवार की सालाना आय दो लाख है।",
+    "synthesis": "परिवार की सालाना आय दो लाख है।",
+    "expected": {
+      "income_owner": "family",
+      "income_period": "annual",
+      "income_amount": 200000
+    },
+    "split": "development"
+  },
+  {
+    "id": "b_hi4",
+    "language": "hi",
+    "roman": "Meri beti nauvin kaksha mein hai.",
+    "reference": "मेरी बेटी नौवीं कक्षा में है।",
+    "synthesis": "मेरी बेटी नौवीं कक्षा में है।",
+    "expected": {
+      "beneficiary": "daughter",
+      "education_level": "Class 9"
+    },
+    "split": "held"
+  },
+  {
+    "id": "b_hi5",
+    "language": "hi",
+    "roman": "Mere bete ko dasvin mein sattar pratishat ank mile.",
+    "reference": "मेरे बेटे को दसवीं में सत्तर प्रतिशत अंक मिले।",
+    "synthesis": "मेरे बेटे को दसवीं में सत्तर प्रतिशत अंक मिले।",
+    "expected": {
+      "beneficiary": "son",
+      "previous_exam_level": "Class 10",
+      "marks_percentage": 70
+    },
+    "split": "held"
+  },
+  {
+    "id": "b_hinglish1",
+    "language": "hinglish",
+    "roman": "Meri family income dedh lakh nahi, chaar lakh bees hazaar rupaye hai.",
+    "reference": "Meri family income dedh lakh nahi, chaar lakh bees hazaar rupaye hai.",
+    "synthesis": "मेरी फैमिली इनकम डेढ़ लाख नहीं, चार लाख बीस हज़ार रुपये है।",
+    "expected": {
+      "income_owner": "family",
+      "income_amount": 420000,
+      "correction": true
+    },
+    "split": "development"
+  },
+  {
+    "id": "b_hinglish2",
+    "language": "hinglish",
+    "roman": "Mera beta class nine mein hai.",
+    "reference": "Mera beta class nine mein hai.",
+    "synthesis": "मेरा बेटा क्लास नाइन में है।",
+    "expected": {
+      "beneficiary": "son",
+      "education_level": "Class 9"
+    },
+    "split": "development"
+  },
+  {
+    "id": "b_hinglish3",
+    "language": "hinglish",
+    "roman": "Mere paas identity proof nahi hai.",
+    "reference": "Mere paas identity proof nahi hai.",
+    "synthesis": "मेरे पास आइडेंटिटी प्रूफ नहीं है।",
+    "expected": {
+      "doc:identity proof": "missing"
+    },
+    "split": "development"
+  },
+  {
+    "id": "b_hinglish4",
+    "language": "hinglish",
+    "roman": "Meri family income monthly twenty thousand hai.",
+    "reference": "Meri family income monthly twenty thousand hai.",
+    "synthesis": "मेरी फैमिली इनकम मंथली ट्वेंटी थाउज़ंड है।",
+    "expected": {
+      "income_owner": "family",
+      "income_amount": 20000,
+      "income_period": "monthly"
+    },
+    "split": "development"
+  },
+  {
+    "id": "b_hinglish5",
+    "language": "hinglish",
+    "roman": "Class ten mein seventy percent marks mile.",
+    "reference": "Class ten mein seventy percent marks mile.",
+    "synthesis": "क्लास टेन में सेवेंटी परसेंट मार्क्स मिले।",
+    "expected": {
+      "previous_exam_level": "Class 10",
+      "marks_percentage": 70
+    },
+    "split": "development"
+  },
+  {
+    "id": "b_hinglish6",
+    "language": "hinglish",
+    "roman": "Mujhe education ke liye financial help chahiye.",
+    "reference": "Mujhe education ke liye financial help chahiye.",
+    "synthesis": "मुझे एजुकेशन के लिए फाइनेंशियल हेल्प चाहिए।",
+    "expected": {
+      "intent": "education_financial_assistance"
+    },
+    "split": "development"
+  },
+  {
+    "id": "b_hinglish7",
+    "language": "hinglish",
+    "roman": "Meri beti class twelve mein padhti hai.",
+    "reference": "Meri beti class twelve mein padhti hai.",
+    "synthesis": "मेरी बेटी क्लास ट्वेल्व में पढ़ती है।",
+    "expected": {
+      "beneficiary": "daughter",
+      "education_level": "Class 12"
+    },
+    "split": "held"
+  },
+  {
+    "id": "b_hinglish8",
+    "language": "hinglish",
+    "roman": "Meri annual family income teen lakh hai.",
+    "reference": "Meri annual family income teen lakh hai.",
+    "synthesis": "मेरी एनुअल फैमिली इनकम तीन लाख है।",
+    "expected": {
+      "income_owner": "family",
+      "income_period": "annual",
+      "income_amount": 300000
+    },
+    "split": "held"
+  },
+  {
+    "id": "b_hinglish9",
+    "language": "hinglish",
+    "roman": "Income certificate expire ho gaya hai.",
+    "reference": "Income certificate expire ho gaya hai.",
+    "synthesis": "इनकम सर्टिफिकेट एक्सपायर हो गया है।",
+    "expected": {
+      "doc:income certificate": "expired"
+    },
+    "split": "held"
+  },
+  {
+    "id": "b_hinglish10",
+    "language": "hinglish",
+    "roman": "Nahi, mere paas marksheet nahi hai.",
+    "reference": "Nahi, mere paas marksheet nahi hai.",
+    "synthesis": "नहीं, मेरे पास मार्कशीट नहीं है।",
+    "expected": {
+      "doc:marksheet": "missing"
+    },
+    "split": "held"
+  },
+  {
+    "id": "b_en1",
+    "language": "en",
+    "roman": "Our monthly family income is twenty thousand rupees.",
+    "reference": "Our monthly family income is twenty thousand rupees.",
+    "synthesis": "Our monthly family income is twenty thousand rupees.",
+    "expected": {
+      "income_owner": "family",
+      "income_period": "monthly",
+      "income_amount": 20000
+    },
+    "split": "development"
+  },
+  {
+    "id": "b_en2",
+    "language": "en",
+    "roman": "I have no income certificate.",
+    "reference": "I have no income certificate.",
+    "synthesis": "I have no income certificate.",
+    "expected": {
+      "doc:income certificate": "missing"
+    },
+    "split": "development"
+  },
+  {
+    "id": "b_en3",
+    "language": "en",
+    "roman": "My daughter studies in class nine.",
+    "reference": "My daughter studies in class nine.",
+    "synthesis": "My daughter studies in class nine.",
+    "expected": {
+      "beneficiary": "daughter",
+      "education_level": "Class 9"
+    },
+    "split": "development"
+  },
+  {
+    "id": "b_en4",
+    "language": "en",
+    "roman": "Our annual family income is three lakh rupees.",
+    "reference": "Our annual family income is three lakh rupees.",
+    "synthesis": "Our annual family income is three lakh rupees.",
+    "expected": {
+      "income_owner": "family",
+      "income_period": "annual",
+      "income_amount": 300000
+    },
+    "split": "held"
+  },
+  {
+    "id": "b_en5",
+    "language": "en",
+    "roman": "My son scored eighty percent in class ten.",
+    "reference": "My son scored eighty percent in class ten.",
+    "synthesis": "My son scored eighty percent in class ten.",
+    "expected": {
+      "beneficiary": "son",
+      "previous_exam_level": "Class 10",
+      "marks_percentage": 80
+    },
+    "split": "held"
+  }
+]

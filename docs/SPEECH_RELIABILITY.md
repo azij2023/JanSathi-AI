@@ -1,5 +1,7 @@
 # Speech reliability and multilingual corrections · Step 19.5
 
+[Indian speech comparison](INDIAN_SPEECH_BENCHMARK.md) adds optional Vosk Hindi to the development lab only. Inspect model disagreements, especially amounts, marks and negative document statements. No transcript is automatically accepted.
+
 [Step 19.7A](CURRENCY_NORMALIZATION.md) blocks partial digit extraction and asks for INR confirmation when symbols conflict. The speech test now exposes the normalized transcript and monetary interpretation. The models and decoding settings are unchanged.
 
 Use the [local demo](INTERACTIVE_DEMO.md) with fictional details only. Select English in the header, Hindi for the microphone, Roman Hindi for the transcript and Hinglish for replies. **Both** shows the original above the editable Roman draft. Roman Hindi renders pronunciation in Latin letters. It does not translate the message. The original remains in memory while reviewing. The first edit protects the draft from later preference changes. Only Send submits the editor text. No additional audio or transcript persistence was introduced.

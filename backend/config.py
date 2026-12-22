@@ -68,6 +68,7 @@ def whisper_model(value: str) -> str:
 WHISPER_MODEL = whisper_model(os.getenv("WHISPER_MODEL", "base"))
 WHISPER_FALLBACK_BASE = os.getenv("WHISPER_FALLBACK_BASE", "true").strip().lower() in {"1", "yes", "true"}
 WHISPER_SMALL_HINDI_RETRY = os.getenv("WHISPER_SMALL_HINDI_RETRY", "").strip().lower() in {"1", "yes", "true"}
+VOSK_HINDI_LAB = os.getenv("VOSK_HINDI_LAB", "").strip().lower() in {"1","yes","true"}
 SPEECH_TEST_ENABLED = os.getenv("SPEECH_TEST_ENABLED", "").strip().lower() in {"1", "yes", "true"}
 WHISPER_DEVICE = "cpu"
 WHISPER_COMPUTE_TYPE = "int8"

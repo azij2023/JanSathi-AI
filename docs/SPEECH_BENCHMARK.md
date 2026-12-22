@@ -1,5 +1,7 @@
 # Speech benchmark · Step 19.6
 
+[Step 19.7B measurements and dependencies](INDIAN_SPEECH_BENCHMARK.md) cover a separate 90-recording comparison. The historical Step 19.6 figures below remain unchanged.
+
 [Step 19.7A replay](CURRENCY_NORMALIZATION.md) measures updated extraction on 537 retained transcripts. The original results below are preserved. The new replay shows improved precision and reduced recall with unchanged numerical hit counts.
 
 ## Run a guided test

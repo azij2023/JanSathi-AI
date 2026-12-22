@@ -21,10 +21,10 @@ function Facts({ values }) {
 }
 
 function Result({ row }) {
-  if (row.error) return <article><h3>{row.model}</h3><p role="alert">Model unavailable or decoding failed. Try another model.</p></article>
+  if (row.error) return <article><h3>{row.model}</h3><p role="alert">Could not run this model ({row.error.replaceAll('_', ' ')}). Try Base or a shorter clip.</p></article>
   const flags = [...row.review_reasons, ...row.signal_warnings]
   return <article>
-    <h3>{row.model} <small>{row.effective_language || '—'} · {row.processing_time_ms} ms</small></h3>
+    <h3>{row.model.startsWith('vosk-') ? 'Vosk Hindi' : row.model} <small>{row.effective_language || '—'} · {row.processing_time_ms} ms</small></h3>
     <p dir="auto">{row.transcript || 'No transcript'}</p>
     {row.roman && <p><b>Roman Hindi</b> {row.roman}</p>}
     {flags.length > 0 && <p className="st-warning">{flags.map(code => warnings[code] || code).join(' · ')}</p>}
@@ -34,14 +34,21 @@ function Result({ row }) {
       {row.currency === 'conflict' && ' · Confirm whether you meant Indian rupees.'}
       {row.currency && row.currency !== 'INR' && ' No INR amount accepted.'}
     </p>}
+    {row.clarification_required && <p className="st-warning">Review the wording and numbers. Replay the clip or try another recognition language.</p>}
     <h4>Extracted information</h4><Facts values={row.extracted}/>
+    {['correct','missing','incorrect'].map(key => <p key={key}><b>{key[0].toUpperCase()+key.slice(1)}</b> · {row[key].map(k => k.replaceAll('_',' ')).join(', ') || '—'}</p>)}
     <p>{row.mismatches.length ? 'Check ' + row.mismatches.join(', ').replaceAll('_', ' ') : 'Expected fields match · No facts confirmed in this test'}</p>
     <dl>
       {Object.entries(row.errors).map(([name, [n, d]]) => <div key={name}>
         <dt>{name.replace('_', ' ').toUpperCase()}</dt><dd>{d ? (100*n/d).toFixed(1)+'%' : '—'} ({n}/{d})</dd>
       </div>)}
+      <div><dt>Output script</dt><dd>{row.output_script}</dd></div>
+      <div><dt>Audio duration</dt><dd>{row.audio_duration_seconds.toFixed(2)} s</dd></div>
+      <div><dt>Preprocessing</dt><dd>{row.preprocessing_ms} ms</dd></div>
+      <div><dt>Initialization</dt><dd>{row.initialization_ms} ms</dd></div>
+      <div><dt>Total with preprocessing</dt><dd>{row.total_ms} ms</dd></div>
       <div><dt>Including model load</dt><dd>{row.wall_ms} ms</dd></div>
-      <div><dt>Server memory after run</dt><dd>{row.process_mib} MiB</dd></div>
+      <div><dt>Process memory after run</dt><dd>{row.process_mib} MiB</dd></div>
     </dl>
   </article>
 }
@@ -57,7 +64,8 @@ function Lab({ config }) {
   const [phase, setPhase] = useState('')
   const [error, setError] = useState('')
   const current = useRef({})
-  const cases = config.cases.filter(c => c.language === language)
+  const [extended, setExtended] = useState(false)
+  const cases = (extended ? config.additional : config.cases).filter(c => c.language === language)
   const item = cases[index]
   const busy = !!phase
   const recording = phase === 'recording'
@@ -85,6 +93,7 @@ function Lab({ config }) {
 
   function select(nextLanguage, nextIndex) {
     clear()
+    if (nextLanguage === 'en' && ['vosk_hi','hindi_trio'].includes(model)) setModel('both')
     if (language !== nextLanguage) setMode(nextLanguage === 'en' ? 'en' : 'hi')
     setLanguage(nextLanguage)
     setIndex(nextIndex)
@@ -140,7 +149,7 @@ function Lab({ config }) {
         params: { language: mode, model }, signal: controller.signal, timeout: 190000, withCredentials: false,
         headers: { 'Content-Type': clip.blob.type || 'audio/wav' },
       })
-      if (current.current === task) setResults(data.results)
+      if (current.current === task) setResults(data)
     } catch (e) {
       if (current.current === task) setError(e.status === 429 ? 'Comparison busy. Try again shortly.'
         : 'Could not compare. Check the audio format, duration and local server.')
@@ -154,16 +163,32 @@ function Lab({ config }) {
       <h1>Test speech recognition</h1></div><a href="/evaluation">Evaluation dashboard →</a></div>
     <p>Use the fictional prompts or authorized audio. Playback stays here. Run comparison sends the clip only to this local server. No recording is saved or sent to chat.</p>
     <section className="st-card">
+      <b>Read the line aloud, finish the recording, then compare the models.</b>
+      <p>Line boliye, recording rokiye, phir models compare kijiye.</p>
+      <p lang="hi">वाक्य बोलें, रिकॉर्डिंग रोकें और फिर तुलना करें।</p>
+      {config.additional?.length > 0 && <label><input type="checkbox" checked={extended} disabled={busy}
+        onChange={e => { select(language, 0); setExtended(e.target.checked) }}/> Use additional Step 19.7B prompts</label>}
       <div className="st-controls">
         <label>Test set<select value={language} disabled={busy} onChange={e => select(e.target.value, 0)}>
           {Object.entries(languages).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label>
-        <label>Recognition language<select value={mode} disabled={busy} onChange={e => { setMode(e.target.value); setResults(null) }}>
+        <label>Recognition language<select value={mode} disabled={busy} onChange={e => {
+            if (e.target.value !== 'hi' && ['vosk_hi','hindi_trio'].includes(model)) setModel('both')
+            setMode(e.target.value); setResults(null)
+          }}>
           <option value="hi">Hindi</option><option value="en">English</option><option value="auto">Automatic</option>
         </select></label>
         <label>Speech model<select value={model} disabled={busy} onChange={e => { setModel(e.target.value); setResults(null) }}>
+          {Object.entries(config.unavailable).map(([id, provider]) =>
+            <option key={id} value={id} disabled>{provider.name} · unavailable</option>)}
+          <option value="hindi_trio" disabled={!config.vosk || mode !== 'hi'}>Base, Small &amp; Vosk Hindi</option>
+          <option value="vosk_hi" disabled={!config.vosk || mode !== 'hi'}>Vosk Hindi</option>
           <option value="both">Base then Small</option><option value="base">Base</option><option value="small">Small</option>
         </select></label>
       </div>
+      <p>{config.vosk ? 'Select Hindi recognition to compare Vosk. Check missing documents carefully.' : 'Vosk Hindi requires the optional local worker and development flag.'}</p>
+      <details><summary>Why are IndicConformer models unavailable?</summary>
+        {Object.values(config.unavailable).map(p => <p key={p.name}>{p.name} · {p.reason}</p>)}
+      </details>
       <div className="st-progress">Test {index+1} of {cases.length}<progress value={index+1} max={cases.length}/></div>
       <div className="st-body"><div><h4>Read aloud</h4><h2>{item.roman}</h2>
         {language === 'hi' && <details><summary>Original Hindi</summary><p lang="hi">{item.reference}</p></details>}
@@ -196,8 +221,9 @@ function Lab({ config }) {
     </section>
     {results && <section aria-live="polite" className="st-results">
       <h2>Recognition results</h2><p>Reference · {item.reference}</p>
-      <div>{results.map(row => <Result key={row.model} row={row}/>)}</div>
-      <p>WER counts word edits and CER counts character edits. Lower is better. Server memory includes the whole backend. Changing tests clears the clip.</p>
+      {results.disagreements.length > 0 && <p role="alert" className="st-warning">Models disagree. Please clarify {results.disagreements.join(', ').replaceAll('_',' ')} before using these details. No answer has been selected.</p>}
+      <div className={results.results.length === 3 ? "st-trio" : ""}>{results.results.map(row => <Result key={row.model} row={row}/>)}</div>
+      <p>WER counts word edits and CER counts character edits. Lower is better. Memory covers the backend for Whisper and the isolated process for Vosk. Changing tests clears the clip.</p>
     </section>}
   </>
 }

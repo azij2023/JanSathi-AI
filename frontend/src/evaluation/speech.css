@@ -1,5 +1,7 @@
 .ev-speech { margin-bottom: 18px; }
 .ev-speech .ev-tools { margin: 12px 0; }
+.ev-speech button[aria-pressed] { border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+.ev-speech button[aria-pressed=true] { background: #173d60; color: white; }
 .ev-speech .ev-row { justify-content: space-between; }
 .ev-speech :is(h3, b) { font-weight: 700; }
 .ev .ev-speech table { min-width: 0; width: 100%; font-size: 12px; border-collapse: collapse; }

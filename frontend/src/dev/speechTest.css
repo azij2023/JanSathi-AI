@@ -33,6 +33,12 @@
 .st-clean button { font-size: 13px; color: #445d72; }
 .st-results { margin-top: 25px; }
 .st-results > div { grid-template-columns: repeat(auto-fit,minmax(min(100%,350px),1fr)); }
+@media (min-width: 970px) {
+  .st-results .st-trio { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+  .st-results .st-trio article { padding: 15px; }
+}
+.st-controls label { min-width: 0; }
+.st-card > details { margin-top: 12px; }
 .st dl { font-size: 13px; }
 .st dl div { padding: 6px 0; border-top: 1px solid var(--line); }
 .st dd { margin: 0; font-weight: 700; }

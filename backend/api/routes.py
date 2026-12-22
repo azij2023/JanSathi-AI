@@ -361,6 +361,8 @@ async def transcribe(
             model=result.model,
             requested_model=result.requested_model,
             hindi_retry_model=result.hindi_retry_model,
+            initialization_ms=result.initialization_ms,
+            fallback_reason=result.fallback_reason,
             language_probability=result.language_probability,
         )
     finally:

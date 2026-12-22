@@ -71,3 +71,13 @@ test('microphone enhancements are preferences and do not require specific hardwa
     assert.deepEqual(microphoneConstraints[key], { ideal: true })
   }
 })
+
+test('load timing and fallback identify the actual provider without inventing confidence', () => {
+  const details = recognitionDetails({ model: 'base', requested_model: 'small',
+    initialization_ms: 0, fallback_reason: 'small_initialization_failed' }, 'hi')
+  assert.equal(details.initializationMs, 0)
+  assert.equal(details.fallbackReason, 'small_initialization_failed')
+  assert.equal(details.model, 'base')
+  assert.equal(details.requestedModel, 'small')
+  assert.equal(details.confidence, undefined)
+})

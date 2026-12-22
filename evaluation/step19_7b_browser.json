@@ -1,0 +1,192 @@
+{
+  "comparison": [
+    {
+      "model": "base",
+      "initialization_ms": 1649,
+      "wall_ms": 4917,
+      "processing_time_ms": 3268
+    },
+    {
+      "model": "small",
+      "initialization_ms": 2214,
+      "wall_ms": 4544,
+      "processing_time_ms": 2196
+    }
+  ],
+  "journey": [
+    {
+      "turn": 1,
+      "review_edit": true,
+      "model": "small",
+      "mode": "hi",
+      "original_model": "base",
+      "retry": true,
+      "original_warnings": [
+        "unexpected_script"
+      ],
+      "roman_available": true,
+      "script": "Devanagari",
+      "warnings": [],
+      "decode_ms": 23437,
+      "stage": "confirmation",
+      "service": null,
+      "readiness": null,
+      "matches_text": true
+    },
+    {
+      "turn": 2,
+      "review_edit": false,
+      "model": "base",
+      "mode": "en",
+      "original_model": "base",
+      "retry": false,
+      "original_warnings": [],
+      "roman_available": false,
+      "script": "Latin",
+      "warnings": [],
+      "decode_ms": 530,
+      "stage": "confirmation",
+      "service": "demo-student-support-a",
+      "readiness": {
+        "numerator": 0,
+        "denominator": 3,
+        "unresolved": 2,
+        "percentage": null,
+        "status": "provisional"
+      },
+      "matches_text": true
+    },
+    {
+      "turn": 3,
+      "review_edit": false,
+      "model": "base",
+      "mode": "en",
+      "original_model": "base",
+      "retry": false,
+      "original_warnings": [],
+      "roman_available": false,
+      "script": "Latin",
+      "warnings": [],
+      "decode_ms": 491,
+      "stage": "follow_up_question",
+      "service": "demo-student-support-a",
+      "readiness": {
+        "numerator": 0,
+        "denominator": 3,
+        "unresolved": 2,
+        "percentage": null,
+        "status": "provisional"
+      },
+      "matches_text": true
+    },
+    {
+      "turn": 4,
+      "review_edit": false,
+      "model": "base",
+      "mode": "en",
+      "original_model": "base",
+      "retry": false,
+      "original_warnings": [],
+      "roman_available": false,
+      "script": "Latin",
+      "warnings": [],
+      "decode_ms": 488,
+      "stage": "document_assessment",
+      "service": "demo-student-support-a",
+      "readiness": {
+        "numerator": 0,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 0.0,
+        "status": "assessed"
+      },
+      "matches_text": true
+    },
+    {
+      "turn": 5,
+      "review_edit": true,
+      "model": "base",
+      "mode": "en",
+      "original_model": "base",
+      "retry": false,
+      "original_warnings": [],
+      "roman_available": false,
+      "script": "Latin",
+      "warnings": [],
+      "decode_ms": 641,
+      "stage": "information_summary",
+      "service": "demo-student-support-a",
+      "readiness": {
+        "numerator": 4,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 80.0,
+        "status": "assessed"
+      },
+      "matches_text": true
+    },
+    {
+      "turn": 6,
+      "review_edit": false,
+      "model": "base",
+      "mode": "en",
+      "original_model": "base",
+      "retry": false,
+      "original_warnings": [],
+      "roman_available": false,
+      "script": "Latin",
+      "warnings": [],
+      "decode_ms": 654,
+      "stage": "confirmation",
+      "service": null,
+      "readiness": null,
+      "matches_text": true
+    },
+    {
+      "turn": 7,
+      "review_edit": false,
+      "model": "base",
+      "mode": "en",
+      "original_model": "base",
+      "retry": false,
+      "original_warnings": [],
+      "roman_available": false,
+      "script": "Latin",
+      "warnings": [],
+      "decode_ms": 509,
+      "stage": "clarification",
+      "service": "demo-student-support-b",
+      "readiness": {
+        "numerator": 3,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 60.0,
+        "status": "assessed"
+      },
+      "matches_text": true
+    },
+    {
+      "turn": 8,
+      "review_edit": false,
+      "model": "base",
+      "mode": "en",
+      "original_model": "base",
+      "retry": false,
+      "original_warnings": [],
+      "roman_available": false,
+      "script": "Latin",
+      "warnings": [],
+      "decode_ms": 550,
+      "stage": "authority_boundary",
+      "service": "demo-student-support-b",
+      "readiness": {
+        "numerator": 3,
+        "denominator": 5,
+        "unresolved": 0,
+        "percentage": 60.0,
+        "status": "assessed"
+      },
+      "matches_text": true
+    }
+  ]
+}

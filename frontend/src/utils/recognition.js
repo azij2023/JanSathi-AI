@@ -39,6 +39,8 @@ export function recognitionDetails(data, selected, capture) {
     detected: data.detected_language, task: data.task, model: data.model,
     script: data.output_script, ms: data.processing_time_ms, retry: data.hindi_retry,
     reasons: data.review_reasons,
+    ...(data.initialization_ms != null && { initializationMs: data.initialization_ms }),
+    ...(data.fallback_reason && { fallbackReason: data.fallback_reason }),
     ...(data.hindi_retry_model === 'small' && { retryModel: 'Small' }),
     ...(data.requested_model && { requestedModel: data.requested_model }),
     ...(data.signal && { signal: data.signal, capture, retained: data.retained_seconds,

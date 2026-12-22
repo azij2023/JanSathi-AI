@@ -104,6 +104,8 @@ class TranscriptionResponse(BaseModel):
     model: str
     requested_model: str | None = None
     hindi_retry_model: str | None = None
+    initialization_ms: int | None = None
+    fallback_reason: str | None = None
     language_probability: float | None = Field(
         default=None,
         ge=0,

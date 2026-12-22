@@ -3,18 +3,15 @@ from dataclasses import asdict
 from functools import lru_cache
 import json
 from threading import Lock
-from time import perf_counter
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
-import psutil
+import asyncio
 from starlette.concurrency import run_in_threadpool
 
 from backend import config
-from backend.voice import transcription
+from backend.voice.providers import GATED, differences, inspect_clip, vosk_available
 from backend.voice.audio_validation import AudioValidationError, decode_audio
-from backend.voice.roman import roman_hindi
-from backend.voice.scoring import compare
 
 _BUSY = Lock()
 TYPES = {"audio/wav", "audio/x-wav", "audio/webm", "audio/ogg", "audio/mp4", "audio/x-m4a",
@@ -44,9 +41,19 @@ def references():
         raise HTTPException(503, "Reference set unavailable") from None
 
 
+@lru_cache(maxsize=1)
+def extra_prompts():
+    try:
+        path = config.ROOT / "evaluation" / "step19_7b_references.json"
+        return {c["id"]: c for c in json.loads(path.read_text(encoding="utf8"))}
+    except (ValueError, OSError, KeyError, TypeError):
+        return {}
+
+
 @router.get("/references")
 def prompts():
-    return dict(cases=list(references().values()), seconds=config.WHISPER_MAX_AUDIO_SECONDS,
+    return dict(vosk=vosk_available(), additional=list(extra_prompts().values()),
+                unavailable={key:asdict(value) for key,value in GATED.items()}, cases=list(references().values()), seconds=config.WHISPER_MAX_AUDIO_SECONDS,
                 bytes=config.WHISPER_MAX_FILE_BYTES, default=config.WHISPER_MODEL)
 
 
@@ -66,28 +73,19 @@ def evaluate(payload, case, language, model):
             raise HTTPException(422, exc.kind) from None
         if not FORMATS.intersection(audio.container_format.split(",")):
             raise HTTPException(415, "Unsupported container")
-        results = []
-        process = psutil.Process()
-        for size in (("base", "small") if model == "both" else (model,)):
-            started = perf_counter()
-            try:
-                result = transcription._transcribe_sync(audio, language, size=size)
-            except transcription.TranscriptionServiceError as exc:
-                results.append(dict(model=size, error=exc.kind))
-                continue
-            wall = round((perf_counter()-started)*1000)
-            results.append(dict(**asdict(result), wall_ms=wall, roman=roman_hindi(result.transcript),
-                                process_mib=round(process.memory_info().rss / 2**20, 1),
-                                **compare(case, result.transcript)))
-        return dict(results=results, signal=asdict(audio.signal))
+        sizes = ("base", "small") if model == "both" else (model,)
+        if model == "hindi_trio":
+            sizes = ("base", "small", "vosk_hi")
+        results = [inspect_clip(audio, language, size, case) for size in sizes]
+        return dict(results=results, disagreements=differences(results), signal=asdict(audio.signal))
     finally:
         _BUSY.release()
 
 
 @router.post("/{case_id}")
 async def run_test(request: Request, case_id: str, language: Literal["en", "hi", "auto"],
-                   model: Literal["base", "small", "both"]):
-    case = references().get(case_id)
+                   model: Literal["base", "small", "both", "vosk_hi", "hindi_trio"]):
+    case = references().get(case_id) or extra_prompts().get(case_id)
     if not case:
         raise HTTPException(404, "Unknown reference")
     if request.headers.get("content-type", "").split(";")[0].lower() not in TYPES:
@@ -101,4 +99,8 @@ async def run_test(request: Request, case_id: str, language: Literal["en", "hi",
         payload.extend(chunk)
     if not audio_header(payload):
         raise HTTPException(415, "Unsupported audio header")
-    return await run_in_threadpool(evaluate, bytes(payload), case, language, model)
+    try:
+        # Bound the HTTP wait. The worker retains the busy lock until native inference returns.
+        return await asyncio.wait_for(run_in_threadpool(evaluate, bytes(payload), case, language, model), 175)
+    except TimeoutError:
+        raise HTTPException(504, "Local inference timed out") from None

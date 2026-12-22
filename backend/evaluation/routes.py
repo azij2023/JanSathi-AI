@@ -43,8 +43,8 @@ def benchmarks() -> list[Metric]:
 
 
 class SpeechSeries(BaseModel):
-    model: Literal["base", "small"]
-    source: Literal["synthetic", "human", "control"]
+    model: Literal["base", "small", "vosk_hi"]
+    source: Literal["synthetic", "human", "control", "all"]
     language: Literal["hi", "en", "hinglish", "none"]
     mode: Literal["hi", "en", "auto"]
     condition: str
@@ -69,6 +69,25 @@ def speech() -> SpeechSummary:
         return SpeechSummary.model_validate(artifact("step19_6_results"))
     except ValueError:
         raise HTTPException(503, "Speech measurements unavailable") from None
+
+
+@router.get("/indian-speech")
+def indian_speech() -> SpeechSummary:
+    try:
+        summary = SpeechSummary.model_validate(artifact("step19_7b_results"))
+        local = artifact("step19_7b_vosk")
+        if local:
+            summary.startup["vosk_hi"] = {k:float(local[k]) for k in ("first_ms","peak_mib")}
+            for lang in ("hi","hinglish"):
+                for source in ("human","synthetic"):
+                    for condition in (["clean","held"] if source=="synthetic" else ["clean"]):
+                        group = local.get(lang+"_"+(source if condition=="clean" else condition))
+                        if group:
+                            summary.groups.append(SpeechSeries(model="vosk_hi",source=source,language=lang,
+                                mode="hi",condition=condition,**group))
+        return summary
+    except ValueError:
+        raise HTTPException(503, "Indian speech measurements unavailable") from None
 
 
 @router.get("/failures")

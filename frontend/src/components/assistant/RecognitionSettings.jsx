@@ -93,6 +93,8 @@ export function RecognitionReview({ language, voice, pending, display }) {
             'Selected at start': data.selected, 'API request': data.requested,
             'Whisper language': data.effective, 'Auto-detected': data.detected,
             'Task': data.task, 'Model': data.model, 'Decoder time': data.ms + ' ms',
+            'Load time': data.initializationMs == null ? undefined : data.initializationMs + ' ms',
+            'Fallback': data.fallbackReason,
             'Output script': data.script, 'Hindi retry': data.retry ? 'Used' : 'No',
             'Review flags': data.reasons.join(', '),
             ...(data.signal && {
