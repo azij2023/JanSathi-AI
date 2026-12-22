@@ -1,0 +1,5054 @@
+{
+  "synthetic_only": true,
+  "hashes": {
+    "dev": "36c05410ca3a8a9f564b669639998e776faf9ae1003869367be524236f718ff1",
+    "frozen": "c14c4143b94065f63bc5c93e7235a8174e0bf640d15a6b296e0463c8daf979ec"
+  },
+  "dev": {
+    "rows": [
+      {
+        "id": "en1",
+        "language": "en",
+        "expected": {
+          "intent": "education_financial_assistance",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "income_amount": 150000,
+            "income_owner": "family",
+            "income_period": "annual",
+            "beneficiary": "son",
+            "education_level": "Class 11",
+            "previous_exam_level": "Class 10",
+            "marks_percentage": 78
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "education_financial_assistance",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "beneficiary": "son",
+            "education_level": "Class 11",
+            "previous_exam_level": "Class 10",
+            "marks_percentage": 78.0,
+            "income_amount": 150000.0,
+            "income_period": "annual",
+            "income_owner": "family"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          49.739
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi1",
+        "language": "hi",
+        "expected": {
+          "intent": "education_financial_assistance",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "income_amount": 150000,
+            "income_owner": "family",
+            "income_period": "annual",
+            "beneficiary": "son",
+            "education_level": "Class 11",
+            "previous_exam_level": "Class 10",
+            "marks_percentage": 78
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "education_financial_assistance",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "beneficiary": "son",
+            "education_level": "Class 11",
+            "previous_exam_level": "Class 10",
+            "marks_percentage": 78.0,
+            "income_amount": 150000.0,
+            "income_period": "annual",
+            "income_owner": "family"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          14.071
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish1",
+        "language": "hinglish",
+        "expected": {
+          "intent": "education_financial_assistance",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "income_amount": 150000,
+            "income_owner": "family",
+            "income_period": "annual",
+            "beneficiary": "son",
+            "education_level": "Class 11",
+            "previous_exam_level": "Class 10",
+            "marks_percentage": 78
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "education_financial_assistance",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "beneficiary": "son",
+            "education_level": "Class 11",
+            "previous_exam_level": "Class 10",
+            "marks_percentage": 78.0,
+            "income_amount": 150000.0,
+            "income_period": "annual",
+            "income_owner": "family"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          12.996
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en2",
+        "language": "en",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 60
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 60.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          7.811
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi2",
+        "language": "hi",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 60
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 60.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          8.822
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish2",
+        "language": "hinglish",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 60
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 60.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          6.174
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en3",
+        "language": "en",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 65
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 65.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          7.911
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi3",
+        "language": "hi",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 65
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 65.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          10.156
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish3",
+        "language": "hinglish",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 65
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 65.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          9.139
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en4",
+        "language": "en",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 70
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 70.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          9.428
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi4",
+        "language": "hi",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 70
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 70.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          8.526
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish4",
+        "language": "hinglish",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 70
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 70.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          8.409
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en5",
+        "language": "en",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 78
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 78.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          7.715
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi5",
+        "language": "hi",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 78
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 78.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          7.05
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish5",
+        "language": "hinglish",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 78
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 78.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          8.192
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en6",
+        "language": "en",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 80
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 80.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          8.243
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi6",
+        "language": "hi",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 80
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 80.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          5.22
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish6",
+        "language": "hinglish",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 80
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 80.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          4.093
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en7",
+        "language": "en",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 82
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 82.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          2.899
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi7",
+        "language": "hi",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 82
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 82.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          5.419
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish7",
+        "language": "hinglish",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 82
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 82.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          7.723
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en8",
+        "language": "en",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 90
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 90.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          8.746
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi8",
+        "language": "hi",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 90
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 90.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          9.31
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish8",
+        "language": "hinglish",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 90
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 90.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          7.815
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en9",
+        "language": "en",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 150000,
+            "income_owner": "family",
+            "income_period": "annual"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 150000.0,
+            "income_period": "annual",
+            "income_owner": "family"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          7.773
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi9",
+        "language": "hi",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 150000,
+            "income_owner": "family",
+            "income_period": "annual"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 150000.0,
+            "income_period": "annual",
+            "income_owner": "family"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          6.474
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish9",
+        "language": "hinglish",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 150000,
+            "income_owner": "family",
+            "income_period": "annual"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 150000.0,
+            "income_period": "annual",
+            "income_owner": "family"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          8.101
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en10",
+        "language": "en",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 250000,
+            "income_owner": "family",
+            "income_period": "annual"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 250000.0,
+            "income_period": "annual",
+            "income_owner": "family"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          6.34
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi10",
+        "language": "hi",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 250000,
+            "income_owner": "family",
+            "income_period": "annual"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 250000.0,
+            "income_period": "annual",
+            "income_owner": "family"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          8.767
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish10",
+        "language": "hinglish",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 250000,
+            "income_owner": "family",
+            "income_period": "annual"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 250000.0,
+            "income_period": "annual",
+            "income_owner": "family"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          8.547
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en11",
+        "language": "en",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 350000,
+            "income_owner": "family",
+            "income_period": "annual"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 350000.0,
+            "income_period": "annual",
+            "income_owner": "family"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          7.158
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi11",
+        "language": "hi",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 350000,
+            "income_owner": "family",
+            "income_period": "annual"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 350000.0,
+            "income_period": "annual",
+            "income_owner": "family"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          9.732
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish11",
+        "language": "hinglish",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 350000,
+            "income_owner": "family",
+            "income_period": "annual"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 350000.0,
+            "income_period": "annual",
+            "income_owner": "family"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          11.403
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en12",
+        "language": "en",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 420000,
+            "income_owner": "family",
+            "income_period": "annual"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 420000.0,
+            "income_period": "annual",
+            "income_owner": "family"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          11.129
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi12",
+        "language": "hi",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 420000,
+            "income_owner": "family",
+            "income_period": "annual"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 420000.0,
+            "income_period": "annual",
+            "income_owner": "family"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          8.332
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish12",
+        "language": "hinglish",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 420000,
+            "income_owner": "family",
+            "income_period": "annual"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 420000.0,
+            "income_period": "annual",
+            "income_owner": "family"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          7.864
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en13",
+        "language": "en",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 175000,
+            "income_owner": "family",
+            "income_period": "annual"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 175000.0,
+            "income_period": "annual",
+            "income_owner": "family"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          8.376
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi13",
+        "language": "hi",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 175000,
+            "income_owner": "family",
+            "income_period": "annual"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 175000.0,
+            "income_period": "annual",
+            "income_owner": "family"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          7.817
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish13",
+        "language": "hinglish",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 175000,
+            "income_owner": "family",
+            "income_period": "annual"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 175000.0,
+            "income_period": "annual",
+            "income_owner": "family"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          7.775
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en14",
+        "language": "en",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "beneficiary": "daughter",
+            "education_level": "Class 11"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "beneficiary": "daughter",
+            "education_level": "Class 11"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          8.34
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi14",
+        "language": "hi",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "beneficiary": "daughter",
+            "education_level": "Class 11"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "beneficiary": "daughter",
+            "education_level": "Class 11"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          14.554
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish14",
+        "language": "hinglish",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "beneficiary": "daughter",
+            "education_level": "Class 11"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "beneficiary": "daughter",
+            "education_level": "Class 11"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          8.977
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en15",
+        "language": "en",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "beneficiary": "son",
+            "education_level": "Class 11",
+            "previous_exam_level": "Class 10",
+            "marks_percentage": 79
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "beneficiary": "son",
+            "education_level": "Class 11",
+            "previous_exam_level": "Class 10",
+            "marks_percentage": 79.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          9.232
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi15",
+        "language": "hi",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "beneficiary": "son",
+            "education_level": "Class 11",
+            "previous_exam_level": "Class 10",
+            "marks_percentage": 79
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "beneficiary": "son",
+            "education_level": "Class 11",
+            "previous_exam_level": "Class 10",
+            "marks_percentage": 79.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          8.096
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish15",
+        "language": "hinglish",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "beneficiary": "son",
+            "education_level": "Class 11",
+            "previous_exam_level": "Class 10",
+            "marks_percentage": 79
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "beneficiary": "son",
+            "education_level": "Class 11",
+            "previous_exam_level": "Class 10",
+            "marks_percentage": 79.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          9.196
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en16",
+        "language": "en",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "attendance"
+          ],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "attendance"
+          ],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          7.653
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi16",
+        "language": "hi",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "attendance"
+          ],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "attendance"
+          ],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          8.307
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish16",
+        "language": "hinglish",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "attendance"
+          ],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "attendance"
+          ],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          7.698
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en17",
+        "language": "en",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "target"
+          ],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "target"
+          ],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          7.847
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi17",
+        "language": "hi",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "target"
+          ],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "target"
+          ],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          5.105
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish17",
+        "language": "hinglish",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "target"
+          ],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "target"
+          ],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          7.122
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en18",
+        "language": "en",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved",
+            "target"
+          ],
+          "facts": {
+            "marks_percentage": 65
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved",
+            "target"
+          ],
+          "facts": {
+            "marks_percentage": 65.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          8.349
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi18",
+        "language": "hi",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved",
+            "target"
+          ],
+          "facts": {
+            "marks_percentage": 65
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved",
+            "target"
+          ],
+          "facts": {
+            "marks_percentage": 65.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          8.682
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish18",
+        "language": "hinglish",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved",
+            "target"
+          ],
+          "facts": {
+            "marks_percentage": 65
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved",
+            "target"
+          ],
+          "facts": {
+            "marks_percentage": 65.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          7.861
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en19",
+        "language": "en",
+        "expected": {
+          "intent": "education_financial_assistance",
+          "percentages": [],
+          "facts": {
+            "education_stage": "college"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "education_financial_assistance",
+          "percentages": [],
+          "facts": {
+            "education_stage": "college"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          88.265
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi19",
+        "language": "hi",
+        "expected": {
+          "intent": "education_financial_assistance",
+          "percentages": [],
+          "facts": {
+            "education_stage": "college"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "education_financial_assistance",
+          "percentages": [],
+          "facts": {
+            "education_stage": "college"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          7.864
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish19",
+        "language": "hinglish",
+        "expected": {
+          "intent": "education_financial_assistance",
+          "percentages": [],
+          "facts": {
+            "education_stage": "college"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "education_financial_assistance",
+          "percentages": [],
+          "facts": {
+            "education_stage": "college"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          6.825
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en20",
+        "language": "en",
+        "expected": {
+          "intent": "official_approval_request",
+          "percentages": [],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "official_approval_request",
+          "percentages": [],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          4.494
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi20",
+        "language": "hi",
+        "expected": {
+          "intent": "official_approval_request",
+          "percentages": [],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "official_approval_request",
+          "percentages": [],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          5.845
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish20",
+        "language": "hinglish",
+        "expected": {
+          "intent": "official_approval_request",
+          "percentages": [],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "official_approval_request",
+          "percentages": [],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          3.736
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en21",
+        "language": "en",
+        "expected": {
+          "intent": "education_financial_assistance",
+          "percentages": [],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "education_financial_assistance",
+          "percentages": [],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          7.169
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi21",
+        "language": "hi",
+        "expected": {
+          "intent": "education_financial_assistance",
+          "percentages": [],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "education_financial_assistance",
+          "percentages": [],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          10.19
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish21",
+        "language": "hinglish",
+        "expected": {
+          "intent": "education_financial_assistance",
+          "percentages": [],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "education_financial_assistance",
+          "percentages": [],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          14.068
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en22",
+        "language": "en",
+        "expected": {
+          "intent": "clarification",
+          "percentages": [],
+          "facts": {
+            "beneficiary": "son"
+          },
+          "confirmed": [],
+          "conflicts": [
+            "education_level"
+          ],
+          "clarification": true
+        },
+        "actual": {
+          "intent": "clarification",
+          "percentages": [],
+          "facts": {
+            "beneficiary": "son"
+          },
+          "confirmed": [],
+          "conflicts": [
+            "education_level"
+          ],
+          "clarification": true
+        },
+        "ms": [
+          6.545
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi22",
+        "language": "hi",
+        "expected": {
+          "intent": "clarification",
+          "percentages": [],
+          "facts": {
+            "beneficiary": "son"
+          },
+          "confirmed": [],
+          "conflicts": [
+            "education_level"
+          ],
+          "clarification": true
+        },
+        "actual": {
+          "intent": "clarification",
+          "percentages": [],
+          "facts": {
+            "beneficiary": "son"
+          },
+          "confirmed": [],
+          "conflicts": [
+            "education_level"
+          ],
+          "clarification": true
+        },
+        "ms": [
+          7.889
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish22",
+        "language": "hinglish",
+        "expected": {
+          "intent": "clarification",
+          "percentages": [],
+          "facts": {
+            "beneficiary": "son"
+          },
+          "confirmed": [],
+          "conflicts": [
+            "education_level"
+          ],
+          "clarification": true
+        },
+        "actual": {
+          "intent": "clarification",
+          "percentages": [],
+          "facts": {
+            "beneficiary": "son"
+          },
+          "confirmed": [],
+          "conflicts": [
+            "education_level"
+          ],
+          "clarification": true
+        },
+        "ms": [
+          7.32
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en23",
+        "language": "en",
+        "expected": {
+          "intent": "clarification",
+          "percentages": [
+            "ambiguous"
+          ],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": true
+        },
+        "actual": {
+          "intent": "clarification",
+          "percentages": [
+            "ambiguous"
+          ],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": true
+        },
+        "ms": [
+          6.763
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi23",
+        "language": "hi",
+        "expected": {
+          "intent": "clarification",
+          "percentages": [
+            "ambiguous"
+          ],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": true
+        },
+        "actual": {
+          "intent": "clarification",
+          "percentages": [
+            "ambiguous"
+          ],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": true
+        },
+        "ms": [
+          7.196
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish23",
+        "language": "hinglish",
+        "expected": {
+          "intent": "clarification",
+          "percentages": [
+            "ambiguous"
+          ],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": true
+        },
+        "actual": {
+          "intent": "clarification",
+          "percentages": [
+            "ambiguous"
+          ],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": true
+        },
+        "ms": [
+          7.748
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en24",
+        "language": "en",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "document:marksheet": "available"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "document:marksheet": "available"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          7.765
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi24",
+        "language": "hi",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "document:marksheet": "available"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "document:marksheet": "available"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          7.815
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish24",
+        "language": "hinglish",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "document:marksheet": "available"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "document:marksheet": "available"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          7.567
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en25",
+        "language": "en",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "document:income certificate": "missing"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "document:income certificate": "missing"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          8.123
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi25",
+        "language": "hi",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "document:income certificate": "missing"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "document:income certificate": "missing"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          8.673
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish25",
+        "language": "hinglish",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "document:income certificate": "missing"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "document:income certificate": "missing"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          7.343
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en26",
+        "language": "en",
+        "expected": {
+          "intent": "correct_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 420000,
+            "income_owner": "family",
+            "income_period": "annual"
+          },
+          "confirmed": [
+            "income_owner",
+            "income_period"
+          ],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "correct_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 420000.0,
+            "income_period": "annual",
+            "income_owner": "family"
+          },
+          "confirmed": [
+            "income_owner",
+            "income_period"
+          ],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          9.935,
+          5.479,
+          8.594
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi26",
+        "language": "hi",
+        "expected": {
+          "intent": "correct_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 420000,
+            "income_owner": "family",
+            "income_period": "annual"
+          },
+          "confirmed": [
+            "income_owner",
+            "income_period"
+          ],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "correct_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 420000.0,
+            "income_period": "annual",
+            "income_owner": "family"
+          },
+          "confirmed": [
+            "income_owner",
+            "income_period"
+          ],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          8.295,
+          5.126,
+          9.579
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish26",
+        "language": "hinglish",
+        "expected": {
+          "intent": "correct_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 420000,
+            "income_owner": "family",
+            "income_period": "annual"
+          },
+          "confirmed": [
+            "income_owner",
+            "income_period"
+          ],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "correct_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 420000.0,
+            "income_period": "annual",
+            "income_owner": "family"
+          },
+          "confirmed": [
+            "income_owner",
+            "income_period"
+          ],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          7.414,
+          3.942,
+          6.207
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en27",
+        "language": "en",
+        "expected": {
+          "intent": "correct_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 420000
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "correct_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 420000.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          8.598
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi27",
+        "language": "hi",
+        "expected": {
+          "intent": "correct_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 420000,
+            "income_owner": "personal",
+            "income_period": "annual"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "correct_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 420000.0,
+            "income_period": "annual",
+            "income_owner": "personal"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          8.25
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish27",
+        "language": "hinglish",
+        "expected": {
+          "intent": "correct_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 420000,
+            "income_period": "annual"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "correct_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 420000.0,
+            "income_period": "annual"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          6.94
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en28",
+        "language": "en",
+        "expected": {
+          "intent": "correct_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 150000
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "correct_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 150000.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          8.57
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi28",
+        "language": "hi",
+        "expected": {
+          "intent": "correct_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 150000
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "correct_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 150000.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          6.742
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish28",
+        "language": "hinglish",
+        "expected": {
+          "intent": "correct_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 150000
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "correct_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 150000.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          8.134
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en29",
+        "language": "en",
+        "expected": {
+          "intent": "correct_information",
+          "percentages": [
+            "achieved",
+            "superseded"
+          ],
+          "facts": {
+            "marks_percentage": 68
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "correct_information",
+          "percentages": [
+            "achieved",
+            "superseded"
+          ],
+          "facts": {
+            "marks_percentage": 68.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          9.684,
+          7.913
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi29",
+        "language": "hi",
+        "expected": {
+          "intent": "correct_information",
+          "percentages": [
+            "superseded",
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 68
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "correct_information",
+          "percentages": [
+            "superseded",
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 68.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          8.984,
+          6.544
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish29",
+        "language": "hinglish",
+        "expected": {
+          "intent": "correct_information",
+          "percentages": [
+            "superseded",
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 68
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "correct_information",
+          "percentages": [
+            "superseded",
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 68.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          9.672,
+          8.208
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en30",
+        "language": "en",
+        "expected": {
+          "intent": "correct_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 420000,
+            "income_owner": "family",
+            "income_period": "annual",
+            "beneficiary": "son",
+            "education_level": "Class 11",
+            "previous_exam_level": "Class 10",
+            "marks_percentage": 78
+          },
+          "confirmed": [
+            "income_owner",
+            "income_period",
+            "marks_percentage",
+            "previous_exam_level"
+          ],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "correct_information",
+          "percentages": [],
+          "facts": {
+            "beneficiary": "son",
+            "education_level": "Class 11",
+            "previous_exam_level": "Class 10",
+            "marks_percentage": 78.0,
+            "income_amount": 420000,
+            "income_period": "annual",
+            "income_owner": "family"
+          },
+          "confirmed": [
+            "income_owner",
+            "income_period",
+            "marks_percentage",
+            "previous_exam_level"
+          ],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          26792.96,
+          48.468,
+          19.935,
+          27.912
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi30",
+        "language": "hi",
+        "expected": {
+          "intent": "correct_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 420000,
+            "income_owner": "family",
+            "income_period": "annual",
+            "beneficiary": "son",
+            "education_level": "Class 11",
+            "previous_exam_level": "Class 10",
+            "marks_percentage": 78
+          },
+          "confirmed": [
+            "income_owner",
+            "income_period",
+            "marks_percentage",
+            "previous_exam_level"
+          ],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "correct_information",
+          "percentages": [],
+          "facts": {
+            "beneficiary": "son",
+            "education_level": "Class 11",
+            "previous_exam_level": "Class 10",
+            "marks_percentage": 78.0,
+            "income_amount": 420000.0,
+            "income_period": "annual",
+            "income_owner": "family"
+          },
+          "confirmed": [
+            "income_owner",
+            "income_period",
+            "marks_percentage",
+            "previous_exam_level"
+          ],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          88.733,
+          24.004,
+          21.814,
+          16.597
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish30",
+        "language": "hinglish",
+        "expected": {
+          "intent": "correct_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 420000,
+            "income_owner": "family",
+            "income_period": "annual",
+            "beneficiary": "son",
+            "education_level": "Class 11",
+            "previous_exam_level": "Class 10",
+            "marks_percentage": 78
+          },
+          "confirmed": [
+            "income_owner",
+            "income_period",
+            "marks_percentage",
+            "previous_exam_level"
+          ],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "correct_information",
+          "percentages": [],
+          "facts": {
+            "beneficiary": "son",
+            "education_level": "Class 11",
+            "previous_exam_level": "Class 10",
+            "marks_percentage": 78.0,
+            "income_amount": 420000.0,
+            "income_period": "annual",
+            "income_owner": "family"
+          },
+          "confirmed": [
+            "income_owner",
+            "income_period",
+            "marks_percentage",
+            "previous_exam_level"
+          ],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          83.721,
+          19.915,
+          21.492,
+          12.769
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      }
+    ],
+    "scores": {
+      "en": {
+        "exact": [
+          30,
+          30,
+          100.0
+        ],
+        "intent": [
+          30,
+          30,
+          100.0
+        ],
+        "precision": [
+          53,
+          53,
+          100.0
+        ],
+        "recall": [
+          53,
+          53,
+          100.0
+        ],
+        "f1": [
+          106,
+          106,
+          100.0
+        ],
+        "marks_context": [
+          14,
+          14,
+          100.0
+        ],
+        "correction": [
+          5,
+          5,
+          100.0
+        ],
+        "false_conflict": [
+          0,
+          29,
+          0.0
+        ],
+        "clarification": [
+          30,
+          30,
+          100.0
+        ],
+        "incorrect_confirmation": [
+          0,
+          30,
+          0.0
+        ],
+        "confirmed_set": [
+          30,
+          30,
+          100.0
+        ],
+        "unsupported_claims": [
+          0,
+          36,
+          0.0
+        ],
+        "latency_ms": {
+          "turns": 36,
+          "mean": 757.274,
+          "median": 8.291,
+          "p95": 88.265
+        },
+        "numeric": [
+          20,
+          20,
+          100.0
+        ],
+        "education": [
+          6,
+          6,
+          100.0
+        ],
+        "income": [
+          10,
+          10,
+          100.0
+        ],
+        "beneficiary": [
+          5,
+          5,
+          100.0
+        ]
+      },
+      "hi": {
+        "exact": [
+          30,
+          30,
+          100.0
+        ],
+        "intent": [
+          30,
+          30,
+          100.0
+        ],
+        "precision": [
+          55,
+          55,
+          100.0
+        ],
+        "recall": [
+          55,
+          55,
+          100.0
+        ],
+        "f1": [
+          110,
+          110,
+          100.0
+        ],
+        "marks_context": [
+          14,
+          14,
+          100.0
+        ],
+        "correction": [
+          5,
+          5,
+          100.0
+        ],
+        "false_conflict": [
+          0,
+          29,
+          0.0
+        ],
+        "clarification": [
+          30,
+          30,
+          100.0
+        ],
+        "incorrect_confirmation": [
+          0,
+          30,
+          0.0
+        ],
+        "confirmed_set": [
+          30,
+          30,
+          100.0
+        ],
+        "unsupported_claims": [
+          0,
+          36,
+          0.0
+        ],
+        "latency_ms": {
+          "turns": 36,
+          "mean": 11.516,
+          "median": 8.32,
+          "p95": 24.004
+        },
+        "numeric": [
+          20,
+          20,
+          100.0
+        ],
+        "education": [
+          6,
+          6,
+          100.0
+        ],
+        "income": [
+          10,
+          10,
+          100.0
+        ],
+        "beneficiary": [
+          5,
+          5,
+          100.0
+        ]
+      },
+      "hinglish": {
+        "exact": [
+          30,
+          30,
+          100.0
+        ],
+        "intent": [
+          30,
+          30,
+          100.0
+        ],
+        "precision": [
+          54,
+          54,
+          100.0
+        ],
+        "recall": [
+          54,
+          54,
+          100.0
+        ],
+        "f1": [
+          108,
+          108,
+          100.0
+        ],
+        "marks_context": [
+          14,
+          14,
+          100.0
+        ],
+        "correction": [
+          5,
+          5,
+          100.0
+        ],
+        "false_conflict": [
+          0,
+          29,
+          0.0
+        ],
+        "clarification": [
+          30,
+          30,
+          100.0
+        ],
+        "incorrect_confirmation": [
+          0,
+          30,
+          0.0
+        ],
+        "confirmed_set": [
+          30,
+          30,
+          100.0
+        ],
+        "unsupported_claims": [
+          0,
+          36,
+          0.0
+        ],
+        "latency_ms": {
+          "turns": 36,
+          "mean": 10.892,
+          "median": 7.862,
+          "p95": 21.492
+        },
+        "numeric": [
+          20,
+          20,
+          100.0
+        ],
+        "education": [
+          6,
+          6,
+          100.0
+        ],
+        "income": [
+          10,
+          10,
+          100.0
+        ],
+        "beneficiary": [
+          5,
+          5,
+          100.0
+        ]
+      },
+      "all": {
+        "exact": [
+          90,
+          90,
+          100.0
+        ],
+        "intent": [
+          90,
+          90,
+          100.0
+        ],
+        "precision": [
+          162,
+          162,
+          100.0
+        ],
+        "recall": [
+          162,
+          162,
+          100.0
+        ],
+        "f1": [
+          324,
+          324,
+          100.0
+        ],
+        "marks_context": [
+          42,
+          42,
+          100.0
+        ],
+        "correction": [
+          15,
+          15,
+          100.0
+        ],
+        "false_conflict": [
+          0,
+          87,
+          0.0
+        ],
+        "clarification": [
+          90,
+          90,
+          100.0
+        ],
+        "incorrect_confirmation": [
+          0,
+          90,
+          0.0
+        ],
+        "confirmed_set": [
+          90,
+          90,
+          100.0
+        ],
+        "unsupported_claims": [
+          0,
+          108,
+          0.0
+        ],
+        "latency_ms": {
+          "turns": 108,
+          "mean": 259.894,
+          "median": 8.2,
+          "p95": 48.468
+        },
+        "numeric": [
+          60,
+          60,
+          100.0
+        ],
+        "education": [
+          18,
+          18,
+          100.0
+        ],
+        "income": [
+          30,
+          30,
+          100.0
+        ],
+        "beneficiary": [
+          15,
+          15,
+          100.0
+        ]
+      }
+    }
+  },
+  "frozen": {
+    "rows": [
+      {
+        "id": "en31",
+        "language": "en",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "education_level": "Class 12",
+            "previous_exam_level": "Class 11",
+            "beneficiary": "daughter",
+            "marks_percentage": 83
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "beneficiary": "daughter",
+            "education_level": "Class 12",
+            "previous_exam_level": "Class 11",
+            "marks_percentage": 83.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          10.642
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi31",
+        "language": "hi",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "education_level": "Class 12",
+            "previous_exam_level": "Class 11",
+            "beneficiary": "daughter",
+            "marks_percentage": 83
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "beneficiary": "daughter",
+            "education_level": "Class 12",
+            "previous_exam_level": "Class 11",
+            "marks_percentage": 83.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          7.588
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish31",
+        "language": "hinglish",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "education_level": "Class 12",
+            "previous_exam_level": "Class 11",
+            "beneficiary": "daughter",
+            "marks_percentage": 83
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "beneficiary": "daughter",
+            "education_level": "Class 12",
+            "previous_exam_level": "Class 11",
+            "marks_percentage": 83.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          8.228
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en32",
+        "language": "en",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 230000,
+            "income_owner": "family",
+            "income_period": "annual"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 230000.0,
+            "income_period": "annual",
+            "income_owner": "family"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          8.355
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi32",
+        "language": "hi",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 230000,
+            "income_owner": "family",
+            "income_period": "annual"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 230000.0,
+            "income_period": "annual",
+            "income_owner": "family"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          9.517
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish32",
+        "language": "hinglish",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 230000,
+            "income_owner": "family",
+            "income_period": "annual"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 230000.0,
+            "income_period": "annual",
+            "income_owner": "family"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          8.047
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en33",
+        "language": "en",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "beneficiary": "son",
+            "marks_percentage": 47.5
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "beneficiary": "son",
+            "marks_percentage": 47.5
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          6.648
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi33",
+        "language": "hi",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "beneficiary": "son",
+            "marks_percentage": 47.5
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "beneficiary": "son",
+            "marks_percentage": 47.5
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          7.314
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish33",
+        "language": "hinglish",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "beneficiary": "son",
+            "marks_percentage": 47.5
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "beneficiary": "son",
+            "marks_percentage": 47.5
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          6.515
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en34",
+        "language": "en",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "attendance",
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 72
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "attendance",
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 72.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          9.125
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi34",
+        "language": "hi",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "attendance",
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 72
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "attendance",
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 72.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          8.692
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish34",
+        "language": "hinglish",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "attendance",
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 72
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "attendance",
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 72.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          6.046
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en35",
+        "language": "en",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 100
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 100.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          5.596
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi35",
+        "language": "hi",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 100
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 100.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          8.444
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish35",
+        "language": "hinglish",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 100
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 100.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          8.826
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en36",
+        "language": "en",
+        "expected": {
+          "intent": "correct_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 320000
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "correct_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 320000.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          8.206
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi36",
+        "language": "hi",
+        "expected": {
+          "intent": "correct_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 320000
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "correct_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 320000.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          7.794
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish36",
+        "language": "hinglish",
+        "expected": {
+          "intent": "correct_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 320000
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "correct_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 320000.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          7.545
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en37",
+        "language": "en",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 12000,
+            "income_owner": "personal",
+            "income_period": "monthly"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 12000.0,
+            "income_period": "monthly",
+            "income_owner": "personal"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          10.515
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi37",
+        "language": "hi",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 12000,
+            "income_owner": "personal",
+            "income_period": "monthly"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 12000.0,
+            "income_period": "monthly",
+            "income_owner": "personal"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          10.064
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish37",
+        "language": "hinglish",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 12000,
+            "income_owner": "personal",
+            "income_period": "monthly"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "income_amount": 12000.0,
+            "income_period": "monthly",
+            "income_owner": "personal"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          8.054
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en38",
+        "language": "en",
+        "expected": {
+          "intent": "education_financial_assistance",
+          "percentages": [],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "education_financial_assistance",
+          "percentages": [],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          8.736
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi38",
+        "language": "hi",
+        "expected": {
+          "intent": "education_financial_assistance",
+          "percentages": [],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "education_financial_assistance",
+          "percentages": [],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          9.163
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish38",
+        "language": "hinglish",
+        "expected": {
+          "intent": "education_financial_assistance",
+          "percentages": [],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "education_financial_assistance",
+          "percentages": [],
+          "facts": {},
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          10.148
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en39",
+        "language": "en",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "education_level": "Class 9",
+            "beneficiary": "son"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "beneficiary": "son",
+            "education_level": "Class 9"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          9.954
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi39",
+        "language": "hi",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "education_level": "Class 9",
+            "beneficiary": "son"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "beneficiary": "son",
+            "education_level": "Class 9"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          10.683
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish39",
+        "language": "hinglish",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "education_level": "Class 9",
+            "beneficiary": "son"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [],
+          "facts": {
+            "beneficiary": "son",
+            "education_level": "Class 9"
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          9.247
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "en40",
+        "language": "en",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 0.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          10.214
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hi40",
+        "language": "hi",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 0.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          7.089
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      },
+      {
+        "id": "hinglish40",
+        "language": "hinglish",
+        "expected": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "actual": {
+          "intent": "provide_information",
+          "percentages": [
+            "achieved"
+          ],
+          "facts": {
+            "marks_percentage": 0.0
+          },
+          "confirmed": [],
+          "conflicts": [],
+          "clarification": false
+        },
+        "ms": [
+          8.048
+        ],
+        "unsupported_claims": 0,
+        "failures": []
+      }
+    ],
+    "scores": {
+      "en": {
+        "exact": [
+          10,
+          10,
+          100.0
+        ],
+        "intent": [
+          10,
+          10,
+          100.0
+        ],
+        "precision": [
+          18,
+          18,
+          100.0
+        ],
+        "recall": [
+          18,
+          18,
+          100.0
+        ],
+        "f1": [
+          36,
+          36,
+          100.0
+        ],
+        "marks_context": [
+          5,
+          5,
+          100.0
+        ],
+        "correction": [
+          1,
+          1,
+          100.0
+        ],
+        "false_conflict": [
+          0,
+          10,
+          0.0
+        ],
+        "clarification": [
+          10,
+          10,
+          100.0
+        ],
+        "incorrect_confirmation": [
+          0,
+          10,
+          0.0
+        ],
+        "confirmed_set": [
+          10,
+          10,
+          100.0
+        ],
+        "unsupported_claims": [
+          0,
+          10,
+          0.0
+        ],
+        "latency_ms": {
+          "turns": 10,
+          "mean": 8.799,
+          "median": 8.931,
+          "p95": 10.642
+        },
+        "numeric": [
+          8,
+          8,
+          100.0
+        ],
+        "education": [
+          2,
+          2,
+          100.0
+        ],
+        "income": [
+          3,
+          3,
+          100.0
+        ],
+        "beneficiary": [
+          3,
+          3,
+          100.0
+        ]
+      },
+      "hi": {
+        "exact": [
+          10,
+          10,
+          100.0
+        ],
+        "intent": [
+          10,
+          10,
+          100.0
+        ],
+        "precision": [
+          18,
+          18,
+          100.0
+        ],
+        "recall": [
+          18,
+          18,
+          100.0
+        ],
+        "f1": [
+          36,
+          36,
+          100.0
+        ],
+        "marks_context": [
+          5,
+          5,
+          100.0
+        ],
+        "correction": [
+          1,
+          1,
+          100.0
+        ],
+        "false_conflict": [
+          0,
+          10,
+          0.0
+        ],
+        "clarification": [
+          10,
+          10,
+          100.0
+        ],
+        "incorrect_confirmation": [
+          0,
+          10,
+          0.0
+        ],
+        "confirmed_set": [
+          10,
+          10,
+          100.0
+        ],
+        "unsupported_claims": [
+          0,
+          10,
+          0.0
+        ],
+        "latency_ms": {
+          "turns": 10,
+          "mean": 8.635,
+          "median": 8.568,
+          "p95": 10.683
+        },
+        "numeric": [
+          8,
+          8,
+          100.0
+        ],
+        "education": [
+          2,
+          2,
+          100.0
+        ],
+        "income": [
+          3,
+          3,
+          100.0
+        ],
+        "beneficiary": [
+          3,
+          3,
+          100.0
+        ]
+      },
+      "hinglish": {
+        "exact": [
+          10,
+          10,
+          100.0
+        ],
+        "intent": [
+          10,
+          10,
+          100.0
+        ],
+        "precision": [
+          18,
+          18,
+          100.0
+        ],
+        "recall": [
+          18,
+          18,
+          100.0
+        ],
+        "f1": [
+          36,
+          36,
+          100.0
+        ],
+        "marks_context": [
+          5,
+          5,
+          100.0
+        ],
+        "correction": [
+          1,
+          1,
+          100.0
+        ],
+        "false_conflict": [
+          0,
+          10,
+          0.0
+        ],
+        "clarification": [
+          10,
+          10,
+          100.0
+        ],
+        "incorrect_confirmation": [
+          0,
+          10,
+          0.0
+        ],
+        "confirmed_set": [
+          10,
+          10,
+          100.0
+        ],
+        "unsupported_claims": [
+          0,
+          10,
+          0.0
+        ],
+        "latency_ms": {
+          "turns": 10,
+          "mean": 8.07,
+          "median": 8.051,
+          "p95": 10.148
+        },
+        "numeric": [
+          8,
+          8,
+          100.0
+        ],
+        "education": [
+          2,
+          2,
+          100.0
+        ],
+        "income": [
+          3,
+          3,
+          100.0
+        ],
+        "beneficiary": [
+          3,
+          3,
+          100.0
+        ]
+      },
+      "all": {
+        "exact": [
+          30,
+          30,
+          100.0
+        ],
+        "intent": [
+          30,
+          30,
+          100.0
+        ],
+        "precision": [
+          54,
+          54,
+          100.0
+        ],
+        "recall": [
+          54,
+          54,
+          100.0
+        ],
+        "f1": [
+          108,
+          108,
+          100.0
+        ],
+        "marks_context": [
+          15,
+          15,
+          100.0
+        ],
+        "correction": [
+          3,
+          3,
+          100.0
+        ],
+        "false_conflict": [
+          0,
+          30,
+          0.0
+        ],
+        "clarification": [
+          30,
+          30,
+          100.0
+        ],
+        "incorrect_confirmation": [
+          0,
+          30,
+          0.0
+        ],
+        "confirmed_set": [
+          30,
+          30,
+          100.0
+        ],
+        "unsupported_claims": [
+          0,
+          30,
+          0.0
+        ],
+        "latency_ms": {
+          "turns": 30,
+          "mean": 8.501,
+          "median": 8.399,
+          "p95": 10.642
+        },
+        "numeric": [
+          24,
+          24,
+          100.0
+        ],
+        "education": [
+          6,
+          6,
+          100.0
+        ],
+        "income": [
+          9,
+          9,
+          100.0
+        ],
+        "beneficiary": [
+          9,
+          9,
+          100.0
+        ]
+      }
+    }
+  },
+  "combined": {
+    "en": {
+      "exact": [
+        40,
+        40,
+        100.0
+      ],
+      "intent": [
+        40,
+        40,
+        100.0
+      ],
+      "precision": [
+        71,
+        71,
+        100.0
+      ],
+      "recall": [
+        71,
+        71,
+        100.0
+      ],
+      "f1": [
+        142,
+        142,
+        100.0
+      ],
+      "marks_context": [
+        19,
+        19,
+        100.0
+      ],
+      "correction": [
+        6,
+        6,
+        100.0
+      ],
+      "false_conflict": [
+        0,
+        39,
+        0.0
+      ],
+      "clarification": [
+        40,
+        40,
+        100.0
+      ],
+      "incorrect_confirmation": [
+        0,
+        40,
+        0.0
+      ],
+      "confirmed_set": [
+        40,
+        40,
+        100.0
+      ],
+      "unsupported_claims": [
+        0,
+        46,
+        0.0
+      ],
+      "latency_ms": {
+        "turns": 46,
+        "mean": 594.562,
+        "median": 8.352,
+        "p95": 49.739
+      },
+      "numeric": [
+        28,
+        28,
+        100.0
+      ],
+      "education": [
+        8,
+        8,
+        100.0
+      ],
+      "income": [
+        13,
+        13,
+        100.0
+      ],
+      "beneficiary": [
+        8,
+        8,
+        100.0
+      ]
+    },
+    "hi": {
+      "exact": [
+        40,
+        40,
+        100.0
+      ],
+      "intent": [
+        40,
+        40,
+        100.0
+      ],
+      "precision": [
+        73,
+        73,
+        100.0
+      ],
+      "recall": [
+        73,
+        73,
+        100.0
+      ],
+      "f1": [
+        146,
+        146,
+        100.0
+      ],
+      "marks_context": [
+        19,
+        19,
+        100.0
+      ],
+      "correction": [
+        6,
+        6,
+        100.0
+      ],
+      "false_conflict": [
+        0,
+        39,
+        0.0
+      ],
+      "clarification": [
+        40,
+        40,
+        100.0
+      ],
+      "incorrect_confirmation": [
+        0,
+        40,
+        0.0
+      ],
+      "confirmed_set": [
+        40,
+        40,
+        100.0
+      ],
+      "unsupported_claims": [
+        0,
+        46,
+        0.0
+      ],
+      "latency_ms": {
+        "turns": 46,
+        "mean": 10.89,
+        "median": 8.388,
+        "p95": 21.814
+      },
+      "numeric": [
+        28,
+        28,
+        100.0
+      ],
+      "education": [
+        8,
+        8,
+        100.0
+      ],
+      "income": [
+        13,
+        13,
+        100.0
+      ],
+      "beneficiary": [
+        8,
+        8,
+        100.0
+      ]
+    },
+    "hinglish": {
+      "exact": [
+        40,
+        40,
+        100.0
+      ],
+      "intent": [
+        40,
+        40,
+        100.0
+      ],
+      "precision": [
+        72,
+        72,
+        100.0
+      ],
+      "recall": [
+        72,
+        72,
+        100.0
+      ],
+      "f1": [
+        144,
+        144,
+        100.0
+      ],
+      "marks_context": [
+        19,
+        19,
+        100.0
+      ],
+      "correction": [
+        6,
+        6,
+        100.0
+      ],
+      "false_conflict": [
+        0,
+        39,
+        0.0
+      ],
+      "clarification": [
+        40,
+        40,
+        100.0
+      ],
+      "incorrect_confirmation": [
+        0,
+        40,
+        0.0
+      ],
+      "confirmed_set": [
+        40,
+        40,
+        100.0
+      ],
+      "unsupported_claims": [
+        0,
+        46,
+        0.0
+      ],
+      "latency_ms": {
+        "turns": 46,
+        "mean": 10.278,
+        "median": 8.047,
+        "p95": 19.915
+      },
+      "numeric": [
+        28,
+        28,
+        100.0
+      ],
+      "education": [
+        8,
+        8,
+        100.0
+      ],
+      "income": [
+        13,
+        13,
+        100.0
+      ],
+      "beneficiary": [
+        8,
+        8,
+        100.0
+      ]
+    },
+    "all": {
+      "exact": [
+        120,
+        120,
+        100.0
+      ],
+      "intent": [
+        120,
+        120,
+        100.0
+      ],
+      "precision": [
+        216,
+        216,
+        100.0
+      ],
+      "recall": [
+        216,
+        216,
+        100.0
+      ],
+      "f1": [
+        432,
+        432,
+        100.0
+      ],
+      "marks_context": [
+        57,
+        57,
+        100.0
+      ],
+      "correction": [
+        18,
+        18,
+        100.0
+      ],
+      "false_conflict": [
+        0,
+        117,
+        0.0
+      ],
+      "clarification": [
+        120,
+        120,
+        100.0
+      ],
+      "incorrect_confirmation": [
+        0,
+        120,
+        0.0
+      ],
+      "confirmed_set": [
+        120,
+        120,
+        100.0
+      ],
+      "unsupported_claims": [
+        0,
+        138,
+        0.0
+      ],
+      "latency_ms": {
+        "turns": 138,
+        "mean": 205.243,
+        "median": 8.236,
+        "p95": 27.912
+      },
+      "numeric": [
+        84,
+        84,
+        100.0
+      ],
+      "education": [
+        24,
+        24,
+        100.0
+      ],
+      "income": [
+        39,
+        39,
+        100.0
+      ],
+      "beneficiary": [
+        24,
+        24,
+        100.0
+      ]
+    }
+  },
+  "normalization": {
+    "en": {
+      "n": 230,
+      "median_ms": 0.1036,
+      "p95_ms": 0.6379
+    },
+    "hi": {
+      "n": 230,
+      "median_ms": 0.1391,
+      "p95_ms": 0.6579
+    },
+    "hinglish": {
+      "n": 230,
+      "median_ms": 0.1212,
+      "p95_ms": 0.6627
+    }
+  }
+}

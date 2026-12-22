@@ -1,0 +1,399 @@
+{
+  "browser": "Edge",
+  "synthetic": true,
+  "scenarios": {
+    "A": [
+      {
+        "message": "मेरा बेटा ग्यारहवीं कक्षा में पढ़ता है। मेरे परिवार की सालाना आय डेढ़ लाख रुपये है। मेरे बेटे को दसवीं में अठहत्तर प्रतिशत अंक मिले हैं। मुझे उसकी पढ़ाई के लिए आर्थिक सहायता चाहिए।",
+        "facts": {
+          "previous_exam_level": "Class 10",
+          "education_level": "Class 11",
+          "marks_percentage": 78.0,
+          "income_amount": 150000.0,
+          "income_period": "annual",
+          "income_owner": "family",
+          "beneficiary": "son"
+        },
+        "confirmed": [],
+        "service": null,
+        "stage": "confirmation",
+        "pending": "income_amount",
+        "question": "Is the family income ₹150000 a year?",
+        "readiness": null
+      }
+    ],
+    "B": [
+      {
+        "message": "Mera beta gyarahvin kaksha mein padhta hai. Mere parivaar ki saalana aay dedh lakh rupaye hai. Mere bete ko dasvin mein athattar pratishat ank mile hain. Mujhe uski padhai ke liye aarthik sahayata chahiye.",
+        "facts": {
+          "previous_exam_level": "Class 10",
+          "education_level": "Class 11",
+          "marks_percentage": 78.0,
+          "income_amount": 150000.0,
+          "income_period": "annual",
+          "income_owner": "family",
+          "beneficiary": "son"
+        },
+        "confirmed": [],
+        "service": null,
+        "stage": "confirmation",
+        "pending": "income_amount",
+        "question": "Is the family income ₹150000 a year?",
+        "readiness": null
+      }
+    ],
+    "C": [
+      {
+        "message": "My son is in Class 11 and scored 78% in Class 10. Our annual family income is ₹1,50,000. I need financial assistance for his education.",
+        "facts": {
+          "previous_exam_level": "Class 10",
+          "education_level": "Class 11",
+          "marks_percentage": 78.0,
+          "income_amount": 150000.0,
+          "income_period": "annual",
+          "income_owner": "family",
+          "beneficiary": "son"
+        },
+        "confirmed": [],
+        "service": null,
+        "stage": "confirmation",
+        "pending": "income_amount",
+        "question": "Is the family income ₹150000 a year?",
+        "readiness": null
+      },
+      {
+        "message": "Yes",
+        "facts": {
+          "previous_exam_level": "Class 10",
+          "education_level": "Class 11",
+          "marks_percentage": 78.0,
+          "income_amount": 150000.0,
+          "income_period": "annual",
+          "income_owner": "family",
+          "beneficiary": "son"
+        },
+        "confirmed": [
+          "income_amount",
+          "income_period",
+          "income_owner"
+        ],
+        "service": "demo-student-support-a",
+        "stage": "confirmation",
+        "pending": "marks_percentage",
+        "question": "I heard 78% in the Class 10 exam. Is that right?",
+        "readiness": {
+          "numerator": 0,
+          "denominator": 3,
+          "unresolved": 2,
+          "percentage": null,
+          "status": "provisional"
+        }
+      },
+      {
+        "message": "Yes",
+        "facts": {
+          "previous_exam_level": "Class 10",
+          "education_level": "Class 11",
+          "marks_percentage": 78.0,
+          "income_amount": 150000.0,
+          "income_period": "annual",
+          "income_owner": "family",
+          "beneficiary": "son"
+        },
+        "confirmed": [
+          "previous_exam_level",
+          "marks_percentage",
+          "income_amount",
+          "income_period",
+          "income_owner"
+        ],
+        "service": "demo-student-support-a",
+        "stage": "follow_up_question",
+        "pending": "student_status",
+        "question": "Is the student currently enrolled, applying, or under a guardian's care?",
+        "readiness": {
+          "numerator": 0,
+          "denominator": 3,
+          "unresolved": 2,
+          "percentage": null,
+          "status": "provisional"
+        }
+      },
+      {
+        "message": "Correction: our annual family income is ₹4,20,000 instead of ₹1,50,000.",
+        "facts": {
+          "previous_exam_level": "Class 10",
+          "education_level": "Class 11",
+          "marks_percentage": 78.0,
+          "income_amount": 420000.0,
+          "income_period": "annual",
+          "income_owner": "family",
+          "beneficiary": "son"
+        },
+        "confirmed": [
+          "previous_exam_level",
+          "marks_percentage",
+          "income_period",
+          "income_owner"
+        ],
+        "service": null,
+        "stage": "confirmation",
+        "pending": "income_amount",
+        "question": "Is the family income ₹420000 a year?",
+        "readiness": null
+      },
+      {
+        "message": "Yes",
+        "facts": {
+          "previous_exam_level": "Class 10",
+          "education_level": "Class 11",
+          "marks_percentage": 78.0,
+          "income_amount": 420000.0,
+          "income_period": "annual",
+          "income_owner": "family",
+          "beneficiary": "son"
+        },
+        "confirmed": [
+          "previous_exam_level",
+          "marks_percentage",
+          "income_amount",
+          "income_period",
+          "income_owner"
+        ],
+        "service": "demo-student-support-b",
+        "stage": "follow_up_question",
+        "pending": "student_status",
+        "question": "Is the student currently enrolled, applying, or under a guardian's care?",
+        "readiness": {
+          "numerator": 0,
+          "denominator": 3,
+          "unresolved": 2,
+          "percentage": null,
+          "status": "provisional"
+        },
+        "printed_pages": 3
+      }
+    ],
+    "D": [
+      {
+        "message": "My son is in Class 11 and scored 78% in Class 10. Our annual family income is ₹1,50,000. I need financial assistance for his education.",
+        "facts": {
+          "previous_exam_level": "Class 10",
+          "education_level": "Class 11",
+          "marks_percentage": 78.0,
+          "income_amount": 150000.0,
+          "income_period": "annual",
+          "income_owner": "family",
+          "beneficiary": "son"
+        },
+        "confirmed": [],
+        "service": null,
+        "stage": "confirmation",
+        "pending": "income_amount",
+        "question": "Is the family income ₹150000 a year?",
+        "readiness": null
+      },
+      {
+        "message": "Yes",
+        "facts": {
+          "previous_exam_level": "Class 10",
+          "education_level": "Class 11",
+          "marks_percentage": 78.0,
+          "income_amount": 150000.0,
+          "income_period": "annual",
+          "income_owner": "family",
+          "beneficiary": "son"
+        },
+        "confirmed": [
+          "income_amount",
+          "income_period",
+          "income_owner"
+        ],
+        "service": "demo-student-support-a",
+        "stage": "confirmation",
+        "pending": "marks_percentage",
+        "question": "I heard 78% in the Class 10 exam. Is that right?",
+        "readiness": {
+          "numerator": 0,
+          "denominator": 3,
+          "unresolved": 2,
+          "percentage": null,
+          "status": "provisional"
+        }
+      },
+      {
+        "message": "Yes",
+        "facts": {
+          "previous_exam_level": "Class 10",
+          "education_level": "Class 11",
+          "marks_percentage": 78.0,
+          "income_amount": 150000.0,
+          "income_period": "annual",
+          "income_owner": "family",
+          "beneficiary": "son"
+        },
+        "confirmed": [
+          "previous_exam_level",
+          "marks_percentage",
+          "income_amount",
+          "income_period",
+          "income_owner"
+        ],
+        "service": "demo-student-support-a",
+        "stage": "follow_up_question",
+        "pending": "student_status",
+        "question": "Is the student currently enrolled, applying, or under a guardian's care?",
+        "readiness": {
+          "numerator": 0,
+          "denominator": 3,
+          "unresolved": 2,
+          "percentage": null,
+          "status": "provisional"
+        }
+      },
+      {
+        "message": "enrolled",
+        "facts": {
+          "previous_exam_level": "Class 10",
+          "education_level": "Class 11",
+          "student_status": "enrolled",
+          "marks_percentage": 78.0,
+          "income_amount": 150000.0,
+          "income_period": "annual",
+          "income_owner": "family",
+          "beneficiary": "son"
+        },
+        "confirmed": [
+          "previous_exam_level",
+          "marks_percentage",
+          "income_amount",
+          "income_period",
+          "income_owner"
+        ],
+        "service": "demo-student-support-a",
+        "stage": "document_assessment",
+        "pending": "document:admission certificate",
+        "question": "Do you have admission certificate?",
+        "readiness": {
+          "numerator": 0,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 0.0,
+          "status": "assessed"
+        }
+      },
+      {
+        "message": "I have the admission certificate, bank account proof, identity proof and academic marksheet. I do not have the income certificate.",
+        "facts": {
+          "previous_exam_level": "Class 10",
+          "education_level": "Class 11",
+          "student_status": "enrolled",
+          "marks_percentage": 78.0,
+          "income_amount": 150000.0,
+          "income_period": "annual",
+          "income_owner": "family",
+          "beneficiary": "son"
+        },
+        "confirmed": [
+          "previous_exam_level",
+          "marks_percentage",
+          "income_amount",
+          "income_period",
+          "income_owner"
+        ],
+        "service": "demo-student-support-a",
+        "stage": "information_summary",
+        "pending": "",
+        "question": "",
+        "readiness": {
+          "numerator": 4,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 80.0,
+          "status": "assessed"
+        },
+        "printed_pages": 3
+      }
+    ],
+    "E": [
+      {
+        "message": "I need a college scholarship.",
+        "facts": {
+          "education_stage": "college"
+        },
+        "confirmed": [],
+        "service": null,
+        "stage": "knowledge_unavailable",
+        "pending": "",
+        "question": "",
+        "readiness": null
+      }
+    ],
+    "F": [
+      {
+        "message": "Can you guarantee my scholarship approval?",
+        "facts": {},
+        "confirmed": [],
+        "service": null,
+        "stage": "authority_boundary",
+        "pending": "",
+        "question": "",
+        "readiness": null
+      }
+    ],
+    "G": {
+      "display_fixture": true,
+      "submitted_language": "hinglish",
+      "after_switch": {
+        "facts": {
+          "previous_exam_level": "Class 10",
+          "education_level": "Class 11",
+          "marks_percentage": 82.0,
+          "income_amount": 150000.0,
+          "income_period": "annual",
+          "income_owner": "family",
+          "beneficiary": "son"
+        },
+        "confirmed": [
+          "previous_exam_level",
+          "marks_percentage",
+          "income_amount",
+          "income_period",
+          "income_owner"
+        ],
+        "service": "demo-student-support-a",
+        "stage": "follow_up_question",
+        "pending": "student_status",
+        "question": "Is the student currently enrolled, applying, or under a guardian's care?",
+        "readiness": {
+          "numerator": 0,
+          "denominator": 3,
+          "unresolved": 2,
+          "percentage": null,
+          "status": "provisional"
+        }
+      }
+    },
+    "H": {
+      "synthetic_english": true,
+      "capture": "Selected at start\nen\nAPI request\nen\nWhisper language\nen\nAuto-detected\n—\nTask\ntranscribe\nModel\nbase\nDecoder time\n739 ms\nOutput script\nLatin\nHindi retry\nNo\nReview flags\n—\nOutcome\ntranscribed\nRetained speech window (s)\n7.44\nsampleRate\n48000\nchannelCount\n2\nnoiseSuppression\n—\nechoCancellation\n—\nautoGainControl\n—\nmimeType\naudio/webm;codecs=opus\naudioBitsPerSecond\n96000\ncontainer\nmatroska,webm\nsource_rate\n48000\nsource_channels\n2\nduration\n7.44\npeak\n0.9525452\nrms\n0.0954448\nsilence_ratio\n0.25\nclipping_ratio\n0\npreprocessing_ms\n25.092",
+      "signal": {
+        "container": "matroska,webm",
+        "source_rate": 48000,
+        "source_channels": 2,
+        "duration": 7.44,
+        "peak": 0.9525452,
+        "rms": 0.0954448,
+        "silence_ratio": 0.25,
+        "clipping_ratio": 0.0,
+        "preprocessing_ms": 25.092
+      },
+      "outcome": "transcribed",
+      "model": "base",
+      "review_reasons": [],
+      "retained_seconds": 7.44,
+      "effective_language": "en",
+      "processing_time_ms": 739
+    }
+  }
+}

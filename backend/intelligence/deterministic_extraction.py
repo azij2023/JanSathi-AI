@@ -8,6 +8,7 @@ import re
 
 from backend.api.schemas import LanguageId
 from backend.intelligence.intent_rules import IntentDecision, classify_intent, detect_language
+from .spoken_numbers import SCHOOL, VALUES, choices, key as word_key
 from .semantics import Percentage, RESULTS, beneficiaries, clause, higher_education, percentages
 from backend.intelligence.normalization import (
     has_correction_cue,
@@ -42,11 +43,12 @@ _LEVEL_WORDS = {
 }
 
 _EDUCATION_PATTERNS = (
-    re.compile(r"\b(?:class|grade|standard|std\.?|कक्षा)\s*(?P<level>\d{1,2}|[a-z]+|[\u0900-\u097f]+)\b", re.IGNORECASE),
+    re.compile(r"(?<!\w)(?:class|grade|standard|std\.?|कक्षा|kaksha)\s*(?P<level>\d{1,2}|[a-z]+|[\u0900-\u0963]+)(?![\w\u0900-\u0963])", re.I),
     re.compile(r"(?<!\w)(?P<level>\d{1,2})(?:st|nd|rd|th)\s*(?:standard|grade|class|std\.?)?\b", re.IGNORECASE),
     re.compile(r"(?P<level>[\d०-९]{1,2})(?:वीं|वां|वाँ)"),
     re.compile(r"(?<!\w)(?P<level>xii|xi|ix|viii|vii|vi|iv)(?!\w)", re.IGNORECASE),
-    re.compile(r"(?P<level>दसवीं|दसवां|ग्यारहवीं|ग्यारहवां|बारहवीं|बारहवां|नौवीं|आठवीं|सातवीं)(?:\s+(?:कक्षा|class))?", re.IGNORECASE),
+    re.compile(rf"(?<![\w\u0900-\u0963])(?P<level>{choices(SCHOOL)})(?![\w\u0900-\u0963])(?:\s+(?:कक्षा|class|kaksha))?", re.I),
+    re.compile(r"\b(?P<level>first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth)\s+(?:class|grade|standard)\b", re.I),
 )
 _ROMAN_LEVELS = {"iv": 4, "vi": 6, "vii": 7, "viii": 8, "ix": 9, "xi": 11, "xii": 12}
 _COMPLETION_CUE = re.compile(
@@ -104,7 +106,8 @@ def _level_number(raw: str) -> int | None:
         return value if 1 <= value <= 12 else None
     if key in _ROMAN_LEVELS:
         return _ROMAN_LEVELS[key]
-    return _LEVEL_WORDS.get(key)
+    value = _LEVEL_WORDS.get(key) or SCHOOL.get(word_key(key)) or VALUES.get(word_key(key))
+    return value if value in range(1, 13) else None
 
 
 def _education_levels(message: str, observations):
@@ -118,6 +121,10 @@ def _education_levels(message: str, observations):
             if re.match(r"[- ]*(?:year|yr|sem|साल|सेमेस्टर|वर्ष|century|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)",
                         message[match.end():], re.I):
                 continue
+            # Common temporal words such as पहले are not school evidence.
+            if number <= 4 and word_key(match["level"]) in SCHOOL and not re.search(
+                    r"class|kaksha|कक्षा|पढ़|padht|grade|standard|में|mein", match[0] + message[match.end():match.end()+12], re.I):
+                continue
             spans.append(match.span())
             left, right = clause(message, *match.span())
             context = left + " " + right
@@ -127,8 +134,9 @@ def _education_levels(message: str, observations):
             current = (re.search(r"stud(?:y|ies)|currently|enrolled|पढ़|padht|अभी", context, re.I)
                        or re.search(r"\b(?:is|am|are) in\s*$", left, re.I)
                        or re.match(r"\s*(?:mein hai|में है)", right, re.I))
-            exam = not current and any(p.kind in RESULTS and
-                match.start()-len(left) <= p.mention.start < match.end()+len(right) for p in observations)
+            exam = not current and (re.search(
+                r"previous (?:exam|class)|last exam|exam (?:was|in)|पिछली परीक्षा|pichhli exam", context, re.I) or any(p.kind in RESULTS and
+                match.start()-len(left) <= p.mention.start < match.end()+len(right) for p in observations))
             if not current and not completed and re.search(r"target|want to|लाना|lana hai", context, re.I):
                 continue
             value = FieldEvidence(f"Class {number}", "deterministic", match[0])
@@ -187,7 +195,10 @@ def extract_deterministic_facts(message: str) -> DeterministicExtraction:
     if "beneficiary" not in conflicts:
         for key, candidates in levels.items():
             if len(candidates) > 1 and re.search(r"\b(?:actually|i meant|correction)\b|सुधार|बल्कि", message, re.I):
-                candidates = candidates[-1:]
+                if re.search(r"\b(?:instead of|rather than)\b", message, re.I):
+                    candidates = candidates[:1]
+                elif not re.search(r"\b(?:or|ya)\b| या ", message, re.I):
+                    candidates = candidates[-1:]
             _add_single_or_conflict(fields, conflicts, key, candidates)
         # The historical extraction API also called an exam class "completed".
         # Keep its alias for older consumers, never assert completion in session memory.

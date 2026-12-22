@@ -12,7 +12,7 @@ from starlette.concurrency import run_in_threadpool
 
 from backend import config
 from backend.voice.audio_validation import DecodedAudio
-from backend.voice.quality import Issue, Script, assess_output
+from backend.voice.quality import Issue, Script, Outcome, assess_output, signal_status
 
 logger = logging.getLogger("jansathi.voice")
 _MODEL: WhisperModel | None = None
@@ -43,6 +43,9 @@ class TranscriptionResult:
     output_script: Script = "none"
     review_reasons: tuple[Issue, ...] = ()
     hindi_retry: bool = False
+    retained_seconds: float | None = None
+    outcome: Outcome = "transcribed"
+    signal_warnings: tuple[Issue, ...] = ()
 
 
 def _get_model() -> WhisperModel:
@@ -109,7 +112,10 @@ def _transcribe_sync(audio: DecodedAudio, requested_language: str, hindi_retry: 
             if language_hint and effective != language_hint:
                 raise ValueError("Decoder changed the requested language")
             segments = list(segments)
+            retained = getattr(info, "duration_after_vad", None)
             transcript = "".join(segment.text for segment in segments).strip()
+            if retained == 0 or (retained is not None and audio.signal and audio.signal.peak == 0):
+                transcript = ""
         except Exception:
             logger.error("Faster-Whisper transcription failed")
             raise TranscriptionServiceError("transcription_failed") from None
@@ -117,12 +123,16 @@ def _transcribe_sync(audio: DecodedAudio, requested_language: str, hindi_retry: 
         detected = effective if language_hint is None and transcript else None
         probability = getattr(info, "language_probability", None) if detected else None
         script, reasons = assess_output(transcript, effective, probability, segments)
+        outcome, warnings = signal_status(audio.signal, retained, transcript)
         return TranscriptionResult(
             transcript=transcript,
             detected_language=detected,
             effective_language=language_hint or detected,
             output_script=script,
             review_reasons=reasons,
+            signal_warnings=warnings,
+            retained_seconds=retained,
+            outcome=outcome,
             hindi_retry=hindi_retry,
             requested_language=requested_language,
             audio_duration_seconds=audio.duration_seconds,

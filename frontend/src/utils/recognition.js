@@ -15,11 +15,24 @@ export function matchesRecording(data, language, retry) {
     && typeof data.output_script === 'string' && Array.isArray(data.review_reasons)
 }
 
-export function recognitionDetails(data, selected) {
+export function captureDetails(stream, recorder) {
+  const { sampleRate, channelCount, noiseSuppression, echoCancellation, autoGainControl } =
+    stream.getAudioTracks?.()[0]?.getSettings?.() || {}
+  return { sampleRate, channelCount, noiseSuppression, echoCancellation, autoGainControl,
+    mimeType: recorder.mimeType, audioBitsPerSecond: recorder.audioBitsPerSecond }
+}
+
+export function displayTranscript(original, roman, display) {
+  return display === 'original' || !roman ? original : roman
+}
+
+export function recognitionDetails(data, selected, capture) {
   return {
     selected, requested: data.requested_language, effective: data.effective_language,
     detected: data.detected_language, task: data.task, model: data.model,
     script: data.output_script, ms: data.processing_time_ms, retry: data.hindi_retry,
     reasons: data.review_reasons,
+    ...(data.signal && { signal: data.signal, capture, retained: data.retained_seconds,
+      outcome: data.outcome, warnings: data.signal_warnings || [] }),
   }
 }

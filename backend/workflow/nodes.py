@@ -3,6 +3,7 @@ import asyncio
 import re
 
 from backend import config
+from backend.intelligence.normalization import contextual_income_change, has_correction_cue
 from backend.intelligence.intent_rules import is_official_approval_request
 from backend.intelligence.response_templates import authority_boundary_response
 from backend.knowledge.graph_builder import _shared
@@ -71,6 +72,12 @@ def initialize(t: Turn):
             "यह डेमो केवल विद्यार्थी सहायता के लिए है। स्कूल के खर्च के बारे में पूछ सकते हैं।",
             "Yeh demo sirf student support ke liye hai. School fees ke baare mein pooch sakte hain.")
         return "finalize"
+    # Explicit edits have precedence over a pending short-answer prompt. Leave
+    # document replies, bare negations and scoped enrolment answers to answer().
+    if has_correction_cue(t.current_message) and re.search(
+            r"\d|%|₹|\b(?:income|salary|marks|class|lakh|laakh|aay|exam)\b|आय|अंक|कक्षा|लाख|प्रतिशत",
+            t.current_message, re.I):
+        return "extract"
     if answer(t):
         t.current_intent = "provide_information"
         t.processing_route = "contextual"
@@ -90,6 +97,19 @@ async def extract(t, generator):
     t.correction = a.correction_detected or a.intent == "correct_information"
     values = a.model_dump(exclude_none=True)
     t.incoming = {k: v for k, v in values.items() if k in LABELS or k == "income_approximate"}
+    if t.correction and "income_amount" in t.collected_facts and "income_amount" not in t.incoming:
+        change = contextual_income_change(t.current_message, t.collected_facts["income_amount"])
+        if change:
+            t.incoming["income_amount"] = change.amount
+        elif not a.document_states and re.search(
+                r"\bincome\b|\baay\b|आय|\b(?:instead of|i meant)\b.{0,12}\d{4,}", t.current_message, re.I):
+            monthly = re.search(r"monthly|per month|मासिक|mahina", t.current_message, re.I)
+            annual = re.search(r"annual|yearly|per year|सालाना|वार्षिक|saa?lana", t.current_message, re.I)
+            if bool(monthly) != bool(annual) and not re.search(r"\d|₹|lakh|लाख", t.current_message, re.I):
+                t.incoming["income_period"] = "monthly" if monthly else "annual"
+            else:
+                t.conflicting_facts["income_amount"] = {}
+                t.confirmed_facts.discard("income_amount")
     t.percentages = getattr(result, "percentages", ())
     reported = next((p for p in t.percentages if p.kind in RESULTS), None)
     if "marks_percentage" in t.incoming:

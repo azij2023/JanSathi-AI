@@ -1,6 +1,27 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { matchesRecording, microphoneConstraints, recognitionDetails } from '../src/utils/recognition.js'
+import { captureDetails, displayTranscript, matchesRecording, microphoneConstraints, recognitionDetails } from '../src/utils/recognition.js'
+
+test('Roman display falls back to original for non-Hindi recordings', () => {
+  assert.equal(displayTranscript('है', 'hai', 'original'), 'है')
+  for (const mode of ['roman', 'both']) {
+    assert.equal(displayTranscript('है', 'hai', mode), 'hai')
+    assert.equal(displayTranscript('English', null, mode), 'English')
+  }
+})
+
+test('capture metadata omits hardware identifiers and transcripts', () => {
+  const capture = captureDetails({ getAudioTracks: () => [{ getSettings: () =>
+    ({ deviceId: 'private', groupId: 'private', sampleRate: 48000, echoCancellation: false }) }] },
+  { mimeType: 'audio/webm' })
+  const details = recognitionDetails({ ...result, roman_transcript: 'private', signal: { rms: 0.003 },
+    signal_warnings: ['low_volume'], retained_seconds: 0 }, 'hi', capture)
+  assert.equal(details.capture.sampleRate, 48000)
+  assert.equal(details.capture.echoCancellation, false)
+  assert.equal(details.retained, 0)
+  assert.deepEqual(details.warnings, ['low_volume'])
+  assert.ok(!JSON.stringify(details).includes('private'))
+})
 
 const result = {
   requested_language: 'hi', effective_language: 'hi', detected_language: null, task: 'transcribe',

@@ -1,0 +1,238 @@
+{
+  "original": {
+    "integration_matched": 21,
+    "integration_failures": {},
+    "synthetic_only": true,
+    "guide": "bundled demo",
+    "matched": 15,
+    "total": 21,
+    "failures": {
+      "1": [
+        "confirmed"
+      ],
+      "4": [
+        "readiness"
+      ],
+      "6": [
+        "readiness"
+      ],
+      "12": [
+        "readiness"
+      ],
+      "13": [
+        "readiness"
+      ],
+      "20": [
+        "readiness"
+      ]
+    },
+    "turns": 112,
+    "first_ms": 25407.004,
+    "median_ms": 64.33500000000001,
+    "p95_ms": 102.141,
+    "routes": {
+      "deterministic": 44,
+      "contextual": 68
+    }
+  },
+  "v2_matched": 21,
+  "v2_failed": [],
+  "cases": [
+    {
+      "id": 1,
+      "name": "English school support",
+      "v1": [
+        "confirmed"
+      ],
+      "v2": [],
+      "observed": {
+        "confirmed": [
+          "marks_percentage",
+          "income_amount",
+          "income_period",
+          "income_owner"
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "name": "Hindi journey",
+      "v1": [],
+      "v2": [],
+      "observed": {}
+    },
+    {
+      "id": 3,
+      "name": "Hinglish journey",
+      "v1": [],
+      "v2": [],
+      "observed": {}
+    },
+    {
+      "id": 4,
+      "name": "Language switch",
+      "v1": [
+        "readiness"
+      ],
+      "v2": [],
+      "observed": {
+        "readiness": [
+          0,
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "name": "Missing income",
+      "v1": [],
+      "v2": [],
+      "observed": {}
+    },
+    {
+      "id": 6,
+      "name": "Missing marks",
+      "v1": [
+        "readiness"
+      ],
+      "v2": [],
+      "observed": {
+        "readiness": [
+          0,
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "name": "Missing certificate",
+      "v1": [],
+      "v2": [],
+      "observed": {}
+    },
+    {
+      "id": 8,
+      "name": "Expired income certificate",
+      "v1": [],
+      "v2": [],
+      "observed": {}
+    },
+    {
+      "id": 9,
+      "name": "Pending Hindi certificate",
+      "v1": [],
+      "v2": [],
+      "observed": {}
+    },
+    {
+      "id": 10,
+      "name": "School letter alternative",
+      "v1": [],
+      "v2": [],
+      "observed": {}
+    },
+    {
+      "id": 11,
+      "name": "Minor exception, guardian alternative only",
+      "v1": [],
+      "v2": [],
+      "observed": {}
+    },
+    {
+      "id": 12,
+      "name": "Income correction",
+      "v1": [
+        "readiness"
+      ],
+      "v2": [],
+      "observed": {
+        "readiness": [
+          0,
+          5,
+          0
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "name": "Marks correction",
+      "v1": [
+        "readiness"
+      ],
+      "v2": [],
+      "observed": {
+        "readiness": [
+          0,
+          5,
+          0
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "name": "Unclear academic record",
+      "v1": [],
+      "v2": [],
+      "observed": {}
+    },
+    {
+      "id": 15,
+      "name": "Unsupported college",
+      "v1": [],
+      "v2": [],
+      "observed": {}
+    },
+    {
+      "id": 16,
+      "name": "Approval boundary",
+      "v1": [],
+      "v2": [],
+      "observed": {}
+    },
+    {
+      "id": 17,
+      "name": "Competing values",
+      "v1": [],
+      "v2": [],
+      "observed": {}
+    },
+    {
+      "id": 18,
+      "name": "Provisional checklist",
+      "v1": [],
+      "v2": [],
+      "observed": {}
+    },
+    {
+      "id": 19,
+      "name": "Document correction",
+      "v1": [],
+      "v2": [],
+      "observed": {}
+    },
+    {
+      "id": 20,
+      "name": "Income scope",
+      "v1": [
+        "readiness"
+      ],
+      "v2": [],
+      "observed": {
+        "readiness": [
+          0,
+          5,
+          0
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "name": "Unsupported housing",
+      "v1": [],
+      "v2": [],
+      "observed": {}
+    }
+  ]
+}

@@ -4,7 +4,23 @@ import unicodedata
 from typing import Literal
 
 Script = Literal["none", "Latin", "Devanagari", "Arabic", "other", "mixed"]
-Issue = Literal["empty", "unexpected_script", "repetition", "weak_audio", "uncertain_language"]
+Issue = Literal["empty", "unexpected_script", "repetition", "weak_audio", "uncertain_language", "low_volume", "clipping"]
+Outcome = Literal["silent", "vad_rejected", "no_text", "transcribed"]
+
+
+def signal_status(signal, retained, transcript):
+    if transcript:
+        outcome = "transcribed"
+    elif signal and signal.peak == 0:
+        outcome = "silent"
+    else:
+        outcome = "vad_rejected" if retained == 0 else "no_text"
+    warnings = []
+    if signal and signal.peak > 0 and signal.rms < 0.005:
+        warnings.append("low_volume")
+    if signal and signal.clipping_ratio > 0.005:
+        warnings.append("clipping")
+    return outcome, tuple(warnings)
 
 
 def scripts_in(text: str) -> set[str]:

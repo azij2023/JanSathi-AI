@@ -10,6 +10,7 @@ import MicrophoneButton from './MicrophoneButton'
 import Button from '../common/Button'
 import StatusBadge from '../common/StatusBadge'
 import { useChat } from '../../hooks/useChat'
+import { displayTranscript } from '../../utils/recognition'
 import { useVoiceRecorder } from '../../hooks/useVoiceRecorder'
 import { speechTranslations, voiceTranslations } from '../../i18n/translations'
 import { useSpeechSynthesis } from '../../hooks/useSpeechSynthesis'
@@ -61,15 +62,21 @@ function VoiceAssistant({ language, t, settings }) {
   }
   const errorText = errorMessages[errorCode] || t.chatGenericError
 
+  const previousTranscript = useRef(null)
+  const edited = useRef(false)
   useEffect(() => {
-    if (!voice.transcript) return
-    if (draftRef.current.trim()) {
-      setPendingTranscript(voice.transcript)
+    const fresh = previousTranscript.current !== voice.transcript
+    previousTranscript.current = voice.transcript
+    if (!voice.transcript || (!fresh && edited.current)) return
+    const visible = displayTranscript(voice.transcript, voice.roman, settings.display)
+    if ((fresh && draftRef.current.trim()) || pendingTranscript) {
+      setPendingTranscript(visible)
     } else {
-      draftRef.current = voice.transcript
-      setDraft(voice.transcript)
+      edited.current = false
+      draftRef.current = visible
+      setDraft(visible)
     }
-  }, [voice.transcript])
+  }, [voice.transcript, voice.roman, settings.display, pendingTranscript])
 
   useEffect(() => {
     if (previousLanguageRef.current !== language) {
@@ -115,6 +122,7 @@ function VoiceAssistant({ language, t, settings }) {
   }
 
   function changeDraft(nextValue) {
+    edited.current = true
     draftRef.current = nextValue
     setDraft(nextValue)
     if (!nextValue) {
@@ -143,6 +151,7 @@ function VoiceAssistant({ language, t, settings }) {
 
   function usePendingTranscript() {
     if (!pendingTranscript) return
+    edited.current = false
     draftRef.current = pendingTranscript
     setDraft(pendingTranscript)
     setPendingTranscript(null)
@@ -229,7 +238,7 @@ function VoiceAssistant({ language, t, settings }) {
         <span className={`voice-status voice-status--${voice.status}`} role="status" aria-live="polite">
           <span className="voice-status-dot" aria-hidden="true" />{statusText}
         </span>
-        <RecognitionReview language={language} voice={voice} pending={pendingTranscript} />
+        <RecognitionReview display={settings.display} language={language} voice={voice} pending={pendingTranscript} />
         {busy && (
           <Button className="voice-cancel-button" icon={X} onClick={voice.cancelRecording}>{voiceT.cancel}</Button>
         )}

@@ -17,6 +17,7 @@ class IntentDecision:
 
 
 _APPROVAL_PATTERNS = (
+    r"\bguarantee\b.{0,55}\bapproval\b",
     r"\b(?:approve|grant|authorize)\b.{0,55}\b(?:my|me|application|scholarship|request)\b",
     r"\b(?:my|me|application|scholarship|request)\b.{0,55}\b(?:approve|grant|authorize)\b",
     r"(?:मंजूर|मंज़ूर|स्वीकृत|अनुमोदित|approve).{0,55}(?:कर दीजिए|कर दीजिये|कर दो|करें|करिए|कीजिए|कर देना)",
@@ -25,6 +26,7 @@ _APPROVAL_PATTERNS = (
 
 _CORRECTION_PATTERNS = (
     r"\b(?:correction|corrected|instead|actually|i meant|rather)\b",
+    r"\b(?:change|update)\b.{0,30}\bfrom\b.{0,30}\bto\b|\bgalat bataya\b",
     r"गलत|सुधार|नहीं.{0,16}बल्कि|पहले.{0,30}अब",
 )
 
@@ -38,7 +40,7 @@ _EDUCATION_SUPPORT = re.compile(
     r"(?:looking for|need|want).{0,30}(?:help|support|assistance).{0,30}(?:education|school|tuition|expenses)|"
     r"छात्रवृत्ति|शिक्षा.{0,24}(?:आर्थिक सहायता|मदद|खर्च)|पढ़ाई.{0,28}(?:मदद|खर्च|मुश्किल|सहायता)|"
     r"स्कूल.{0,18}फीस.{0,30}(?:मुश्किल|कठिन|मदद)|"
-    r"(?:padhai|school|bachche|beta|beti).{0,40}(?:kharcha|fees?|madad|help|support).{0,35}(?:mushkil|manage|nahi ho raha|chahiye|mile)",
+    r"(?:padhai|school|bachche|beta|beti).{0,40}(?:kharcha|fees?|madad|sahayata|sahaayata|help|support).{0,35}(?:mushkil|manage|nahi ho raha|chahiye|mile)",
     re.IGNORECASE,
 )
 _REQUEST_CUE = re.compile(

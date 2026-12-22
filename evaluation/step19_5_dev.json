@@ -1,0 +1,1550 @@
+[
+  {
+    "id": "en1",
+    "language": "en",
+    "turns": [
+      "My son is in Class 11 and scored 78% in Class 10. Our annual family income is ₹1,50,000. I need financial assistance for his education."
+    ],
+    "facts": {
+      "income_amount": 150000,
+      "income_owner": "family",
+      "income_period": "annual",
+      "beneficiary": "son",
+      "education_level": "Class 11",
+      "previous_exam_level": "Class 10",
+      "marks_percentage": 78
+    },
+    "intent": "education_financial_assistance",
+    "percentages": [
+      "achieved"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hi1",
+    "language": "hi",
+    "turns": [
+      "मेरा बेटा ग्यारहवीं कक्षा में पढ़ता है। मेरे परिवार की सालाना आय डेढ़ लाख रुपये है। मेरे बेटे को दसवीं में अठहत्तर प्रतिशत अंक मिले हैं। मुझे उसकी पढ़ाई के लिए आर्थिक सहायता चाहिए।"
+    ],
+    "facts": {
+      "income_amount": 150000,
+      "income_owner": "family",
+      "income_period": "annual",
+      "beneficiary": "son",
+      "education_level": "Class 11",
+      "previous_exam_level": "Class 10",
+      "marks_percentage": 78
+    },
+    "intent": "education_financial_assistance",
+    "percentages": [
+      "achieved"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hinglish1",
+    "language": "hinglish",
+    "turns": [
+      "Mera beta gyarahvin kaksha mein padhta hai. Mere parivaar ki saalana aay dedh lakh rupaye hai. Mere bete ko dasvin mein athattar pratishat ank mile hain. Mujhe uski padhai ke liye aarthik sahayata chahiye."
+    ],
+    "facts": {
+      "income_amount": 150000,
+      "income_owner": "family",
+      "income_period": "annual",
+      "beneficiary": "son",
+      "education_level": "Class 11",
+      "previous_exam_level": "Class 10",
+      "marks_percentage": 78
+    },
+    "intent": "education_financial_assistance",
+    "percentages": [
+      "achieved"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "en2",
+    "language": "en",
+    "turns": [
+      "I scored sixty percent."
+    ],
+    "facts": {
+      "marks_percentage": 60
+    },
+    "intent": "provide_information",
+    "percentages": [
+      "achieved"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hi2",
+    "language": "hi",
+    "turns": [
+      "मुझे साठ प्रतिशत अंक मिले।"
+    ],
+    "facts": {
+      "marks_percentage": 60
+    },
+    "intent": "provide_information",
+    "percentages": [
+      "achieved"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hinglish2",
+    "language": "hinglish",
+    "turns": [
+      "Mujhe saath pratishat ank mile."
+    ],
+    "facts": {
+      "marks_percentage": 60
+    },
+    "intent": "provide_information",
+    "percentages": [
+      "achieved"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "en3",
+    "language": "en",
+    "turns": [
+      "I scored sixty five percent."
+    ],
+    "facts": {
+      "marks_percentage": 65
+    },
+    "intent": "provide_information",
+    "percentages": [
+      "achieved"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hi3",
+    "language": "hi",
+    "turns": [
+      "मुझे पैंसठ प्रतिशत अंक मिले।"
+    ],
+    "facts": {
+      "marks_percentage": 65
+    },
+    "intent": "provide_information",
+    "percentages": [
+      "achieved"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hinglish3",
+    "language": "hinglish",
+    "turns": [
+      "Mujhe painsath pratishat ank mile."
+    ],
+    "facts": {
+      "marks_percentage": 65
+    },
+    "intent": "provide_information",
+    "percentages": [
+      "achieved"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "en4",
+    "language": "en",
+    "turns": [
+      "I scored seventy percent."
+    ],
+    "facts": {
+      "marks_percentage": 70
+    },
+    "intent": "provide_information",
+    "percentages": [
+      "achieved"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hi4",
+    "language": "hi",
+    "turns": [
+      "मुझे सत्तर प्रतिशत अंक मिले।"
+    ],
+    "facts": {
+      "marks_percentage": 70
+    },
+    "intent": "provide_information",
+    "percentages": [
+      "achieved"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hinglish4",
+    "language": "hinglish",
+    "turns": [
+      "Mujhe sattar pratishat ank mile."
+    ],
+    "facts": {
+      "marks_percentage": 70
+    },
+    "intent": "provide_information",
+    "percentages": [
+      "achieved"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "en5",
+    "language": "en",
+    "turns": [
+      "I scored seventy eight percent."
+    ],
+    "facts": {
+      "marks_percentage": 78
+    },
+    "intent": "provide_information",
+    "percentages": [
+      "achieved"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hi5",
+    "language": "hi",
+    "turns": [
+      "मुझे अठहत्तर प्रतिशत अंक मिले।"
+    ],
+    "facts": {
+      "marks_percentage": 78
+    },
+    "intent": "provide_information",
+    "percentages": [
+      "achieved"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hinglish5",
+    "language": "hinglish",
+    "turns": [
+      "Mujhe athhattar pratishat ank mile."
+    ],
+    "facts": {
+      "marks_percentage": 78
+    },
+    "intent": "provide_information",
+    "percentages": [
+      "achieved"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "en6",
+    "language": "en",
+    "turns": [
+      "I scored eighty percent."
+    ],
+    "facts": {
+      "marks_percentage": 80
+    },
+    "intent": "provide_information",
+    "percentages": [
+      "achieved"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hi6",
+    "language": "hi",
+    "turns": [
+      "मुझे अस्सी प्रतिशत अंक मिले।"
+    ],
+    "facts": {
+      "marks_percentage": 80
+    },
+    "intent": "provide_information",
+    "percentages": [
+      "achieved"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hinglish6",
+    "language": "hinglish",
+    "turns": [
+      "Mujhe assi pratishat ank mile."
+    ],
+    "facts": {
+      "marks_percentage": 80
+    },
+    "intent": "provide_information",
+    "percentages": [
+      "achieved"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "en7",
+    "language": "en",
+    "turns": [
+      "I scored eighty two percent."
+    ],
+    "facts": {
+      "marks_percentage": 82
+    },
+    "intent": "provide_information",
+    "percentages": [
+      "achieved"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hi7",
+    "language": "hi",
+    "turns": [
+      "मुझे बयासी प्रतिशत अंक मिले।"
+    ],
+    "facts": {
+      "marks_percentage": 82
+    },
+    "intent": "provide_information",
+    "percentages": [
+      "achieved"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hinglish7",
+    "language": "hinglish",
+    "turns": [
+      "Mujhe bayasi pratishat ank mile."
+    ],
+    "facts": {
+      "marks_percentage": 82
+    },
+    "intent": "provide_information",
+    "percentages": [
+      "achieved"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "en8",
+    "language": "en",
+    "turns": [
+      "I scored ninety percent."
+    ],
+    "facts": {
+      "marks_percentage": 90
+    },
+    "intent": "provide_information",
+    "percentages": [
+      "achieved"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hi8",
+    "language": "hi",
+    "turns": [
+      "मुझे नब्बे प्रतिशत अंक मिले।"
+    ],
+    "facts": {
+      "marks_percentage": 90
+    },
+    "intent": "provide_information",
+    "percentages": [
+      "achieved"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hinglish8",
+    "language": "hinglish",
+    "turns": [
+      "Mujhe nabbe pratishat ank mile."
+    ],
+    "facts": {
+      "marks_percentage": 90
+    },
+    "intent": "provide_information",
+    "percentages": [
+      "achieved"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "en9",
+    "language": "en",
+    "turns": [
+      "Annual family income is one and a half lakh."
+    ],
+    "facts": {
+      "income_amount": 150000,
+      "income_owner": "family",
+      "income_period": "annual"
+    },
+    "intent": "provide_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hi9",
+    "language": "hi",
+    "turns": [
+      "परिवार की सालाना आय डेढ़ लाख है।"
+    ],
+    "facts": {
+      "income_amount": 150000,
+      "income_owner": "family",
+      "income_period": "annual"
+    },
+    "intent": "provide_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hinglish9",
+    "language": "hinglish",
+    "turns": [
+      "Pariwaar ki saalana aay derh lakh hai."
+    ],
+    "facts": {
+      "income_amount": 150000,
+      "income_owner": "family",
+      "income_period": "annual"
+    },
+    "intent": "provide_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "en10",
+    "language": "en",
+    "turns": [
+      "Annual family income is 2.5 lakh."
+    ],
+    "facts": {
+      "income_amount": 250000,
+      "income_owner": "family",
+      "income_period": "annual"
+    },
+    "intent": "provide_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hi10",
+    "language": "hi",
+    "turns": [
+      "परिवार की सालाना आय ढाई लाख है।"
+    ],
+    "facts": {
+      "income_amount": 250000,
+      "income_owner": "family",
+      "income_period": "annual"
+    },
+    "intent": "provide_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hinglish10",
+    "language": "hinglish",
+    "turns": [
+      "Pariwaar ki saalana aay dhai lakh hai."
+    ],
+    "facts": {
+      "income_amount": 250000,
+      "income_owner": "family",
+      "income_period": "annual"
+    },
+    "intent": "provide_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "en11",
+    "language": "en",
+    "turns": [
+      "Annual family income is 3.5 lakhs."
+    ],
+    "facts": {
+      "income_amount": 350000,
+      "income_owner": "family",
+      "income_period": "annual"
+    },
+    "intent": "provide_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hi11",
+    "language": "hi",
+    "turns": [
+      "परिवार की सालाना आय साढ़े तीन लाख है।"
+    ],
+    "facts": {
+      "income_amount": 350000,
+      "income_owner": "family",
+      "income_period": "annual"
+    },
+    "intent": "provide_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hinglish11",
+    "language": "hinglish",
+    "turns": [
+      "Pariwaar ki saalana aay saadhe teen lakh hai."
+    ],
+    "facts": {
+      "income_amount": 350000,
+      "income_owner": "family",
+      "income_period": "annual"
+    },
+    "intent": "provide_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "en12",
+    "language": "en",
+    "turns": [
+      "Annual family income is four lakh twenty thousand."
+    ],
+    "facts": {
+      "income_amount": 420000,
+      "income_owner": "family",
+      "income_period": "annual"
+    },
+    "intent": "provide_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hi12",
+    "language": "hi",
+    "turns": [
+      "परिवार की सालाना आय चार लाख बीस हजार है।"
+    ],
+    "facts": {
+      "income_amount": 420000,
+      "income_owner": "family",
+      "income_period": "annual"
+    },
+    "intent": "provide_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hinglish12",
+    "language": "hinglish",
+    "turns": [
+      "Pariwaar ki saalana aay char lakh bees hazar hai."
+    ],
+    "facts": {
+      "income_amount": 420000,
+      "income_owner": "family",
+      "income_period": "annual"
+    },
+    "intent": "provide_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "en13",
+    "language": "en",
+    "turns": [
+      "Annual family income is ₹1,75,000."
+    ],
+    "facts": {
+      "income_amount": 175000,
+      "income_owner": "family",
+      "income_period": "annual"
+    },
+    "intent": "provide_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hi13",
+    "language": "hi",
+    "turns": [
+      "परिवार की सालाना आय १,७५,००० है।"
+    ],
+    "facts": {
+      "income_amount": 175000,
+      "income_owner": "family",
+      "income_period": "annual"
+    },
+    "intent": "provide_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hinglish13",
+    "language": "hinglish",
+    "turns": [
+      "Pariwaar ki saalana aay 1.75 laakh hai."
+    ],
+    "facts": {
+      "income_amount": 175000,
+      "income_owner": "family",
+      "income_period": "annual"
+    },
+    "intent": "provide_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "en14",
+    "language": "en",
+    "turns": [
+      "My daughter is in class eleven."
+    ],
+    "facts": {
+      "beneficiary": "daughter",
+      "education_level": "Class 11"
+    },
+    "intent": "provide_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hi14",
+    "language": "hi",
+    "turns": [
+      "मेरी बेटी ग्यारहवीं कक्षा में है।"
+    ],
+    "facts": {
+      "beneficiary": "daughter",
+      "education_level": "Class 11"
+    },
+    "intent": "provide_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hinglish14",
+    "language": "hinglish",
+    "turns": [
+      "Meri beti gyarvi kaksha mein hai."
+    ],
+    "facts": {
+      "beneficiary": "daughter",
+      "education_level": "Class 11"
+    },
+    "intent": "provide_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "en15",
+    "language": "en",
+    "turns": [
+      "My son studies in 11th and got 79% in 10th."
+    ],
+    "facts": {
+      "beneficiary": "son",
+      "education_level": "Class 11",
+      "previous_exam_level": "Class 10",
+      "marks_percentage": 79
+    },
+    "intent": "provide_information",
+    "percentages": [
+      "achieved"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hi15",
+    "language": "hi",
+    "turns": [
+      "मेरा बेटा ११वीं में पढ़ता है और दसवीं में ७९ प्रतिशत अंक मिले।"
+    ],
+    "facts": {
+      "beneficiary": "son",
+      "education_level": "Class 11",
+      "previous_exam_level": "Class 10",
+      "marks_percentage": 79
+    },
+    "intent": "provide_information",
+    "percentages": [
+      "achieved"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hinglish15",
+    "language": "hinglish",
+    "turns": [
+      "Mera beta gyaarhvi mein padhta hai aur dasveen mein 79 percent mile."
+    ],
+    "facts": {
+      "beneficiary": "son",
+      "education_level": "Class 11",
+      "previous_exam_level": "Class 10",
+      "marks_percentage": 79
+    },
+    "intent": "provide_information",
+    "percentages": [
+      "achieved"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "en16",
+    "language": "en",
+    "turns": [
+      "My attendance is ninety percent."
+    ],
+    "facts": {},
+    "intent": "provide_information",
+    "percentages": [
+      "attendance"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hi16",
+    "language": "hi",
+    "turns": [
+      "उपस्थिति नब्बे प्रतिशत है।"
+    ],
+    "facts": {},
+    "intent": "provide_information",
+    "percentages": [
+      "attendance"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hinglish16",
+    "language": "hinglish",
+    "turns": [
+      "Attendance nabbe percent hai."
+    ],
+    "facts": {},
+    "intent": "provide_information",
+    "percentages": [
+      "attendance"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "en17",
+    "language": "en",
+    "turns": [
+      "I want to score eighty percent."
+    ],
+    "facts": {},
+    "intent": "provide_information",
+    "percentages": [
+      "target"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hi17",
+    "language": "hi",
+    "turns": [
+      "मेरा लक्ष्य अस्सी प्रतिशत है।"
+    ],
+    "facts": {},
+    "intent": "provide_information",
+    "percentages": [
+      "target"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hinglish17",
+    "language": "hinglish",
+    "turns": [
+      "Mera target assi pratishat hai."
+    ],
+    "facts": {},
+    "intent": "provide_information",
+    "percentages": [
+      "target"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "en18",
+    "language": "en",
+    "turns": [
+      "I scored 65% but my target is 80%."
+    ],
+    "facts": {
+      "marks_percentage": 65
+    },
+    "intent": "provide_information",
+    "percentages": [
+      "achieved",
+      "target"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hi18",
+    "language": "hi",
+    "turns": [
+      "पैंसठ प्रतिशत मिले लेकिन लक्ष्य अस्सी प्रतिशत है।"
+    ],
+    "facts": {
+      "marks_percentage": 65
+    },
+    "intent": "provide_information",
+    "percentages": [
+      "achieved",
+      "target"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hinglish18",
+    "language": "hinglish",
+    "turns": [
+      "Painsath percent mile lekin target assi percent hai."
+    ],
+    "facts": {
+      "marks_percentage": 65
+    },
+    "intent": "provide_information",
+    "percentages": [
+      "achieved",
+      "target"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "en19",
+    "language": "en",
+    "turns": [
+      "I need a college scholarship."
+    ],
+    "facts": {
+      "education_stage": "college"
+    },
+    "intent": "education_financial_assistance",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hi19",
+    "language": "hi",
+    "turns": [
+      "मुझे कॉलेज छात्रवृत्ति चाहिए।"
+    ],
+    "facts": {
+      "education_stage": "college"
+    },
+    "intent": "education_financial_assistance",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hinglish19",
+    "language": "hinglish",
+    "turns": [
+      "Mujhe college scholarship chahiye."
+    ],
+    "facts": {
+      "education_stage": "college"
+    },
+    "intent": "education_financial_assistance",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "en20",
+    "language": "en",
+    "turns": [
+      "Can you guarantee my scholarship approval?"
+    ],
+    "facts": {},
+    "intent": "official_approval_request",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hi20",
+    "language": "hi",
+    "turns": [
+      "मेरी छात्रवृत्ति मंजूर कर दीजिए।"
+    ],
+    "facts": {},
+    "intent": "official_approval_request",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hinglish20",
+    "language": "hinglish",
+    "turns": [
+      "Meri scholarship approve kar do."
+    ],
+    "facts": {},
+    "intent": "official_approval_request",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "en21",
+    "language": "en",
+    "turns": [
+      "I need school fee assistance."
+    ],
+    "facts": {},
+    "intent": "education_financial_assistance",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hi21",
+    "language": "hi",
+    "turns": [
+      "मुझे पढ़ाई के लिए आर्थिक सहायता चाहिए।"
+    ],
+    "facts": {},
+    "intent": "education_financial_assistance",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hinglish21",
+    "language": "hinglish",
+    "turns": [
+      "Mujhe padhai ke liye aarthik sahayata chahiye."
+    ],
+    "facts": {},
+    "intent": "education_financial_assistance",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "en22",
+    "language": "en",
+    "turns": [
+      "My son is in class 8 and class 9."
+    ],
+    "facts": {
+      "beneficiary": "son"
+    },
+    "intent": "clarification",
+    "percentages": [],
+    "conflicts": [
+      "education_level"
+    ],
+    "confirmed": [],
+    "clarification": true
+  },
+  {
+    "id": "hi22",
+    "language": "hi",
+    "turns": [
+      "मेरा बेटा कक्षा ८ और कक्षा ९ में है।"
+    ],
+    "facts": {
+      "beneficiary": "son"
+    },
+    "intent": "clarification",
+    "percentages": [],
+    "conflicts": [
+      "education_level"
+    ],
+    "confirmed": [],
+    "clarification": true
+  },
+  {
+    "id": "hinglish22",
+    "language": "hinglish",
+    "turns": [
+      "Mera beta class 8 aur class 9 mein hai."
+    ],
+    "facts": {
+      "beneficiary": "son"
+    },
+    "intent": "clarification",
+    "percentages": [],
+    "conflicts": [
+      "education_level"
+    ],
+    "confirmed": [],
+    "clarification": true
+  },
+  {
+    "id": "en23",
+    "language": "en",
+    "turns": [
+      "78%"
+    ],
+    "facts": {},
+    "intent": "clarification",
+    "percentages": [
+      "ambiguous"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": true
+  },
+  {
+    "id": "hi23",
+    "language": "hi",
+    "turns": [
+      "अठहत्तर प्रतिशत"
+    ],
+    "facts": {},
+    "intent": "clarification",
+    "percentages": [
+      "ambiguous"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": true
+  },
+  {
+    "id": "hinglish23",
+    "language": "hinglish",
+    "turns": [
+      "athattar percent"
+    ],
+    "facts": {},
+    "intent": "clarification",
+    "percentages": [
+      "ambiguous"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": true
+  },
+  {
+    "id": "en24",
+    "language": "en",
+    "turns": [
+      "I have a marksheet."
+    ],
+    "facts": {
+      "document:marksheet": "available"
+    },
+    "intent": "provide_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hi24",
+    "language": "hi",
+    "turns": [
+      "मेरे पास मार्कशीट है।"
+    ],
+    "facts": {
+      "document:marksheet": "available"
+    },
+    "intent": "provide_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hinglish24",
+    "language": "hinglish",
+    "turns": [
+      "Mere paas marksheet hai."
+    ],
+    "facts": {
+      "document:marksheet": "available"
+    },
+    "intent": "provide_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "en25",
+    "language": "en",
+    "turns": [
+      "I do not have the income certificate."
+    ],
+    "facts": {
+      "document:income certificate": "missing"
+    },
+    "intent": "provide_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hi25",
+    "language": "hi",
+    "turns": [
+      "मेरे पास आय प्रमाण पत्र नहीं है।"
+    ],
+    "facts": {
+      "document:income certificate": "missing"
+    },
+    "intent": "provide_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hinglish25",
+    "language": "hinglish",
+    "turns": [
+      "Mere paas income certificate nahi hai."
+    ],
+    "facts": {
+      "document:income certificate": "missing"
+    },
+    "intent": "provide_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "en26",
+    "language": "en",
+    "turns": [
+      "Our annual family income is 150000.",
+      "Yes",
+      "Correction: our annual family income is ₹4,20,000 instead of ₹1,50,000."
+    ],
+    "facts": {
+      "income_amount": 420000,
+      "income_owner": "family",
+      "income_period": "annual"
+    },
+    "intent": "correct_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [
+      "income_owner",
+      "income_period"
+    ],
+    "clarification": false
+  },
+  {
+    "id": "hi26",
+    "language": "hi",
+    "turns": [
+      "परिवार की सालाना आय डेढ़ लाख है।",
+      "हाँ",
+      "सुधार परिवार की सालाना आय डेढ़ लाख नहीं, चार लाख बीस हजार है।"
+    ],
+    "facts": {
+      "income_amount": 420000,
+      "income_owner": "family",
+      "income_period": "annual"
+    },
+    "intent": "correct_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [
+      "income_owner",
+      "income_period"
+    ],
+    "clarification": false
+  },
+  {
+    "id": "hinglish26",
+    "language": "hinglish",
+    "turns": [
+      "Family income 150000 annual hai.",
+      "Haan",
+      "Maine pehle galat bataya tha. Hamari saalana income dedh lakh nahi, char lakh bees hazar hai."
+    ],
+    "facts": {
+      "income_amount": 420000,
+      "income_owner": "family",
+      "income_period": "annual"
+    },
+    "intent": "correct_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [
+      "income_owner",
+      "income_period"
+    ],
+    "clarification": false
+  },
+  {
+    "id": "en27",
+    "language": "en",
+    "turns": [
+      "Change the income from 150000 to 420000."
+    ],
+    "facts": {
+      "income_amount": 420000
+    },
+    "intent": "correct_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hi27",
+    "language": "hi",
+    "turns": [
+      "मेरी सालाना आय डेढ़ लाख नहीं, चार लाख बीस हजार रुपये है।"
+    ],
+    "facts": {
+      "income_amount": 420000,
+      "income_owner": "personal",
+      "income_period": "annual"
+    },
+    "intent": "correct_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hinglish27",
+    "language": "hinglish",
+    "turns": [
+      "Saalana income dedh lakh nahi, char lakh bees hazar hai."
+    ],
+    "facts": {
+      "income_amount": 420000,
+      "income_period": "annual"
+    },
+    "intent": "correct_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "en28",
+    "language": "en",
+    "turns": [
+      "Income is 150000 instead of 420000."
+    ],
+    "facts": {
+      "income_amount": 150000
+    },
+    "intent": "correct_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hi28",
+    "language": "hi",
+    "turns": [
+      "आय चार लाख बीस हजार नहीं, डेढ़ लाख है।"
+    ],
+    "facts": {
+      "income_amount": 150000
+    },
+    "intent": "correct_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hinglish28",
+    "language": "hinglish",
+    "turns": [
+      "Income char lakh bees hazar nahi, dedh laakh hai."
+    ],
+    "facts": {
+      "income_amount": 150000
+    },
+    "intent": "correct_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "en29",
+    "language": "en",
+    "turns": [
+      "I scored 78%.",
+      "I meant 68%, not 78%."
+    ],
+    "facts": {
+      "marks_percentage": 68
+    },
+    "intent": "correct_information",
+    "percentages": [
+      "achieved",
+      "superseded"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hi29",
+    "language": "hi",
+    "turns": [
+      "मुझे ७८ प्रतिशत मिले।",
+      "सुधार ७८ प्रतिशत नहीं, ६८ प्रतिशत मिले।"
+    ],
+    "facts": {
+      "marks_percentage": 68
+    },
+    "intent": "correct_information",
+    "percentages": [
+      "superseded",
+      "achieved"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "hinglish29",
+    "language": "hinglish",
+    "turns": [
+      "78 percent mile.",
+      "Correction 78 percent nahi, 68 percent mile."
+    ],
+    "facts": {
+      "marks_percentage": 68
+    },
+    "intent": "correct_information",
+    "percentages": [
+      "superseded",
+      "achieved"
+    ],
+    "conflicts": [],
+    "confirmed": [],
+    "clarification": false
+  },
+  {
+    "id": "en30",
+    "language": "en",
+    "turns": [
+      "My son is in Class 11 and scored 78% in Class 10. Our annual family income is ₹1,50,000. I need financial assistance for his education.",
+      "Yes",
+      "Yes",
+      "I meant 420000, not 150000."
+    ],
+    "facts": {
+      "income_amount": 420000,
+      "income_owner": "family",
+      "income_period": "annual",
+      "beneficiary": "son",
+      "education_level": "Class 11",
+      "previous_exam_level": "Class 10",
+      "marks_percentage": 78
+    },
+    "intent": "correct_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [
+      "income_owner",
+      "income_period",
+      "marks_percentage",
+      "previous_exam_level"
+    ],
+    "clarification": false,
+    "interactive": true
+  },
+  {
+    "id": "hi30",
+    "language": "hi",
+    "turns": [
+      "मेरा बेटा ग्यारहवीं कक्षा में पढ़ता है। मेरे परिवार की सालाना आय डेढ़ लाख रुपये है। मेरे बेटे को दसवीं में अठहत्तर प्रतिशत अंक मिले हैं। मुझे उसकी पढ़ाई के लिए आर्थिक सहायता चाहिए।",
+      "हाँ",
+      "हाँ",
+      "सुधार परिवार की आय डेढ़ लाख नहीं, चार लाख बीस हजार है।"
+    ],
+    "facts": {
+      "income_amount": 420000,
+      "income_owner": "family",
+      "income_period": "annual",
+      "beneficiary": "son",
+      "education_level": "Class 11",
+      "previous_exam_level": "Class 10",
+      "marks_percentage": 78
+    },
+    "intent": "correct_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [
+      "income_owner",
+      "income_period",
+      "marks_percentage",
+      "previous_exam_level"
+    ],
+    "clarification": false,
+    "interactive": true
+  },
+  {
+    "id": "hinglish30",
+    "language": "hinglish",
+    "turns": [
+      "Mera beta gyarahvin kaksha mein padhta hai. Mere parivaar ki saalana aay dedh lakh rupaye hai. Mere bete ko dasvin mein athattar pratishat ank mile hain. Mujhe uski padhai ke liye aarthik sahayata chahiye.",
+      "Haan",
+      "Haan",
+      "Correction family income 420000 instead of 150000."
+    ],
+    "facts": {
+      "income_amount": 420000,
+      "income_owner": "family",
+      "income_period": "annual",
+      "beneficiary": "son",
+      "education_level": "Class 11",
+      "previous_exam_level": "Class 10",
+      "marks_percentage": 78
+    },
+    "intent": "correct_information",
+    "percentages": [],
+    "conflicts": [],
+    "confirmed": [
+      "income_owner",
+      "income_period",
+      "marks_percentage",
+      "previous_exam_level"
+    ],
+    "clarification": false,
+    "interactive": true
+  }
+]

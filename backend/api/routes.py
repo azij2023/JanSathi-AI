@@ -30,6 +30,7 @@ from backend.workflow.state import Language
 from backend.workflow.service import Workflow
 from backend.workflow.memory import SessionUnavailable
 from backend.voice.audio_validation import AudioValidationError, decode_audio
+from backend.voice.roman import roman_hindi
 from backend.voice.transcription import TranscriptionServiceError, transcribe_audio
 
 router = APIRouter()
@@ -343,11 +344,16 @@ async def transcribe(
         return TranscriptionResponse(
             success=True,
             transcript=result.transcript,
+            roman_transcript=roman_hindi(result.transcript),
             detected_language=result.detected_language,
             effective_language=result.effective_language,
             output_script=result.output_script,
             review_reasons=result.review_reasons,
             hindi_retry=result.hindi_retry,
+            signal=decoded.signal,
+            retained_seconds=result.retained_seconds,
+            outcome=result.outcome,
+            signal_warnings=result.signal_warnings,
             requested_language=language,
             audio_duration_seconds=result.audio_duration_seconds,
             processing_time_ms=result.processing_time_ms,

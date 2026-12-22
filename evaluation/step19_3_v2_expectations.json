@@ -1,0 +1,63 @@
+{
+  "1": {
+    "classification": "Legitimate additional information",
+    "expected": {
+      "confirmed": [
+        "marks_percentage",
+        "income_amount",
+        "income_period",
+        "income_owner"
+      ]
+    }
+  },
+  "4": {
+    "classification": "Legitimate provisional readiness",
+    "expected": {
+      "readiness": [
+        0,
+        3,
+        2
+      ]
+    }
+  },
+  "6": {
+    "classification": "Legitimate provisional readiness",
+    "expected": {
+      "readiness": [
+        0,
+        3,
+        2
+      ]
+    }
+  },
+  "12": {
+    "classification": "Incorrect expectation",
+    "expected": {
+      "readiness": [
+        0,
+        5,
+        0
+      ]
+    }
+  },
+  "13": {
+    "classification": "Incorrect expectation",
+    "expected": {
+      "readiness": [
+        0,
+        5,
+        0
+      ]
+    }
+  },
+  "20": {
+    "classification": "Incorrect expectation",
+    "expected": {
+      "readiness": [
+        0,
+        5,
+        0
+      ]
+    }
+  }
+}

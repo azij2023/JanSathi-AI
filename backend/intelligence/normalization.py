@@ -5,33 +5,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 import re
 
+from .spoken_numbers import SCALAR, quantities, scalar
+
 _DEVANAGARI_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
-
-# Longest expressions come first so compound values are not split into parts.
-_WORD_VALUES: tuple[tuple[str, int], ...] = tuple(sorted((
-    ("एक लाख पचास हजार", 150_000),
-    ("दो लाख पचास हजार", 250_000),
-    ("two lakh fifty thousand", 250_000),
-    ("one lakh fifty thousand", 150_000),
-    ("साढ़े तीन लाख", 350_000),
-    ("साढे तीन लाख", 350_000),
-    ("saadhe teen lakh", 350_000),
-    ("डेढ़ लाख", 150_000),
-    ("डेढ़ लाख", 150_000),
-    ("ढाई लाख", 250_000),
-    ("तीन लाख", 300_000),
-    ("बारह हजार", 12_000),
-    ("dedh lakh", 150_000),
-    ("dhai lakh", 250_000),
-    ("एक लाख", 100_000),
-    ("one lakh", 100_000),
-    ("दो लाख", 200_000),
-    ("two lakh", 200_000),
-    ("three lakh", 300_000),
-    ("पचास हजार", 50_000),
-    ("fifty thousand", 50_000),
-), key=lambda item: len(item[0]), reverse=True))
-
 
 @dataclass(frozen=True)
 class NumericMention:
@@ -90,33 +66,8 @@ def find_numeric_mentions(text: str) -> list[NumericMention]:
     source = _canonical_digits(text)
     mentions: list[NumericMention] = []
 
-    percent_pattern = re.compile(
-        r"(?<!\w)(?P<number>\d{1,3}(?:,\d{2,3})*(?:\.\d+)?)\s*(?P<unit>%|percent\b|percentage\b|per\s+cent\b|प्रतिशत)",
-        re.IGNORECASE,
-    )
-    for match in percent_pattern.finditer(source):
-        mentions.append(NumericMention(
-            _number_value(match.group("number")), "percent", match.start(), match.end(),
-            text[match.start():match.end()],
-        ))
-
-    for match in re.finditer(r"\bseventy[- ]eight\s+(?:percent|percentage|per\s+cent)\b", source, re.IGNORECASE):
-        mentions.append(NumericMention(78, "percent", match.start(), match.end(), text[match.start():match.end()]))
-
-    for phrase, value in _WORD_VALUES:
-        for match in re.finditer(re.escape(phrase), source, flags=re.IGNORECASE):
-            mentions.append(NumericMention(value, "rupees", match.start(), match.end(), text[match.start():match.end()]))
-
-    scaled_pattern = re.compile(
-        r"(?<![\w.])(?P<number>\d[\d,]*(?:\.\d+)?)\s*(?P<scale>lakhs?|lacs?|लाख|thousand|हज़ार|हजार|hazaar|hazar|k)(?!\w)",
-        re.IGNORECASE,
-    )
-    for match in scaled_pattern.finditer(source):
-        multiplier = 100_000 if match.group("scale").casefold() in {"lakh", "lakhs", "lac", "lacs", "लाख"} else 1_000
-        mentions.append(NumericMention(
-            _number_value(match.group("number")) * multiplier, "rupees", match.start(), match.end(),
-            text[match.start():match.end()],
-        ))
+    for value, unit, start, end in quantities(source):
+        mentions.append(NumericMention(value, unit, start, end, text[start:end]))
 
     currency_or_grouped = re.compile(r"(?<![\w,])(?:₹\s*)?(?P<number>\d{1,3}(?:,\d{2})*,\d{3})(?!\w)")
     for match in currency_or_grouped.finditer(source):
@@ -142,8 +93,8 @@ def normalize_indian_number(expression: str) -> NormalizedNumber | None:
     source = expression.strip()
     if not source:
         return None
-    if re.search(r"\bseventy[- ]eight\s+percent\b", source, flags=re.IGNORECASE):
-        return NormalizedNumber(78, "percent", source)
+    if SCALAR.fullmatch(_canonical_digits(source)):
+        return NormalizedNumber(scalar(_canonical_digits(source)), "number", source)
     mentions = find_numeric_mentions(source)
     if not mentions:
         plain_number = re.fullmatch(r"\s*(?:₹\s*)?(\d[\d,]*(?:\.\d+)?)\s*(?:रुपये|रुपया|rupees?|rs\.?)?\s*", _canonical_digits(source), re.IGNORECASE)
@@ -168,7 +119,7 @@ _NOT_MONEY = re.compile(
     r"phone|contact|mobile|number|account|certificate|aadha+r|date|exam|registration|students?|attendance|"
     r"loan|rent|price|pin|code|discount|rank|tax|application)\b|खर्च|अंक|कक्षा|उम्र|फीस|नंबर|फोन|प्रमाण|सेमेस्टर", re.I)
 _NON_AMOUNT_SUFFIX = re.compile(
-    r"\s*(?:%|percent|per cent|प्रतिशत|fees?\b|फीस|marks?\b|out of|/|[-:]\d|years? old|साल का|अंक|students?|people|months?\b|days?\b)", re.I)
+    r"\s*(?:%|percent|per cent|प्रतिशत|pratishat|fees?\b|फीस|marks?\b|out of|/|[-:]\d|years? old|साल का|अंक|students?|people|months?\b|days?\b)", re.I)
 
 
 def income_amount_mentions(text: str) -> list[NumericMention]:
@@ -213,10 +164,42 @@ def income_amount_mentions(text: str) -> list[NumericMention]:
 
 
 _CORRECTION_CUE = re.compile(
-    r"\b(?:sorry|correction|corrected|instead|actually|i meant|nahi|nahin|nhi|rather|previously|earlier i said|the correct amount|actual income)\b|"
+    r"\b(?:sorry|correction|corrected|instead|actually|i meant|nahi|nahin|nhi|rather|previously|earlier i said|the correct amount|actual income|change(?:d)?|galat)\b|"
     r"नहीं|गलत|सुधार|पहले.{0,55}(?:लेकिन|परंतु).{0,35}(?:सही|वास्तविक)|पहले.{0,35}बताया.{0,55}लेकिन",
     flags=re.IGNORECASE,
 )
+
+
+def replacement_index(text, first, second):
+    """Resolve the contrast between two mentions, or withhold an unordered pair."""
+    link = text[first.end:second.start]
+    if re.search(r"\b(?:or|ya)\b|(?<!\S)या\s", link, re.I):
+        return None
+    if re.search(r"\b(?:instead of|rather than|not)\s*(?:₹\s*)?$", link, re.I) or re.match(
+            r"\s*(?:nahin?\b|नहीं)", text[second.end:], re.I):
+        return 0
+    if re.search(r"(?:नहीं|nahin?\b|\bto\b|गलत|सुधार|बल्कि|लेकिन|अब|correct|actually|sorry|meant|now|rather|but|सही|पहले|galat)", link, re.I):
+        return 1
+    if (re.search(r"\bwas\s*(?:₹\s*)?$", text[:first.start], re.I)
+            and re.search(r"\bis\b", link, re.I)) or re.match(r"\s*now\b", text[second.end:], re.I):
+        return 1
+    if re.search(r"\b(?:not|previously|earlier i said)\s*(?:₹\s*)?$|पहले.{0,24}$", text[:first.start], re.I):
+        return 1
+    return None
+
+
+def contextual_income_change(text: str, known: int | float) -> NormalizedIncome | None:
+    """A fieldless contrast is meaningful only if the old amount matches memory."""
+    if not has_correction_cue(text) or not re.fullmatch(
+            r"(?:i meant|actually|correction)?[\s:,₹\d.]+(?:instead of|rather than|not)[\s₹\d,.]+", text.strip(), re.I):
+        return None
+    probe = "income " + text
+    change = normalize_income_details(probe)
+    if change and change.previous_value_text:
+        old = normalize_indian_number(change.previous_value_text)
+        if old and old.value == known:
+            return change
+    return None
 
 
 def normalize_income_details(text: str, *, mentions: list[NumericMention] | None = None) -> NormalizedIncome | None:
@@ -233,10 +216,10 @@ def normalize_income_details(text: str, *, mentions: list[NumericMention] | None
     if len(values) == 2 and re.search(r"\b(?:or|ya)\b|(?<!\S)या\s", source[values[0].end:values[1].start], re.I):
         return None
     if len(values) == 2 and correction:
-        previous, corrected = values
-        if re.search(r"\bnot\s*$", source[previous.end:corrected.start], re.I) or re.match(
-                r"\s*(?:nahin?|नहीं)", source[corrected.end:], re.I):
-            corrected, previous = values
+        index = replacement_index(source, *values)
+        if index is None:
+            return None
+        previous, corrected = values[1-index], values[index]
         amount = corrected.value
         correction_detected = True
         previous_text = previous.original_text
@@ -284,7 +267,7 @@ def normalize_income_details(text: str, *, mentions: list[NumericMention] | None
     period = "monthly" if monthly and not annual else "annual" if annual and not monthly else None
 
     family = bool(re.search(
-        r"\bour (?:(?:annual|monthly) )?income|family|household|परिवार|पारिवारिक|घर की|parivar|ghar ki",
+        r"\bour (?:(?:annual|monthly) )?income|family|household|परिवार|पारिवारिक|घर की|pari[vw]aar?|pari[vw]ar|ghar ki|hamaari? (?:saalana |salana )?(?:income|aay)|hamari (?:saalana |salana )?(?:income|aay)",
         source,
         flags=re.IGNORECASE,
     ))

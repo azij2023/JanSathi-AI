@@ -22,7 +22,8 @@ function App() {
   const [language, setLanguage] = useState('en')
   const [mic, setMic] = useState('auto')
   const [reply, setReply] = useState('follow')
-  const settings = { mic, setMic, reply, setReply }
+  const [display, setDisplay] = useState('original')
+  const settings = { mic, setMic, reply, setReply, display, setDisplay }
   const [backendStatus, setBackendStatus] = useState('checking')
   const [demoEnabled, setDemoEnabled] = useState(null)
   const [languageOptions, setLanguageOptions] = useState(fallbackLanguages)

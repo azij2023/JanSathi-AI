@@ -2,7 +2,7 @@
 from dataclasses import dataclass, replace
 import re
 
-from .normalization import NumericMention, find_numeric_mentions, has_correction_cue
+from .normalization import NumericMention, find_numeric_mentions, has_correction_cue, replacement_index
 
 BOUNDARY = re.compile(r"[,;!?।]|\.(?!\d)|\b(?:and|but|whereas|while|aur|lekin)\b|और|लेकिन|मगर", re.I)
 RESULTS = {"previous", "achieved", "reported"}
@@ -70,9 +70,10 @@ def percentages(text: str) -> tuple[Percentage, ...]:
             and not re.search(r"\b(?:or|ya)\b|(?<!\S)या\s", text[items[0].end:items[1].start], re.I)
             and all(p.kind in RESULTS | {"ambiguous"} for p in results)):
         first, second = items
-        reverse = re.search(r"\bnot\s*$", text[first.end:second.start], re.I) or re.match(
-            r"\s*(?:nahin?|नहीं)", text[second.end:], re.I)
-        old = 1 if reverse else 0
+        replacement = replacement_index(text, first, second)
+        if replacement is None:
+            return tuple(results)
+        old = 1 - replacement
         results[old] = replace(results[old], kind="superseded")
         results[1-old] = replace(results[1-old], kind="achieved")
     return tuple(results)

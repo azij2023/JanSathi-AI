@@ -550,3 +550,13 @@ The existing multilingual Base model ran locally on the i5-13420H using CPU INT8
 Base remains installed. Small INT8 is a reasonable candidate for a later comparison if verified Hindi requests still perform poorly. The [Faster-Whisper CPU benchmark](https://github.com/SYSTRAN/faster-whisper#small-model-on-cpu) reports 1,477 MB RAM for single-stream Small INT8 on a different eight-thread processor. The 16 GB laptop had roughly 3 GB available during testing. Actual latency and total memory with the retriever and browser running require local measurements. No model was downloaded.
 
 All 644 previous automated tests plus 21 new backend and four new frontend tests passed (627 backend, 44 frontend). Production build, lint, pip check and npm dependency listing passed. Chrome tested both routes, microphone choices, all reply modes, language changes, draft replacement and preservation, cancellation, stale responses, one retry, script warnings and mobile layout. The Step 19.3 browser fixture now supplies the extended recognition contract. All three demo and PDF journeys passed. No policy changes, live Groq requests, new paid services or credential edits.
+
+## Step 19.5 — Spoken numbers, correction handling and speech diagnostics
+
+Reproduced the Hindi, Roman Hindi and income correction problems in Edge at d48d497. Added contextual number vocabulary, directional corrections, targeted confirmation invalidation, readable Roman Hindi drafts, capture measurements and an offline file harness. Existing policy thresholds, demo isolation, consent and storage rules remain in effect.
+
+Edge passed A–H including a current three-page report showing ₹4,20,000 on Pathway B and a separate 4/5 proof check. The Hindi display test used a fixture. The real local speech test used synthetic English. The seven-profile comparison offered no evidence to change Base defaults. Physical microphone, human Hindi and mixed-language accuracy remain open.
+
+The new synthetic suite improved from 34/90 to 90/90 development matches and scored 30/30 frozen. The historical semantic suite remains 85/90. Original journeys matched 15/21 strict and 21/21 consistency checks. Separate v2 expectations matched 21/21. Policy, documents and report benchmarks passed 54/54, 48/48 and 40/40. All 656 backend and 46 frontend tests passed, along with frontend build, lint and both dependency checks. No new dependencies, model downloads or live Groq calls.
+
+See [speech reliability](SPEECH_RELIABILITY.md) for screenshots, metrics, reproduction steps and limitations and [interactive demo](INTERACTIVE_DEMO.md) for the six historical discrepancies.

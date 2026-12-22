@@ -4,6 +4,25 @@
 
 The application starts with a blank conversation. Each reply updates the current student's details. A checklist compares what the user says they have with the proofs the selected fictional pathway requires. A missing certificate can reduce readiness even when we know the status of every document. No document is authenticated.
 
+## Step 19.5 correction check
+
+In a fresh demo enter “My son is in Class 11 and scored 78% in Class 10. Our annual family income is ₹1,50,000. I need financial assistance for his education.” Confirm income and marks separately with **Yes**. While enrollment is pending, enter “Correction: our annual family income is ₹4,20,000 instead of ₹1,50,000.” The old selection drops immediately. Confirm the new income. Enrollment resumes on Pathway B. Open [the revised report](step19-5/C.png).
+
+The fictional [rules](../backend/knowledge/demo/rules.json) use annual family income of ₹0–3,00,000 for A and ₹3,00,001–5,00,000 for B. The workflow compares policy assessments, refreshes evidence and recalculates the checklist. Pathway B has three confirmed mandatory obligations and two unresolved before enrollment in this example. No final percentage appears. On A, an enrolled student reporting four proofs and a missing income certificate has [4/5 readiness](step19-5/D.png).
+
+### Interpreting the historical journey benchmark
+
+The original strict result remains 15/21 on 112 turns. Separate consistency checks passed 21/21. [Version 2](../evaluation/step19_3_v2_expectations.json) changes six expectations only. It reuses the same turns and strict checks, including evidence, revision and provisional safeguards. Both versions run on the same responses in [the comparison script](../evaluation/run_step19_5_journeys.py). [Revised strict result](../evaluation/step19_5_journey_results.json) was 21/21. These changes explain existing outcomes and contribute no new independent cases.
+
+| Case | Classification | Reason |
+| --- | --- | --- |
+| 1 English support | Legitimate additional information | Confirming annual family income covers owner and period as well as amount. Marks were separately confirmed. |
+| 4 Language switch | Legitimate provisional readiness | Three mandatory proofs apply, two remain unresolved. No final percentage. |
+| 6 Missing marks | Legitimate provisional readiness | The same three proofs are known despite incomplete information. Two remain unresolved. |
+| 12 Income correction | Incorrect expectation | Five applicable proofs with zero fulfilled produce 0/5 after reassessment. |
+| 13 Marks correction | Incorrect expectation | Changing marks leaves five proofs applicable and none fulfilled. |
+| 20 Income scope | Incorrect expectation | Resolved scope allows assessment of five obligations. Unknown possession contributes zero fulfilled. |
+
 ## Local startup
 
 Use the existing Python 3.11 environment, installed frontend dependencies and local models. From the repository root, run the following in a dedicated PowerShell terminal. The space values override local dotenv entries for this process. Settings trim them to empty. No credentials or environment files need editing.

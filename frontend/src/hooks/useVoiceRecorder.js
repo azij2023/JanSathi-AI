@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { microphoneConstraints, recognitionDetails } from '../utils/recognition'
+import { captureDetails, microphoneConstraints, recognitionDetails } from '../utils/recognition'
 import { transcribeAudio } from '../services/api'
 
 const MAX_RECORDING_SECONDS = 30
@@ -33,6 +33,8 @@ export function useVoiceRecorder() {
   const [durationSeconds, setDurationSeconds] = useState(0)
   const [level, setLevel] = useState(0)
   const [errorCode, setErrorCode] = useState(null)
+  const capture = useRef(null)
+  const [roman, setRoman] = useState(null)
   const [transcript, setTranscript] = useState(null)
   const statusRef = useRef('idle')
   const streamRef = useRef(null)
@@ -126,6 +128,7 @@ export function useVoiceRecorder() {
     chunksRef.current = []
     cleanupMedia()
     setDurationSeconds(0)
+    setRoman(null)
     setTranscript(null)
     setErrorCode(null)
     setDetails(null)
@@ -135,13 +138,14 @@ export function useVoiceRecorder() {
   const recognize = useCallback(async (blob, selected, generation, retry = false) => {
     const controller = new AbortController()
     requestControllerRef.current = controller
+    setRoman(null)
     setTranscript(null)
     setDetails(null)
     updateStatus('processing')
     try {
       const response = await transcribeAudio(blob, retry ? 'hi' : selected, controller.signal, retry)
       if (generation !== generationRef.current || controller.signal.aborted) return
-      setDetails(recognitionDetails(response, selected))
+      setDetails(recognitionDetails(response, selected, capture.current))
       if (!response.speech_detected || !response.transcript.trim()) {
         setErrorCode('noSpeech')
         updateStatus('error')
@@ -153,6 +157,7 @@ export function useVoiceRecorder() {
         setCanRetryHindi(true)
         retryTimer.current = window.setTimeout(forgetClip, 60000)
       }
+      setRoman(response.roman_transcript || null)
       setTranscript(response.transcript)
       updateStatus('transcribed')
     } catch (error) {
@@ -184,6 +189,7 @@ export function useVoiceRecorder() {
     forgetClip()
     setDetails(null)
     chunksRef.current = []
+    setRoman(null)
     setTranscript(null)
     setErrorCode(null)
     setDurationSeconds(0)
@@ -229,6 +235,7 @@ export function useVoiceRecorder() {
         updateStatus('error')
       }
       recorder.start(250)
+      capture.current = captureDetails(stream, recorder)
       updateStatus('recording')
       timerRef.current = window.setInterval(() => {
         const elapsed = Math.min(MAX_RECORDING_SECONDS, Math.floor((Date.now() - startedAtRef.current) / 1000))
@@ -253,7 +260,7 @@ export function useVoiceRecorder() {
     durationSeconds,
     level,
     errorCode,
-    transcript,
+    transcript, roman,
     startRecording,
     stopRecording,
     cancelRecording,

@@ -46,6 +46,8 @@ To enable Groq locally, copy `backend/.env.example` to `backend/.env`, then set 
 
 ## Development progress
 
+**Step 19.5 adds spoken-number understanding and a transcript display choice.** Select **Roman Hindi** for readable Hindi in Latin letters or **Both** to compare it with the original. Review the editable text before sending. You can correct an earlier figure during another question. The demo asks for confirmation and rebuilds the report. See [speech reliability, Edge screenshots and offline tests](docs/SPEECH_RELIABILITY.md).
+
 **Step 19.4 separates microphone, interface and reply languages.** For Hindi speech, choose **Hindi · हिन्दी** under **Microphone language** on [the assistant](http://127.0.0.1:5173/) or [the demo](http://127.0.0.1:5173/demo). See [speech recognition](#speech-recognition) for the microphone check. Faster-Whisper Base on CPU INT8 puts transcription in an editable draft. Browser speech synthesis uses installed voices. No organizer-approved information pack is connected. Only the explicitly enabled demonstration can use fictional pathways in conversation.
 
 ## Start the backend
@@ -192,7 +194,7 @@ npm run lint
 
 ### Speech recognition
 
-The interface, microphone and assistant reply settings are independent. The header changes the interface. **Microphone language** starts on Automatic and locks for the current recording. **Assistant replies** follows the interface by default, with explicit English, Hindi and Hinglish choices. Preferences stay in React memory across route changes and reset on a page reload.
+The interface, microphone, transcript display and assistant reply settings are independent. **Transcript display** defaults to Original. Both shows the original above the Roman draft. An edited draft takes precedence over later display changes. The header changes the interface. **Microphone language** starts on Automatic and locks for the current recording. **Assistant replies** follows the interface by default, with explicit English, Hindi and Hinglish choices. Preferences stay in React memory across route changes and reset on a page reload.
 
 | Microphone choice in either assistant | Multipart `language` and FastAPI value | Faster-Whisper language | Language detection |
 | --- | --- | --- | --- |

@@ -2,6 +2,20 @@
 
 Step 19.2 covers typed or transcribed English, Hindi and Hinglish. An exam result, a target, an attendance figure and an aid percentage can contain the same digits. JanSathi checks the surrounding words before deciding what to remember. A person can confirm the answer to the latest question without confirming everything else they said.
 
+## Step 19.5 additions
+
+The token vocabulary in `spoken_numbers.py` covers Hindi zero through one hundred, Roman variants, class ordinals, English tens, decimals and fractional unit phrases. The parser keeps source offsets and text. It reads descending scales together, so चार लाख बीस हजार becomes 420000. In prose it requires a unit or an appropriate cue. Only bounded contextual replies allow a bare spoken cardinal. Years, IDs, attendance, targets and prior exam results have separate checks. A damaged word such as “deadluck” supplies no amount.
+
+A class near an achieved result can identify the prior exam. A current-study cue identifies today's class. Both ग्यारहवीं and gyarahvin can supply Class 11. Family ownership includes parivaar and ghar ki aay. Personal income stays personal. Unclear scope, contradictory alternatives and unsupported amounts require clarification.
+
+### Corrections and memory
+
+After authority and scope checks, a numeric edit takes precedence over answering a different pending question. The contrast in “X instead of Y” replaces Y with X. “From X to Y” and “X nahi, Y” replace X with Y. A fieldless contrast needs a matching old income. A disjunction leaves the matter unresolved. One sentence can change the class, exam and marks together.
+
+An extracted value starts as self-reported. A confirmation prompt identifies the fields it covers. The workflow updates the active fact and source turn, records replacements in bounded correction history and clears affected confirmations. A change of amount, owner or period invalidates the previous conversion. A changed exam needs renewed score confirmation. Conflicts and unknown facts block dependent decisions. Changing the beneficiary needs explicit confirmation and clears the previous student's facts. The existing SQLite schema stores structured active state only with consent. The restore test uses a temporary database.
+
+The [Step 19.5 results](SPEECH_RELIABILITY.md) separate text, simulated display and local audio. The original Step 19.2 results below remain historical.
+
 ## Processing path
 
 ```mermaid

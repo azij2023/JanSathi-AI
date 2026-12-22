@@ -2,6 +2,7 @@
 import re
 
 from backend.intelligence.normalization import normalize_indian_number, find_numeric_mentions
+from backend.intelligence.spoken_numbers import SCALAR
 from .state import Turn
 
 YES = {"yes", "correct", "सही है", "sahi hai", "haan", "ha", "हाँ", "हां", "जी", "जी हाँ", "ji", "ji haan"}
@@ -152,7 +153,8 @@ def answer(t: Turn) -> bool:
             return False
         number = normalize_indian_number(text)
         if not number or not (
-            re.fullmatch(r"₹?\s*\d[\d,.]*(?:\s*(?:%|lakh|lac|लाख|rupees|रुपये|thousand|हजार|k))?", text)
+            (key in {"marks_percentage", "education_level", "income_amount"} and SCALAR.fullmatch(text))
+            or re.fullmatch(r"₹?\s*\d[\d,.]*(?:\s*(?:%|lakh|lac|लाख|rupees|रुपये|thousand|हजार|k))?", text)
             or any(m.original_text == text for m in find_numeric_mentions(text))
         ):
             return False
@@ -244,6 +246,8 @@ def merge(t: Turn):
             old.pop("income_approximate", None)
             t.fact_provenance.pop("income_approximate", None)
             t.confirmed_facts.discard("income_approximate")
+        if t.changed & {"income_owner", "income_period"}:
+            t.confirmed_facts.discard("income_amount")
         if t.changed & INCOME:
             old.pop("conversion_confirmed", None)
             t.confirmed_facts.discard("conversion_confirmed")
@@ -260,5 +264,13 @@ def merge(t: Turn):
             t.changed.add("document_statuses")
     if t.operation == "resolve" and t.correction:
         t.confirmed_facts.update(new.keys() - {"marks_context", "income_approximate", "beneficiary"})
+    if t.changed & {"previous_exam_level", "education_level"} and "marks_percentage" in old:
+        if "previous_exam_level" in t.changed:
+            t.confirmed_facts.discard("marks_percentage")
+        exam = old.get("previous_exam_level")
+        if (exam and old.get("education_level") and old.get("marks_context") == "previous"
+                and old["education_level"] != f"Class {int(exam.split()[-1]) + 1}"):
+            old["marks_context"] = "reported"
+            t.confirmed_facts.discard("marks_percentage")
     if old.get("marks_context") == "unattributed":
         t.uncertain_facts.add("marks_percentage")

@@ -98,7 +98,12 @@ button:focus-visible, a:focus-visible, select:focus-visible, textarea:focus-visi
 .voice-icon { display: grid; place-items: center; width: 38px; height: 38px; margin: 0 auto 8px; color: var(--teal); background: #ecf7f5; border: 1px solid #dcefeb; border-radius: 12px; }
 .voice-welcome h2 { margin: 0; color: var(--navy); font-size: clamp(17px, 1.5vw, 20px); font-weight: 700; letter-spacing: -0.4px; }
 .voice-welcome p { margin: 7px auto 0; max-width: 440px; color: var(--muted); font-size: 11px; line-height: 1.55; }
-.recognition-settings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 400px; margin: 14px auto 0; }
+.recognition-settings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 560px; margin: 14px auto 0; }
+@media (max-width: 540px) {
+  .recognition-settings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .recognition-settings label:last-child { grid-column: 1 / -1; }
+}
+.transcript-reference { margin: 8px auto; max-width: 560px; overflow-wrap: anywhere; font-size: 13px; color: var(--navy); }
 .recognition-settings label { display: grid; gap: 4px; min-width: 0; font-size: 11px; font-weight: 650; color: var(--navy); }
 .recognition-settings select { width: 100%; min-width: 0; min-height: 36px; padding: 4px 6px; border-radius: 8px; border: 1px solid var(--line); background: white; color: var(--navy); font-size: 12px; cursor: pointer; }
 .recognition-settings select:disabled { cursor: wait; }
