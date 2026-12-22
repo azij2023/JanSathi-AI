@@ -16,6 +16,13 @@ INCOME = {"income_amount", "income_owner", "income_period", "income_approximate"
 def answer(t: Turn) -> bool:
     text = t.current_message.casefold().strip(" \n\t.!?।")
     key = t.pending_field
+    if key == "income_amount" and "currency_candidate" in t.conflicting_facts.get(key, {}):
+        if text in {"inr", "yes inr", "yes, inr", "rupees", "indian rupees", "हाँ रुपये", "haan rupaye"}:
+            text = "yes"
+        if text in NO:
+            t.conflicting_facts[key] = {}
+            t.operation = "deny"
+            return True
     if t.interactive and key.startswith("document:"):
         if text in {"mere paas hai", "hai", "मेरे पास है", "है", "i have it", "available"}:
             text = "yes"
@@ -109,6 +116,8 @@ def answer(t: Turn) -> bool:
                     t.deferred_fields.clear()
                     t.evidence_references.clear()
                     t.retrieved_source_ids.clear()
+                if key == "income_amount" and "currency_candidate" in proposed:
+                    proposed[key] = proposed.pop("currency_candidate")
                 t.incoming = proposed
                 t.correction = True
             t.operation = "resolve"

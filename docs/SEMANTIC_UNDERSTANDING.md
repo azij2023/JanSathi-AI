@@ -1,5 +1,7 @@
 # Multilingual understanding and fact confirmation
 
+[Step 19.7A income handling](CURRENCY_NORMALIZATION.md) keeps monetary candidates separate from confirmed facts. Parent, guardian, personal and family scope remain distinct. An unsupported currency, ambiguous amount or malformed digit group cannot supply an INR amount.
+
 Step 19.2 covers typed or transcribed English, Hindi and Hinglish. An exam result, a target, an attendance figure and an aid percentage can contain the same digits. JanSathi checks the surrounding words before deciding what to remember. A person can confirm the answer to the latest question without confirming everything else they said.
 
 ## Step 19.5 additions

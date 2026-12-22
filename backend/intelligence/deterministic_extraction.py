@@ -343,7 +343,7 @@ def extract_document_states(message: str, matches=None):
         if uncertain or re.search(r"\b(?:not|haven't|never) (?:yet )?applied\b", clause, re.I):
             state = "unknown"
             uncertain_documents.append(FieldEvidence(canonical, "deterministic", nearby, True))
-        elif historical_loss:
+        elif historical_loss or re.match(r"\s+(?:is|was reported as) missing\b", message[match.end():clause_end], re.I):
             state = "missing"
         elif _DOCUMENT_EXPIRED.search(clause) and not re.search(r"\bnot (?:yet )?expired\b", clause, re.I):
             state = "expired"

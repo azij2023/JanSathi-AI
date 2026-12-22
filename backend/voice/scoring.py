@@ -3,7 +3,7 @@ import re
 import unicodedata
 
 from backend.intelligence.deterministic_extraction import extract_deterministic_facts
-from backend.intelligence.normalization import normalize_indian_number
+from backend.intelligence.normalization import normalize_indian_number, interpret_income, money_tokens
 from backend.intelligence.spoken_numbers import quantities, SCALAR, SCHOOL, scalar, key
 from backend.workflow.context import YES, NO
 from .roman import roman_hindi
@@ -16,12 +16,22 @@ _LOANS = dict(zip(
     "क्लास इलेवन टेन ट्वेल्व मार्क्स परसेंट इनकम फैमिली सर्टिफिकेट मार्कशीट स्कूल फीस हेल्प प्रूफ".split(),
     "class eleven ten twelve marks percent income family certificate marksheet school fees help proof".split(),
     strict=True))
-_NUMBERS = re.compile(rf"(?<![\w\u0900-\u0963])(?:{SCALAR.pattern})(?![\w\u0900-\u0963])", re.I)
+_NUMBERS = re.compile(rf"(?<!\d,)(?<![\w.\u0900-\u0963])(?:{SCALAR.pattern})(?![.,]\d|[\w\u0900-\u0963])", re.I)
 
 
 def normalized(text: str) -> str:
     text = unicodedata.normalize("NFC", text).casefold().translate(_DIGITS)
-    text = re.sub(r"(?<=\d),(?=\d{2,3}(?:,|\b))", "", text)
+    for token in reversed(list(money_tokens(text))):
+        raw = token.original_text
+        if token.currency != "INR":
+            replacement = f"{token.value} {token.currency.lower()}"
+        elif re.search(r"₹|rs\.?|inr|rupees?|रुपये|रुपए|rupaye|/-", raw, re.I):
+            replacement = f"{token.value} rupees"
+        else:
+            replacement = str(token.value)
+        text = text[:token.start] + replacement + text[token.end:]
+    # Keep punctuation within malformed digit runs visible in the review.
+    text = text.replace("$", " USD ").replace("£", " GBP ").replace("€", " EUR ")
     text = re.sub(r"[\u0900-\u0963]+", lambda m: _LOANS.get(m[0], m[0]), text)
     for value, unit, start, end in reversed(list(quantities(text))):
         # Keep the currency unit, including when it is part of the match.
@@ -35,7 +45,7 @@ def normalized(text: str) -> str:
     text = re.sub(r"[a-z]+|[\u0900-\u0963]+", lambda m: str(SCHOOL[key(m[0])])
                   if key(m[0]) in SCHOOL and SCHOOL[key(m[0])] >= 5 else m[0], text)
     text = (roman_hindi(text) or text).casefold()
-    text = re.sub(r"(?<!\d)\.|\.(?!\d)|[^\w.%\u0900-\u097f\u0600-\u06ff]", " ", text)
+    text = re.sub(r"(?<!\d)\.|\.(?!\d)|(?<!\d),|,(?!\d)|[^\w,.%\u0900-\u097f\u0600-\u06ff]", " ", text)
     return " ".join(text.split())
 
 
@@ -78,5 +88,9 @@ def entities(text, short=False):
 def compare(case, text):
     expected = case["expected"]
     actual = entities(text, "answer" in expected)
+    decision = interpret_income(text)
+    money = decision.candidate
     return dict(extracted=actual, errors=errors(case["reference"], text),
+                normalized=normalized(text), income_status=decision.status,
+                candidate=money.amount if money else None, currency=money.currency if money else None,
                 mismatches=sorted(k for k in expected.keys() | actual.keys() if expected.get(k) != actual.get(k)))

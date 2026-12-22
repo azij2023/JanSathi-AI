@@ -46,7 +46,22 @@ def ask(t, field, question, reason=""):
 def clarify(t):
     key = next(iter(t.conflicting_facts))
     proposed = t.conflicting_facts[key]
-    if key == "beneficiary" and not proposed:
+    if key == "income_amount" and "currency_candidate" in proposed:
+        whole, _, fraction = str(proposed["currency_candidate"]).partition(".")
+        parts = [whole[-3:]]
+        whole = whole[:-3]
+        while whole:
+            parts.insert(0, whole[-2:])
+            whole = whole[:-2]
+        amount = ",".join(parts) + ("." + fraction if fraction else "")
+        question = local(t, f"I heard {amount}. Did you mean Indian rupees?",
+                         f"मैंने {amount} सुना। क्या आपका मतलब भारतीय रुपये है?",
+                         f"Maine {amount} suna. Kya aap Indian rupees keh rahe hain?")
+    elif key == "income_amount" and not proposed:
+        question = local(t, "Please enter the income in Indian rupees using digits.",
+                         "कृपया आय भारतीय रुपये में अंकों में लिखें।",
+                         "Income amount Indian rupees mein digits mein likh sakte hain?")
+    elif key == "beneficiary" and not proposed:
         question = local(t, "Whose details should we use?", "किसकी जानकारी दर्ज करनी है?",
                          "Kiski details use karein?")
     elif key == "beneficiary":

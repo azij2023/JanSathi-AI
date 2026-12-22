@@ -77,7 +77,7 @@ class Facts(Record):
     academic_record_state: Literal["clear", "ambiguous"] | None = None
     income_amount: int | float | Decimal | None = None
     marks_percentage: int | float | Decimal | None = None
-    income_period: Literal["monthly", "annual"] | None = None
-    income_owner: Literal["personal", "family", "other"] | None = None
+    income_period: Literal["monthly", "annual", "daily", "weekly"] | None = None
+    income_owner: Literal["personal", "family", "other", "parent", "guardian"] | None = None
     income_approximate: bool | None = None
     conversion_confirmed: bool | None = None

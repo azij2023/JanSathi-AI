@@ -20,8 +20,12 @@ def decode(value):
     return value
 
 
-def validated(values):
-    result = Facts.model_validate(values).model_dump(exclude_none=True)
+class Proposal(Facts):
+    currency_candidate: int | float | None = None
+
+
+def validated(values, schema=Facts):
+    result = schema.model_validate(values).model_dump(exclude_none=True)
     if set(result) != set(values):
         raise ValueError("Null facts must be omitted")
     return result
@@ -33,7 +37,7 @@ def context(state):
         pending_percentage=state.pending_percentage,
         confirmation_fields=state.confirmation_fields, uncertain_facts=sorted(state.uncertain_facts),
         deferred_fields=sorted(state.deferred_fields),
-        conflicting_facts={key: {k: encode(v) for k, v in validated(group).items()}
+        conflicting_facts={key: {k: encode(v) for k, v in validated(group, Proposal).items()}
                            for key, group in state.conflicting_facts.items()},
     ).model_dump_json()
 
@@ -111,7 +115,7 @@ def restore_workflow_state(db, row):
             ids[name] = doc.document_id
             if doc.conflicting_status:
                 conflicts[name] = doc.conflicting_status
-        proposed = {key: validated({k: decode(v) for k, v in group.items()})
+        proposed = {key: validated({k: decode(v) for k, v in group.items()}, Proposal)
                     for key, group in ctx.conflicting_facts.items()}
         state = Session(session_id=UUID(sid), preferred_language=metadata.preferred_language,
             selected_service_id=row["selected_service_id"], current_stage=row["current_stage"],

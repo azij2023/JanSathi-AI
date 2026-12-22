@@ -46,6 +46,8 @@ To enable Groq locally, copy `backend/.env.example` to `backend/.env`, then set 
 
 ## Development progress
 
+**Step 19.7A** adds [Indian currency normalization](docs/CURRENCY_NORMALIZATION.md). Income accepts grouped rupee figures and spoken amounts. Conflicting currency markers need confirmation. The local speech test shows the original and normalized transcript alongside the income interpretation.
+
 **Step 19.6 adds a [guided local speech test](http://127.0.0.1:5173/speech-test)** and a speech comparison in [Benchmark Analytics](http://127.0.0.1:5173/evaluation). Set `SPEECH_TEST_ENABLED=true` in a development process to enable the local test. Read Roman Hindi, record or choose authorized audio, then compare Base and Small sequentially. The lab is optional and separate from citizen chat. Base remains the default. With Small cached, set `WHISPER_SMALL_HINDI_RETRY=true` in development to offer a manual second pass on the same clip. See [speech measurements, sources, limitations and setup](docs/SPEECH_BENCHMARK.md).
 
 **Step 19.5 adds spoken-number understanding and a transcript display choice.** Select **Roman Hindi** for readable Hindi in Latin letters or **Both** to compare it with the original. Review the editable text before sending. You can correct an earlier figure during another question. The demo asks for confirmation and rebuilds the report. See [speech reliability, Edge screenshots and offline tests](docs/SPEECH_RELIABILITY.md).

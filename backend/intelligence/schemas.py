@@ -17,8 +17,8 @@ Intent = Literal[
     "unknown",
 ]
 DetectedLanguage = Literal["hi", "en", "hinglish"]
-IncomePeriod = Literal["monthly", "annual"]
-IncomeOwner = Literal["personal", "family", "other"]
+IncomePeriod = Literal["monthly", "annual", "daily", "weekly"]
+IncomeOwner = Literal["personal", "family", "other", "parent", "guardian"]
 DocumentStatus = Literal["available", "missing", "expired", "pending", "unknown"]
 
 

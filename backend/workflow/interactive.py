@@ -96,6 +96,9 @@ def ask_income(t, records):
         else:
             ask(t, "income_owner", local(t, "Is this the total family income?", "क्या यह परिवार की कुल आय है?",
                                          "Kya yeh total family income hai?"))
+    elif facts.get("income_period") in {"daily", "weekly"}:
+        ask(t, "income_amount", local(t, "What is the total annual family income in rupees?",
+            "परिवार की कुल सालाना आय रुपये में कितनी है?", "Family ki total annual income rupees mein kitni hai?"))
     elif not facts.get("income_period"):
         ask(t, "income_period", local(t, "Is that family income monthly or annual?",
                                       "परिवार की यह आय मासिक है या सालाना?", "Family income monthly hai ya annual?"))
@@ -162,6 +165,8 @@ async def route(t):
     if (not named and not t.candidate_service_ids and not (
             t.current_intent == "education_financial_assistance" or "education_level" in facts
             or SCHOOL.search(text) and t.current_intent in {"document_inquiry", "service_inquiry", "provide_information"})):
+        if t.documents:
+            observe(t, {d["document_id"]: d for sid in services for d in graph.get_service_documents(sid)})
         return stop(t, "unsupported_request", local(t,
             "This demo only covers student support. You can ask about school expenses.",
             "यह डेमो केवल विद्यार्थी सहायता के लिए है। स्कूल के खर्च के बारे में पूछ सकते हैं।",

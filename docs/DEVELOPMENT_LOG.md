@@ -572,3 +572,11 @@ Edge matched typed state on all eight reviewed synthetic voice turns with two ed
 680 backend and 48 frontend tests passed, along with production build, lint, pip check and npm dependency checks. Multilingual regression matched 120/120 including the frozen cases. Original Step 19.3 remained 15/21 strict with one confirmation and five readiness differences. Consistency and revised expectations each matched 21/21. Policy, document and report suites matched 54/54, 48/48 and 40/40.
 
 See [speech benchmark](SPEECH_BENCHMARK.md) for results, scripts, attribution, reproduction, screenshots and limitations.
+
+## Step 19.7A — Indian currency normalization and income extraction
+
+Reproduced the dropped Rs. prefix and a zero from the final 000 in a mixed-separator synthetic transcript. Comma-only dollar plus rupees reproduced a silent currency assumption. Added full-token validation, proposal-only currency clarification, correction handling, consent-based session recovery and lab diagnostics.
+
+All 150 synthetic numerical cases matched, including 30 held out. The 537 stored decodes had unchanged numerical hits and lower critical F1 after unsafe partial values were withheld. See [currency normalization](CURRENCY_NORMALIZATION.md) for counts, limitations and screenshots.
+
+752 backend and 48 frontend tests passed. Build, lint, pip check, npm dependency checks, Edge A–J, lab, evaluation dashboard and corrected PDF passed. Semantic checks matched 85/90. Original journeys matched 15/21 strict, 21/21 consistency and 21/21 revised. Multilingual, policy, document and report checks matched 120/120, 54/54, 48/48 and 40/40. No Whisper changes, model downloads or Groq calls.

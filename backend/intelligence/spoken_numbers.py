@@ -47,7 +47,7 @@ VALUES = vocabulary(HINDI) | vocabulary(ROMAN)
 VALUES.update(vocabulary("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()))
 TENS = {word: i * 10 for i, word in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split(), 2)}
 VALUES.update(TENS)
-VALUES.update({"hundred": 100, "dedh": 1.5, "derh": 1.5, "डेढ": 1.5, "dhai": 2.5, "ढाई": 2.5,
+VALUES.update({"hundred": 100, "sawa": 1.25, "सवा": 1.25, "dedh": 1.5, "derh": 1.5, "डेढ": 1.5, "dhai": 2.5, "ढाई": 2.5,
                "आधा": 0.5, "half": 0.5, "aadha": 0.5})
 SCHOOL = vocabulary(ORDINALS, 1)
 for word, level in list(SCHOOL.items()):
@@ -64,20 +64,21 @@ def choices(words):
     return "(?:" + "|".join(re.escape(w) for w in sorted(words, key=lambda w: (-len(w), w))) + ")"
 
 
-_DIGITS = r"(?:\d{1,3}(?:,\d{2})*,\d{3}|\d{1,12})(?:\.\d+)?"
+_DIGITS = r"(?:\d{1,2}(?:,\d{2})+,\d{3}|\d{1,3}(?:,\d{3})+|\d{1,12})(?:\.\d+)?"
 # Match original spellings without changing offsets for combining marks.
 _WORD = choices(set(VALUES) | {"डेढ़", "डेढ़"} | {w for group in HINDI for w in group.split("/")})
 _SMALL = choices("one two three four five six seven eight nine".split())
 _DECIMAL = choices({w for w, v in VALUES.items() if v in range(10)} | {"पाँच", "ज़ीरो"})
-_SCALAR = (rf"(?:one and a half|one hundred|{choices(TENS)}[- ]{_SMALL}|"
+_HUNDREDS = rf"(?:{_SMALL}|\d{{1,2}})\s+hundred(?:\s+(?:and\s+)?(?:{choices(TENS)}(?:[- ]{_SMALL})?|{_SMALL}|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen))?"
+_SCALAR = (rf"(?:one and a half|{_HUNDREDS}|{choices(TENS)}[- ]{_SMALL}|"
            rf"(?:साढ़े|साढे|साढ़े|saa?dhe|सवा|sava|पौने|paune)\s+(?:{_WORD}|\d+)|"
            rf"(?:{choices(w for w, v in VALUES.items() if isinstance(v, int))}|\d{{1,6}})\s+(?:point|दशमलव|dashamlav)\s+(?:{_DECIMAL}|\d)(?:\s+(?:{_DECIMAL}|\d))?|"
            rf"{_DIGITS}|{_WORD})")
-_SCALE = r"crores?|करोड़|करोड|karod|laakhs?|lakhs?|lacs?|लाख|thousand|हज़ार|हजार|hazaar|hazar|k"
+_SCALE = r"hundred|crores?|करोड़|करोड|karod|laakhs?|lakhs?|lacs?|लाख|thousand|हज़ार|हजार|hazaar|hazar|k"
 _PERCENT = r"%|percentage|percent|per\s+cent|प्रतिशत|परसेंट|pratishat|pratishath|फीसदी|फ़ीसदी|fisadi"
 # Only expressions carrying a unit are scanned in prose. Standalone cardinals
 # are handled separately for short answers to a numeric question.
-QUANTITY = re.compile(rf"(?<![\w.\u0900-\u0963])(?P<scalar>{_SCALAR})\s*(?P<unit>{_SCALE}|{_PERCENT}|rupees?|रुपये|रुपए|rupaye)(?![\w\u0900-\u0963])", re.I)
+QUANTITY = re.compile(rf"(?<!\d,)(?<![\w.\u0900-\u0963])(?P<scalar>{_SCALAR})\s*(?P<unit>{_SCALE}|{_PERCENT}|rupees?|रुपये|रुपए|rupaye)(?![\w\u0900-\u0963])", re.I)
 SCALAR = re.compile(_SCALAR, re.I)
 
 
@@ -85,8 +86,10 @@ def scalar(raw):
     text = key(raw).replace(",", "")
     if text in VALUES:
         return VALUES[text]
-    if text == "one hundred":
-        return 100
+    if " hundred" in text:
+        head, tail = text.split(" hundred", 1)
+        tail = tail.strip().removeprefix("and ")
+        return scalar(head)*100 + (scalar(tail) if tail else 0)
     if re.fullmatch("one and a half", text):
         return 1.5
     if re.fullmatch(r"\d+(?:\.\d+)?", text):
@@ -108,7 +111,7 @@ def quantities(source):
         word, unit = match["scalar"], match["unit"].casefold()
         power = (10000000 if re.fullmatch("crores?|करोड़|करोड|karod", unit) else
                  100000 if re.fullmatch("laakhs?|lakhs?|lacs?|लाख", unit) else
-                 1000 if re.fullmatch("thousand|हज़ार|हजार|hazaar|hazar|k", unit) else 1)
+                 1000 if re.fullmatch("thousand|हज़ार|हजार|hazaar|hazar|k", unit) else 100 if unit == "hundred" else 1)
         kind = "percent" if re.fullmatch(_PERCENT, unit) else "rupees"
         value = Decimal(str(scalar(word))) * power
         start, end = match.span()

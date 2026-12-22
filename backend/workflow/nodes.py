@@ -3,7 +3,7 @@ import asyncio
 import re
 
 from backend import config
-from backend.intelligence.normalization import contextual_income_change, has_correction_cue
+from backend.intelligence.normalization import contextual_income_change, has_correction_cue, interpret_income
 from backend.intelligence.intent_rules import is_official_approval_request
 from backend.intelligence.response_templates import authority_boundary_response
 from backend.knowledge.graph_builder import _shared
@@ -88,6 +88,7 @@ def initialize(t: Turn):
 
 
 async def extract(t, generator):
+    pending_income = t.pending_field == "income_amount"
     result = await generator(t.current_message, t.preferred_language)
     a = result.analysis
     t.current_intent, t.current_stage = a.intent, result.current_stage
@@ -148,6 +149,25 @@ async def extract(t, generator):
     for key in getattr(result, "conflict_fields", ()):
         if key in LABELS:
             t.conflicting_facts[key] = {}
+    decision = interpret_income(t.current_message)
+    if decision.status == "absent" and pending_income and re.match(r"^(?:[$₹£€]|USD|Rs\.?|INR|\d)",t.current_message,re.I):
+        decision = interpret_income("income " + t.current_message)
+    if decision.status in {"unsupported", "ambiguous"} or (
+            decision.status in {"unknown","invalid"} and not t.incoming and not t.documents
+            and not re.search(r"\bunknown\b|पता नहीं|pata nahi", t.current_message, re.I)
+            and re.search(r"\d|unknown|unclear|saa?lana|lakh|लाख", t.current_message, re.I)):
+        proposal = {}
+        n = decision.candidate
+        if n and n.currency == "conflict":
+            proposal = {"currency_candidate": n.amount}
+            if n.owner:
+                proposal["income_owner"] = n.owner
+            if n.period:
+                proposal["income_period"] = n.period
+            if n.approximate:
+                proposal["income_approximate"] = True
+        t.conflicting_facts["income_amount"] = proposal
+        t.confirmed_facts.discard("income_amount")
     if a.intent == "greeting":
         t.response_type = "greeting"
         return "finalize"

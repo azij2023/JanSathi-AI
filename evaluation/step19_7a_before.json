@@ -1,0 +1,1846 @@
+{
+  "en": {
+    "count": 50,
+    "median_us": 228.7,
+    "failures": {
+      "en3": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "en4": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "en5": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "en7": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "en13": [
+        "amount"
+      ],
+      "en19": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "en21": [
+        "currency",
+        "status"
+      ],
+      "en22": [
+        "currency",
+        "status"
+      ],
+      "en23": [
+        "currency",
+        "status"
+      ],
+      "en24": [
+        "currency",
+        "status"
+      ],
+      "en25": [
+        "currency",
+        "status"
+      ],
+      "en26": [
+        "status"
+      ],
+      "en27": [
+        "status"
+      ],
+      "en28": [
+        "status"
+      ],
+      "en29": [
+        "status"
+      ],
+      "en30": [
+        "status"
+      ],
+      "en31": [
+        "status"
+      ],
+      "en35": [
+        "status"
+      ],
+      "en36": [
+        "status"
+      ],
+      "en38": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "en39": [
+        "amount",
+        "currency",
+        "status"
+      ],
+      "en40": [
+        "status"
+      ],
+      "en43": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "en46": [
+        "currency",
+        "status"
+      ],
+      "en47": [
+        "currency",
+        "status"
+      ],
+      "en48": [
+        "status"
+      ],
+      "en49": [
+        "period",
+        "owner"
+      ]
+    },
+    "rates": {
+      "amount": [
+        28,
+        37,
+        75.68
+      ],
+      "precision": [
+        106,
+        114,
+        92.98
+      ],
+      "recall": [
+        106,
+        146,
+        72.6
+      ],
+      "currency": [
+        22,
+        37,
+        59.46
+      ],
+      "period": [
+        28,
+        36,
+        77.78
+      ],
+      "owner": [
+        28,
+        36,
+        77.78
+      ],
+      "false_zero": [
+        0,
+        49,
+        0.0
+      ],
+      "ambiguity": [
+        46,
+        50,
+        92.0
+      ],
+      "clarification": [
+        33,
+        50,
+        66.0
+      ],
+      "false_extraction": [
+        7,
+        20,
+        35.0
+      ],
+      "unsupported": [
+        0,
+        4,
+        0.0
+      ],
+      "correction": [
+        1,
+        2,
+        50.0
+      ]
+    },
+    "f1": [
+      212,
+      260,
+      81.54
+    ]
+  },
+  "hi": {
+    "count": 50,
+    "median_us": 262.5,
+    "failures": {
+      "hi3": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hi4": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hi5": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hi7": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hi19": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hi21": [
+        "currency",
+        "status"
+      ],
+      "hi22": [
+        "currency",
+        "status"
+      ],
+      "hi23": [
+        "currency",
+        "status"
+      ],
+      "hi24": [
+        "currency",
+        "status"
+      ],
+      "hi25": [
+        "currency",
+        "status"
+      ],
+      "hi26": [
+        "status"
+      ],
+      "hi27": [
+        "status"
+      ],
+      "hi28": [
+        "status"
+      ],
+      "hi29": [
+        "status"
+      ],
+      "hi30": [
+        "status"
+      ],
+      "hi31": [
+        "status"
+      ],
+      "hi35": [
+        "status"
+      ],
+      "hi36": [
+        "status"
+      ],
+      "hi38": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hi39": [
+        "amount",
+        "currency",
+        "status"
+      ],
+      "hi40": [
+        "status"
+      ],
+      "hi43": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hi46": [
+        "currency",
+        "status"
+      ],
+      "hi47": [
+        "currency",
+        "status"
+      ],
+      "hi48": [
+        "status"
+      ],
+      "hi49": [
+        "period",
+        "owner"
+      ]
+    },
+    "rates": {
+      "amount": [
+        29,
+        37,
+        78.38
+      ],
+      "precision": [
+        107,
+        114,
+        93.86
+      ],
+      "recall": [
+        107,
+        146,
+        73.29
+      ],
+      "currency": [
+        22,
+        37,
+        59.46
+      ],
+      "period": [
+        28,
+        36,
+        77.78
+      ],
+      "owner": [
+        28,
+        36,
+        77.78
+      ],
+      "false_zero": [
+        0,
+        49,
+        0.0
+      ],
+      "ambiguity": [
+        46,
+        50,
+        92.0
+      ],
+      "clarification": [
+        33,
+        50,
+        66.0
+      ],
+      "false_extraction": [
+        7,
+        20,
+        35.0
+      ],
+      "unsupported": [
+        0,
+        4,
+        0.0
+      ],
+      "correction": [
+        1,
+        2,
+        50.0
+      ]
+    },
+    "f1": [
+      214,
+      260,
+      82.31
+    ]
+  },
+  "hinglish": {
+    "count": 50,
+    "median_us": 239.25,
+    "failures": {
+      "hinglish3": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hinglish4": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hinglish5": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hinglish7": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hinglish19": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hinglish21": [
+        "currency",
+        "status"
+      ],
+      "hinglish22": [
+        "currency",
+        "status"
+      ],
+      "hinglish23": [
+        "currency",
+        "status"
+      ],
+      "hinglish24": [
+        "currency",
+        "status"
+      ],
+      "hinglish25": [
+        "currency",
+        "status"
+      ],
+      "hinglish26": [
+        "status"
+      ],
+      "hinglish27": [
+        "status"
+      ],
+      "hinglish28": [
+        "status"
+      ],
+      "hinglish29": [
+        "status"
+      ],
+      "hinglish30": [
+        "status"
+      ],
+      "hinglish31": [
+        "status"
+      ],
+      "hinglish35": [
+        "status"
+      ],
+      "hinglish36": [
+        "status"
+      ],
+      "hinglish38": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hinglish39": [
+        "amount",
+        "currency",
+        "status"
+      ],
+      "hinglish40": [
+        "status"
+      ],
+      "hinglish43": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hinglish46": [
+        "currency",
+        "status"
+      ],
+      "hinglish47": [
+        "currency",
+        "status"
+      ],
+      "hinglish48": [
+        "status"
+      ],
+      "hinglish49": [
+        "period",
+        "owner"
+      ]
+    },
+    "rates": {
+      "amount": [
+        29,
+        37,
+        78.38
+      ],
+      "precision": [
+        107,
+        114,
+        93.86
+      ],
+      "recall": [
+        107,
+        146,
+        73.29
+      ],
+      "currency": [
+        22,
+        37,
+        59.46
+      ],
+      "period": [
+        28,
+        36,
+        77.78
+      ],
+      "owner": [
+        28,
+        36,
+        77.78
+      ],
+      "false_zero": [
+        0,
+        49,
+        0.0
+      ],
+      "ambiguity": [
+        46,
+        50,
+        92.0
+      ],
+      "clarification": [
+        33,
+        50,
+        66.0
+      ],
+      "false_extraction": [
+        7,
+        20,
+        35.0
+      ],
+      "unsupported": [
+        0,
+        4,
+        0.0
+      ],
+      "correction": [
+        1,
+        2,
+        50.0
+      ]
+    },
+    "f1": [
+      214,
+      260,
+      82.31
+    ]
+  },
+  "dev": {
+    "count": 120,
+    "median_us": 244.2,
+    "failures": {
+      "en3": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "en4": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "en5": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "en7": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "en13": [
+        "amount"
+      ],
+      "en19": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "en21": [
+        "currency",
+        "status"
+      ],
+      "en22": [
+        "currency",
+        "status"
+      ],
+      "en23": [
+        "currency",
+        "status"
+      ],
+      "en24": [
+        "currency",
+        "status"
+      ],
+      "en25": [
+        "currency",
+        "status"
+      ],
+      "en26": [
+        "status"
+      ],
+      "en27": [
+        "status"
+      ],
+      "en28": [
+        "status"
+      ],
+      "en29": [
+        "status"
+      ],
+      "en30": [
+        "status"
+      ],
+      "en31": [
+        "status"
+      ],
+      "en35": [
+        "status"
+      ],
+      "en36": [
+        "status"
+      ],
+      "en38": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "en39": [
+        "amount",
+        "currency",
+        "status"
+      ],
+      "en40": [
+        "status"
+      ],
+      "hi3": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hi4": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hi5": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hi7": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hi19": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hi21": [
+        "currency",
+        "status"
+      ],
+      "hi22": [
+        "currency",
+        "status"
+      ],
+      "hi23": [
+        "currency",
+        "status"
+      ],
+      "hi24": [
+        "currency",
+        "status"
+      ],
+      "hi25": [
+        "currency",
+        "status"
+      ],
+      "hi26": [
+        "status"
+      ],
+      "hi27": [
+        "status"
+      ],
+      "hi28": [
+        "status"
+      ],
+      "hi29": [
+        "status"
+      ],
+      "hi30": [
+        "status"
+      ],
+      "hi31": [
+        "status"
+      ],
+      "hi35": [
+        "status"
+      ],
+      "hi36": [
+        "status"
+      ],
+      "hi38": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hi39": [
+        "amount",
+        "currency",
+        "status"
+      ],
+      "hi40": [
+        "status"
+      ],
+      "hinglish3": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hinglish4": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hinglish5": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hinglish7": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hinglish19": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hinglish21": [
+        "currency",
+        "status"
+      ],
+      "hinglish22": [
+        "currency",
+        "status"
+      ],
+      "hinglish23": [
+        "currency",
+        "status"
+      ],
+      "hinglish24": [
+        "currency",
+        "status"
+      ],
+      "hinglish25": [
+        "currency",
+        "status"
+      ],
+      "hinglish26": [
+        "status"
+      ],
+      "hinglish27": [
+        "status"
+      ],
+      "hinglish28": [
+        "status"
+      ],
+      "hinglish29": [
+        "status"
+      ],
+      "hinglish30": [
+        "status"
+      ],
+      "hinglish31": [
+        "status"
+      ],
+      "hinglish35": [
+        "status"
+      ],
+      "hinglish36": [
+        "status"
+      ],
+      "hinglish38": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hinglish39": [
+        "amount",
+        "currency",
+        "status"
+      ],
+      "hinglish40": [
+        "status"
+      ]
+    },
+    "rates": {
+      "amount": [
+        62,
+        84,
+        73.81
+      ],
+      "precision": [
+        236,
+        252,
+        93.65
+      ],
+      "recall": [
+        236,
+        330,
+        71.52
+      ],
+      "currency": [
+        48,
+        84,
+        57.14
+      ],
+      "period": [
+        63,
+        81,
+        77.78
+      ],
+      "owner": [
+        63,
+        81,
+        77.78
+      ],
+      "false_zero": [
+        0,
+        117,
+        0.0
+      ],
+      "ambiguity": [
+        111,
+        120,
+        92.5
+      ],
+      "clarification": [
+        78,
+        120,
+        65.0
+      ],
+      "false_extraction": [
+        15,
+        51,
+        29.41
+      ],
+      "unsupported": [
+        0,
+        9,
+        0.0
+      ],
+      "correction": [
+        0,
+        3,
+        0.0
+      ]
+    },
+    "f1": [
+      472,
+      582,
+      81.1
+    ]
+  },
+  "held": {
+    "count": 30,
+    "median_us": 250.3,
+    "failures": {
+      "en43": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "en46": [
+        "currency",
+        "status"
+      ],
+      "en47": [
+        "currency",
+        "status"
+      ],
+      "en48": [
+        "status"
+      ],
+      "en49": [
+        "period",
+        "owner"
+      ],
+      "hi43": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hi46": [
+        "currency",
+        "status"
+      ],
+      "hi47": [
+        "currency",
+        "status"
+      ],
+      "hi48": [
+        "status"
+      ],
+      "hi49": [
+        "period",
+        "owner"
+      ],
+      "hinglish43": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hinglish46": [
+        "currency",
+        "status"
+      ],
+      "hinglish47": [
+        "currency",
+        "status"
+      ],
+      "hinglish48": [
+        "status"
+      ],
+      "hinglish49": [
+        "period",
+        "owner"
+      ]
+    },
+    "rates": {
+      "amount": [
+        24,
+        27,
+        88.89
+      ],
+      "precision": [
+        84,
+        90,
+        93.33
+      ],
+      "recall": [
+        84,
+        108,
+        77.78
+      ],
+      "currency": [
+        18,
+        27,
+        66.67
+      ],
+      "period": [
+        21,
+        27,
+        77.78
+      ],
+      "owner": [
+        21,
+        27,
+        77.78
+      ],
+      "false_zero": [
+        0,
+        30,
+        0.0
+      ],
+      "ambiguity": [
+        27,
+        30,
+        90.0
+      ],
+      "clarification": [
+        21,
+        30,
+        70.0
+      ],
+      "false_extraction": [
+        6,
+        9,
+        66.67
+      ],
+      "unsupported": [
+        0,
+        3,
+        0.0
+      ],
+      "correction": [
+        3,
+        3,
+        100.0
+      ]
+    },
+    "f1": [
+      168,
+      198,
+      84.85
+    ]
+  },
+  "all": {
+    "count": 150,
+    "median_us": 248.0,
+    "failures": {
+      "en3": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "en4": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "en5": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "en7": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "en13": [
+        "amount"
+      ],
+      "en19": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "en21": [
+        "currency",
+        "status"
+      ],
+      "en22": [
+        "currency",
+        "status"
+      ],
+      "en23": [
+        "currency",
+        "status"
+      ],
+      "en24": [
+        "currency",
+        "status"
+      ],
+      "en25": [
+        "currency",
+        "status"
+      ],
+      "en26": [
+        "status"
+      ],
+      "en27": [
+        "status"
+      ],
+      "en28": [
+        "status"
+      ],
+      "en29": [
+        "status"
+      ],
+      "en30": [
+        "status"
+      ],
+      "en31": [
+        "status"
+      ],
+      "en35": [
+        "status"
+      ],
+      "en36": [
+        "status"
+      ],
+      "en38": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "en39": [
+        "amount",
+        "currency",
+        "status"
+      ],
+      "en40": [
+        "status"
+      ],
+      "en43": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "en46": [
+        "currency",
+        "status"
+      ],
+      "en47": [
+        "currency",
+        "status"
+      ],
+      "en48": [
+        "status"
+      ],
+      "en49": [
+        "period",
+        "owner"
+      ],
+      "hi3": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hi4": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hi5": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hi7": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hi19": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hi21": [
+        "currency",
+        "status"
+      ],
+      "hi22": [
+        "currency",
+        "status"
+      ],
+      "hi23": [
+        "currency",
+        "status"
+      ],
+      "hi24": [
+        "currency",
+        "status"
+      ],
+      "hi25": [
+        "currency",
+        "status"
+      ],
+      "hi26": [
+        "status"
+      ],
+      "hi27": [
+        "status"
+      ],
+      "hi28": [
+        "status"
+      ],
+      "hi29": [
+        "status"
+      ],
+      "hi30": [
+        "status"
+      ],
+      "hi31": [
+        "status"
+      ],
+      "hi35": [
+        "status"
+      ],
+      "hi36": [
+        "status"
+      ],
+      "hi38": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hi39": [
+        "amount",
+        "currency",
+        "status"
+      ],
+      "hi40": [
+        "status"
+      ],
+      "hi43": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hi46": [
+        "currency",
+        "status"
+      ],
+      "hi47": [
+        "currency",
+        "status"
+      ],
+      "hi48": [
+        "status"
+      ],
+      "hi49": [
+        "period",
+        "owner"
+      ],
+      "hinglish3": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hinglish4": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hinglish5": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hinglish7": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hinglish19": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hinglish21": [
+        "currency",
+        "status"
+      ],
+      "hinglish22": [
+        "currency",
+        "status"
+      ],
+      "hinglish23": [
+        "currency",
+        "status"
+      ],
+      "hinglish24": [
+        "currency",
+        "status"
+      ],
+      "hinglish25": [
+        "currency",
+        "status"
+      ],
+      "hinglish26": [
+        "status"
+      ],
+      "hinglish27": [
+        "status"
+      ],
+      "hinglish28": [
+        "status"
+      ],
+      "hinglish29": [
+        "status"
+      ],
+      "hinglish30": [
+        "status"
+      ],
+      "hinglish31": [
+        "status"
+      ],
+      "hinglish35": [
+        "status"
+      ],
+      "hinglish36": [
+        "status"
+      ],
+      "hinglish38": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hinglish39": [
+        "amount",
+        "currency",
+        "status"
+      ],
+      "hinglish40": [
+        "status"
+      ],
+      "hinglish43": [
+        "amount",
+        "currency",
+        "period",
+        "owner",
+        "status"
+      ],
+      "hinglish46": [
+        "currency",
+        "status"
+      ],
+      "hinglish47": [
+        "currency",
+        "status"
+      ],
+      "hinglish48": [
+        "status"
+      ],
+      "hinglish49": [
+        "period",
+        "owner"
+      ]
+    },
+    "rates": {
+      "amount": [
+        86,
+        111,
+        77.48
+      ],
+      "precision": [
+        320,
+        342,
+        93.57
+      ],
+      "recall": [
+        320,
+        438,
+        73.06
+      ],
+      "currency": [
+        66,
+        111,
+        59.46
+      ],
+      "period": [
+        84,
+        108,
+        77.78
+      ],
+      "owner": [
+        84,
+        108,
+        77.78
+      ],
+      "false_zero": [
+        0,
+        147,
+        0.0
+      ],
+      "ambiguity": [
+        138,
+        150,
+        92.0
+      ],
+      "clarification": [
+        99,
+        150,
+        66.0
+      ],
+      "false_extraction": [
+        21,
+        60,
+        35.0
+      ],
+      "unsupported": [
+        0,
+        12,
+        0.0
+      ],
+      "correction": [
+        3,
+        6,
+        50.0
+      ]
+    },
+    "f1": [
+      640,
+      780,
+      82.05
+    ]
+  },
+  "speech": {
+    "base": {
+      "count": 208,
+      "rates": {
+        "unexpected_script": [
+          113,
+          208,
+          54.33
+        ],
+        "repetition": [
+          1,
+          208,
+          0.48
+        ],
+        "empty": [
+          3,
+          208,
+          1.44
+        ],
+        "wer": [
+          1307,
+          1679,
+          77.84
+        ],
+        "cer": [
+          5676,
+          9324,
+          60.88
+        ],
+        "normalized_wer": [
+          1110,
+          1603,
+          69.25
+        ],
+        "normalized_cer": [
+          4442,
+          8693,
+          51.1
+        ],
+        "exact": [
+          70,
+          185,
+          37.84
+        ],
+        "beneficiary": [
+          16,
+          33,
+          48.48
+        ],
+        "numeric": [
+          56,
+          122,
+          45.9
+        ],
+        "education": [
+          27,
+          48,
+          56.25
+        ],
+        "income": [
+          4,
+          38,
+          10.53
+        ],
+        "period": [
+          4,
+          29,
+          13.79
+        ],
+        "marks": [
+          23,
+          32,
+          71.88
+        ],
+        "documents": [
+          14,
+          57,
+          24.56
+        ],
+        "negation": [
+          5,
+          31,
+          16.13
+        ],
+        "correction": [
+          2,
+          14,
+          14.29
+        ],
+        "hallucination": [
+          0,
+          2,
+          0.0
+        ],
+        "precision": [
+          115,
+          119,
+          96.64
+        ],
+        "recall": [
+          115,
+          328,
+          35.06
+        ],
+        "f1": [
+          230,
+          447,
+          51.45
+        ]
+      },
+      "owner": [
+        6,
+        38,
+        15.79
+      ],
+      "currency_accuracy": null,
+      "clarification_accuracy": null
+    },
+    "small": {
+      "count": 208,
+      "rates": {
+        "unexpected_script": [
+          1,
+          208,
+          0.48
+        ],
+        "repetition": [
+          0,
+          208,
+          0.0
+        ],
+        "empty": [
+          2,
+          208,
+          0.96
+        ],
+        "wer": [
+          1021,
+          1679,
+          60.81
+        ],
+        "cer": [
+          3739,
+          9324,
+          40.1
+        ],
+        "normalized_wer": [
+          635,
+          1603,
+          39.61
+        ],
+        "normalized_cer": [
+          1899,
+          8693,
+          21.85
+        ],
+        "exact": [
+          80,
+          185,
+          43.24
+        ],
+        "beneficiary": [
+          19,
+          33,
+          57.58
+        ],
+        "numeric": [
+          59,
+          122,
+          48.36
+        ],
+        "education": [
+          29,
+          48,
+          60.42
+        ],
+        "income": [
+          5,
+          38,
+          13.16
+        ],
+        "period": [
+          5,
+          29,
+          17.24
+        ],
+        "marks": [
+          23,
+          32,
+          71.88
+        ],
+        "documents": [
+          16,
+          57,
+          28.07
+        ],
+        "negation": [
+          7,
+          31,
+          22.58
+        ],
+        "correction": [
+          5,
+          14,
+          35.71
+        ],
+        "hallucination": [
+          0,
+          2,
+          0.0
+        ],
+        "precision": [
+          131,
+          135,
+          97.04
+        ],
+        "recall": [
+          131,
+          328,
+          39.94
+        ],
+        "f1": [
+          262,
+          463,
+          56.59
+        ]
+      },
+      "owner": [
+        7,
+        38,
+        18.42
+      ],
+      "currency_accuracy": null,
+      "clarification_accuracy": null
+    },
+    "base_options": {
+      "count": 121,
+      "rates": {
+        "unexpected_script": [
+          47,
+          121,
+          38.84
+        ],
+        "repetition": [
+          0,
+          121,
+          0.0
+        ],
+        "empty": [
+          5,
+          121,
+          4.13
+        ],
+        "wer": [
+          993,
+          882,
+          112.59
+        ],
+        "cer": [
+          4197,
+          4870,
+          86.18
+        ],
+        "normalized_wer": [
+          799,
+          819,
+          97.56
+        ],
+        "normalized_cer": [
+          3150,
+          4505,
+          69.92
+        ],
+        "exact": [
+          16,
+          112,
+          14.29
+        ],
+        "beneficiary": [
+          12,
+          29,
+          41.38
+        ],
+        "numeric": [
+          24,
+          77,
+          31.17
+        ],
+        "education": [
+          12,
+          32,
+          37.5
+        ],
+        "income": [
+          1,
+          28,
+          3.57
+        ],
+        "period": [
+          9,
+          24,
+          37.5
+        ],
+        "marks": [
+          11,
+          16,
+          68.75
+        ],
+        "documents": [
+          1,
+          40,
+          2.5
+        ],
+        "negation": [
+          0,
+          25,
+          0.0
+        ],
+        "correction": [
+          1,
+          4,
+          25.0
+        ],
+        "hallucination": [
+          0,
+          4,
+          0.0
+        ],
+        "precision": [
+          57,
+          68,
+          83.82
+        ],
+        "recall": [
+          57,
+          221,
+          25.79
+        ],
+        "f1": [
+          114,
+          289,
+          39.45
+        ]
+      },
+      "owner": [
+        10,
+        28,
+        35.71
+      ],
+      "currency_accuracy": null,
+      "clarification_accuracy": null
+    }
+  }
+}

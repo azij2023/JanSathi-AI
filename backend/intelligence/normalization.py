@@ -5,7 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 import re
 
-from .spoken_numbers import SCALAR, quantities, scalar
+from decimal import Decimal
+from .spoken_numbers import SCALAR, quantities, scalar, _SCALE
 
 _DEVANAGARI_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
 
@@ -16,6 +17,7 @@ class NumericMention:
     start: int
     end: int
     original_text: str
+    currency: str = "INR"
 
 
 @dataclass(frozen=True)
@@ -34,15 +36,71 @@ class NormalizedIncome:
     correction_detected: bool = False
     previous_value_text: str | None = None
     corrected_value_text: str | None = None
+    currency: str = "INR"
+    expression: str = ""
+
+
+@dataclass(frozen=True)
+class IncomeDecision:
+    status: str
+    candidate: NormalizedIncome | None = None
+
+    @property
+    def requires_clarification(self):
+        return self.status not in {"valid", "absent"}
 
 
 def _canonical_digits(value: str) -> str:
     return value.translate(_DEVANAGARI_DIGITS).replace("٫", ".").replace("٬", ",")
 
 
-def _number_value(value: str) -> int | float:
-    parsed = float(value.replace(",", ""))
-    return int(parsed) if parsed.is_integer() else parsed
+_MARKER = r"(?:₹|INR|Rs\.?|rupees?|रुपये|रुपया|रुपए|rupaye|rupaya|/-|\$|USD|dollars?|£|GBP|pounds?|€|EUR|euros?)"
+_MONEY = re.compile(
+    rf"(?<![\w.\u0900-\u0963])(?<!\d,)(?P<pre>(?:{_MARKER}\s*){{0,2}})"
+    rf"(?P<value>{SCALAR.pattern})(?:\s*(?P<scale>{_SCALE}))?"
+    rf"(?P<post>(?:\s*{_MARKER}){{0,2}})(?![\w\u0900-\u0963]|[.,]\d)", re.I)
+
+
+def money_tokens(text):
+    """Consume complete tokens, including markers, before contextual filtering."""
+    source = _canonical_digits(text)
+    pending = None
+    if len(source) > 4000:
+        return
+    for match in _MONEY.finditer(source):
+        start, end = match.span()
+        raw, scale = match["value"], (match["scale"] or "").lower()
+        markers = re.findall(_MARKER, match["pre"]+" "+match["post"], re.I)
+        if not (markers or scale or raw[0].isdigit() or raw.lower() in {"zero","शून्य","जीरो","ज़ीरो"} or " hundred" in raw.lower()):
+            continue
+        if (re.search(r"[-+−/]\s*$|\d[,.]\s*$|\d\s+$", source[:start])
+                or re.match(r"\s*(?:[.,]\s*\d|[-/]\s*\d)", source[end:]) or (not scale and re.match(r"\s+\d",source[end:]))
+                or len(raw) > 80 or re.search(r"\d{13}|\.\d{3}", raw)):
+            continue
+        currencies = {"USD" if re.fullmatch(r"\$|usd|dollars?", m, re.I) else
+                      "GBP" if re.fullmatch("£|gbp|pounds?", m, re.I) else
+                      "EUR" if re.fullmatch("€|eur|euros?", m, re.I) else "INR" for m in markers}
+        power = (10_000_000 if re.fullmatch("crores?|करोड़|करोड|karod", scale) else
+                 100_000 if re.fullmatch("laakhs?|lakhs?|lacs?|लाख", scale) else 100 if scale == "hundred" else 1000 if scale else 1)
+        value = (Decimal(raw.replace(",", "")) if re.fullmatch(r"[\d,.]+",raw)
+                 else Decimal(str(scalar(raw)))) * power
+        if pending:
+            prev, left, right, old_scale, old_codes, marked = pending
+            if power < old_scale and value < old_scale and not source[right:start].strip():
+                value += prev
+                start = left
+                currencies |= old_codes
+            else:
+                yield _token(text, *pending)
+        pending = value, start, end, power, currencies, bool(markers or scale)
+    if pending:
+        yield _token(text, *pending)
+
+
+def _token(text, value, start, end, scale, currencies, marked):
+    amount = int(value) if value == int(value) else float(value)
+    code = "conflict" if len(currencies) > 1 else next(iter(currencies), "INR")
+    return NumericMention(amount, "rupees" if marked else "number", start, end, text[start:end], code)
 
 
 def _deduplicate_mentions(mentions: list[NumericMention]) -> list[NumericMention]:
@@ -67,22 +125,11 @@ def find_numeric_mentions(text: str) -> list[NumericMention]:
     mentions: list[NumericMention] = []
 
     for value, unit, start, end in quantities(source):
+        if unit != "percent":
+            continue
         mentions.append(NumericMention(value, unit, start, end, text[start:end]))
 
-    currency_or_grouped = re.compile(r"(?<![\w,])(?:₹\s*)?(?P<number>\d{1,3}(?:,\d{2})*,\d{3})(?!\w)")
-    for match in currency_or_grouped.finditer(source):
-        mentions.append(NumericMention(
-            _number_value(match.group("number")), "rupees" if "₹" in match.group(0) else "number", match.start(), match.end(),
-            text[match.start():match.end()],
-        ))
-
-    # An explicit rupee symbol makes an otherwise ungrouped integer a money value.
-    currency_integer = re.compile(r"₹\s*(?P<number>\d+(?:\.\d+)?)(?!\w)")
-    for match in currency_integer.finditer(source):
-        mentions.append(NumericMention(
-            _number_value(match.group("number")), "rupees", match.start(), match.end(),
-            text[match.start():match.end()],
-        ))
+    mentions.extend(n for n in money_tokens(text) if n.unit == "rupees" or "," in n.original_text)
 
     return _deduplicate_mentions(mentions)
 
@@ -91,17 +138,14 @@ def normalize_indian_number(expression: str) -> NormalizedNumber | None:
     """Normalize one explicit number; multiple values remain ambiguous."""
 
     source = expression.strip()
-    if not source:
+    if not source or len(source) > 200:
+        return None
+    if re.search(r"\.\d{3}|\d{13}", source):
         return None
     if SCALAR.fullmatch(_canonical_digits(source)):
         return NormalizedNumber(scalar(_canonical_digits(source)), "number", source)
     mentions = find_numeric_mentions(source)
-    if not mentions:
-        plain_number = re.fullmatch(r"\s*(?:₹\s*)?(\d[\d,]*(?:\.\d+)?)\s*(?:रुपये|रुपया|rupees?|rs\.?)?\s*", _canonical_digits(source), re.IGNORECASE)
-        if plain_number:
-            unit = "rupees" if "₹" in source or re.search(r"रुपये|रुपया|rupees?|rs\.?", source, re.IGNORECASE) else "number"
-            return NormalizedNumber(_number_value(plain_number.group(1)), unit, source)
-    if len(mentions) != 1:
+    if len(mentions) != 1 or mentions[0].currency != "INR" or mentions[0].original_text != source:
         return None
     mention = mentions[0]
     return NormalizedNumber(mention.value, mention.unit, source)
@@ -113,9 +157,8 @@ _INCOME_ANCHOR = re.compile(
 )
 # Consume a whole token before deciding whether it is money. A suffix check
 # inside a greedy digit regex used to allow the '7' in '78 percent'.
-_NUMBER = re.compile(r"(?<![\w/.-])(?<!\d,)\d+(?:,\d+)*(?:\.\d+)?(?!\w)")
 _NOT_MONEY = re.compile(
-    r"\b(?:expenses?|cost|fees?|marks?|scor(?:e|ed)|class|grade|age|years? old|semester|sem|roll|id|"
+    r"\b(?:scholarship|scholarships|stipend|छात्रवृत्ति|expenses?|cost|fees?|marks?|scor(?:e|ed)|class|grade|age|years? old|semester|sem|roll|id|"
     r"phone|contact|mobile|number|account|certificate|aadha+r|date|exam|registration|students?|attendance|"
     r"loan|rent|price|pin|code|discount|rank|tax|application)\b|खर्च|अंक|कक्षा|उम्र|फीस|नंबर|फोन|प्रमाण|सेमेस्टर", re.I)
 _NON_AMOUNT_SUFFIX = re.compile(
@@ -126,30 +169,35 @@ def income_amount_mentions(text: str) -> list[NumericMention]:
     """Associate monetary tokens with income, including a coordinated second value."""
     source = _canonical_digits(text)
     anchors = list(_INCOME_ANCHOR.finditer(source))
-    if not anchors:
+    if not anchors or len(source) > 4000:
         return []
-    tokens = find_numeric_mentions(text)
-    for match in _NUMBER.finditer(source):
-        if any(match.start() < n.end and match.end() > n.start for n in tokens):
-            continue
-        if len(match[0]) > 12 or not re.fullmatch(r"(?:\d+|\d{1,3}(?:,\d{2})*,\d{3})(?:\.\d+)?", match[0]):
-            continue
-        tokens.append(NumericMention(_number_value(match[0]), "number", *match.span(), text[slice(*match.span())]))
+    if re.fullmatch(r"\s*(?:i have no income|my family has no income)[.!। ]*", source, re.I):
+        m = re.search(r"no income", source, re.I)
+        return [NumericMention(0,"rupees",*m.span(),m[0])]
+    tokens = money_tokens(text)
     change = has_correction_cue(text) or re.search(r"this year|इस साल|इस वर्ष", source, re.I)
     amounts = []
     for token in sorted(tokens, key=lambda n: n.start):
         prefix, suffix = source[:token.start], source[token.end:]
         if token.unit == "percent" or _NON_AMOUNT_SUFFIX.match(suffix) or token.value >= 1_000_000_000:
             continue
-        if token.unit == "number" and (token.value < 100 or 1900 <= token.value <= 2100
+        if token.unit == "number" and (0 < token.value < 100 or 1900 <= token.value <= 2100
                                       and not re.match(r"\s*(?:rupees?|रुपये|per month)", suffix, re.I)):
             continue
         prior = [a for a in anchors if a.end() <= token.start]
         following = [a for a in anchors if a.start() >= token.end]
         between = prefix[prior[-1].end():] if prior else None
+        if between is None and re.search(r"fees?|scholarship|फीस|छात्रवृत्ति", prefix, re.I):
+            continue
         if between is None and following and (change or token.unit == "rupees"):
             between = source[token.end:following[0].start()]
         if between is None or len(between) > 90 or _NOT_MONEY.search(between):
+            continue
+        if re.search(r"(?:\bunknown\b|\bnot sure\b|\b(?:usd|dollars?|eur|gbp|euros?)\b|[$£€])", between, re.I) and not amounts:
+            continue
+        # An unparsed preceding number may be part of a damaged compound.
+        # Never accept the surviving suffix as the entire income.
+        if not amounts and re.search(r"\d", between) and not change:
             continue
         if re.search(r"[!?।]|\.(?!\d)", between) and not change:
             continue
@@ -159,6 +207,8 @@ def income_amount_mentions(text: str) -> list[NumericMention]:
                     r"\s*(?:rupees|रुपये|monthly|yearly|annual(?:ly)?|per (?:month|year)|मासिक|सालाना)?"
                     r"\s*(?:and|or|या|और|ya|aur|,)\s*", link, re.I):
                 continue
+        if re.search(r"(?:\bnot|\bno|नहीं|nahi)\s*$", between, re.I) and not change:
+            continue
         amounts.append(token)
     return amounts
 
@@ -191,7 +241,7 @@ def replacement_index(text, first, second):
 def contextual_income_change(text: str, known: int | float) -> NormalizedIncome | None:
     """A fieldless contrast is meaningful only if the old amount matches memory."""
     if not has_correction_cue(text) or not re.fullmatch(
-            r"(?:i meant|actually|correction)?[\s:,₹\d.]+(?:instead of|rather than|not)[\s₹\d,.]+", text.strip(), re.I):
+            r"(?:i meant|actually|correction)?[\s:,₹\d.]+(?:lakhs?\s*,?\s*)?(?:instead of|rather than|not)[\s₹\d,.]+(?:lakhs?)?", text.strip().rstrip("."), re.I):
         return None
     probe = "income " + text
     change = normalize_income_details(probe)
@@ -202,7 +252,7 @@ def contextual_income_change(text: str, known: int | float) -> NormalizedIncome 
     return None
 
 
-def normalize_income_details(text: str, *, mentions: list[NumericMention] | None = None) -> NormalizedIncome | None:
+def _candidate(text: str, *, mentions: list[NumericMention] | None = None) -> NormalizedIncome | None:
     """Normalize one contextual income amount, retaining corrections and ambiguity."""
 
     source = _canonical_digits(text)
@@ -266,6 +316,10 @@ def normalize_income_details(text: str, *, mentions: list[NumericMention] | None
     ))
     period = "monthly" if monthly and not annual else "annual" if annual and not monthly else None
 
+    for label, pattern in (("daily",r"daily|per day|दैनिक|रोजाना|rozana"), ("weekly",r"weekly|per week|साप्ताहिक|har hafte")):
+        if re.search(pattern,source,re.I):
+            period = label if not period else None
+
     family = bool(re.search(
         r"\bour (?:(?:annual|monthly) )?income|family|household|परिवार|पारिवारिक|घर की|pari[vw]aar?|pari[vw]ar|ghar ki|hamaari? (?:saalana |salana )?(?:income|aay)|hamari (?:saalana |salana )?(?:income|aay)",
         source,
@@ -284,13 +338,21 @@ def normalize_income_details(text: str, *, mentions: list[NumericMention] | None
     ))
     owner = "personal" if personal and not family and not other else "family" if family and not other else "other" if other and not family else None
 
+    if not family:
+        if re.search(r"\b(?:guardian|abhibhavak)\b|अभिभावक",source,re.I):
+            owner = "guardian"
+        elif re.search(r"\b(?:parents?|father|mother|papa|pitaji)\b|पिता|माता",source,re.I):
+            owner = "parent"
+        elif re.search(r"\bi have no income\b|(?:my|meri|मेरी)\s+(?:daily|weekly|दैनिक|साप्ताहिक)\s+(?:income|आय)",source,re.I):
+            owner = "personal"
+
     approximate = True if re.search(
         r"\babout\b|\bapprox(?:imately)?\b|\baround\b|\broughly\b|लगभग|करीब|करीबन|lagbhag|karib|takriban",
         source,
         flags=re.IGNORECASE,
     ) else None
     return NormalizedIncome(
-        amount=amount,
+        amount=amount, currency=chosen.currency, expression=chosen.original_text,
         period=period,
         owner=owner,
         approximate=approximate,
@@ -298,6 +360,24 @@ def normalize_income_details(text: str, *, mentions: list[NumericMention] | None
         previous_value_text=previous_text,
         corrected_value_text=corrected_text,
     )
+
+
+def interpret_income(text, *, mentions=None):
+    values = income_amount_mentions(text) if mentions is None else mentions
+    candidate = _candidate(text, mentions=values)
+    if candidate:
+        status = {"INR":"valid", "conflict":"ambiguous"}.get(candidate.currency,"unsupported")
+        return IncomeDecision(status, candidate)
+    if values:
+        return IncomeDecision("ambiguous")
+    if _INCOME_ANCHOR.search(text) or re.search(r"\bsaa?lana\b.*(?:lakh|rup|aaee)",text,re.I):
+        return IncomeDecision("invalid" if re.search(r"\d", text) else "unknown")
+    return IncomeDecision("absent")
+
+
+def normalize_income_details(text, *, mentions=None):
+    decision = interpret_income(text, mentions=mentions)
+    return decision.candidate if decision.status == "valid" else None
 
 
 def has_correction_cue(text: str) -> bool:

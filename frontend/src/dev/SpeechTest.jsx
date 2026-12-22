@@ -28,8 +28,14 @@ function Result({ row }) {
     <p dir="auto">{row.transcript || 'No transcript'}</p>
     {row.roman && <p><b>Roman Hindi</b> {row.roman}</p>}
     {flags.length > 0 && <p className="st-warning">{flags.map(code => warnings[code] || code).join(' · ')}</p>}
+    <details><summary>Normalized transcript</summary><p dir="auto">{row.normalized || '—'}</p></details>
+    {row.income_status !== 'absent' && <p>
+      Income interpretation · {row.income_status} {row.candidate != null && <b>{row.candidate} · {row.currency}</b>}
+      {row.currency === 'conflict' && ' · Confirm whether you meant Indian rupees.'}
+      {row.currency && row.currency !== 'INR' && ' No INR amount accepted.'}
+    </p>}
     <h4>Extracted information</h4><Facts values={row.extracted}/>
-    <p>{row.mismatches.length ? 'Check ' + row.mismatches.join(', ').replaceAll('_', ' ') : 'Expected fields match'}</p>
+    <p>{row.mismatches.length ? 'Check ' + row.mismatches.join(', ').replaceAll('_', ' ') : 'Expected fields match · No facts confirmed in this test'}</p>
     <dl>
       {Object.entries(row.errors).map(([name, [n, d]]) => <div key={name}>
         <dt>{name.replace('_', ' ').toUpperCase()}</dt><dd>{d ? (100*n/d).toFixed(1)+'%' : '—'} ({n}/{d})</dd>

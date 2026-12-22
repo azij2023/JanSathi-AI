@@ -34,7 +34,7 @@ def confirm(t, key):
                          f"मैंने समझा कि {hi} में {n} प्रतिशत अंक मिले। क्या यह सही है?",
                          f"Maine samjha ki {mix} mein {n} percent marks aaye. Kya yeh sahi hai?")
     elif key == "income_amount":
-        n = f"{value:g}"
+        n = str(int(value)) if value == int(value) else str(value)
         owner = facts.get("income_owner")
         period = facts.get("income_period")
         if owner in {"family", "personal"}:
@@ -44,6 +44,8 @@ def confirm(t, key):
         whose = {"family": ("family ", "परिवार की ", "family ki "),
                  "personal": ("personal ", "आपकी व्यक्तिगत ", "aapki personal ")}.get(owner, ("", "", ""))
         when = {"annual": (" a year", " सालाना", " saalana"),
+                "daily": (" daily", " प्रतिदिन", " daily"),
+                "weekly": (" weekly", " प्रति सप्ताह", " weekly"),
                 "monthly": (" a month", " प्रति माह", " har mahine")}.get(period, ("", "", ""))
         approx = ("about ", "लगभग ", "lagbhag ") if facts.get("income_approximate") else ("", "", "")
         question = local(t, f"Is the {whose[0]}income {approx[0]}₹{n}{when[0]}?",

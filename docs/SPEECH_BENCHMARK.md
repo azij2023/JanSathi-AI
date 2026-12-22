@@ -1,5 +1,7 @@
 # Speech benchmark · Step 19.6
 
+[Step 19.7A replay](CURRENCY_NORMALIZATION.md) measures updated extraction on 537 retained transcripts. The original results below are preserved. The new replay shows improved precision and reduced recall with unchanged numerical hit counts.
+
 ## Run a guided test
 
 Open [Speech test](http://127.0.0.1:5173/speech-test) on the development machine. Choose Hindi, Hinglish or English. Read the line in Latin letters. Expand **Original Hindi** to compare the script. Use **Start recording** only when ready. Stop, play back locally or record again. A file picker accepts authorized audio. **Run comparison** sends the clip to the loopback server once. The two models receive the same decoded samples in sequence. A missing model is shown as unavailable. Check the output, especially the person, class, amounts, percentages and negative words.
