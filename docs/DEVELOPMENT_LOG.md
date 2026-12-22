@@ -510,3 +510,13 @@ Integrated the supplied nine-report design into the shared React screen and prin
 Regenerated [nine synthetic PDFs](../artifacts/sample_reports/) under the exact reference filenames. Inspected all 28 pages, aligned the provisional indicators, adjusted line wrapping and checked the final output again. The [PDF checks](../evaluation/sample_reports.py) validated page sizes, counts, warning and disclaimer text, internal destinations, source bookmarks and page numbers. Removed only the nine obsolete Step 17 synthetic PDF exports after validation. The supplied archive, knowledge records and input fixtures were preserved.
 
 Passed 475 backend tests, 26 frontend tests, frontend production build, lint, Python dependency checks and the npm dependency tree check. Chrome also exercised a temporary public report, Hindi switching, simulated speech controls, save, resume, marks correction and deletion. No paid services or live Groq requests were used.
+
+## Step 18 — Evaluation dashboard, knowledge graph and explainable traces
+
+Replaced the placeholder at `/evaluation` with six development views. Added a guarded read-only FastAPI router, typed projections, cached offline results, a React Flow pathway explorer and Recharts comparisons. The [dashboard guide](EVALUATION_DASHBOARD.md) includes screenshots, startup and reproduction instructions.
+
+Recorded 13 scenarios and 14 turns through the existing offline workflow. The normal workflow has no recorder. Graph coverage was 29/29 material nodes across 37 records and 82 edges. Hybrid retrieval matched 33/34 at rank one and 34/34 at rank three. Policy, document and report checks matched 54/54, 48/48 and 40/40. The workflow benchmark completed 25 turns. Temporary SQLite checks completed for 10, 100 and 1,000 synthetic sessions.
+
+Preserved archived results. The repeated Step 7.5 set yielded 32/36 intent, 87.5% field F1 and 16/18 document states. F33 expects pending despite future-intent wording. The Step 7.3 rerun returned 46/60 development and 4/12 held-out intent matches. Twenty intents were unknown. Four previously failed hybrid examples matched their expected fields on deterministic replay. Live reliability and multilingual speech accuracy remain unverified.
+
+Validation passed 503 backend tests including local E5, 34 frontend tests, production build, lint, pip check and npm dependency checks. Chrome exercised six tabs, service changes, evidence links, traces, charts, failures, assistant and report navigation at 1440, 820 and 390 pixels. A tablet rerun exposed a node measurement race during service changes. The graph now initializes node sizes and owns its measured layout per view. No paid services, new model downloads or live Groq calls were used.

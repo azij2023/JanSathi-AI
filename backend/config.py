@@ -22,6 +22,7 @@ GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b").strip() or "openai/gp
 # read the demonstration pack, so fictional content cannot become guidance.
 KNOWLEDGE_MODE = os.getenv("KNOWLEDGE_MODE", "demo").strip().casefold()
 KNOWLEDGE_PACK_PATH = os.getenv("KNOWLEDGE_PACK_PATH", "").strip() or None
+EVALUATION_ENABLED = os.getenv("EVALUATION_ENABLED", "").strip().lower() in {"true", "1", "yes"}
 
 
 def _positive_float(name: str, default: float) -> float:

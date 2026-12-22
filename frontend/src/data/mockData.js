@@ -6,14 +6,3 @@ export const journeyStages = [
   { id: 'documents', number: '05', icon: 'FolderOpen' },
   { id: 'report', number: '06', icon: 'FileText' },
 ]
-
-export const evaluationSections = [
-  ['testResults', 'Test case results'],
-  ['intentAccuracy', 'Intent identification accuracy'],
-  ['entityAccuracy', 'Entity extraction accuracy'],
-  ['checklistAccuracy', 'Document checklist accuracy'],
-  ['evidenceCoverage', 'Evidence coverage'],
-  ['latency', 'Response latency'],
-  ['tokens', 'API token usage'],
-  ['cost', 'Operating cost'],
-]

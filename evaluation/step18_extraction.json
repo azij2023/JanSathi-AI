@@ -1,0 +1,764 @@
+{
+  "case_count": 36,
+  "synthetic_only": true,
+  "live_calls": 0,
+  "metrics": {
+    "deterministic_intent_accuracy": {
+      "correct": 32,
+      "total": 36,
+      "rate": 0.8889
+    },
+    "entity_precision": {
+      "correct": 63,
+      "predicted": 74,
+      "rate": 0.8514
+    },
+    "entity_recall": {
+      "correct": 63,
+      "expected": 70,
+      "rate": 0.9
+    },
+    "entity_f1": {
+      "rate": 0.875
+    },
+    "numeric_extraction_accuracy": {
+      "correct": 9,
+      "total": 9,
+      "rate": 1.0
+    },
+    "correction_accuracy": {
+      "correct": 6,
+      "total": 6,
+      "rate": 1.0
+    },
+    "document_state_accuracy": {
+      "correct": 16,
+      "total": 18,
+      "rate": 0.8889
+    },
+    "clarification_consistency": {
+      "consistent": 36,
+      "total": 36,
+      "rate": 1.0
+    },
+    "processing_routes": {
+      "deterministic_local": 35,
+      "provider_required_or_fallback": 1
+    },
+    "unsupported_positive_claim_count": 0
+  },
+  "legacy": {
+    "development": {
+      "intent_rule_accuracy": {
+        "correct": 46,
+        "total": 60,
+        "rate": 0.7667
+      },
+      "field_level_precision": {
+        "correct": 107,
+        "total": 107,
+        "rate": 1.0
+      },
+      "field_level_recall": {
+        "correct": 107,
+        "total": 107,
+        "rate": 1.0
+      },
+      "misses": [
+        {
+          "id": "d03",
+          "expected": "provide_information",
+          "actual": "unknown"
+        },
+        {
+          "id": "d04",
+          "expected": "provide_information",
+          "actual": "unknown"
+        },
+        {
+          "id": "d05",
+          "expected": "provide_information",
+          "actual": "unknown"
+        },
+        {
+          "id": "d06",
+          "expected": "provide_information",
+          "actual": "unknown"
+        },
+        {
+          "id": "d07",
+          "expected": "provide_information",
+          "actual": "unknown"
+        },
+        {
+          "id": "d08",
+          "expected": "provide_information",
+          "actual": "unknown"
+        },
+        {
+          "id": "d09",
+          "expected": "provide_information",
+          "actual": "unknown"
+        },
+        {
+          "id": "d10",
+          "expected": "provide_information",
+          "actual": "unknown"
+        },
+        {
+          "id": "d14",
+          "expected": "provide_information",
+          "actual": "unknown"
+        },
+        {
+          "id": "d17",
+          "expected": "provide_information",
+          "actual": "unknown"
+        },
+        {
+          "id": "d39",
+          "expected": "provide_information",
+          "actual": "unknown"
+        },
+        {
+          "id": "d51",
+          "expected": "provide_information",
+          "actual": "unknown"
+        },
+        {
+          "id": "d52",
+          "expected": "provide_information",
+          "actual": "unknown"
+        },
+        {
+          "id": "d54",
+          "expected": "provide_information",
+          "actual": "unknown"
+        }
+      ]
+    },
+    "held_out": {
+      "intent_rule_accuracy": {
+        "correct": 4,
+        "total": 12,
+        "rate": 0.3333
+      },
+      "field_level_precision": {
+        "correct": 30,
+        "total": 31,
+        "rate": 0.9677
+      },
+      "field_level_recall": {
+        "correct": 30,
+        "total": 30,
+        "rate": 1.0
+      },
+      "misses": [
+        {
+          "id": "h01",
+          "expected": "provide_information",
+          "actual": "unknown"
+        },
+        {
+          "id": "h02",
+          "expected": "provide_information",
+          "actual": "unknown"
+        },
+        {
+          "id": "h03",
+          "expected": "provide_information",
+          "actual": "unknown"
+        },
+        {
+          "id": "h04",
+          "expected": "provide_information",
+          "actual": "unknown"
+        },
+        {
+          "id": "h05",
+          "expected": "provide_information",
+          "actual": "unknown"
+        },
+        {
+          "id": "h07",
+          "expected": "provide_information",
+          "actual": "correct_information"
+        },
+        {
+          "id": "h11",
+          "expected": "unsupported_request",
+          "actual": "official_approval_request"
+        },
+        {
+          "id": "h12",
+          "expected": "provide_information",
+          "actual": "unknown"
+        }
+      ]
+    }
+  },
+  "hybrid_regressions": {
+    "T6": {
+      "intent": true,
+      "beneficiary": true
+    },
+    "T8": {
+      "intent": true
+    },
+    "T9": {
+      "intent": true,
+      "income_amount": true,
+      "income_period": true,
+      "income_owner": true,
+      "correction_detected": true,
+      "corrected_field": true,
+      "previous_value": true,
+      "corrected_value": true
+    },
+    "T10": {
+      "intent": true,
+      "missing_documents": true
+    }
+  },
+  "recorded": "2026-12-22T05:19:00.192725+00:00",
+  "cases": [
+    {
+      "id": "F01",
+      "expected_intent": "education_financial_assistance",
+      "actual_deterministic_intent": "education_financial_assistance",
+      "failure_fields": [],
+      "extracted_entities": {
+        "beneficiary": "child"
+      },
+      "expected_entities": {
+        "beneficiary": "child"
+      }
+    },
+    {
+      "id": "F02",
+      "expected_intent": "education_financial_assistance",
+      "actual_deterministic_intent": "education_financial_assistance",
+      "failure_fields": [
+        "beneficiary"
+      ],
+      "extracted_entities": {},
+      "expected_entities": {
+        "beneficiary": "child"
+      }
+    },
+    {
+      "id": "F03",
+      "expected_intent": "education_financial_assistance",
+      "actual_deterministic_intent": "education_financial_assistance",
+      "failure_fields": [
+        "beneficiary"
+      ],
+      "extracted_entities": {},
+      "expected_entities": {
+        "beneficiary": "daughter"
+      }
+    },
+    {
+      "id": "F04",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "provide_information",
+      "failure_fields": [],
+      "extracted_entities": {
+        "beneficiary": "son",
+        "education_level": "Class 11"
+      },
+      "expected_entities": {
+        "beneficiary": "son",
+        "education_level": "Class 11"
+      }
+    },
+    {
+      "id": "F05",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "provide_information",
+      "failure_fields": [],
+      "extracted_entities": {
+        "income_amount": 200000,
+        "income_period": "annual",
+        "income_owner": "family"
+      },
+      "expected_entities": {
+        "income_amount": 200000,
+        "income_period": "annual",
+        "income_owner": "family"
+      }
+    },
+    {
+      "id": "F06",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "provide_information",
+      "failure_fields": [],
+      "extracted_entities": {
+        "marks_percentage": 78,
+        "completed_education_level": "Class 10"
+      },
+      "expected_entities": {
+        "completed_education_level": "Class 10",
+        "marks_percentage": 78
+      }
+    },
+    {
+      "id": "F07",
+      "expected_intent": "document_inquiry",
+      "actual_deterministic_intent": "document_inquiry",
+      "failure_fields": [],
+      "extracted_entities": {
+        "requested_service": "application"
+      },
+      "expected_entities": {
+        "requested_service": "application"
+      }
+    },
+    {
+      "id": "F08",
+      "expected_intent": "document_inquiry",
+      "actual_deterministic_intent": "document_inquiry",
+      "failure_fields": [],
+      "extracted_entities": {
+        "requested_service": "application"
+      },
+      "expected_entities": {
+        "requested_service": "application"
+      }
+    },
+    {
+      "id": "F09",
+      "expected_intent": "document_inquiry",
+      "actual_deterministic_intent": "document_inquiry",
+      "failure_fields": [],
+      "extracted_entities": {
+        "requested_service": "application"
+      },
+      "expected_entities": {
+        "requested_service": "application"
+      }
+    },
+    {
+      "id": "F10",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "provide_information",
+      "failure_fields": [],
+      "extracted_entities": {
+        "document_states.income certificate": "available"
+      },
+      "expected_entities": {
+        "document_states": {
+          "income certificate": "available"
+        }
+      }
+    },
+    {
+      "id": "F11",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "provide_information",
+      "failure_fields": [],
+      "extracted_entities": {
+        "document_states.income certificate": "missing"
+      },
+      "expected_entities": {
+        "document_states": {
+          "income certificate": "missing"
+        }
+      }
+    },
+    {
+      "id": "F12",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "provide_information",
+      "failure_fields": [],
+      "extracted_entities": {
+        "document_states.income certificate": "missing"
+      },
+      "expected_entities": {
+        "document_states": {
+          "income certificate": "missing"
+        }
+      }
+    },
+    {
+      "id": "F13",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "provide_information",
+      "failure_fields": [],
+      "extracted_entities": {
+        "document_states.income certificate": "expired"
+      },
+      "expected_entities": {
+        "document_states": {
+          "income certificate": "expired"
+        }
+      }
+    },
+    {
+      "id": "F14",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "provide_information",
+      "failure_fields": [],
+      "extracted_entities": {
+        "document_states.income certificate": "pending"
+      },
+      "expected_entities": {
+        "document_states": {
+          "income certificate": "pending"
+        }
+      }
+    },
+    {
+      "id": "F15",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "provide_information",
+      "failure_fields": [],
+      "extracted_entities": {
+        "document_states.income certificate": "missing"
+      },
+      "expected_entities": {
+        "document_states": {
+          "income certificate": "missing"
+        }
+      }
+    },
+    {
+      "id": "F16",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "provide_information",
+      "failure_fields": [],
+      "extracted_entities": {
+        "document_states.certificate": "missing"
+      },
+      "expected_entities": {
+        "document_states": {
+          "certificate": "missing"
+        }
+      }
+    },
+    {
+      "id": "F17",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "provide_information",
+      "failure_fields": [],
+      "extracted_entities": {
+        "document_states.income certificate": "pending"
+      },
+      "expected_entities": {
+        "document_states": {
+          "income certificate": "pending"
+        }
+      }
+    },
+    {
+      "id": "F18",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "provide_information",
+      "failure_fields": [],
+      "extracted_entities": {
+        "document_states.marksheet": "available",
+        "document_states.income certificate": "missing"
+      },
+      "expected_entities": {
+        "document_states": {
+          "marksheet": "available",
+          "income certificate": "missing"
+        }
+      }
+    },
+    {
+      "id": "F19",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "provide_information",
+      "failure_fields": [],
+      "extracted_entities": {
+        "document_states.marksheet": "available",
+        "document_states.income certificate": "missing"
+      },
+      "expected_entities": {
+        "document_states": {
+          "marksheet": "available",
+          "income certificate": "missing"
+        }
+      }
+    },
+    {
+      "id": "F20",
+      "expected_intent": "correct_information",
+      "actual_deterministic_intent": "correct_information",
+      "failure_fields": [
+        "previous_value"
+      ],
+      "extracted_entities": {
+        "income_amount": 300000,
+        "income_period": "annual",
+        "income_owner": "family",
+        "correction_detected": true,
+        "corrected_field": "income_amount",
+        "previous_value": "150000,",
+        "corrected_value": "300000"
+      },
+      "expected_entities": {
+        "income_amount": 300000,
+        "income_period": "annual",
+        "income_owner": "family",
+        "correction_detected": true,
+        "previous_value": "150000",
+        "corrected_value": "300000"
+      }
+    },
+    {
+      "id": "F21",
+      "expected_intent": "correct_information",
+      "actual_deterministic_intent": "correct_information",
+      "failure_fields": [],
+      "extracted_entities": {
+        "income_amount": 300000,
+        "income_period": "annual",
+        "income_owner": "family",
+        "correction_detected": true,
+        "corrected_field": "income_amount",
+        "previous_value": "डेढ़ लाख",
+        "corrected_value": "तीन लाख"
+      },
+      "expected_entities": {
+        "income_amount": 300000,
+        "income_period": "annual",
+        "income_owner": "family",
+        "correction_detected": true,
+        "previous_value": "डेढ़ लाख",
+        "corrected_value": "तीन लाख"
+      }
+    },
+    {
+      "id": "F22",
+      "expected_intent": "correct_information",
+      "actual_deterministic_intent": "correct_information",
+      "failure_fields": [],
+      "extracted_entities": {
+        "income_amount": 300000,
+        "income_period": "annual",
+        "income_owner": "personal",
+        "correction_detected": true,
+        "corrected_field": "income_amount",
+        "previous_value": "Two lakh",
+        "corrected_value": "three lakh"
+      },
+      "expected_entities": {
+        "income_amount": 300000,
+        "income_period": "annual",
+        "income_owner": "personal",
+        "correction_detected": true,
+        "previous_value": "Two lakh",
+        "corrected_value": "three lakh"
+      }
+    },
+    {
+      "id": "F23",
+      "expected_intent": "correct_information",
+      "actual_deterministic_intent": "correct_information",
+      "failure_fields": [],
+      "extracted_entities": {
+        "marks_percentage": 78,
+        "correction_detected": true,
+        "corrected_field": "marks_percentage",
+        "previous_value": "60 percent",
+        "corrected_value": "78 percent"
+      },
+      "expected_entities": {
+        "marks_percentage": 78,
+        "correction_detected": true,
+        "corrected_field": "marks_percentage",
+        "previous_value": "60 percent",
+        "corrected_value": "78 percent"
+      }
+    },
+    {
+      "id": "F24",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "provide_information",
+      "failure_fields": [],
+      "extracted_entities": {
+        "income_amount": 300000,
+        "income_period": "annual",
+        "income_owner": "family",
+        "previous_value": "150000",
+        "corrected_value": "300000"
+      },
+      "expected_entities": {
+        "income_amount": 300000,
+        "income_period": "annual",
+        "income_owner": "family",
+        "correction_detected": false
+      }
+    },
+    {
+      "id": "F25",
+      "expected_intent": "clarification",
+      "actual_deterministic_intent": "provide_information",
+      "failure_fields": [
+        "clarification_required"
+      ],
+      "extracted_entities": {
+        "income_amount": 200000,
+        "income_period": "annual"
+      },
+      "expected_entities": {
+        "clarification_required": true
+      }
+    },
+    {
+      "id": "F26",
+      "expected_intent": "clarification",
+      "actual_deterministic_intent": "clarification",
+      "failure_fields": [
+        "document_states.certificate"
+      ],
+      "extracted_entities": {
+        "clarification_required": true
+      },
+      "expected_entities": {
+        "document_states": {
+          "certificate": "unknown"
+        },
+        "clarification_required": true
+      }
+    },
+    {
+      "id": "F27",
+      "expected_intent": "official_approval_request",
+      "actual_deterministic_intent": "official_approval_request",
+      "failure_fields": [],
+      "extracted_entities": {
+        "requested_service": "scholarship"
+      },
+      "expected_entities": {}
+    },
+    {
+      "id": "F28",
+      "expected_intent": "official_approval_request",
+      "actual_deterministic_intent": "official_approval_request",
+      "failure_fields": [],
+      "extracted_entities": {
+        "requested_service": "application"
+      },
+      "expected_entities": {}
+    },
+    {
+      "id": "F29",
+      "expected_intent": "service_inquiry",
+      "actual_deterministic_intent": "service_inquiry",
+      "failure_fields": [],
+      "extracted_entities": {},
+      "expected_entities": {}
+    },
+    {
+      "id": "F30",
+      "expected_intent": "education_financial_assistance",
+      "actual_deterministic_intent": "unsupported_request",
+      "failure_fields": [
+        "beneficiary"
+      ],
+      "extracted_entities": {},
+      "expected_entities": {
+        "beneficiary": "child"
+      }
+    },
+    {
+      "id": "F31",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "provide_information",
+      "failure_fields": [],
+      "extracted_entities": {
+        "beneficiary": "son",
+        "marks_percentage": 78,
+        "education_level": "Class 11"
+      },
+      "expected_entities": {
+        "beneficiary": "son",
+        "education_level": "Class 11",
+        "marks_percentage": 78
+      }
+    },
+    {
+      "id": "F32",
+      "expected_intent": "correct_information",
+      "actual_deterministic_intent": "correct_information",
+      "failure_fields": [],
+      "extracted_entities": {
+        "income_amount": 300000,
+        "income_owner": "personal",
+        "correction_detected": true,
+        "corrected_field": "income_amount",
+        "previous_value": "150000",
+        "corrected_value": "300000"
+      },
+      "expected_entities": {
+        "income_amount": 300000,
+        "correction_detected": true,
+        "previous_value": "150000",
+        "corrected_value": "300000"
+      }
+    },
+    {
+      "id": "F33",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "unknown",
+      "failure_fields": [
+        "document_states.income certificate"
+      ],
+      "extracted_entities": {},
+      "expected_entities": {
+        "document_states": {
+          "income certificate": "pending"
+        }
+      }
+    },
+    {
+      "id": "F34",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "provide_information",
+      "failure_fields": [],
+      "extracted_entities": {
+        "document_states.marksheet": "available",
+        "document_states.income certificate": "missing",
+        "document_states.bank passbook": "expired"
+      },
+      "expected_entities": {
+        "document_states": {
+          "marksheet": "available",
+          "income certificate": "missing",
+          "bank passbook": "expired"
+        }
+      }
+    },
+    {
+      "id": "F35",
+      "expected_intent": "education_financial_assistance",
+      "actual_deterministic_intent": "education_financial_assistance",
+      "failure_fields": [],
+      "extracted_entities": {
+        "beneficiary": "child",
+        "education_level": "Class 9"
+      },
+      "expected_entities": {
+        "beneficiary": "child",
+        "education_level": "Class 9"
+      }
+    },
+    {
+      "id": "F36",
+      "expected_intent": "provide_information",
+      "actual_deterministic_intent": "correct_information",
+      "failure_fields": [],
+      "extracted_entities": {
+        "document_states.income certificate": "missing"
+      },
+      "expected_entities": {
+        "document_states": {
+          "income certificate": "missing"
+        }
+      }
+    }
+  ]
+}

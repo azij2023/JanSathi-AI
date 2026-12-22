@@ -1,39 +1,71 @@
-import { Activity, GitBranch, History, Gauge, ShieldCheck } from 'lucide-react'
-import { evaluationSections } from '../data/mockData'
-import StatusBadge from '../components/common/StatusBadge'
+import { useResource, formatMetric } from '../evaluation/data'
+import { lazy, Suspense, useState } from 'react'
+import { LayoutDashboard, Network, Route, BookOpen, ChartColumn, CircleAlert, FlaskConical,
+  Layers, ShieldCheck, Waypoints, ListChecks, Languages, Timer, Search, Split } from 'lucide-react'
+import { Resource, Provenance } from '../evaluation/shared'
+import '../evaluation/dashboard.css'
 
-function EvaluationPage({ t }) {
-  const icons = [Activity, Gauge, Gauge, ShieldCheck, ShieldCheck, Gauge, Activity, Activity]
-  const labels = [t.evalTestResults, t.evalIntent, t.evalEntity, t.evalChecklist, t.evalEvidence, t.evalLatency, t.evalTokens, t.evalCost]
-  return (
-    <div className="page-wrap secondary-page evaluation-page">
-      <div className="page-intro secondary-intro">
-        <span className="eyebrow"><span className="eyebrow-line" />{t.evaluationEyebrow}</span>
-        <div className="page-title-row"><div><h1>{t.evaluationTitle}</h1><p>{t.evaluationIntro}</p></div><StatusBadge tone="neutral" dot>{t.notEvaluated}</StatusBadge></div>
-      </div>
-      <section className="evaluation-section" aria-labelledby="evaluation-measures-heading">
-        <div className="section-heading"><div><span className="section-kicker">01 — QUALITY</span><h2 id="evaluation-measures-heading">{t.evaluationResults}</h2></div><span className="section-note">{t.notEvaluated}</span></div>
-        <div className="evaluation-grid">
-          {evaluationSections.map(([key, fallback], index) => {
-            const Icon = icons[index]
-            return <article className="panel evaluation-card" key={key}><span className="evaluation-card-icon"><Icon size={18} aria-hidden="true" /></span><span className="evaluation-label">{labels[index] || fallback}</span><strong>{t.notEvaluated}</strong></article>
-          })}
-        </div>
-      </section>
-      <div className="evaluation-bottom-grid">
-        <section className="panel evaluation-placeholder" aria-labelledby="graph-heading">
-          <div className="panel-heading"><h2 id="graph-heading">{t.graphTitle}</h2><GitBranch size={17} aria-hidden="true" /></div>
-          <div className="placeholder-visual" aria-hidden="true"><span /><span /><span /><i /><i /><i /></div>
-          <h3>{t.graphEmpty}</h3><p>{t.graphHint}</p>
-        </section>
-        <section className="panel evaluation-placeholder" aria-labelledby="audit-heading">
-          <div className="panel-heading"><h2 id="audit-heading">{t.auditTitle}</h2><History size={17} aria-hidden="true" /></div>
-          <div className="audit-empty-mark" aria-hidden="true"><History size={23} /></div>
-          <h3>{t.auditEmpty}</h3><p>{t.auditHint}</p>
-        </section>
-      </div>
-    </div>
-  )
+const tabs = [
+  ['overview', 'Overview', LayoutDashboard, Overview],
+  ['graph', 'Knowledge Graph', Network, lazy(() => import('../evaluation/Graph'))],
+  ['trace', 'Reasoning Trace', Route, lazy(() => import('../evaluation/Trace'))],
+  ['evidence', 'Evidence Explorer', BookOpen, lazy(() => import('../evaluation/Evidence'))],
+  ['benchmarks', 'Benchmark Analytics', ChartColumn, lazy(() => import('../evaluation/Analytics'))],
+  ['failures', 'Failure Analysis', CircleAlert, lazy(() => import('../evaluation/Failures'))],
+]
+const icons = { Knowledge: [Layers, Waypoints, ShieldCheck, ListChecks], Understanding: [Languages],
+  Retrieval: [Search], Assessments: [ListChecks], 'Turn latency': [Timer], Routing: [Split] }
+
+export function Overview({ rows }) {
+  return <div className="ev-overview">
+    {[...new Set(rows.map(r => r.group))].map(group => <section key={group}>
+      <h2>{group === 'Retrieval' ? 'Hybrid retrieval' : group}
+        {group === 'Routing' && <span className="ev-pill">Historical provider run</span>}</h2>
+      <div className="ev-cards">{rows.filter(r => r.group === group).map((m, i) => {
+        const Icon = icons[group]?.[i] || icons[group]?.[0] || CircleAlert
+        return <article className="ev-box" key={m.name}>
+          <div className="ev-row"><Icon size={17}/>{m.name}</div>
+          <strong>{formatMetric(m)}</strong>{m.denominator != null && <small>{m.numerator} / {m.denominator}</small>}
+          <Provenance metric={m}/>
+        </article>
+      })}</div>
+    </section>)}
+    <p>Open any source label for the method and limitations. Each benchmark measures a different task.</p>
+  </div>
 }
 
-export default EvaluationPage
+export function Dashboard({ rows }) {
+  const [{ tab, params }, setPage] = useState({ tab: 'overview', params: {} })
+  const navigate = (tab, params = {}) => {
+    setPage({ tab, params })
+    document.getElementById('ev-' + tab)?.focus()
+  }
+  const Panel = tabs.find(t => t[0] === tab)[3]
+  return <>
+    <div role="tablist" aria-label="Evaluation views" className="ev-tabs" onKeyDown={event => {
+      const i = tabs.findIndex(t => t[0] === tab)
+      const next = { ArrowLeft: i-1, ArrowRight: i+1, Home: 0, End: tabs.length-1 }[event.key]
+      if (next !== undefined) {
+        event.preventDefault()
+        navigate(tabs[(next + tabs.length) % tabs.length][0])
+      }
+    }}>
+      {tabs.map(([key, label, Icon]) => <button role="tab" key={key} id={'ev-' + key} aria-controls="ev-content"
+        aria-selected={tab === key} tabIndex={tab === key ? 0 : -1} onClick={() => navigate(key)}><Icon size={16}/>{label}</button>)}
+    </div>
+    <div id="ev-content" role="tabpanel" aria-labelledby={'ev-' + tab} tabIndex={0}>
+      <Suspense fallback={<p role="status">Loading view…</p>}><Panel rows={rows} navigate={navigate} {...params}/></Suspense>
+    </div>
+  </>
+}
+
+export default function EvaluationPage() {
+  const state = useResource('overview')
+  return <div className="page-wrap ev" lang="en">
+    <header className="ev-header"><div><span className="eyebrow"><span className="eyebrow-line"/>DEVELOPMENT ONLY</span>
+      <h1>Evaluation dashboard</h1></div>
+      <div className="ev-warning"><FlaskConical size={19}/><div><b>Fictional demonstration</b><br/>Synthetic data only · No official decisions</div></div>
+    </header>
+    <Resource state={state}>{rows => <Dashboard rows={rows}/>}</Resource>
+  </div>
+}

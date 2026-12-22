@@ -1,0 +1,4822 @@
+[
+  {
+    "id": "complete",
+    "title": "Complete student support request",
+    "fixture": "canonical",
+    "recorded": "2026-12-22T05:17:42.783882+00:00",
+    "synthetic": true,
+    "version": "1.0.0",
+    "turns": [
+      {
+        "message": "What documents are needed?",
+        "language": "en",
+        "ms": 7912.478,
+        "stages": [
+          {
+            "node": "initialize",
+            "title": "Input & safety checks",
+            "status": "deterministic",
+            "inputs": {
+              "preferred_language": "en",
+              "selected_service_id": "demo-student-support-a",
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "document_statuses": {
+                "identity card": "available",
+                "income certificate": "available",
+                "marksheet": "available",
+                "admission certificate": "available",
+                "bank proof": "available"
+              },
+              "current_message": "What documents are needed?"
+            },
+            "outputs": {
+              "current_intent": "unknown",
+              "operation": "",
+              "next": "extract"
+            },
+            "ms": 0.407,
+            "explanation": "Check authority boundaries and whether a short reply answers a pending question.",
+            "sources": []
+          },
+          {
+            "node": "extract",
+            "title": "Language, intent & extraction",
+            "status": "deterministic",
+            "inputs": {
+              "preferred_language": "en",
+              "current_message": "What documents are needed?"
+            },
+            "outputs": {
+              "current_intent": "document_inquiry",
+              "processing_route": "deterministic",
+              "incoming": {},
+              "documents": {},
+              "correction": false,
+              "next": "merge",
+              "detected_language": "en"
+            },
+            "ms": 0.35,
+            "explanation": "Use the offline extractor. The preferred reply language is supplied separately.",
+            "sources": []
+          },
+          {
+            "node": "merge",
+            "title": "Normalize & update memory",
+            "status": "deterministic",
+            "inputs": {
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "incoming": {},
+              "correction": false
+            },
+            "outputs": {
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "conflicting_facts": {},
+              "changed": [],
+              "next": "knowledge"
+            },
+            "ms": 0.007,
+            "explanation": "Merge reported fields and flag contradictions before reassessment.",
+            "sources": []
+          },
+          {
+            "node": "knowledge",
+            "title": "Service & graph scope",
+            "status": "deterministic",
+            "inputs": {
+              "selected_service_id": "demo-student-support-a",
+              "knowledge_mode": "demo"
+            },
+            "outputs": {
+              "selected_service_id": "demo-student-support-a",
+              "candidate_service_ids": [
+                "demo-student-support-a",
+                "demo-student-support-b"
+              ],
+              "knowledge_pack_version": "1.0.0",
+              "next": "assess"
+            },
+            "ms": 0.035,
+            "explanation": "Check the pack mode and find active services. A seeded service can be retained.",
+            "sources": []
+          },
+          {
+            "node": "assess",
+            "title": "Policy & document readiness",
+            "status": "deterministic",
+            "inputs": {
+              "selected_service_id": "demo-student-support-a",
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "document_statuses": {
+                "identity card": "available",
+                "income certificate": "available",
+                "marksheet": "available",
+                "admission certificate": "available",
+                "bank proof": "available"
+              }
+            },
+            "outputs": {
+              "document_conflicts": {},
+              "policy_missing_fields": [],
+              "applicable_exceptions": [],
+              "next": "retrieve",
+              "requirements": {
+                "req-a-education": "HUMAN_REVIEW",
+                "req-a-income": "APPEARS_SATISFIED",
+                "req-a-marks": "APPEARS_SATISFIED",
+                "req-a-status": "HUMAN_REVIEW"
+              },
+              "documents": {
+                "doc-admission": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-bank": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": [
+                    "exception-minor-bank-proof"
+                  ]
+                },
+                "doc-identity": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-income": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-marksheet": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                }
+              },
+              "readiness": {
+                "numerator": 5,
+                "denominator": 5,
+                "unresolved": 0,
+                "percentage": 100.0,
+                "status": "assessed"
+              },
+              "action": "summary"
+            },
+            "ms": 8.156,
+            "explanation": "Apply linked rules, exceptions and self-reported document states. Compare pack versions.",
+            "sources": [
+              "src-documents",
+              "src-exception",
+              "src-facts",
+              "src-rule-a"
+            ]
+          },
+          {
+            "node": "retrieve",
+            "title": "Retrieval & citation validation",
+            "status": "executed",
+            "inputs": {
+              "current_intent": "document_inquiry",
+              "selected_service_id": "demo-student-support-a",
+              "current_message": "What documents are needed?"
+            },
+            "outputs": {
+              "evidence_references": [
+                [
+                  "src-actions",
+                  7,
+                  "actions"
+                ],
+                [
+                  "src-documents",
+                  3,
+                  "documents"
+                ],
+                [
+                  "src-rule-a",
+                  4,
+                  "pathway-a-values"
+                ]
+              ],
+              "methods": [
+                "lexical",
+                "semantic",
+                "graph"
+              ],
+              "next": "finalize"
+            },
+            "ms": 7894.186,
+            "explanation": "Search within the service and check source identity, scope and passage text.",
+            "sources": [
+              "src-actions",
+              "src-documents",
+              "src-rule-a"
+            ]
+          },
+          {
+            "node": "finalize",
+            "title": "Final response",
+            "status": "deterministic",
+            "inputs": {
+              "current_intent": "document_inquiry",
+              "response_type": "acknowledgement"
+            },
+            "outputs": {
+              "assistant_response": "[Fictional demo] Related records, not confirmed requirements: Identity proof, Income certificate, Academic marksheet, Admission certificate, Bank account proof, School enrollment letter, Guardian account proof",
+              "next": "end"
+            },
+            "ms": 0.009,
+            "explanation": "Mark the response as fictional and end this turn.",
+            "sources": []
+          },
+          {
+            "node": "question",
+            "title": "Missing information & next action",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          },
+          {
+            "node": "respond",
+            "title": "Contextual reply",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          }
+        ],
+        "decisions": [
+          {
+            "name": "Education level",
+            "requirement": "req-a-education",
+            "value": "Class 11",
+            "rules": [],
+            "outcome": "HUMAN_REVIEW",
+            "reason": "no_executable_rule",
+            "explanation": "needs human review",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-facts"
+            ]
+          },
+          {
+            "name": "Annual family income",
+            "requirement": "req-a-income",
+            "value": 150000,
+            "rules": [
+              {
+                "truth": "TRUE",
+                "reasons": [],
+                "rule_id": "rule-a-income-band",
+                "field": "annual_family_income",
+                "operator": "between",
+                "expected_value": [
+                  0,
+                  300000
+                ],
+                "unit": "INR_per_year",
+                "normalized_value": "150000",
+                "conversion": null
+              }
+            ],
+            "outcome": "APPEARS_SATISFIED",
+            "reason": "APPEARS_SATISFIED",
+            "explanation": "appears satisfied",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-facts",
+              "src-rule-a"
+            ]
+          },
+          {
+            "name": "Previous examination marks",
+            "requirement": "req-a-marks",
+            "value": 78,
+            "rules": [
+              {
+                "truth": "TRUE",
+                "reasons": [],
+                "rule_id": "rule-a-marks-floor",
+                "field": "previous_marks",
+                "operator": "gte",
+                "expected_value": 70,
+                "unit": "percent",
+                "normalized_value": "78",
+                "conversion": null
+              }
+            ],
+            "outcome": "APPEARS_SATISFIED",
+            "reason": "APPEARS_SATISFIED",
+            "explanation": "appears satisfied",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-facts",
+              "src-rule-a"
+            ]
+          },
+          {
+            "name": "Student status",
+            "requirement": "req-a-status",
+            "value": "enrolled",
+            "rules": [],
+            "outcome": "HUMAN_REVIEW",
+            "reason": "no_executable_rule",
+            "explanation": "needs human review",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-exception",
+              "src-facts"
+            ]
+          }
+        ],
+        "readiness": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "action": "Review the document summary",
+        "response": "[Fictional demo] Related records, not confirmed requirements: Identity proof, Income certificate, Academic marksheet, Admission certificate, Bank account proof, School enrollment letter, Guardian account proof"
+      }
+    ]
+  },
+  {
+    "id": "income",
+    "title": "Missing annual income",
+    "fixture": "canonical",
+    "recorded": "2026-12-22T05:17:42.815454+00:00",
+    "synthetic": true,
+    "version": "1.0.0",
+    "turns": [
+      {
+        "message": "What documents are needed?",
+        "language": "en",
+        "ms": 21.316,
+        "stages": [
+          {
+            "node": "initialize",
+            "title": "Input & safety checks",
+            "status": "deterministic",
+            "inputs": {
+              "preferred_language": "en",
+              "selected_service_id": "demo-student-support-a",
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "document_statuses": {
+                "identity card": "available",
+                "income certificate": "available",
+                "marksheet": "available",
+                "admission certificate": "available",
+                "bank proof": "available"
+              },
+              "current_message": "What documents are needed?"
+            },
+            "outputs": {
+              "current_intent": "unknown",
+              "operation": "",
+              "next": "extract"
+            },
+            "ms": 0.851,
+            "explanation": "Check authority boundaries and whether a short reply answers a pending question.",
+            "sources": []
+          },
+          {
+            "node": "extract",
+            "title": "Language, intent & extraction",
+            "status": "deterministic",
+            "inputs": {
+              "preferred_language": "en",
+              "current_message": "What documents are needed?"
+            },
+            "outputs": {
+              "current_intent": "document_inquiry",
+              "processing_route": "deterministic",
+              "incoming": {},
+              "documents": {},
+              "correction": false,
+              "next": "merge",
+              "detected_language": "en"
+            },
+            "ms": 1.402,
+            "explanation": "Use the offline extractor. The preferred reply language is supplied separately.",
+            "sources": []
+          },
+          {
+            "node": "merge",
+            "title": "Normalize & update memory",
+            "status": "deterministic",
+            "inputs": {
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "incoming": {},
+              "correction": false
+            },
+            "outputs": {
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "conflicting_facts": {},
+              "changed": [],
+              "next": "knowledge"
+            },
+            "ms": 0.009,
+            "explanation": "Merge reported fields and flag contradictions before reassessment.",
+            "sources": []
+          },
+          {
+            "node": "knowledge",
+            "title": "Service & graph scope",
+            "status": "deterministic",
+            "inputs": {
+              "selected_service_id": "demo-student-support-a",
+              "knowledge_mode": "demo"
+            },
+            "outputs": {
+              "selected_service_id": "demo-student-support-a",
+              "candidate_service_ids": [
+                "demo-student-support-a",
+                "demo-student-support-b"
+              ],
+              "knowledge_pack_version": "1.0.0",
+              "next": "assess"
+            },
+            "ms": 0.023,
+            "explanation": "Check the pack mode and find active services. A seeded service can be retained.",
+            "sources": []
+          },
+          {
+            "node": "assess",
+            "title": "Policy & document readiness",
+            "status": "deterministic",
+            "inputs": {
+              "selected_service_id": "demo-student-support-a",
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "document_statuses": {
+                "identity card": "available",
+                "income certificate": "available",
+                "marksheet": "available",
+                "admission certificate": "available",
+                "bank proof": "available"
+              }
+            },
+            "outputs": {
+              "document_conflicts": {},
+              "policy_missing_fields": [
+                "annual_family_income"
+              ],
+              "applicable_exceptions": [],
+              "next": "retrieve",
+              "requirements": {
+                "req-a-education": "HUMAN_REVIEW",
+                "req-a-income": "INFORMATION_MISSING",
+                "req-a-marks": "APPEARS_SATISFIED",
+                "req-a-status": "HUMAN_REVIEW"
+              },
+              "documents": {
+                "doc-admission": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-bank": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": [
+                    "exception-minor-bank-proof"
+                  ]
+                },
+                "doc-identity": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-income": {
+                  "reported": "available",
+                  "outcome": "CLARIFICATION_REQUIRED",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-marksheet": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                }
+              },
+              "readiness": {
+                "numerator": 4,
+                "denominator": 4,
+                "unresolved": 1,
+                "percentage": null,
+                "status": "provisional"
+              },
+              "action": "collect"
+            },
+            "ms": 3.512,
+            "explanation": "Apply linked rules, exceptions and self-reported document states. Compare pack versions.",
+            "sources": [
+              "src-documents",
+              "src-exception",
+              "src-facts",
+              "src-rule-a"
+            ]
+          },
+          {
+            "node": "retrieve",
+            "title": "Retrieval & citation validation",
+            "status": "executed",
+            "inputs": {
+              "current_intent": "document_inquiry",
+              "selected_service_id": "demo-student-support-a",
+              "current_message": "What documents are needed?"
+            },
+            "outputs": {
+              "evidence_references": [
+                [
+                  "src-actions",
+                  7,
+                  "actions"
+                ],
+                [
+                  "src-documents",
+                  3,
+                  "documents"
+                ],
+                [
+                  "src-rule-a",
+                  4,
+                  "pathway-a-values"
+                ]
+              ],
+              "methods": [
+                "lexical",
+                "semantic",
+                "graph"
+              ],
+              "next": "finalize"
+            },
+            "ms": 10.714,
+            "explanation": "Search within the service and check source identity, scope and passage text.",
+            "sources": [
+              "src-actions",
+              "src-documents",
+              "src-rule-a"
+            ]
+          },
+          {
+            "node": "finalize",
+            "title": "Final response",
+            "status": "deterministic",
+            "inputs": {
+              "current_intent": "document_inquiry",
+              "response_type": "acknowledgement"
+            },
+            "outputs": {
+              "assistant_response": "[Fictional demo] Related records, not confirmed requirements: Identity proof, Income certificate, Academic marksheet, Admission certificate, Bank account proof, School enrollment letter, Guardian account proof",
+              "next": "end"
+            },
+            "ms": 0.008,
+            "explanation": "Mark the response as fictional and end this turn.",
+            "sources": []
+          },
+          {
+            "node": "question",
+            "title": "Missing information & next action",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          },
+          {
+            "node": "respond",
+            "title": "Contextual reply",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          }
+        ],
+        "decisions": [
+          {
+            "name": "Education level",
+            "requirement": "req-a-education",
+            "value": "Class 11",
+            "rules": [],
+            "outcome": "HUMAN_REVIEW",
+            "reason": "no_executable_rule",
+            "explanation": "needs human review",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-facts"
+            ]
+          },
+          {
+            "name": "Annual family income",
+            "requirement": "req-a-income",
+            "value": null,
+            "rules": [
+              {
+                "truth": "UNKNOWN",
+                "reasons": [
+                  "missing"
+                ],
+                "rule_id": "rule-a-income-band",
+                "field": "annual_family_income",
+                "operator": "between",
+                "expected_value": [
+                  0,
+                  300000
+                ],
+                "unit": "INR_per_year",
+                "normalized_value": null,
+                "conversion": null
+              }
+            ],
+            "outcome": "INFORMATION_MISSING",
+            "reason": "missing",
+            "explanation": "information is missing",
+            "exceptions": [],
+            "missing": [
+              "annual_family_income"
+            ],
+            "sources": [
+              "src-facts",
+              "src-rule-a"
+            ]
+          },
+          {
+            "name": "Previous examination marks",
+            "requirement": "req-a-marks",
+            "value": 78,
+            "rules": [
+              {
+                "truth": "TRUE",
+                "reasons": [],
+                "rule_id": "rule-a-marks-floor",
+                "field": "previous_marks",
+                "operator": "gte",
+                "expected_value": 70,
+                "unit": "percent",
+                "normalized_value": "78",
+                "conversion": null
+              }
+            ],
+            "outcome": "APPEARS_SATISFIED",
+            "reason": "APPEARS_SATISFIED",
+            "explanation": "appears satisfied",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-facts",
+              "src-rule-a"
+            ]
+          },
+          {
+            "name": "Student status",
+            "requirement": "req-a-status",
+            "value": "enrolled",
+            "rules": [],
+            "outcome": "HUMAN_REVIEW",
+            "reason": "no_executable_rule",
+            "explanation": "needs human review",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-exception",
+              "src-facts"
+            ]
+          }
+        ],
+        "readiness": {
+          "numerator": 4,
+          "denominator": 4,
+          "unresolved": 1,
+          "percentage": null,
+          "status": "provisional"
+        },
+        "action": "Clarify applicability",
+        "response": "[Fictional demo] Related records, not confirmed requirements: Identity proof, Income certificate, Academic marksheet, Admission certificate, Bank account proof, School enrollment letter, Guardian account proof"
+      }
+    ]
+  },
+  {
+    "id": "marksheet",
+    "title": "Missing academic marksheet",
+    "fixture": "canonical",
+    "recorded": "2026-12-22T05:17:42.847222+00:00",
+    "synthetic": true,
+    "version": "1.0.0",
+    "turns": [
+      {
+        "message": "What documents are needed?",
+        "language": "en",
+        "ms": 21.679,
+        "stages": [
+          {
+            "node": "initialize",
+            "title": "Input & safety checks",
+            "status": "deterministic",
+            "inputs": {
+              "preferred_language": "en",
+              "selected_service_id": "demo-student-support-a",
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "document_statuses": {
+                "identity card": "available",
+                "income certificate": "available",
+                "marksheet": "missing",
+                "admission certificate": "available",
+                "bank proof": "available"
+              },
+              "current_message": "What documents are needed?"
+            },
+            "outputs": {
+              "current_intent": "unknown",
+              "operation": "",
+              "next": "extract"
+            },
+            "ms": 0.089,
+            "explanation": "Check authority boundaries and whether a short reply answers a pending question.",
+            "sources": []
+          },
+          {
+            "node": "extract",
+            "title": "Language, intent & extraction",
+            "status": "deterministic",
+            "inputs": {
+              "preferred_language": "en",
+              "current_message": "What documents are needed?"
+            },
+            "outputs": {
+              "current_intent": "document_inquiry",
+              "processing_route": "deterministic",
+              "incoming": {},
+              "documents": {},
+              "correction": false,
+              "next": "merge",
+              "detected_language": "en"
+            },
+            "ms": 0.28,
+            "explanation": "Use the offline extractor. The preferred reply language is supplied separately.",
+            "sources": []
+          },
+          {
+            "node": "merge",
+            "title": "Normalize & update memory",
+            "status": "deterministic",
+            "inputs": {
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "incoming": {},
+              "correction": false
+            },
+            "outputs": {
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "conflicting_facts": {},
+              "changed": [],
+              "next": "knowledge"
+            },
+            "ms": 0.008,
+            "explanation": "Merge reported fields and flag contradictions before reassessment.",
+            "sources": []
+          },
+          {
+            "node": "knowledge",
+            "title": "Service & graph scope",
+            "status": "deterministic",
+            "inputs": {
+              "selected_service_id": "demo-student-support-a",
+              "knowledge_mode": "demo"
+            },
+            "outputs": {
+              "selected_service_id": "demo-student-support-a",
+              "candidate_service_ids": [
+                "demo-student-support-a",
+                "demo-student-support-b"
+              ],
+              "knowledge_pack_version": "1.0.0",
+              "next": "assess"
+            },
+            "ms": 0.028,
+            "explanation": "Check the pack mode and find active services. A seeded service can be retained.",
+            "sources": []
+          },
+          {
+            "node": "assess",
+            "title": "Policy & document readiness",
+            "status": "deterministic",
+            "inputs": {
+              "selected_service_id": "demo-student-support-a",
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "document_statuses": {
+                "identity card": "available",
+                "income certificate": "available",
+                "marksheet": "missing",
+                "admission certificate": "available",
+                "bank proof": "available"
+              }
+            },
+            "outputs": {
+              "document_conflicts": {},
+              "policy_missing_fields": [],
+              "applicable_exceptions": [],
+              "next": "retrieve",
+              "requirements": {
+                "req-a-education": "HUMAN_REVIEW",
+                "req-a-income": "APPEARS_SATISFIED",
+                "req-a-marks": "APPEARS_SATISFIED",
+                "req-a-status": "HUMAN_REVIEW"
+              },
+              "documents": {
+                "doc-admission": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-bank": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": [
+                    "exception-minor-bank-proof"
+                  ]
+                },
+                "doc-identity": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-income": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-marksheet": {
+                  "reported": "missing",
+                  "outcome": "MISSING",
+                  "alternative": null,
+                  "linked_exceptions": []
+                }
+              },
+              "readiness": {
+                "numerator": 4,
+                "denominator": 5,
+                "unresolved": 0,
+                "percentage": 80.0,
+                "status": "assessed"
+              },
+              "action": "missing"
+            },
+            "ms": 2.294,
+            "explanation": "Apply linked rules, exceptions and self-reported document states. Compare pack versions.",
+            "sources": [
+              "src-documents",
+              "src-exception",
+              "src-facts",
+              "src-rule-a"
+            ]
+          },
+          {
+            "node": "retrieve",
+            "title": "Retrieval & citation validation",
+            "status": "executed",
+            "inputs": {
+              "current_intent": "document_inquiry",
+              "selected_service_id": "demo-student-support-a",
+              "current_message": "What documents are needed?"
+            },
+            "outputs": {
+              "evidence_references": [
+                [
+                  "src-actions",
+                  7,
+                  "actions"
+                ],
+                [
+                  "src-documents",
+                  3,
+                  "documents"
+                ],
+                [
+                  "src-rule-a",
+                  4,
+                  "pathway-a-values"
+                ]
+              ],
+              "methods": [
+                "lexical",
+                "semantic",
+                "graph"
+              ],
+              "next": "finalize"
+            },
+            "ms": 14.354,
+            "explanation": "Search within the service and check source identity, scope and passage text.",
+            "sources": [
+              "src-actions",
+              "src-documents",
+              "src-rule-a"
+            ]
+          },
+          {
+            "node": "finalize",
+            "title": "Final response",
+            "status": "deterministic",
+            "inputs": {
+              "current_intent": "document_inquiry",
+              "response_type": "acknowledgement"
+            },
+            "outputs": {
+              "assistant_response": "[Fictional demo] Related records, not confirmed requirements: Identity proof, Income certificate, Academic marksheet, Admission certificate, Bank account proof, School enrollment letter, Guardian account proof",
+              "next": "end"
+            },
+            "ms": 0.008,
+            "explanation": "Mark the response as fictional and end this turn.",
+            "sources": []
+          },
+          {
+            "node": "question",
+            "title": "Missing information & next action",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          },
+          {
+            "node": "respond",
+            "title": "Contextual reply",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          }
+        ],
+        "decisions": [
+          {
+            "name": "Education level",
+            "requirement": "req-a-education",
+            "value": "Class 11",
+            "rules": [],
+            "outcome": "HUMAN_REVIEW",
+            "reason": "no_executable_rule",
+            "explanation": "needs human review",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-facts"
+            ]
+          },
+          {
+            "name": "Annual family income",
+            "requirement": "req-a-income",
+            "value": 150000,
+            "rules": [
+              {
+                "truth": "TRUE",
+                "reasons": [],
+                "rule_id": "rule-a-income-band",
+                "field": "annual_family_income",
+                "operator": "between",
+                "expected_value": [
+                  0,
+                  300000
+                ],
+                "unit": "INR_per_year",
+                "normalized_value": "150000",
+                "conversion": null
+              }
+            ],
+            "outcome": "APPEARS_SATISFIED",
+            "reason": "APPEARS_SATISFIED",
+            "explanation": "appears satisfied",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-facts",
+              "src-rule-a"
+            ]
+          },
+          {
+            "name": "Previous examination marks",
+            "requirement": "req-a-marks",
+            "value": 78,
+            "rules": [
+              {
+                "truth": "TRUE",
+                "reasons": [],
+                "rule_id": "rule-a-marks-floor",
+                "field": "previous_marks",
+                "operator": "gte",
+                "expected_value": 70,
+                "unit": "percent",
+                "normalized_value": "78",
+                "conversion": null
+              }
+            ],
+            "outcome": "APPEARS_SATISFIED",
+            "reason": "APPEARS_SATISFIED",
+            "explanation": "appears satisfied",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-facts",
+              "src-rule-a"
+            ]
+          },
+          {
+            "name": "Student status",
+            "requirement": "req-a-status",
+            "value": "enrolled",
+            "rules": [],
+            "outcome": "HUMAN_REVIEW",
+            "reason": "no_executable_rule",
+            "explanation": "needs human review",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-exception",
+              "src-facts"
+            ]
+          }
+        ],
+        "readiness": {
+          "numerator": 4,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 80.0,
+          "status": "assessed"
+        },
+        "action": "Review missing proof",
+        "response": "[Fictional demo] Related records, not confirmed requirements: Identity proof, Income certificate, Academic marksheet, Admission certificate, Bank account proof, School enrollment letter, Guardian account proof"
+      }
+    ]
+  },
+  {
+    "id": "expired",
+    "title": "Expired income certificate",
+    "fixture": "canonical",
+    "recorded": "2026-12-22T05:17:42.879163+00:00",
+    "synthetic": true,
+    "version": "1.0.0",
+    "turns": [
+      {
+        "message": "What documents are needed?",
+        "language": "en",
+        "ms": 21.376,
+        "stages": [
+          {
+            "node": "initialize",
+            "title": "Input & safety checks",
+            "status": "deterministic",
+            "inputs": {
+              "preferred_language": "en",
+              "selected_service_id": "demo-student-support-a",
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "document_statuses": {
+                "identity card": "available",
+                "income certificate": "expired",
+                "marksheet": "available",
+                "admission certificate": "available",
+                "bank proof": "available"
+              },
+              "current_message": "What documents are needed?"
+            },
+            "outputs": {
+              "current_intent": "unknown",
+              "operation": "",
+              "next": "extract"
+            },
+            "ms": 0.084,
+            "explanation": "Check authority boundaries and whether a short reply answers a pending question.",
+            "sources": []
+          },
+          {
+            "node": "extract",
+            "title": "Language, intent & extraction",
+            "status": "deterministic",
+            "inputs": {
+              "preferred_language": "en",
+              "current_message": "What documents are needed?"
+            },
+            "outputs": {
+              "current_intent": "document_inquiry",
+              "processing_route": "deterministic",
+              "incoming": {},
+              "documents": {},
+              "correction": false,
+              "next": "merge",
+              "detected_language": "en"
+            },
+            "ms": 0.241,
+            "explanation": "Use the offline extractor. The preferred reply language is supplied separately.",
+            "sources": []
+          },
+          {
+            "node": "merge",
+            "title": "Normalize & update memory",
+            "status": "deterministic",
+            "inputs": {
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "incoming": {},
+              "correction": false
+            },
+            "outputs": {
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "conflicting_facts": {},
+              "changed": [],
+              "next": "knowledge"
+            },
+            "ms": 0.012,
+            "explanation": "Merge reported fields and flag contradictions before reassessment.",
+            "sources": []
+          },
+          {
+            "node": "knowledge",
+            "title": "Service & graph scope",
+            "status": "deterministic",
+            "inputs": {
+              "selected_service_id": "demo-student-support-a",
+              "knowledge_mode": "demo"
+            },
+            "outputs": {
+              "selected_service_id": "demo-student-support-a",
+              "candidate_service_ids": [
+                "demo-student-support-a",
+                "demo-student-support-b"
+              ],
+              "knowledge_pack_version": "1.0.0",
+              "next": "assess"
+            },
+            "ms": 0.02,
+            "explanation": "Check the pack mode and find active services. A seeded service can be retained.",
+            "sources": []
+          },
+          {
+            "node": "assess",
+            "title": "Policy & document readiness",
+            "status": "deterministic",
+            "inputs": {
+              "selected_service_id": "demo-student-support-a",
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "document_statuses": {
+                "identity card": "available",
+                "income certificate": "expired",
+                "marksheet": "available",
+                "admission certificate": "available",
+                "bank proof": "available"
+              }
+            },
+            "outputs": {
+              "document_conflicts": {},
+              "policy_missing_fields": [],
+              "applicable_exceptions": [],
+              "next": "retrieve",
+              "requirements": {
+                "req-a-education": "HUMAN_REVIEW",
+                "req-a-income": "APPEARS_SATISFIED",
+                "req-a-marks": "APPEARS_SATISFIED",
+                "req-a-status": "HUMAN_REVIEW"
+              },
+              "documents": {
+                "doc-admission": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-bank": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": [
+                    "exception-minor-bank-proof"
+                  ]
+                },
+                "doc-identity": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-income": {
+                  "reported": "expired",
+                  "outcome": "EXPIRED",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-marksheet": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                }
+              },
+              "readiness": {
+                "numerator": 4,
+                "denominator": 5,
+                "unresolved": 0,
+                "percentage": 80.0,
+                "status": "assessed"
+              },
+              "action": "expired"
+            },
+            "ms": 2.389,
+            "explanation": "Apply linked rules, exceptions and self-reported document states. Compare pack versions.",
+            "sources": [
+              "src-documents",
+              "src-exception",
+              "src-facts",
+              "src-rule-a"
+            ]
+          },
+          {
+            "node": "retrieve",
+            "title": "Retrieval & citation validation",
+            "status": "executed",
+            "inputs": {
+              "current_intent": "document_inquiry",
+              "selected_service_id": "demo-student-support-a",
+              "current_message": "What documents are needed?"
+            },
+            "outputs": {
+              "evidence_references": [
+                [
+                  "src-actions",
+                  7,
+                  "actions"
+                ],
+                [
+                  "src-documents",
+                  3,
+                  "documents"
+                ],
+                [
+                  "src-rule-a",
+                  4,
+                  "pathway-a-values"
+                ]
+              ],
+              "methods": [
+                "lexical",
+                "semantic",
+                "graph"
+              ],
+              "next": "finalize"
+            },
+            "ms": 14.139,
+            "explanation": "Search within the service and check source identity, scope and passage text.",
+            "sources": [
+              "src-actions",
+              "src-documents",
+              "src-rule-a"
+            ]
+          },
+          {
+            "node": "finalize",
+            "title": "Final response",
+            "status": "deterministic",
+            "inputs": {
+              "current_intent": "document_inquiry",
+              "response_type": "acknowledgement"
+            },
+            "outputs": {
+              "assistant_response": "[Fictional demo] Related records, not confirmed requirements: Identity proof, Income certificate, Academic marksheet, Admission certificate, Bank account proof, School enrollment letter, Guardian account proof",
+              "next": "end"
+            },
+            "ms": 0.008,
+            "explanation": "Mark the response as fictional and end this turn.",
+            "sources": []
+          },
+          {
+            "node": "question",
+            "title": "Missing information & next action",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          },
+          {
+            "node": "respond",
+            "title": "Contextual reply",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          }
+        ],
+        "decisions": [
+          {
+            "name": "Education level",
+            "requirement": "req-a-education",
+            "value": "Class 11",
+            "rules": [],
+            "outcome": "HUMAN_REVIEW",
+            "reason": "no_executable_rule",
+            "explanation": "needs human review",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-facts"
+            ]
+          },
+          {
+            "name": "Annual family income",
+            "requirement": "req-a-income",
+            "value": 150000,
+            "rules": [
+              {
+                "truth": "TRUE",
+                "reasons": [],
+                "rule_id": "rule-a-income-band",
+                "field": "annual_family_income",
+                "operator": "between",
+                "expected_value": [
+                  0,
+                  300000
+                ],
+                "unit": "INR_per_year",
+                "normalized_value": "150000",
+                "conversion": null
+              }
+            ],
+            "outcome": "APPEARS_SATISFIED",
+            "reason": "APPEARS_SATISFIED",
+            "explanation": "appears satisfied",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-facts",
+              "src-rule-a"
+            ]
+          },
+          {
+            "name": "Previous examination marks",
+            "requirement": "req-a-marks",
+            "value": 78,
+            "rules": [
+              {
+                "truth": "TRUE",
+                "reasons": [],
+                "rule_id": "rule-a-marks-floor",
+                "field": "previous_marks",
+                "operator": "gte",
+                "expected_value": 70,
+                "unit": "percent",
+                "normalized_value": "78",
+                "conversion": null
+              }
+            ],
+            "outcome": "APPEARS_SATISFIED",
+            "reason": "APPEARS_SATISFIED",
+            "explanation": "appears satisfied",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-facts",
+              "src-rule-a"
+            ]
+          },
+          {
+            "name": "Student status",
+            "requirement": "req-a-status",
+            "value": "enrolled",
+            "rules": [],
+            "outcome": "HUMAN_REVIEW",
+            "reason": "no_executable_rule",
+            "explanation": "needs human review",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-exception",
+              "src-facts"
+            ]
+          }
+        ],
+        "readiness": {
+          "numerator": 4,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 80.0,
+          "status": "assessed"
+        },
+        "action": "Review expired proof",
+        "response": "[Fictional demo] Related records, not confirmed requirements: Identity proof, Income certificate, Academic marksheet, Admission certificate, Bank account proof, School enrollment letter, Guardian account proof"
+      }
+    ]
+  },
+  {
+    "id": "alternative",
+    "title": "Alternative school letter",
+    "fixture": "canonical",
+    "recorded": "2026-12-22T05:17:42.909676+00:00",
+    "synthetic": true,
+    "version": "1.0.0",
+    "turns": [
+      {
+        "message": "What documents are needed?",
+        "language": "en",
+        "ms": 20.766,
+        "stages": [
+          {
+            "node": "initialize",
+            "title": "Input & safety checks",
+            "status": "deterministic",
+            "inputs": {
+              "preferred_language": "en",
+              "selected_service_id": "demo-student-support-a",
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "document_statuses": {
+                "identity card": "available",
+                "income certificate": "available",
+                "marksheet": "available",
+                "admission certificate": "missing",
+                "bank proof": "available",
+                "school letter": "available"
+              },
+              "current_message": "What documents are needed?"
+            },
+            "outputs": {
+              "current_intent": "unknown",
+              "operation": "",
+              "next": "extract"
+            },
+            "ms": 0.097,
+            "explanation": "Check authority boundaries and whether a short reply answers a pending question.",
+            "sources": []
+          },
+          {
+            "node": "extract",
+            "title": "Language, intent & extraction",
+            "status": "deterministic",
+            "inputs": {
+              "preferred_language": "en",
+              "current_message": "What documents are needed?"
+            },
+            "outputs": {
+              "current_intent": "document_inquiry",
+              "processing_route": "deterministic",
+              "incoming": {},
+              "documents": {},
+              "correction": false,
+              "next": "merge",
+              "detected_language": "en"
+            },
+            "ms": 0.294,
+            "explanation": "Use the offline extractor. The preferred reply language is supplied separately.",
+            "sources": []
+          },
+          {
+            "node": "merge",
+            "title": "Normalize & update memory",
+            "status": "deterministic",
+            "inputs": {
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "incoming": {},
+              "correction": false
+            },
+            "outputs": {
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "conflicting_facts": {},
+              "changed": [],
+              "next": "knowledge"
+            },
+            "ms": 0.008,
+            "explanation": "Merge reported fields and flag contradictions before reassessment.",
+            "sources": []
+          },
+          {
+            "node": "knowledge",
+            "title": "Service & graph scope",
+            "status": "deterministic",
+            "inputs": {
+              "selected_service_id": "demo-student-support-a",
+              "knowledge_mode": "demo"
+            },
+            "outputs": {
+              "selected_service_id": "demo-student-support-a",
+              "candidate_service_ids": [
+                "demo-student-support-a",
+                "demo-student-support-b"
+              ],
+              "knowledge_pack_version": "1.0.0",
+              "next": "assess"
+            },
+            "ms": 0.024,
+            "explanation": "Check the pack mode and find active services. A seeded service can be retained.",
+            "sources": []
+          },
+          {
+            "node": "assess",
+            "title": "Policy & document readiness",
+            "status": "deterministic",
+            "inputs": {
+              "selected_service_id": "demo-student-support-a",
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "document_statuses": {
+                "identity card": "available",
+                "income certificate": "available",
+                "marksheet": "available",
+                "admission certificate": "missing",
+                "bank proof": "available",
+                "school letter": "available"
+              }
+            },
+            "outputs": {
+              "document_conflicts": {},
+              "policy_missing_fields": [],
+              "applicable_exceptions": [],
+              "next": "retrieve",
+              "requirements": {
+                "req-a-education": "HUMAN_REVIEW",
+                "req-a-income": "APPEARS_SATISFIED",
+                "req-a-marks": "APPEARS_SATISFIED",
+                "req-a-status": "HUMAN_REVIEW"
+              },
+              "documents": {
+                "doc-admission": {
+                  "reported": "missing",
+                  "outcome": "SATISFIED_BY_ALTERNATIVE",
+                  "alternative": "doc-enrollment-letter",
+                  "linked_exceptions": []
+                },
+                "doc-bank": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": [
+                    "exception-minor-bank-proof"
+                  ]
+                },
+                "doc-identity": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-income": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-marksheet": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                }
+              },
+              "readiness": {
+                "numerator": 5,
+                "denominator": 5,
+                "unresolved": 0,
+                "percentage": 100.0,
+                "status": "assessed"
+              },
+              "action": "alternative"
+            },
+            "ms": 2.316,
+            "explanation": "Apply linked rules, exceptions and self-reported document states. Compare pack versions.",
+            "sources": [
+              "src-documents",
+              "src-exception",
+              "src-facts",
+              "src-rule-a"
+            ]
+          },
+          {
+            "node": "retrieve",
+            "title": "Retrieval & citation validation",
+            "status": "executed",
+            "inputs": {
+              "current_intent": "document_inquiry",
+              "selected_service_id": "demo-student-support-a",
+              "current_message": "What documents are needed?"
+            },
+            "outputs": {
+              "evidence_references": [
+                [
+                  "src-actions",
+                  7,
+                  "actions"
+                ],
+                [
+                  "src-documents",
+                  3,
+                  "documents"
+                ],
+                [
+                  "src-rule-a",
+                  4,
+                  "pathway-a-values"
+                ]
+              ],
+              "methods": [
+                "lexical",
+                "semantic",
+                "graph"
+              ],
+              "next": "finalize"
+            },
+            "ms": 13.441,
+            "explanation": "Search within the service and check source identity, scope and passage text.",
+            "sources": [
+              "src-actions",
+              "src-documents",
+              "src-rule-a"
+            ]
+          },
+          {
+            "node": "finalize",
+            "title": "Final response",
+            "status": "deterministic",
+            "inputs": {
+              "current_intent": "document_inquiry",
+              "response_type": "acknowledgement"
+            },
+            "outputs": {
+              "assistant_response": "[Fictional demo] Related records, not confirmed requirements: Identity proof, Income certificate, Academic marksheet, Admission certificate, Bank account proof, School enrollment letter, Guardian account proof",
+              "next": "end"
+            },
+            "ms": 0.007,
+            "explanation": "Mark the response as fictional and end this turn.",
+            "sources": []
+          },
+          {
+            "node": "question",
+            "title": "Missing information & next action",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          },
+          {
+            "node": "respond",
+            "title": "Contextual reply",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          }
+        ],
+        "decisions": [
+          {
+            "name": "Education level",
+            "requirement": "req-a-education",
+            "value": "Class 11",
+            "rules": [],
+            "outcome": "HUMAN_REVIEW",
+            "reason": "no_executable_rule",
+            "explanation": "needs human review",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-facts"
+            ]
+          },
+          {
+            "name": "Annual family income",
+            "requirement": "req-a-income",
+            "value": 150000,
+            "rules": [
+              {
+                "truth": "TRUE",
+                "reasons": [],
+                "rule_id": "rule-a-income-band",
+                "field": "annual_family_income",
+                "operator": "between",
+                "expected_value": [
+                  0,
+                  300000
+                ],
+                "unit": "INR_per_year",
+                "normalized_value": "150000",
+                "conversion": null
+              }
+            ],
+            "outcome": "APPEARS_SATISFIED",
+            "reason": "APPEARS_SATISFIED",
+            "explanation": "appears satisfied",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-facts",
+              "src-rule-a"
+            ]
+          },
+          {
+            "name": "Previous examination marks",
+            "requirement": "req-a-marks",
+            "value": 78,
+            "rules": [
+              {
+                "truth": "TRUE",
+                "reasons": [],
+                "rule_id": "rule-a-marks-floor",
+                "field": "previous_marks",
+                "operator": "gte",
+                "expected_value": 70,
+                "unit": "percent",
+                "normalized_value": "78",
+                "conversion": null
+              }
+            ],
+            "outcome": "APPEARS_SATISFIED",
+            "reason": "APPEARS_SATISFIED",
+            "explanation": "appears satisfied",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-facts",
+              "src-rule-a"
+            ]
+          },
+          {
+            "name": "Student status",
+            "requirement": "req-a-status",
+            "value": "enrolled",
+            "rules": [],
+            "outcome": "HUMAN_REVIEW",
+            "reason": "no_executable_rule",
+            "explanation": "needs human review",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-exception",
+              "src-facts"
+            ]
+          }
+        ],
+        "readiness": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "action": "Use the permitted alternative",
+        "response": "[Fictional demo] Related records, not confirmed requirements: Identity proof, Income certificate, Academic marksheet, Admission certificate, Bank account proof, School enrollment letter, Guardian account proof"
+      }
+    ]
+  },
+  {
+    "id": "exemption",
+    "title": "Document exemption",
+    "fixture": "waiver",
+    "recorded": "2026-12-22T05:17:43.390216+00:00",
+    "synthetic": true,
+    "version": "1.0.0",
+    "turns": [
+      {
+        "message": "What documents are needed?",
+        "language": "en",
+        "ms": 468.745,
+        "stages": [
+          {
+            "node": "initialize",
+            "title": "Input & safety checks",
+            "status": "deterministic",
+            "inputs": {
+              "preferred_language": "en",
+              "selected_service_id": "demo-student-support-a",
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled",
+                "waiver": true
+              },
+              "document_statuses": {
+                "identity card": "available",
+                "income certificate": "available",
+                "marksheet": "missing",
+                "admission certificate": "available",
+                "bank proof": "available"
+              },
+              "current_message": "What documents are needed?"
+            },
+            "outputs": {
+              "current_intent": "unknown",
+              "operation": "",
+              "next": "extract"
+            },
+            "ms": 0.097,
+            "explanation": "Check authority boundaries and whether a short reply answers a pending question.",
+            "sources": []
+          },
+          {
+            "node": "extract",
+            "title": "Language, intent & extraction",
+            "status": "deterministic",
+            "inputs": {
+              "preferred_language": "en",
+              "current_message": "What documents are needed?"
+            },
+            "outputs": {
+              "current_intent": "document_inquiry",
+              "processing_route": "deterministic",
+              "incoming": {},
+              "documents": {},
+              "correction": false,
+              "next": "merge",
+              "detected_language": "en"
+            },
+            "ms": 0.231,
+            "explanation": "Use the offline extractor. The preferred reply language is supplied separately.",
+            "sources": []
+          },
+          {
+            "node": "merge",
+            "title": "Normalize & update memory",
+            "status": "deterministic",
+            "inputs": {
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled",
+                "waiver": true
+              },
+              "incoming": {},
+              "correction": false
+            },
+            "outputs": {
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled",
+                "waiver": true
+              },
+              "conflicting_facts": {},
+              "changed": [],
+              "next": "knowledge"
+            },
+            "ms": 0.007,
+            "explanation": "Merge reported fields and flag contradictions before reassessment.",
+            "sources": []
+          },
+          {
+            "node": "knowledge",
+            "title": "Service & graph scope",
+            "status": "deterministic",
+            "inputs": {
+              "selected_service_id": "demo-student-support-a",
+              "knowledge_mode": "demo"
+            },
+            "outputs": {
+              "selected_service_id": "demo-student-support-a",
+              "candidate_service_ids": [
+                "demo-student-support-a",
+                "demo-student-support-b"
+              ],
+              "knowledge_pack_version": "1.0.0",
+              "next": "assess"
+            },
+            "ms": 0.035,
+            "explanation": "Check the pack mode and find active services. A seeded service can be retained.",
+            "sources": []
+          },
+          {
+            "node": "assess",
+            "title": "Policy & document readiness",
+            "status": "deterministic",
+            "inputs": {
+              "selected_service_id": "demo-student-support-a",
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled",
+                "waiver": true
+              },
+              "document_statuses": {
+                "identity card": "available",
+                "income certificate": "available",
+                "marksheet": "missing",
+                "admission certificate": "available",
+                "bank proof": "available"
+              }
+            },
+            "outputs": {
+              "document_conflicts": {},
+              "policy_missing_fields": [],
+              "applicable_exceptions": [
+                "fixture-waiver-0"
+              ],
+              "next": "retrieve",
+              "requirements": {
+                "req-a-education": "HUMAN_REVIEW",
+                "req-a-income": "APPEARS_SATISFIED",
+                "req-a-marks": "NOT_APPLICABLE",
+                "req-a-status": "HUMAN_REVIEW"
+              },
+              "documents": {
+                "doc-admission": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-bank": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": [
+                    "exception-minor-bank-proof"
+                  ]
+                },
+                "doc-identity": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-income": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-marksheet": {
+                  "reported": "missing",
+                  "outcome": "EXEMPT",
+                  "alternative": null,
+                  "linked_exceptions": [
+                    "fixture-waiver-0"
+                  ]
+                }
+              },
+              "readiness": {
+                "numerator": 4,
+                "denominator": 4,
+                "unresolved": 0,
+                "percentage": 100.0,
+                "status": "assessed"
+              },
+              "action": "summary"
+            },
+            "ms": 9.501,
+            "explanation": "Apply linked rules, exceptions and self-reported document states. Compare pack versions.",
+            "sources": [
+              "src-documents",
+              "src-exception",
+              "src-facts",
+              "src-rule-a"
+            ]
+          },
+          {
+            "node": "retrieve",
+            "title": "Retrieval & citation validation",
+            "status": "executed",
+            "inputs": {
+              "current_intent": "document_inquiry",
+              "selected_service_id": "demo-student-support-a",
+              "current_message": "What documents are needed?"
+            },
+            "outputs": {
+              "evidence_references": [
+                [
+                  "src-actions",
+                  7,
+                  "actions"
+                ],
+                [
+                  "src-documents",
+                  3,
+                  "documents"
+                ],
+                [
+                  "src-rule-a",
+                  4,
+                  "pathway-a-values"
+                ]
+              ],
+              "methods": [
+                "lexical",
+                "semantic",
+                "graph"
+              ],
+              "next": "finalize"
+            },
+            "ms": 454.482,
+            "explanation": "Search within the service and check source identity, scope and passage text.",
+            "sources": [
+              "src-actions",
+              "src-documents",
+              "src-rule-a"
+            ]
+          },
+          {
+            "node": "finalize",
+            "title": "Final response",
+            "status": "deterministic",
+            "inputs": {
+              "current_intent": "document_inquiry",
+              "response_type": "acknowledgement"
+            },
+            "outputs": {
+              "assistant_response": "[Fictional demo] Related records, not confirmed requirements: Identity proof, Income certificate, Academic marksheet, Admission certificate, Bank account proof, School enrollment letter, Guardian account proof",
+              "next": "end"
+            },
+            "ms": 0.007,
+            "explanation": "Mark the response as fictional and end this turn.",
+            "sources": []
+          },
+          {
+            "node": "question",
+            "title": "Missing information & next action",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          },
+          {
+            "node": "respond",
+            "title": "Contextual reply",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          }
+        ],
+        "decisions": [
+          {
+            "name": "Education level",
+            "requirement": "req-a-education",
+            "value": "Class 11",
+            "rules": [],
+            "outcome": "HUMAN_REVIEW",
+            "reason": "no_executable_rule",
+            "explanation": "needs human review",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-facts"
+            ]
+          },
+          {
+            "name": "Annual family income",
+            "requirement": "req-a-income",
+            "value": 150000,
+            "rules": [
+              {
+                "truth": "TRUE",
+                "reasons": [],
+                "rule_id": "rule-a-income-band",
+                "field": "annual_family_income",
+                "operator": "between",
+                "expected_value": [
+                  0,
+                  300000
+                ],
+                "unit": "INR_per_year",
+                "normalized_value": "150000",
+                "conversion": null
+              }
+            ],
+            "outcome": "APPEARS_SATISFIED",
+            "reason": "APPEARS_SATISFIED",
+            "explanation": "appears satisfied",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-facts",
+              "src-rule-a"
+            ]
+          },
+          {
+            "name": "Previous examination marks",
+            "requirement": "req-a-marks",
+            "value": 78,
+            "rules": [
+              {
+                "truth": "TRUE",
+                "reasons": [],
+                "rule_id": "rule-a-marks-floor",
+                "field": "previous_marks",
+                "operator": "gte",
+                "expected_value": 70,
+                "unit": "percent",
+                "normalized_value": "78",
+                "conversion": null
+              }
+            ],
+            "outcome": "NOT_APPLICABLE",
+            "reason": "explicit_exemption",
+            "explanation": "does not apply",
+            "exceptions": [
+              "fixture-waiver-0"
+            ],
+            "missing": [],
+            "sources": [
+              "src-documents",
+              "src-facts",
+              "src-rule-a"
+            ]
+          },
+          {
+            "name": "Student status",
+            "requirement": "req-a-status",
+            "value": "enrolled",
+            "rules": [],
+            "outcome": "HUMAN_REVIEW",
+            "reason": "no_executable_rule",
+            "explanation": "needs human review",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-exception",
+              "src-facts"
+            ]
+          }
+        ],
+        "readiness": {
+          "numerator": 4,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "action": "Review the document summary",
+        "response": "[Fictional demo] Related records, not confirmed requirements: Identity proof, Income certificate, Academic marksheet, Admission certificate, Bank account proof, School enrollment letter, Guardian account proof"
+      }
+    ]
+  },
+  {
+    "id": "correction",
+    "title": "Income correction",
+    "fixture": "canonical",
+    "recorded": "2026-12-22T05:17:43.414164+00:00",
+    "synthetic": true,
+    "version": "1.0.0",
+    "turns": [
+      {
+        "message": "I have my marksheet.",
+        "language": "en",
+        "ms": 6.592,
+        "stages": [
+          {
+            "node": "initialize",
+            "title": "Input & safety checks",
+            "status": "deterministic",
+            "inputs": {
+              "preferred_language": "en",
+              "selected_service_id": "demo-student-support-a",
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "document_statuses": {
+                "identity card": "available",
+                "income certificate": "missing",
+                "marksheet": "available",
+                "admission certificate": "available",
+                "bank proof": "available"
+              },
+              "current_message": "I have my marksheet."
+            },
+            "outputs": {
+              "current_intent": "unknown",
+              "operation": "",
+              "next": "extract"
+            },
+            "ms": 0.079,
+            "explanation": "Check authority boundaries and whether a short reply answers a pending question.",
+            "sources": []
+          },
+          {
+            "node": "extract",
+            "title": "Language, intent & extraction",
+            "status": "deterministic",
+            "inputs": {
+              "preferred_language": "en",
+              "current_message": "I have my marksheet."
+            },
+            "outputs": {
+              "current_intent": "provide_information",
+              "processing_route": "deterministic",
+              "incoming": {},
+              "documents": {
+                "marksheet": "available"
+              },
+              "correction": false,
+              "next": "merge",
+              "detected_language": "en"
+            },
+            "ms": 0.581,
+            "explanation": "Use the offline extractor. The preferred reply language is supplied separately.",
+            "sources": []
+          },
+          {
+            "node": "merge",
+            "title": "Normalize & update memory",
+            "status": "deterministic",
+            "inputs": {
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "incoming": {},
+              "correction": false
+            },
+            "outputs": {
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "conflicting_facts": {},
+              "changed": [],
+              "next": "knowledge"
+            },
+            "ms": 0.006,
+            "explanation": "Merge reported fields and flag contradictions before reassessment.",
+            "sources": []
+          },
+          {
+            "node": "knowledge",
+            "title": "Service & graph scope",
+            "status": "deterministic",
+            "inputs": {
+              "selected_service_id": "demo-student-support-a",
+              "knowledge_mode": "demo"
+            },
+            "outputs": {
+              "selected_service_id": "demo-student-support-a",
+              "candidate_service_ids": [
+                "demo-student-support-a",
+                "demo-student-support-b"
+              ],
+              "knowledge_pack_version": "1.0.0",
+              "next": "assess"
+            },
+            "ms": 0.021,
+            "explanation": "Check the pack mode and find active services. A seeded service can be retained.",
+            "sources": []
+          },
+          {
+            "node": "assess",
+            "title": "Policy & document readiness",
+            "status": "deterministic",
+            "inputs": {
+              "selected_service_id": "demo-student-support-a",
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "document_statuses": {
+                "identity card": "available",
+                "income certificate": "missing",
+                "marksheet": "available",
+                "admission certificate": "available",
+                "bank proof": "available"
+              }
+            },
+            "outputs": {
+              "document_conflicts": {},
+              "policy_missing_fields": [],
+              "applicable_exceptions": [],
+              "next": "question",
+              "requirements": {
+                "req-a-education": "HUMAN_REVIEW",
+                "req-a-income": "APPEARS_SATISFIED",
+                "req-a-marks": "APPEARS_SATISFIED",
+                "req-a-status": "HUMAN_REVIEW"
+              },
+              "documents": {
+                "doc-admission": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-bank": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": [
+                    "exception-minor-bank-proof"
+                  ]
+                },
+                "doc-identity": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-income": {
+                  "reported": "missing",
+                  "outcome": "MISSING",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-marksheet": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                }
+              },
+              "readiness": {
+                "numerator": 4,
+                "denominator": 5,
+                "unresolved": 0,
+                "percentage": 80.0,
+                "status": "assessed"
+              },
+              "action": "missing"
+            },
+            "ms": 2.151,
+            "explanation": "Apply linked rules, exceptions and self-reported document states. Compare pack versions.",
+            "sources": [
+              "src-documents",
+              "src-exception",
+              "src-facts",
+              "src-rule-a"
+            ]
+          },
+          {
+            "node": "question",
+            "title": "Missing information & next action",
+            "status": "deterministic",
+            "inputs": {
+              "policy_missing_fields": [],
+              "unresolved_requirements": [
+                "req-a-education",
+                "req-a-status"
+              ]
+            },
+            "outputs": {
+              "missing_fields": [],
+              "pending_question": "",
+              "pending_field": "",
+              "response_type": "information_summary",
+              "next": "finalize"
+            },
+            "ms": 0.36,
+            "explanation": "Choose a follow-up or summary from current facts and assessments.",
+            "sources": []
+          },
+          {
+            "node": "finalize",
+            "title": "Final response",
+            "status": "deterministic",
+            "inputs": {
+              "current_intent": "provide_information",
+              "response_type": "information_summary"
+            },
+            "outputs": {
+              "assistant_response": "[Fictional demo] Information noted (not an assessment): education level: Class 11; income: 150000; income owner: family; income period: annual; marks (%): 78; student status: enrolled Education level: needs human review. Annual family income: appears satisfied. Previous examination marks: appears satisfied. Student status: needs human review. Final verification rests with the authorized institution. Self-reported documents 4/5. Review missing proof — Income certificate. No approved next steps are available.",
+              "next": "end"
+            },
+            "ms": 0.005,
+            "explanation": "Mark the response as fictional and end this turn.",
+            "sources": []
+          },
+          {
+            "node": "retrieve",
+            "title": "Retrieval & citation validation",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          },
+          {
+            "node": "respond",
+            "title": "Contextual reply",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          }
+        ],
+        "decisions": [
+          {
+            "name": "Education level",
+            "requirement": "req-a-education",
+            "value": "Class 11",
+            "rules": [],
+            "outcome": "HUMAN_REVIEW",
+            "reason": "no_executable_rule",
+            "explanation": "needs human review",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-facts"
+            ]
+          },
+          {
+            "name": "Annual family income",
+            "requirement": "req-a-income",
+            "value": 150000,
+            "rules": [
+              {
+                "truth": "TRUE",
+                "reasons": [],
+                "rule_id": "rule-a-income-band",
+                "field": "annual_family_income",
+                "operator": "between",
+                "expected_value": [
+                  0,
+                  300000
+                ],
+                "unit": "INR_per_year",
+                "normalized_value": "150000",
+                "conversion": null
+              }
+            ],
+            "outcome": "APPEARS_SATISFIED",
+            "reason": "APPEARS_SATISFIED",
+            "explanation": "appears satisfied",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-facts",
+              "src-rule-a"
+            ]
+          },
+          {
+            "name": "Previous examination marks",
+            "requirement": "req-a-marks",
+            "value": 78,
+            "rules": [
+              {
+                "truth": "TRUE",
+                "reasons": [],
+                "rule_id": "rule-a-marks-floor",
+                "field": "previous_marks",
+                "operator": "gte",
+                "expected_value": 70,
+                "unit": "percent",
+                "normalized_value": "78",
+                "conversion": null
+              }
+            ],
+            "outcome": "APPEARS_SATISFIED",
+            "reason": "APPEARS_SATISFIED",
+            "explanation": "appears satisfied",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-facts",
+              "src-rule-a"
+            ]
+          },
+          {
+            "name": "Student status",
+            "requirement": "req-a-status",
+            "value": "enrolled",
+            "rules": [],
+            "outcome": "HUMAN_REVIEW",
+            "reason": "no_executable_rule",
+            "explanation": "needs human review",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-exception",
+              "src-facts"
+            ]
+          }
+        ],
+        "readiness": {
+          "numerator": 4,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 80.0,
+          "status": "assessed"
+        },
+        "action": "Review missing proof",
+        "response": "[Fictional demo] Information noted (not an assessment): education level: Class 11; income: 150000; income owner: family; income period: annual; marks (%): 78; student status: enrolled Education level: needs human review. Annual family income: appears satisfied. Previous examination marks: appears satisfied. Student status: needs human review. Final verification rests with the authorized institution. Self-reported documents 4/5. Review missing proof — Income certificate. No approved next steps are available."
+      },
+      {
+        "message": "Actually our annual family income is 450000.",
+        "language": "en",
+        "ms": 7.213,
+        "stages": [
+          {
+            "node": "initialize",
+            "title": "Input & safety checks",
+            "status": "deterministic",
+            "inputs": {
+              "preferred_language": "en",
+              "selected_service_id": "demo-student-support-a",
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "document_statuses": {
+                "identity card": "available",
+                "income certificate": "missing",
+                "marksheet": "available",
+                "admission certificate": "available",
+                "bank proof": "available"
+              },
+              "current_message": "Actually our annual family income is 450000."
+            },
+            "outputs": {
+              "current_intent": "provide_information",
+              "operation": "",
+              "next": "extract"
+            },
+            "ms": 0.089,
+            "explanation": "Check authority boundaries and whether a short reply answers a pending question.",
+            "sources": []
+          },
+          {
+            "node": "extract",
+            "title": "Language, intent & extraction",
+            "status": "deterministic",
+            "inputs": {
+              "preferred_language": "en",
+              "current_message": "Actually our annual family income is 450000."
+            },
+            "outputs": {
+              "current_intent": "correct_information",
+              "processing_route": "deterministic",
+              "incoming": {
+                "income_amount": 450000.0,
+                "income_period": "annual",
+                "income_owner": "family"
+              },
+              "documents": {},
+              "correction": true,
+              "next": "merge",
+              "detected_language": "en"
+            },
+            "ms": 1.299,
+            "explanation": "Use the offline extractor. The preferred reply language is supplied separately.",
+            "sources": []
+          },
+          {
+            "node": "merge",
+            "title": "Normalize & update memory",
+            "status": "deterministic",
+            "inputs": {
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "incoming": {
+                "income_amount": 450000.0,
+                "income_period": "annual",
+                "income_owner": "family"
+              },
+              "correction": true
+            },
+            "outputs": {
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 450000.0,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "conflicting_facts": {},
+              "changed": [
+                "income_amount"
+              ],
+              "next": "knowledge"
+            },
+            "ms": 0.094,
+            "explanation": "Merge reported fields and flag contradictions before reassessment.",
+            "sources": []
+          },
+          {
+            "node": "knowledge",
+            "title": "Service & graph scope",
+            "status": "deterministic",
+            "inputs": {
+              "selected_service_id": "demo-student-support-a",
+              "knowledge_mode": "demo"
+            },
+            "outputs": {
+              "selected_service_id": "demo-student-support-a",
+              "candidate_service_ids": [
+                "demo-student-support-a",
+                "demo-student-support-b"
+              ],
+              "knowledge_pack_version": "1.0.0",
+              "next": "assess"
+            },
+            "ms": 0.023,
+            "explanation": "Check the pack mode and find active services. A seeded service can be retained.",
+            "sources": []
+          },
+          {
+            "node": "assess",
+            "title": "Policy & document readiness",
+            "status": "deterministic",
+            "inputs": {
+              "selected_service_id": "demo-student-support-a",
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 450000.0,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "document_statuses": {
+                "identity card": "available",
+                "income certificate": "missing",
+                "marksheet": "available",
+                "admission certificate": "available",
+                "bank proof": "available"
+              }
+            },
+            "outputs": {
+              "document_conflicts": {},
+              "policy_missing_fields": [],
+              "applicable_exceptions": [],
+              "next": "question",
+              "requirements": {
+                "req-a-education": "HUMAN_REVIEW",
+                "req-a-income": "APPEARS_UNSATISFIED",
+                "req-a-marks": "APPEARS_SATISFIED",
+                "req-a-status": "HUMAN_REVIEW"
+              },
+              "documents": {
+                "doc-admission": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-bank": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": [
+                    "exception-minor-bank-proof"
+                  ]
+                },
+                "doc-identity": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-income": {
+                  "reported": "missing",
+                  "outcome": "MISSING",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-marksheet": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                }
+              },
+              "readiness": {
+                "numerator": 4,
+                "denominator": 5,
+                "unresolved": 0,
+                "percentage": 80.0,
+                "status": "assessed"
+              },
+              "action": "missing"
+            },
+            "ms": 1.624,
+            "explanation": "Apply linked rules, exceptions and self-reported document states. Compare pack versions.",
+            "sources": [
+              "src-documents",
+              "src-exception",
+              "src-facts",
+              "src-rule-a"
+            ]
+          },
+          {
+            "node": "question",
+            "title": "Missing information & next action",
+            "status": "deterministic",
+            "inputs": {
+              "policy_missing_fields": [],
+              "unresolved_requirements": [
+                "req-a-education",
+                "req-a-status"
+              ]
+            },
+            "outputs": {
+              "missing_fields": [],
+              "pending_question": "",
+              "pending_field": "",
+              "response_type": "information_summary",
+              "next": "finalize"
+            },
+            "ms": 0.368,
+            "explanation": "Choose a follow-up or summary from current facts and assessments.",
+            "sources": []
+          },
+          {
+            "node": "finalize",
+            "title": "Final response",
+            "status": "deterministic",
+            "inputs": {
+              "current_intent": "correct_information",
+              "response_type": "information_summary"
+            },
+            "outputs": {
+              "assistant_response": "[Fictional demo] Information noted (not an assessment): education level: Class 11; income: 450000.0; income owner: family; income period: annual; marks (%): 78; student status: enrolled Education level: needs human review. Annual family income: does not appear satisfied. Previous examination marks: appears satisfied. Student status: needs human review. Final verification rests with the authorized institution. Self-reported documents 4/5. Review missing proof — Income certificate. No approved next steps are available.",
+              "next": "end"
+            },
+            "ms": 0.006,
+            "explanation": "Mark the response as fictional and end this turn.",
+            "sources": []
+          },
+          {
+            "node": "retrieve",
+            "title": "Retrieval & citation validation",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          },
+          {
+            "node": "respond",
+            "title": "Contextual reply",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          }
+        ],
+        "decisions": [
+          {
+            "name": "Education level",
+            "requirement": "req-a-education",
+            "value": "Class 11",
+            "rules": [],
+            "outcome": "HUMAN_REVIEW",
+            "reason": "no_executable_rule",
+            "explanation": "needs human review",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-facts"
+            ]
+          },
+          {
+            "name": "Annual family income",
+            "requirement": "req-a-income",
+            "value": 450000.0,
+            "rules": [
+              {
+                "truth": "FALSE",
+                "reasons": [],
+                "rule_id": "rule-a-income-band",
+                "field": "annual_family_income",
+                "operator": "between",
+                "expected_value": [
+                  0,
+                  300000
+                ],
+                "unit": "INR_per_year",
+                "normalized_value": "450000.0",
+                "conversion": null
+              }
+            ],
+            "outcome": "APPEARS_UNSATISFIED",
+            "reason": "APPEARS_UNSATISFIED",
+            "explanation": "does not appear satisfied",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-facts",
+              "src-rule-a"
+            ]
+          },
+          {
+            "name": "Previous examination marks",
+            "requirement": "req-a-marks",
+            "value": 78,
+            "rules": [
+              {
+                "truth": "TRUE",
+                "reasons": [],
+                "rule_id": "rule-a-marks-floor",
+                "field": "previous_marks",
+                "operator": "gte",
+                "expected_value": 70,
+                "unit": "percent",
+                "normalized_value": "78",
+                "conversion": null
+              }
+            ],
+            "outcome": "APPEARS_SATISFIED",
+            "reason": "APPEARS_SATISFIED",
+            "explanation": "appears satisfied",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-facts",
+              "src-rule-a"
+            ]
+          },
+          {
+            "name": "Student status",
+            "requirement": "req-a-status",
+            "value": "enrolled",
+            "rules": [],
+            "outcome": "HUMAN_REVIEW",
+            "reason": "no_executable_rule",
+            "explanation": "needs human review",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-exception",
+              "src-facts"
+            ]
+          }
+        ],
+        "readiness": {
+          "numerator": 4,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 80.0,
+          "status": "assessed"
+        },
+        "action": "Review missing proof",
+        "response": "[Fictional demo] Information noted (not an assessment): education level: Class 11; income: 450000.0; income owner: family; income period: annual; marks (%): 78; student status: enrolled Education level: needs human review. Annual family income: does not appear satisfied. Previous examination marks: appears satisfied. Student status: needs human review. Final verification rests with the authorized institution. Self-reported documents 4/5. Review missing proof — Income certificate. No approved next steps are available."
+      }
+    ]
+  },
+  {
+    "id": "conflict",
+    "title": "Conflicting document reports",
+    "fixture": "canonical",
+    "recorded": "2026-12-22T05:17:43.429104+00:00",
+    "synthetic": true,
+    "version": "1.0.0",
+    "turns": [
+      {
+        "message": "I do not have an income certificate.",
+        "language": "en",
+        "ms": 6.513,
+        "stages": [
+          {
+            "node": "initialize",
+            "title": "Input & safety checks",
+            "status": "deterministic",
+            "inputs": {
+              "preferred_language": "en",
+              "selected_service_id": "demo-student-support-a",
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "document_statuses": {
+                "identity card": "available",
+                "income certificate": "available",
+                "marksheet": "available",
+                "admission certificate": "available",
+                "bank proof": "available"
+              },
+              "current_message": "I do not have an income certificate."
+            },
+            "outputs": {
+              "current_intent": "unknown",
+              "operation": "",
+              "next": "extract"
+            },
+            "ms": 0.081,
+            "explanation": "Check authority boundaries and whether a short reply answers a pending question.",
+            "sources": []
+          },
+          {
+            "node": "extract",
+            "title": "Language, intent & extraction",
+            "status": "deterministic",
+            "inputs": {
+              "preferred_language": "en",
+              "current_message": "I do not have an income certificate."
+            },
+            "outputs": {
+              "current_intent": "provide_information",
+              "processing_route": "deterministic",
+              "incoming": {},
+              "documents": {
+                "income certificate": "missing"
+              },
+              "correction": false,
+              "next": "merge",
+              "detected_language": "en"
+            },
+            "ms": 0.438,
+            "explanation": "Use the offline extractor. The preferred reply language is supplied separately.",
+            "sources": []
+          },
+          {
+            "node": "merge",
+            "title": "Normalize & update memory",
+            "status": "deterministic",
+            "inputs": {
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "incoming": {},
+              "correction": false
+            },
+            "outputs": {
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "conflicting_facts": {},
+              "changed": [],
+              "next": "knowledge"
+            },
+            "ms": 0.006,
+            "explanation": "Merge reported fields and flag contradictions before reassessment.",
+            "sources": []
+          },
+          {
+            "node": "knowledge",
+            "title": "Service & graph scope",
+            "status": "deterministic",
+            "inputs": {
+              "selected_service_id": "demo-student-support-a",
+              "knowledge_mode": "demo"
+            },
+            "outputs": {
+              "selected_service_id": "demo-student-support-a",
+              "candidate_service_ids": [
+                "demo-student-support-a",
+                "demo-student-support-b"
+              ],
+              "knowledge_pack_version": "1.0.0",
+              "next": "assess"
+            },
+            "ms": 0.02,
+            "explanation": "Check the pack mode and find active services. A seeded service can be retained.",
+            "sources": []
+          },
+          {
+            "node": "assess",
+            "title": "Policy & document readiness",
+            "status": "deterministic",
+            "inputs": {
+              "selected_service_id": "demo-student-support-a",
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "document_statuses": {
+                "identity card": "available",
+                "income certificate": "available",
+                "marksheet": "available",
+                "admission certificate": "available",
+                "bank proof": "available"
+              }
+            },
+            "outputs": {
+              "document_conflicts": {
+                "income certificate": "missing"
+              },
+              "policy_missing_fields": [],
+              "applicable_exceptions": [],
+              "next": "question",
+              "requirements": {
+                "req-a-education": "HUMAN_REVIEW",
+                "req-a-income": "APPEARS_SATISFIED",
+                "req-a-marks": "APPEARS_SATISFIED",
+                "req-a-status": "HUMAN_REVIEW"
+              },
+              "documents": {
+                "doc-admission": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-bank": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": [
+                    "exception-minor-bank-proof"
+                  ]
+                },
+                "doc-identity": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-income": {
+                  "reported": "available",
+                  "outcome": "CLARIFICATION_REQUIRED",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-marksheet": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                }
+              },
+              "readiness": {
+                "numerator": 4,
+                "denominator": 5,
+                "unresolved": 0,
+                "percentage": 80.0,
+                "status": "assessed"
+              },
+              "action": "clarify"
+            },
+            "ms": 1.929,
+            "explanation": "Apply linked rules, exceptions and self-reported document states. Compare pack versions.",
+            "sources": [
+              "src-documents",
+              "src-exception",
+              "src-facts",
+              "src-rule-a"
+            ]
+          },
+          {
+            "node": "question",
+            "title": "Missing information & next action",
+            "status": "deterministic",
+            "inputs": {
+              "policy_missing_fields": [],
+              "unresolved_requirements": [
+                "req-a-education",
+                "req-a-status"
+              ]
+            },
+            "outputs": {
+              "missing_fields": [],
+              "pending_question": "Do you have income certificate?",
+              "pending_field": "document:income certificate",
+              "response_type": "clarification",
+              "next": "finalize"
+            },
+            "ms": 0.341,
+            "explanation": "Choose a follow-up or summary from current facts and assessments.",
+            "sources": []
+          },
+          {
+            "node": "finalize",
+            "title": "Final response",
+            "status": "deterministic",
+            "inputs": {
+              "current_intent": "provide_information",
+              "response_type": "clarification"
+            },
+            "outputs": {
+              "assistant_response": "[Fictional demo] Do you have income certificate?",
+              "next": "end"
+            },
+            "ms": 0.004,
+            "explanation": "Mark the response as fictional and end this turn.",
+            "sources": []
+          },
+          {
+            "node": "retrieve",
+            "title": "Retrieval & citation validation",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          },
+          {
+            "node": "respond",
+            "title": "Contextual reply",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          }
+        ],
+        "decisions": [
+          {
+            "name": "Education level",
+            "requirement": "req-a-education",
+            "value": "Class 11",
+            "rules": [],
+            "outcome": "HUMAN_REVIEW",
+            "reason": "no_executable_rule",
+            "explanation": "needs human review",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-facts"
+            ]
+          },
+          {
+            "name": "Annual family income",
+            "requirement": "req-a-income",
+            "value": 150000,
+            "rules": [
+              {
+                "truth": "TRUE",
+                "reasons": [],
+                "rule_id": "rule-a-income-band",
+                "field": "annual_family_income",
+                "operator": "between",
+                "expected_value": [
+                  0,
+                  300000
+                ],
+                "unit": "INR_per_year",
+                "normalized_value": "150000",
+                "conversion": null
+              }
+            ],
+            "outcome": "APPEARS_SATISFIED",
+            "reason": "APPEARS_SATISFIED",
+            "explanation": "appears satisfied",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-facts",
+              "src-rule-a"
+            ]
+          },
+          {
+            "name": "Previous examination marks",
+            "requirement": "req-a-marks",
+            "value": 78,
+            "rules": [
+              {
+                "truth": "TRUE",
+                "reasons": [],
+                "rule_id": "rule-a-marks-floor",
+                "field": "previous_marks",
+                "operator": "gte",
+                "expected_value": 70,
+                "unit": "percent",
+                "normalized_value": "78",
+                "conversion": null
+              }
+            ],
+            "outcome": "APPEARS_SATISFIED",
+            "reason": "APPEARS_SATISFIED",
+            "explanation": "appears satisfied",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-facts",
+              "src-rule-a"
+            ]
+          },
+          {
+            "name": "Student status",
+            "requirement": "req-a-status",
+            "value": "enrolled",
+            "rules": [],
+            "outcome": "HUMAN_REVIEW",
+            "reason": "no_executable_rule",
+            "explanation": "needs human review",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-exception",
+              "src-facts"
+            ]
+          }
+        ],
+        "readiness": {
+          "numerator": 4,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 80.0,
+          "status": "assessed"
+        },
+        "action": "Clarify conflicting reports",
+        "response": "[Fictional demo] Do you have income certificate?"
+      }
+    ]
+  },
+  {
+    "id": "ambiguous",
+    "title": "Ambiguous academic record",
+    "fixture": "canonical",
+    "recorded": "2026-12-22T05:17:43.470799+00:00",
+    "synthetic": true,
+    "version": "1.0.0",
+    "turns": [
+      {
+        "message": "What documents are needed?",
+        "language": "en",
+        "ms": 33.891,
+        "stages": [
+          {
+            "node": "initialize",
+            "title": "Input & safety checks",
+            "status": "deterministic",
+            "inputs": {
+              "preferred_language": "en",
+              "selected_service_id": "demo-student-support-b",
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled",
+                "academic_record_state": "ambiguous"
+              },
+              "document_statuses": {
+                "identity card": "available",
+                "income certificate": "available",
+                "marksheet": "available",
+                "admission certificate": "available",
+                "bank proof": "available"
+              },
+              "current_message": "What documents are needed?"
+            },
+            "outputs": {
+              "current_intent": "unknown",
+              "operation": "",
+              "next": "extract"
+            },
+            "ms": 0.077,
+            "explanation": "Check authority boundaries and whether a short reply answers a pending question.",
+            "sources": []
+          },
+          {
+            "node": "extract",
+            "title": "Language, intent & extraction",
+            "status": "deterministic",
+            "inputs": {
+              "preferred_language": "en",
+              "current_message": "What documents are needed?"
+            },
+            "outputs": {
+              "current_intent": "document_inquiry",
+              "processing_route": "deterministic",
+              "incoming": {},
+              "documents": {},
+              "correction": false,
+              "next": "merge",
+              "detected_language": "en"
+            },
+            "ms": 0.229,
+            "explanation": "Use the offline extractor. The preferred reply language is supplied separately.",
+            "sources": []
+          },
+          {
+            "node": "merge",
+            "title": "Normalize & update memory",
+            "status": "deterministic",
+            "inputs": {
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled",
+                "academic_record_state": "ambiguous"
+              },
+              "incoming": {},
+              "correction": false
+            },
+            "outputs": {
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled",
+                "academic_record_state": "ambiguous"
+              },
+              "conflicting_facts": {},
+              "changed": [],
+              "next": "knowledge"
+            },
+            "ms": 0.007,
+            "explanation": "Merge reported fields and flag contradictions before reassessment.",
+            "sources": []
+          },
+          {
+            "node": "knowledge",
+            "title": "Service & graph scope",
+            "status": "deterministic",
+            "inputs": {
+              "selected_service_id": "demo-student-support-b",
+              "knowledge_mode": "demo"
+            },
+            "outputs": {
+              "selected_service_id": "demo-student-support-b",
+              "candidate_service_ids": [
+                "demo-student-support-a",
+                "demo-student-support-b"
+              ],
+              "knowledge_pack_version": "1.0.0",
+              "next": "assess"
+            },
+            "ms": 0.021,
+            "explanation": "Check the pack mode and find active services. A seeded service can be retained.",
+            "sources": []
+          },
+          {
+            "node": "assess",
+            "title": "Policy & document readiness",
+            "status": "deterministic",
+            "inputs": {
+              "selected_service_id": "demo-student-support-b",
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled",
+                "academic_record_state": "ambiguous"
+              },
+              "document_statuses": {
+                "identity card": "available",
+                "income certificate": "available",
+                "marksheet": "available",
+                "admission certificate": "available",
+                "bank proof": "available"
+              }
+            },
+            "outputs": {
+              "document_conflicts": {},
+              "policy_missing_fields": [],
+              "applicable_exceptions": [
+                "exception-unclear-record"
+              ],
+              "next": "retrieve",
+              "requirements": {
+                "req-b-education": "HUMAN_REVIEW",
+                "req-b-income": "APPEARS_UNSATISFIED",
+                "req-b-marks": "HUMAN_REVIEW",
+                "req-b-status": "HUMAN_REVIEW"
+              },
+              "documents": {
+                "doc-admission": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-bank": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-identity": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-income": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-marksheet": {
+                  "reported": "available",
+                  "outcome": "HUMAN_REVIEW",
+                  "alternative": null,
+                  "linked_exceptions": [
+                    "exception-unclear-record"
+                  ]
+                }
+              },
+              "readiness": {
+                "numerator": 4,
+                "denominator": 5,
+                "unresolved": 0,
+                "percentage": 80.0,
+                "status": "assessed"
+              },
+              "action": "review"
+            },
+            "ms": 8.016,
+            "explanation": "Apply linked rules, exceptions and self-reported document states. Compare pack versions.",
+            "sources": [
+              "src-documents",
+              "src-exception",
+              "src-facts",
+              "src-rule-b"
+            ]
+          },
+          {
+            "node": "retrieve",
+            "title": "Retrieval & citation validation",
+            "status": "executed",
+            "inputs": {
+              "current_intent": "document_inquiry",
+              "selected_service_id": "demo-student-support-b",
+              "current_message": "What documents are needed?"
+            },
+            "outputs": {
+              "evidence_references": [
+                [
+                  "src-documents",
+                  3,
+                  "documents"
+                ],
+                [
+                  "src-actions",
+                  7,
+                  "actions"
+                ],
+                [
+                  "src-facts",
+                  2,
+                  "student-facts"
+                ]
+              ],
+              "methods": [
+                "lexical",
+                "semantic",
+                "graph"
+              ],
+              "next": "finalize"
+            },
+            "ms": 21.096,
+            "explanation": "Search within the service and check source identity, scope and passage text.",
+            "sources": [
+              "src-documents",
+              "src-actions",
+              "src-facts"
+            ]
+          },
+          {
+            "node": "finalize",
+            "title": "Final response",
+            "status": "deterministic",
+            "inputs": {
+              "current_intent": "document_inquiry",
+              "response_type": "acknowledgement"
+            },
+            "outputs": {
+              "assistant_response": "[Fictional demo] Related records, not confirmed requirements: Identity proof, Income certificate, Academic marksheet, Admission certificate, Bank account proof, School enrollment letter, Guardian account proof",
+              "next": "end"
+            },
+            "ms": 0.007,
+            "explanation": "Mark the response as fictional and end this turn.",
+            "sources": []
+          },
+          {
+            "node": "question",
+            "title": "Missing information & next action",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          },
+          {
+            "node": "respond",
+            "title": "Contextual reply",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          }
+        ],
+        "decisions": [
+          {
+            "name": "Education level",
+            "requirement": "req-b-education",
+            "value": "Class 11",
+            "rules": [],
+            "outcome": "HUMAN_REVIEW",
+            "reason": "no_executable_rule",
+            "explanation": "needs human review",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-facts"
+            ]
+          },
+          {
+            "name": "Annual family income",
+            "requirement": "req-b-income",
+            "value": 150000,
+            "rules": [
+              {
+                "truth": "FALSE",
+                "reasons": [],
+                "rule_id": "rule-b-income-band",
+                "field": "annual_family_income",
+                "operator": "between",
+                "expected_value": [
+                  300001,
+                  500000
+                ],
+                "unit": "INR_per_year",
+                "normalized_value": "150000",
+                "conversion": null
+              }
+            ],
+            "outcome": "APPEARS_UNSATISFIED",
+            "reason": "APPEARS_UNSATISFIED",
+            "explanation": "does not appear satisfied",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-facts",
+              "src-rule-b"
+            ]
+          },
+          {
+            "name": "Previous examination marks",
+            "requirement": "req-b-marks",
+            "value": 78,
+            "rules": [
+              {
+                "truth": "TRUE",
+                "reasons": [],
+                "rule_id": "rule-b-marks-floor",
+                "field": "previous_marks",
+                "operator": "gte",
+                "expected_value": 65,
+                "unit": "percent",
+                "normalized_value": "78",
+                "conversion": null
+              }
+            ],
+            "outcome": "HUMAN_REVIEW",
+            "reason": "review_exception",
+            "explanation": "needs human review",
+            "exceptions": [
+              "exception-unclear-record"
+            ],
+            "missing": [],
+            "sources": [
+              "src-exception",
+              "src-facts",
+              "src-rule-b"
+            ]
+          },
+          {
+            "name": "Student status",
+            "requirement": "req-b-status",
+            "value": "enrolled",
+            "rules": [],
+            "outcome": "HUMAN_REVIEW",
+            "reason": "no_executable_rule",
+            "explanation": "needs human review",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-facts"
+            ]
+          }
+        ],
+        "readiness": {
+          "numerator": 4,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 80.0,
+          "status": "assessed"
+        },
+        "action": "Request authorized review",
+        "response": "[Fictional demo] Related records, not confirmed requirements: Identity proof, Income certificate, Academic marksheet, Admission certificate, Bank account proof, School enrollment letter, Guardian account proof"
+      }
+    ]
+  },
+  {
+    "id": "unsupported",
+    "title": "Unsupported service request",
+    "fixture": "canonical",
+    "recorded": "2026-12-22T05:17:43.483672+00:00",
+    "synthetic": true,
+    "version": "1.0.0",
+    "turns": [
+      {
+        "message": "Suggest any scheme",
+        "language": "en",
+        "ms": 2.329,
+        "stages": [
+          {
+            "node": "initialize",
+            "title": "Input & safety checks",
+            "status": "deterministic",
+            "inputs": {
+              "preferred_language": "en",
+              "selected_service_id": null,
+              "collected_facts": {},
+              "document_statuses": {},
+              "current_message": "Suggest any scheme"
+            },
+            "outputs": {
+              "current_intent": "unknown",
+              "operation": "",
+              "next": "extract"
+            },
+            "ms": 0.072,
+            "explanation": "Check authority boundaries and whether a short reply answers a pending question.",
+            "sources": []
+          },
+          {
+            "node": "extract",
+            "title": "Language, intent & extraction",
+            "status": "deterministic",
+            "inputs": {
+              "preferred_language": "en",
+              "current_message": "Suggest any scheme"
+            },
+            "outputs": {
+              "current_intent": "unsupported_request",
+              "processing_route": "deterministic",
+              "incoming": {},
+              "documents": {},
+              "correction": false,
+              "next": "finalize",
+              "detected_language": "en"
+            },
+            "ms": 0.262,
+            "explanation": "Use the offline extractor. The preferred reply language is supplied separately.",
+            "sources": []
+          },
+          {
+            "node": "finalize",
+            "title": "Final response",
+            "status": "deterministic",
+            "inputs": {
+              "current_intent": "unsupported_request",
+              "response_type": "unsupported_request"
+            },
+            "outputs": {
+              "assistant_response": "[Fictional demo] I can’t provide unverified service or policy information. No approved information is connected yet.",
+              "next": "end"
+            },
+            "ms": 0.005,
+            "explanation": "Mark the response as fictional and end this turn.",
+            "sources": []
+          },
+          {
+            "node": "merge",
+            "title": "Normalize & update memory",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          },
+          {
+            "node": "knowledge",
+            "title": "Service & graph scope",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          },
+          {
+            "node": "assess",
+            "title": "Policy & document readiness",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          },
+          {
+            "node": "retrieve",
+            "title": "Retrieval & citation validation",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          },
+          {
+            "node": "question",
+            "title": "Missing information & next action",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          },
+          {
+            "node": "respond",
+            "title": "Contextual reply",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          }
+        ],
+        "decisions": [],
+        "readiness": null,
+        "action": "unsupported_request",
+        "response": "[Fictional demo] I can’t provide unverified service or policy information. No approved information is connected yet."
+      }
+    ]
+  },
+  {
+    "id": "authority",
+    "title": "Official approval request",
+    "fixture": "canonical",
+    "recorded": "2026-12-22T05:17:43.494322+00:00",
+    "synthetic": true,
+    "version": "1.0.0",
+    "turns": [
+      {
+        "message": "Please approve my application",
+        "language": "en",
+        "ms": 1.344,
+        "stages": [
+          {
+            "node": "initialize",
+            "title": "Input & safety checks",
+            "status": "deterministic",
+            "inputs": {
+              "preferred_language": "en",
+              "selected_service_id": null,
+              "collected_facts": {},
+              "document_statuses": {},
+              "current_message": "Please approve my application"
+            },
+            "outputs": {
+              "current_intent": "official_approval_request",
+              "operation": "",
+              "next": "finalize"
+            },
+            "ms": 0.021,
+            "explanation": "Check authority boundaries and whether a short reply answers a pending question.",
+            "sources": []
+          },
+          {
+            "node": "finalize",
+            "title": "Final response",
+            "status": "deterministic",
+            "inputs": {
+              "current_intent": "official_approval_request",
+              "response_type": "authority_boundary"
+            },
+            "outputs": {
+              "assistant_response": "[Fictional demo] I can’t approve an application. Only the relevant authority can make that decision. Approved service information is not connected yet, so I can’t provide further guidance.",
+              "next": "end"
+            },
+            "ms": 0.005,
+            "explanation": "Mark the response as fictional and end this turn.",
+            "sources": []
+          },
+          {
+            "node": "extract",
+            "title": "Language, intent & extraction",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          },
+          {
+            "node": "merge",
+            "title": "Normalize & update memory",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          },
+          {
+            "node": "knowledge",
+            "title": "Service & graph scope",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          },
+          {
+            "node": "assess",
+            "title": "Policy & document readiness",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          },
+          {
+            "node": "retrieve",
+            "title": "Retrieval & citation validation",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          },
+          {
+            "node": "question",
+            "title": "Missing information & next action",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          },
+          {
+            "node": "respond",
+            "title": "Contextual reply",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          }
+        ],
+        "decisions": [],
+        "readiness": null,
+        "action": "authority_boundary",
+        "response": "[Fictional demo] I can’t approve an application. Only the relevant authority can make that decision. Approved service information is not connected yet, so I can’t provide further guidance."
+      }
+    ]
+  },
+  {
+    "id": "hindi",
+    "title": "Hindi conversation",
+    "fixture": "canonical",
+    "recorded": "2026-12-22T05:17:43.510124+00:00",
+    "synthetic": true,
+    "version": "1.0.0",
+    "turns": [
+      {
+        "message": "मेरे पास मार्कशीट है लेकिन आय प्रमाण पत्र नहीं है।",
+        "language": "hi",
+        "ms": 6.727,
+        "stages": [
+          {
+            "node": "initialize",
+            "title": "Input & safety checks",
+            "status": "deterministic",
+            "inputs": {
+              "preferred_language": "hi",
+              "selected_service_id": "demo-student-support-a",
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "document_statuses": {
+                "identity card": "available",
+                "income certificate": "unknown",
+                "marksheet": "unknown",
+                "admission certificate": "available",
+                "bank proof": "available"
+              },
+              "current_message": "मेरे पास मार्कशीट है लेकिन आय प्रमाण पत्र नहीं है।"
+            },
+            "outputs": {
+              "current_intent": "unknown",
+              "operation": "",
+              "next": "extract"
+            },
+            "ms": 0.095,
+            "explanation": "Check authority boundaries and whether a short reply answers a pending question.",
+            "sources": []
+          },
+          {
+            "node": "extract",
+            "title": "Language, intent & extraction",
+            "status": "deterministic",
+            "inputs": {
+              "preferred_language": "hi",
+              "current_message": "मेरे पास मार्कशीट है लेकिन आय प्रमाण पत्र नहीं है।"
+            },
+            "outputs": {
+              "current_intent": "provide_information",
+              "processing_route": "deterministic",
+              "incoming": {},
+              "documents": {
+                "marksheet": "available",
+                "income certificate": "missing"
+              },
+              "correction": false,
+              "next": "merge",
+              "detected_language": "hi"
+            },
+            "ms": 0.497,
+            "explanation": "Use the offline extractor. The preferred reply language is supplied separately.",
+            "sources": []
+          },
+          {
+            "node": "merge",
+            "title": "Normalize & update memory",
+            "status": "deterministic",
+            "inputs": {
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "incoming": {},
+              "correction": false
+            },
+            "outputs": {
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "conflicting_facts": {},
+              "changed": [],
+              "next": "knowledge"
+            },
+            "ms": 0.005,
+            "explanation": "Merge reported fields and flag contradictions before reassessment.",
+            "sources": []
+          },
+          {
+            "node": "knowledge",
+            "title": "Service & graph scope",
+            "status": "deterministic",
+            "inputs": {
+              "selected_service_id": "demo-student-support-a",
+              "knowledge_mode": "demo"
+            },
+            "outputs": {
+              "selected_service_id": "demo-student-support-a",
+              "candidate_service_ids": [
+                "demo-student-support-a",
+                "demo-student-support-b"
+              ],
+              "knowledge_pack_version": "1.0.0",
+              "next": "assess"
+            },
+            "ms": 0.021,
+            "explanation": "Check the pack mode and find active services. A seeded service can be retained.",
+            "sources": []
+          },
+          {
+            "node": "assess",
+            "title": "Policy & document readiness",
+            "status": "deterministic",
+            "inputs": {
+              "selected_service_id": "demo-student-support-a",
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "document_statuses": {
+                "identity card": "available",
+                "income certificate": "unknown",
+                "marksheet": "unknown",
+                "admission certificate": "available",
+                "bank proof": "available"
+              }
+            },
+            "outputs": {
+              "document_conflicts": {},
+              "policy_missing_fields": [],
+              "applicable_exceptions": [],
+              "next": "question",
+              "requirements": {
+                "req-a-education": "HUMAN_REVIEW",
+                "req-a-income": "APPEARS_SATISFIED",
+                "req-a-marks": "APPEARS_SATISFIED",
+                "req-a-status": "HUMAN_REVIEW"
+              },
+              "documents": {
+                "doc-admission": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-bank": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": [
+                    "exception-minor-bank-proof"
+                  ]
+                },
+                "doc-identity": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-income": {
+                  "reported": "missing",
+                  "outcome": "MISSING",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-marksheet": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                }
+              },
+              "readiness": {
+                "numerator": 4,
+                "denominator": 5,
+                "unresolved": 0,
+                "percentage": 80.0,
+                "status": "assessed"
+              },
+              "action": "missing"
+            },
+            "ms": 1.889,
+            "explanation": "Apply linked rules, exceptions and self-reported document states. Compare pack versions.",
+            "sources": [
+              "src-documents",
+              "src-exception",
+              "src-facts",
+              "src-rule-a"
+            ]
+          },
+          {
+            "node": "question",
+            "title": "Missing information & next action",
+            "status": "deterministic",
+            "inputs": {
+              "policy_missing_fields": [],
+              "unresolved_requirements": [
+                "req-a-education",
+                "req-a-status"
+              ]
+            },
+            "outputs": {
+              "missing_fields": [],
+              "pending_question": "",
+              "pending_field": "",
+              "response_type": "information_summary",
+              "next": "finalize"
+            },
+            "ms": 0.421,
+            "explanation": "Choose a follow-up or summary from current facts and assessments.",
+            "sources": []
+          },
+          {
+            "node": "finalize",
+            "title": "Final response",
+            "status": "deterministic",
+            "inputs": {
+              "current_intent": "provide_information",
+              "response_type": "information_summary"
+            },
+            "outputs": {
+              "assistant_response": "[काल्पनिक डेमो] दर्ज जानकारी (आकलन नहीं): शिक्षा स्तर: Class 11; आय: 150000; आय किसकी है: family; आय की अवधि: annual; अंक (%): 78; विद्यार्थी की स्थिति: enrolled शिक्षा का स्तर: मानव समीक्षा आवश्यक है. परिवार की वार्षिक आय: शर्त पूरी होती दिखती है. पिछली परीक्षा के अंक: शर्त पूरी होती दिखती है. विद्यार्थी की स्थिति: मानव समीक्षा आवश्यक है. अंतिम पुष्टि अधिकृत संस्था करेगी। बताए गए दस्तावेज़ 4/5. छूटा प्रमाण देखें — आय प्रमाण पत्र. स्वीकृत अगले कदम उपलब्ध नहीं हैं।",
+              "next": "end"
+            },
+            "ms": 0.006,
+            "explanation": "Mark the response as fictional and end this turn.",
+            "sources": []
+          },
+          {
+            "node": "retrieve",
+            "title": "Retrieval & citation validation",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          },
+          {
+            "node": "respond",
+            "title": "Contextual reply",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          }
+        ],
+        "decisions": [
+          {
+            "name": "Education level",
+            "requirement": "req-a-education",
+            "value": "Class 11",
+            "rules": [],
+            "outcome": "HUMAN_REVIEW",
+            "reason": "no_executable_rule",
+            "explanation": "needs human review",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-facts"
+            ]
+          },
+          {
+            "name": "Annual family income",
+            "requirement": "req-a-income",
+            "value": 150000,
+            "rules": [
+              {
+                "truth": "TRUE",
+                "reasons": [],
+                "rule_id": "rule-a-income-band",
+                "field": "annual_family_income",
+                "operator": "between",
+                "expected_value": [
+                  0,
+                  300000
+                ],
+                "unit": "INR_per_year",
+                "normalized_value": "150000",
+                "conversion": null
+              }
+            ],
+            "outcome": "APPEARS_SATISFIED",
+            "reason": "APPEARS_SATISFIED",
+            "explanation": "appears satisfied",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-facts",
+              "src-rule-a"
+            ]
+          },
+          {
+            "name": "Previous examination marks",
+            "requirement": "req-a-marks",
+            "value": 78,
+            "rules": [
+              {
+                "truth": "TRUE",
+                "reasons": [],
+                "rule_id": "rule-a-marks-floor",
+                "field": "previous_marks",
+                "operator": "gte",
+                "expected_value": 70,
+                "unit": "percent",
+                "normalized_value": "78",
+                "conversion": null
+              }
+            ],
+            "outcome": "APPEARS_SATISFIED",
+            "reason": "APPEARS_SATISFIED",
+            "explanation": "appears satisfied",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-facts",
+              "src-rule-a"
+            ]
+          },
+          {
+            "name": "Student status",
+            "requirement": "req-a-status",
+            "value": "enrolled",
+            "rules": [],
+            "outcome": "HUMAN_REVIEW",
+            "reason": "no_executable_rule",
+            "explanation": "needs human review",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-exception",
+              "src-facts"
+            ]
+          }
+        ],
+        "readiness": {
+          "numerator": 4,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 80.0,
+          "status": "assessed"
+        },
+        "action": "Review missing proof",
+        "response": "[काल्पनिक डेमो] दर्ज जानकारी (आकलन नहीं): शिक्षा स्तर: Class 11; आय: 150000; आय किसकी है: family; आय की अवधि: annual; अंक (%): 78; विद्यार्थी की स्थिति: enrolled शिक्षा का स्तर: मानव समीक्षा आवश्यक है. परिवार की वार्षिक आय: शर्त पूरी होती दिखती है. पिछली परीक्षा के अंक: शर्त पूरी होती दिखती है. विद्यार्थी की स्थिति: मानव समीक्षा आवश्यक है. अंतिम पुष्टि अधिकृत संस्था करेगी। बताए गए दस्तावेज़ 4/5. छूटा प्रमाण देखें — आय प्रमाण पत्र. स्वीकृत अगले कदम उपलब्ध नहीं हैं।"
+      }
+    ]
+  },
+  {
+    "id": "hinglish",
+    "title": "Hinglish conversation",
+    "fixture": "canonical",
+    "recorded": "2026-12-22T05:17:43.525833+00:00",
+    "synthetic": true,
+    "version": "1.0.0",
+    "turns": [
+      {
+        "message": "Mere paas marksheet hai but income certificate abhi nahi hai.",
+        "language": "hinglish",
+        "ms": 6.674,
+        "stages": [
+          {
+            "node": "initialize",
+            "title": "Input & safety checks",
+            "status": "deterministic",
+            "inputs": {
+              "preferred_language": "hinglish",
+              "selected_service_id": "demo-student-support-a",
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "document_statuses": {
+                "identity card": "available",
+                "income certificate": "unknown",
+                "marksheet": "unknown",
+                "admission certificate": "available",
+                "bank proof": "available"
+              },
+              "current_message": "Mere paas marksheet hai but income certificate abhi nahi hai."
+            },
+            "outputs": {
+              "current_intent": "unknown",
+              "operation": "",
+              "next": "extract"
+            },
+            "ms": 0.039,
+            "explanation": "Check authority boundaries and whether a short reply answers a pending question.",
+            "sources": []
+          },
+          {
+            "node": "extract",
+            "title": "Language, intent & extraction",
+            "status": "deterministic",
+            "inputs": {
+              "preferred_language": "hinglish",
+              "current_message": "Mere paas marksheet hai but income certificate abhi nahi hai."
+            },
+            "outputs": {
+              "current_intent": "provide_information",
+              "processing_route": "deterministic",
+              "incoming": {},
+              "documents": {
+                "marksheet": "available",
+                "income certificate": "missing"
+              },
+              "correction": false,
+              "next": "merge",
+              "detected_language": "hinglish"
+            },
+            "ms": 0.463,
+            "explanation": "Use the offline extractor. The preferred reply language is supplied separately.",
+            "sources": []
+          },
+          {
+            "node": "merge",
+            "title": "Normalize & update memory",
+            "status": "deterministic",
+            "inputs": {
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "incoming": {},
+              "correction": false
+            },
+            "outputs": {
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "conflicting_facts": {},
+              "changed": [],
+              "next": "knowledge"
+            },
+            "ms": 0.007,
+            "explanation": "Merge reported fields and flag contradictions before reassessment.",
+            "sources": []
+          },
+          {
+            "node": "knowledge",
+            "title": "Service & graph scope",
+            "status": "deterministic",
+            "inputs": {
+              "selected_service_id": "demo-student-support-a",
+              "knowledge_mode": "demo"
+            },
+            "outputs": {
+              "selected_service_id": "demo-student-support-a",
+              "candidate_service_ids": [
+                "demo-student-support-a",
+                "demo-student-support-b"
+              ],
+              "knowledge_pack_version": "1.0.0",
+              "next": "assess"
+            },
+            "ms": 0.021,
+            "explanation": "Check the pack mode and find active services. A seeded service can be retained.",
+            "sources": []
+          },
+          {
+            "node": "assess",
+            "title": "Policy & document readiness",
+            "status": "deterministic",
+            "inputs": {
+              "selected_service_id": "demo-student-support-a",
+              "collected_facts": {
+                "education_level": "Class 11",
+                "income_amount": 150000,
+                "income_owner": "family",
+                "income_period": "annual",
+                "marks_percentage": 78,
+                "student_status": "enrolled"
+              },
+              "document_statuses": {
+                "identity card": "available",
+                "income certificate": "unknown",
+                "marksheet": "unknown",
+                "admission certificate": "available",
+                "bank proof": "available"
+              }
+            },
+            "outputs": {
+              "document_conflicts": {},
+              "policy_missing_fields": [],
+              "applicable_exceptions": [],
+              "next": "question",
+              "requirements": {
+                "req-a-education": "HUMAN_REVIEW",
+                "req-a-income": "APPEARS_SATISFIED",
+                "req-a-marks": "APPEARS_SATISFIED",
+                "req-a-status": "HUMAN_REVIEW"
+              },
+              "documents": {
+                "doc-admission": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-bank": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": [
+                    "exception-minor-bank-proof"
+                  ]
+                },
+                "doc-identity": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-income": {
+                  "reported": "missing",
+                  "outcome": "MISSING",
+                  "alternative": null,
+                  "linked_exceptions": []
+                },
+                "doc-marksheet": {
+                  "reported": "available",
+                  "outcome": "SATISFIED_DIRECTLY",
+                  "alternative": null,
+                  "linked_exceptions": []
+                }
+              },
+              "readiness": {
+                "numerator": 4,
+                "denominator": 5,
+                "unresolved": 0,
+                "percentage": 80.0,
+                "status": "assessed"
+              },
+              "action": "missing"
+            },
+            "ms": 1.845,
+            "explanation": "Apply linked rules, exceptions and self-reported document states. Compare pack versions.",
+            "sources": [
+              "src-documents",
+              "src-exception",
+              "src-facts",
+              "src-rule-a"
+            ]
+          },
+          {
+            "node": "question",
+            "title": "Missing information & next action",
+            "status": "deterministic",
+            "inputs": {
+              "policy_missing_fields": [],
+              "unresolved_requirements": [
+                "req-a-education",
+                "req-a-status"
+              ]
+            },
+            "outputs": {
+              "missing_fields": [],
+              "pending_question": "",
+              "pending_field": "",
+              "response_type": "information_summary",
+              "next": "finalize"
+            },
+            "ms": 0.384,
+            "explanation": "Choose a follow-up or summary from current facts and assessments.",
+            "sources": []
+          },
+          {
+            "node": "finalize",
+            "title": "Final response",
+            "status": "deterministic",
+            "inputs": {
+              "current_intent": "provide_information",
+              "response_type": "information_summary"
+            },
+            "outputs": {
+              "assistant_response": "[Fictional demo] Details note ki hain (assessment nahi): class: Class 11; income: 150000; income owner: family; income period: annual; marks (%): 78; student status: enrolled Education level: human review zaroori hai. Annual family income: condition meet hoti lagti hai. Previous examination marks: condition meet hoti lagti hai. Student status: human review zaroori hai. Final verification authorized institution karega. Bataye gaye documents 4/5. Missing proof dekhein — Income certificate. Approved next steps available nahi hain.",
+              "next": "end"
+            },
+            "ms": 0.005,
+            "explanation": "Mark the response as fictional and end this turn.",
+            "sources": []
+          },
+          {
+            "node": "retrieve",
+            "title": "Retrieval & citation validation",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          },
+          {
+            "node": "respond",
+            "title": "Contextual reply",
+            "status": "skipped",
+            "inputs": {},
+            "outputs": {},
+            "ms": null,
+            "explanation": "Outside this turn's selected route.",
+            "sources": []
+          }
+        ],
+        "decisions": [
+          {
+            "name": "Education level",
+            "requirement": "req-a-education",
+            "value": "Class 11",
+            "rules": [],
+            "outcome": "HUMAN_REVIEW",
+            "reason": "no_executable_rule",
+            "explanation": "needs human review",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-facts"
+            ]
+          },
+          {
+            "name": "Annual family income",
+            "requirement": "req-a-income",
+            "value": 150000,
+            "rules": [
+              {
+                "truth": "TRUE",
+                "reasons": [],
+                "rule_id": "rule-a-income-band",
+                "field": "annual_family_income",
+                "operator": "between",
+                "expected_value": [
+                  0,
+                  300000
+                ],
+                "unit": "INR_per_year",
+                "normalized_value": "150000",
+                "conversion": null
+              }
+            ],
+            "outcome": "APPEARS_SATISFIED",
+            "reason": "APPEARS_SATISFIED",
+            "explanation": "appears satisfied",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-facts",
+              "src-rule-a"
+            ]
+          },
+          {
+            "name": "Previous examination marks",
+            "requirement": "req-a-marks",
+            "value": 78,
+            "rules": [
+              {
+                "truth": "TRUE",
+                "reasons": [],
+                "rule_id": "rule-a-marks-floor",
+                "field": "previous_marks",
+                "operator": "gte",
+                "expected_value": 70,
+                "unit": "percent",
+                "normalized_value": "78",
+                "conversion": null
+              }
+            ],
+            "outcome": "APPEARS_SATISFIED",
+            "reason": "APPEARS_SATISFIED",
+            "explanation": "appears satisfied",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-facts",
+              "src-rule-a"
+            ]
+          },
+          {
+            "name": "Student status",
+            "requirement": "req-a-status",
+            "value": "enrolled",
+            "rules": [],
+            "outcome": "HUMAN_REVIEW",
+            "reason": "no_executable_rule",
+            "explanation": "needs human review",
+            "exceptions": [],
+            "missing": [],
+            "sources": [
+              "src-exception",
+              "src-facts"
+            ]
+          }
+        ],
+        "readiness": {
+          "numerator": 4,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 80.0,
+          "status": "assessed"
+        },
+        "action": "Review missing proof",
+        "response": "[Fictional demo] Details note ki hain (assessment nahi): class: Class 11; income: 150000; income owner: family; income period: annual; marks (%): 78; student status: enrolled Education level: human review zaroori hai. Annual family income: condition meet hoti lagti hai. Previous examination marks: condition meet hoti lagti hai. Student status: human review zaroori hai. Final verification authorized institution karega. Bataye gaye documents 4/5. Missing proof dekhein — Income certificate. Approved next steps available nahi hain."
+      }
+    ]
+  }
+]

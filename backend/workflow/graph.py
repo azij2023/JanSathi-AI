@@ -15,7 +15,7 @@ ROUTES = {
 }
 
 
-def compile_graph(generator):
+def compile_graph(generator, *, instrument=None):
     graph = StateGraph(Flow)
 
     def step(name):
@@ -34,7 +34,8 @@ def compile_graph(generator):
 
     graph.add_edge(START, "initialize")
     for name, targets in ROUTES.items():
-        graph.add_node(name, step(name))
+        handler = step(name)
+        graph.add_node(name, instrument(name, handler) if instrument else handler)
         if len(targets) == 1:
             graph.add_edge(name, END if name == "finalize" else targets[0])
         else:

@@ -8,7 +8,7 @@ JanSathi AI is a voice-first citizen service assistant designed to guide people 
 
 ## Technology stack
 
-- **Frontend:** React, Vite, Tailwind CSS, Lucide React, Recharts, optional React Flow
+- **Frontend:** React, Vite, Tailwind CSS, Lucide React, Recharts, React Flow (development dashboard)
 - **Backend:** Python 3.11, FastAPI, Uvicorn, Pydantic, SQLite
 - **AI and knowledge:** Groq API, LangGraph, NetworkX, BM25 retrieval, deterministic Python rules
 - **Voice:** Faster-Whisper for speech-to-text; browser Speech Synthesis for text-to-speech
@@ -34,7 +34,7 @@ To enable Groq locally, copy `backend/.env.example` to `backend/.env`, then set 
 
 ## Development progress
 
-Current status: **Step 14 — deterministic requirement assessment implemented**. Faster-Whisper Base on CPU INT8 puts transcription in an editable draft; browser speech synthesis uses installed voices. A source-traceable knowledge loader and fictional-only demonstration pack are available for development, but the pack is not connected to chat. No organizer-approved information pack is connected, so responses are not official service guidance or eligibility decisions.
+Current status: **Step 18 — interactive evaluation dashboard implemented**. Faster-Whisper Base on CPU INT8 puts transcription in an editable draft; browser speech synthesis uses installed voices. A source-traceable knowledge loader and fictional-only demonstration pack are available for development, but the pack is not connected to chat. No organizer-approved information pack is connected, so responses are not official service guidance or eligibility decisions.
 
 ## Start the backend
 
@@ -175,7 +175,7 @@ npm run lint
 - Assistant responses can be replayed with the speaker button. Automatic speech is off until the citizen enables it. Voice controls include pause, resume, stop, speed, volume, and voice selection; playback stops when recording begins, the conversation restarts, the language changes, or the citizen navigates away.
 - Audio uploads are limited to 5 MB and 30 decoded seconds. Supported inputs depend on the installed PyAV/FFmpeg decoders; the browser selects an available MediaRecorder format.
 - Audio is not saved into project storage or conversation history. FastAPI's multipart upload object is closed after handling; in-memory chat and draft data remain ephemeral. A server process downloads the selected model on first initialization if it is not already in the Hugging Face cache.
-- The readiness report shows a private preparation summary. Approved service assessments and the evaluation dashboard remain unavailable.
+- The readiness report shows a private preparation summary. Approved service assessments remain unavailable. The evaluation dashboard requires an explicit local development flag.
 - Continuous listening and approved official service information remain unavailable. The application makes no service recommendations or eligibility decisions.
 
 ### Speech recognition
@@ -403,3 +403,12 @@ python -m evaluation.verify_step17_print
 ```
 
 The generator starts a temporary loopback Vite server on port 5189, prints the development preview, validates all nine PDFs and replaces the named synthetic samples. It uses no citizen sessions, API keys or external PDF services. The generator explicitly enables tagged PDFs and bookmarks. The interactive **Print / Save as PDF** button uses the same HTML and CSS. Bookmark retention in that dialog depends on the browser and print driver.
+
+
+## Step 18 — Interactive evaluation dashboard
+
+Open the [dashboard guide](docs/EVALUATION_DASHBOARD.md) for setup, screenshots of all six views, API details and offline reproduction. To enable it locally, set `EVALUATION_ENABLED=true` with `KNOWLEDGE_MODE=demo` and no custom knowledge pack, then restart FastAPI on loopback. Use Vite development mode and open [System evaluation](http://127.0.0.1:5173/evaluation).
+
+Explore the existing NetworkX graph, follow citations and inspect 13 recorded synthetic LangGraph scenarios. The dashboard compares retrieval methods, displays measured benchmark limitations and retains earlier failures. The flag defaults to off. Production builds exclude the interactive dashboard. The evaluation endpoints read only bundled fictional knowledge and synthetic artifacts.
+
+![Step 18 evaluation overview](docs/evaluation/overview.png)

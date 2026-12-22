@@ -1,12 +1,14 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Header from './components/layout/Header'
 import AssistantPage from './pages/AssistantPage'
-import EvaluationPage from './pages/EvaluationPage'
 import ReportPage from './pages/ReportPage'
 import { ChatProvider } from './hooks/ChatProvider'
 import { integrationTranslations, translations } from './i18n/translations'
 import { checkHealth, getSupportedLanguages } from './services/api'
+
+const EvaluationPage = import.meta.env.DEV && ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)
+  ? lazy(() => import('./pages/EvaluationPage')) : null
 
 const fallbackLanguages = [
   { id: 'en', display_name: 'English' },
@@ -64,7 +66,9 @@ function App() {
             <Routes>
               <Route path="/" element={<AssistantPage language={language} t={t} />} />
               <Route path="/report" element={<ReportPage language={language} />} />
-              <Route path="/evaluation" element={<EvaluationPage t={t} />} />
+              <Route path="/evaluation" element={<Suspense fallback={<p role="status">Loading evaluation…</p>}>
+                {EvaluationPage ? <EvaluationPage /> : <section className="page-wrap"><h1>{t.evaluationTitle}</h1><p>{t.notEvaluated}</p></section>}
+              </Suspense>} />
             </Routes>
           </main>
           <footer className="site-footer">

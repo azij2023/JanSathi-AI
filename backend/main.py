@@ -14,6 +14,7 @@ from fastapi.responses import JSONResponse
 from backend.database.schemas import InvalidProgress, RevisionConflict, SavedUnavailable
 from backend.database.migrations import MigrationError
 from backend.api.routes import router, workflow
+from backend.evaluation.routes import router as evaluation_router
 from backend.config import APP_DESCRIPTION, APP_NAME, APP_VERSION, CORS_ORIGINS
 from backend.intelligence.llm import close_groq_client
 
@@ -58,6 +59,7 @@ app.add_middleware(
     allow_headers=["Content-Type", "Authorization"],
 )
 app.include_router(router)
+app.include_router(evaluation_router)
 
 
 @app.exception_handler(SavedUnavailable)
