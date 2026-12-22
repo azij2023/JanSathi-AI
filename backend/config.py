@@ -60,8 +60,15 @@ GROQ_MAX_COMPLETION_TOKENS = _positive_int("GROQ_MAX_COMPLETION_TOKENS", 1024)
 _reasoning_effort = os.getenv("GROQ_REASONING_EFFORT", "low").strip().casefold()
 GROQ_REASONING_EFFORT = _reasoning_effort if _reasoning_effort in {"low", "medium", "high"} else None
 
-_whisper_model = os.getenv("WHISPER_MODEL", "base").strip().casefold()
-WHISPER_MODEL = _whisper_model if _whisper_model in {"tiny", "base", "small"} else "base"
+def whisper_model(value: str) -> str:
+    size = value.strip().casefold()
+    return size if size in {"tiny", "base", "small"} else "base"
+
+
+WHISPER_MODEL = whisper_model(os.getenv("WHISPER_MODEL", "base"))
+WHISPER_FALLBACK_BASE = os.getenv("WHISPER_FALLBACK_BASE", "true").strip().lower() in {"1", "yes", "true"}
+WHISPER_SMALL_HINDI_RETRY = os.getenv("WHISPER_SMALL_HINDI_RETRY", "").strip().lower() in {"1", "yes", "true"}
+SPEECH_TEST_ENABLED = os.getenv("SPEECH_TEST_ENABLED", "").strip().lower() in {"1", "yes", "true"}
 WHISPER_DEVICE = "cpu"
 WHISPER_COMPUTE_TYPE = "int8"
 WHISPER_MAX_AUDIO_SECONDS = _positive_float("WHISPER_MAX_AUDIO_SECONDS", 30.0)

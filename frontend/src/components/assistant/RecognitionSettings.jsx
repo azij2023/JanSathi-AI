@@ -8,7 +8,7 @@ const labels = {
     mic: 'Microphone language', auto: 'Automatic', reply: 'Assistant replies', follow: 'Follow interface',
     retry: 'Retry this recording in Hindi',
     review: 'Check the transcript before sending. Edit it or record again if needed.',
-    unexpected_script: 'Unexpected writing system.', repetition: 'Repeated sounds or words.',
+    unexpected_script: 'Unexpected script. If you spoke Hindi, try Hindi recognition on this recording.', repetition: 'Repeated sounds or words.',
     weak_audio: 'Unclear speech.', uncertain_language: 'Language uncertain.',
   },
   hi: {
@@ -20,7 +20,7 @@ const labels = {
     mic: 'माइक्रोफ़ोन की भाषा', auto: 'स्वचालित', reply: 'जवाब की भाषा', follow: 'इंटरफ़ेस की भाषा',
     retry: 'इसी रिकॉर्डिंग को हिंदी में फिर आज़माएँ',
     review: 'भेजने से पहले संदेश जाँचें। ज़रूरत हो तो सुधारें या फिर रिकॉर्ड करें।',
-    unexpected_script: 'अप्रत्याशित लिपि।', repetition: 'आवाज़ या शब्द दोहराए गए हैं।',
+    unexpected_script: 'लिपि अलग है। हिंदी बोली है तो इसी रिकॉर्डिंग पर हिंदी फिर आज़माएँ।', repetition: 'आवाज़ या शब्द दोहराए गए हैं।',
     weak_audio: 'आवाज़ स्पष्ट नहीं है।', uncertain_language: 'भाषा की पहचान अनिश्चित है।',
   },
   hinglish: {
@@ -32,7 +32,7 @@ const labels = {
     mic: 'Mic ki language', auto: 'Automatic', reply: 'Jawab ki language', follow: 'Interface ki language',
     retry: 'Isi recording ko Hindi mein retry karein',
     review: 'Bhejne se pehle text check karein. Zaroorat ho to edit ya record dobara karein.',
-    unexpected_script: 'Script alag lag rahi hai.', repetition: 'Words repeat ho rahe hain.',
+    unexpected_script: 'Script alag hai. Hindi boli thi to isi recording ko Hindi mein retry karein.', repetition: 'Words repeat ho rahe hain.',
     weak_audio: 'Awaaz clear nahi hai.', uncertain_language: 'Language clear nahi hai.',
   },
 }
@@ -71,6 +71,8 @@ export function RecognitionReview({ language, voice, pending, display }) {
   if (!data) return null
   const t = labels[language]
   return <>
+    {data.requestedModel && data.requestedModel !== data.model &&
+      <div className="voice-notice" role="status">{data.requestedModel} → {data.model}</div>}
     {voice.roman && display !== 'original' && <div className="transcript-reference">
       {display === 'both' && <p lang="hi">{voice.transcript}</p>}
       {t.note}
@@ -82,7 +84,7 @@ export function RecognitionReview({ language, voice, pending, display }) {
       <strong>{data.reasons.map(code => t[code]).join(' ')}</strong> {t.review}
     </div>}
     {voice.canRetryHindi && !pending && <button type="button" className="speech-settings-button hindi-retry"
-      onClick={voice.retryHindi}>{t.retry}</button>}
+      onClick={voice.retryHindi}>{t.retry}{data.retryModel && ' · '+data.retryModel}</button>}
     {import.meta.env.DEV && ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname) &&
       <details className="recognition-details">
         <summary>{language === 'hi' ? 'आवाज़ की जाँच' : 'Speech diagnostics'}</summary>

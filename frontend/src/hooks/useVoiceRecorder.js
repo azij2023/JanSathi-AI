@@ -4,7 +4,7 @@ import { transcribeAudio } from '../services/api'
 
 const MAX_RECORDING_SECONDS = 30
 
-function supportedRecorderOptions() {
+export function supportedRecorderOptions() {
   if (typeof MediaRecorder === 'undefined' || typeof MediaRecorder.isTypeSupported !== 'function') return undefined
   const candidates = [
     'audio/webm;codecs=opus',

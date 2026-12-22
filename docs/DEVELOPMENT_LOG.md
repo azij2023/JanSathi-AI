@@ -560,3 +560,15 @@ Edge passed A–H including a current three-page report showing ₹4,20,000 on P
 The new synthetic suite improved from 34/90 to 90/90 development matches and scored 30/30 frozen. The historical semantic suite remains 85/90. Original journeys matched 15/21 strict and 21/21 consistency checks. Separate v2 expectations matched 21/21. Policy, documents and report benchmarks passed 54/54, 48/48 and 40/40. All 656 backend and 46 frontend tests passed, along with frontend build, lint and both dependency checks. No new dependencies, model downloads or live Groq calls.
 
 See [speech reliability](SPEECH_RELIABILITY.md) for screenshots, metrics, reproduction steps and limitations and [interactive demo](INTERACTIVE_DEMO.md) for the six historical discrepancies.
+
+## Step 19.6 — Local multilingual speech benchmark and guided comparison
+
+Added a loopback-only [speech test](http://127.0.0.1:5173/speech-test), speech analytics in the existing benchmark tab, explicit model reporting, configurable fallback and an optional same-recording Hindi retry with Small. Extended deterministic handling of spoken school terms, documents and short answers. Production access rules and normal chat isolation remain in place.
+
+Ran 416 paired local decodes across two models and 121 additional Base checks. The 70 source clips include 60 synthetic and ten public FLEURS recordings. Kept Base for responsiveness. Small reduced forced-Hindi script errors but both missed all 12 labeled Hindi numbers. One supplementary wall-clock interruption is flagged. No physical microphone or human Hinglish test was performed. The Small snapshot and evaluation-only Piper installation stay outside Git. No paid service or live Groq calls.
+
+Edge matched typed state on all eight reviewed synthetic voice turns with two edited drafts. The income correction changed Pathway A at 4/5 to Pathway B at 3/5 after confirmation. The updated PDF and approval boundary passed. Desktop and mobile views, earlier Edge and Chrome journeys, speech routing and nine synthetic print examples passed.
+
+680 backend and 48 frontend tests passed, along with production build, lint, pip check and npm dependency checks. Multilingual regression matched 120/120 including the frozen cases. Original Step 19.3 remained 15/21 strict with one confirmation and five readiness differences. Consistency and revised expectations each matched 21/21. Policy, document and report suites matched 54/54, 48/48 and 40/40.
+
+See [speech benchmark](SPEECH_BENCHMARK.md) for results, scripts, attribution, reproduction, screenshots and limitations.

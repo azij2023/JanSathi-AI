@@ -10,7 +10,7 @@ import MicrophoneButton from './MicrophoneButton'
 import Button from '../common/Button'
 import StatusBadge from '../common/StatusBadge'
 import { useChat } from '../../hooks/useChat'
-import { displayTranscript } from '../../utils/recognition'
+import { displayTranscript, transcriptTarget } from '../../utils/recognition'
 import { useVoiceRecorder } from '../../hooks/useVoiceRecorder'
 import { speechTranslations, voiceTranslations } from '../../i18n/translations'
 import { useSpeechSynthesis } from '../../hooks/useSpeechSynthesis'
@@ -67,9 +67,12 @@ function VoiceAssistant({ language, t, settings }) {
   useEffect(() => {
     const fresh = previousTranscript.current !== voice.transcript
     previousTranscript.current = voice.transcript
-    if (!voice.transcript || (!fresh && edited.current)) return
+    if (!voice.transcript) return
+    const target = transcriptTarget({ fresh, edited: edited.current,
+      hasDraft: Boolean(draftRef.current.trim()), pending: Boolean(pendingTranscript) })
+    if (target === 'preserve') return
     const visible = displayTranscript(voice.transcript, voice.roman, settings.display)
-    if ((fresh && draftRef.current.trim()) || pendingTranscript) {
+    if (target === 'pending') {
       setPendingTranscript(visible)
     } else {
       edited.current = false

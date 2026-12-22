@@ -2,6 +2,10 @@
 
 Use the [local demo](INTERACTIVE_DEMO.md) with fictional details only. Select English in the header, Hindi for the microphone, Roman Hindi for the transcript and Hinglish for replies. **Both** shows the original above the editable Roman draft. Roman Hindi renders pronunciation in Latin letters. It does not translate the message. The original remains in memory while reviewing. The first edit protects the draft from later preference changes. Only Send submits the editor text. No additional audio or transcript persistence was introduced.
 
+## Step 19.6 follow-up
+
+The [new speech benchmark](SPEECH_BENCHMARK.md) adds Hindi and mixed-language synthetic speech, licensed human Hindi and English samples, a sequential Base/Small comparison and the development-only recording page. Results below describe Step 19.5. The later measurements reproduce unexpected script with forced Hindi on recorded test inputs. That behavior can occur without a physical microphone. It does not determine what happened to the earlier unretained audio.
+
 ## Reproduction in Microsoft Edge
 
 [Before at d48d497](../evaluation/step19_5_before.json) and [after](../evaluation/step19_5_after.json) record synthetic turns and current report facts. The [Edge replay](../evaluation/verify_step19_5_browser.py) reuses those exact inputs in fresh contexts. No physical microphone was accessed.

@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from contextlib import nullcontext
 from dataclasses import dataclass
+import gc
 import logging
-from threading import BoundedSemaphore, Lock
+from threading import BoundedSemaphore, Lock, RLock
 from time import perf_counter
 
 from faster_whisper import WhisperModel
@@ -17,6 +19,10 @@ from backend.voice.quality import Issue, Script, Outcome, assess_output, signal_
 logger = logging.getLogger("jansathi.voice")
 _MODEL: WhisperModel | None = None
 _MODEL_LOCK = Lock()
+# Only the development comparator switches sizes. Hold across initialization and decoding.
+_COMPARISON_LOCK = RLock()
+_TARGET: str | None = None
+_EFFECTIVE: str | None = None
 _INFERENCE_SLOTS = BoundedSemaphore(config.WHISPER_MAX_CONCURRENT)
 _MODEL_INITIALIZATION_MS: int | None = None
 
@@ -46,40 +52,47 @@ class TranscriptionResult:
     retained_seconds: float | None = None
     outcome: Outcome = "transcribed"
     signal_warnings: tuple[Issue, ...] = ()
+    requested_model: str | None = None
+    hindi_retry_model: str | None = None
 
 
-def _get_model() -> WhisperModel:
-    """Initialize exactly once per process; callers synchronize through a single lock."""
+def small_retry_enabled():
+    return (config.APP_ENV == "development" and config.WHISPER_MODEL == "base"
+            and config.WHISPER_SMALL_HINDI_RETRY)
 
-    global _MODEL, _MODEL_INITIALIZATION_MS
-    if _MODEL is not None:
-        return _MODEL
+
+def _get_model(size: str | None = None, *, manual_retry: bool = False) -> WhisperModel:
+    """One active model. Development comparisons never substitute a different size."""
+    global _MODEL, _TARGET, _EFFECTIVE, _MODEL_INITIALIZATION_MS
+    requested = size or config.WHISPER_MODEL
+    if size is not None and size not in {"base", "small"}:
+        raise TranscriptionServiceError("invalid")
+    fallback = (size is None or manual_retry) and requested == "small" and config.WHISPER_FALLBACK_BASE
     with _MODEL_LOCK:
-        if _MODEL is not None:
+        if _MODEL is not None and (_TARGET is None or
+                                   (_TARGET == requested and (_EFFECTIVE == requested or fallback))):
             return _MODEL
+        if _MODEL is not None:
+            _MODEL = None
+            gc.collect()
+        _TARGET = _EFFECTIVE = _MODEL_INITIALIZATION_MS = None
         started = perf_counter()
-        try:
-            model = WhisperModel(
-                config.WHISPER_MODEL,
-                device=config.WHISPER_DEVICE,
-                compute_type=config.WHISPER_COMPUTE_TYPE,
-                cpu_threads=config.WHISPER_CPU_THREADS,
-                num_workers=1,
-            )
-        except Exception:
-            logger.error("Faster-Whisper model initialization failed")
-            raise TranscriptionServiceError("model_unavailable") from None
-        _MODEL = model
-        _MODEL_INITIALIZATION_MS = round((perf_counter() - started) * 1000)
-        logger.info(
-            "Faster-Whisper initialized model=%s device=%s compute_type=%s cpu_threads=%d initialization_ms=%d",
-            config.WHISPER_MODEL,
-            config.WHISPER_DEVICE,
-            config.WHISPER_COMPUTE_TYPE,
-            config.WHISPER_CPU_THREADS,
-            _MODEL_INITIALIZATION_MS,
-        )
-        return _MODEL
+        for choice in ([requested, "base"] if fallback else [requested]):
+            try:
+                _MODEL = WhisperModel(
+                    choice, device=config.WHISPER_DEVICE, compute_type=config.WHISPER_COMPUTE_TYPE,
+                    cpu_threads=config.WHISPER_CPU_THREADS, num_workers=1,
+                    local_files_only=size is not None or choice != requested,
+                )
+            except Exception:
+                logger.warning("Speech model unavailable size=%s", choice)
+                continue
+            _TARGET, _EFFECTIVE = requested, choice
+            _MODEL_INITIALIZATION_MS = round((perf_counter() - started) * 1000)
+            logger.info("Speech model requested=%s effective=%s initialization_ms=%d",
+                        requested, choice, _MODEL_INITIALIZATION_MS)
+            return _MODEL
+        raise TranscriptionServiceError("model_unavailable")
 
 
 def model_initialization_ms() -> int | None:
@@ -88,14 +101,24 @@ def model_initialization_ms() -> int | None:
     return _MODEL_INITIALIZATION_MS
 
 
-def _transcribe_sync(audio: DecodedAudio, requested_language: str, hindi_retry: bool = False) -> TranscriptionResult:
+def _transcribe_sync(audio: DecodedAudio, requested_language: str, hindi_retry: bool = False,
+                     *, size: str | None = None) -> TranscriptionResult:
     if requested_language not in {"en", "hi", "auto", "hinglish"} or (hindi_retry and requested_language != "hi"):
         raise TranscriptionServiceError("invalid")
-    with _INFERENCE_SLOTS:
-        model = _get_model()
+    use_small = small_retry_enabled()
+    alternate = hindi_retry and use_small and size is None
+    lock = _COMPARISON_LOCK if config.SPEECH_TEST_ENABLED or use_small or size else nullcontext()
+    with lock, _INFERENCE_SLOTS:
+        if alternate:
+            model = _get_model("small", manual_retry=True)
+        else:
+            model = _get_model(size) if size else _get_model()
         language_hint = requested_language if requested_language in {"hi", "en"} else None
-        # A one-off user-requested retry uses a different decode, without a text prompt.
-        retry_options = dict(temperature=0.0, no_repeat_ngram_size=6) if hindi_retry else {}
+        # A different model uses its measured Hindi baseline. A same-model retry
+        # changes decoding only. Never pass reference text or expected values.
+        retry_options = {}
+        if hindi_retry and not (alternate and _EFFECTIVE == "small"):
+            retry_options = dict(temperature=0.0, no_repeat_ngram_size=6)
         started = perf_counter()
         try:
             segments, info = model.transcribe(
@@ -138,7 +161,9 @@ def _transcribe_sync(audio: DecodedAudio, requested_language: str, hindi_retry: 
             audio_duration_seconds=audio.duration_seconds,
             processing_time_ms=round((perf_counter() - started) * 1000),
             speech_detected=bool(transcript),
-            model=config.WHISPER_MODEL,
+            model=_EFFECTIVE or size or config.WHISPER_MODEL,
+            requested_model="small" if alternate else size or config.WHISPER_MODEL,
+            hindi_retry_model="small" if use_small else None,
             language_probability=float(probability) if probability is not None else None,
         )
 

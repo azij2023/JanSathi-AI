@@ -39,7 +39,7 @@ _CUES = (
     ("previous", r"previous|last (?:exam|test|year|term)|पिछल|pich+h?l"),
     ("achieved", r"\b(?:scored|got|received|obtained|achieved|secured|aaye|aye|mila|mile|kiy[ae]|passed|completed)\b"
                  r"|मिले|मिला|प्राप्त|आए|आये|हासिल|पास की"),
-    ("reported", r"\b(?:marks?|score|result|percentage|ank)\b|अंक|नंबर|परिणाम"),
+    ("reported", r"\b(?:marks?|score|result|percentage|ank)\b|अंक|मार्क्स|नंबर|परिणाम"),
 )
 _PATTERNS = [(kind, re.compile(pattern, re.I)) for kind, pattern in _CUES]
 

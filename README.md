@@ -46,6 +46,8 @@ To enable Groq locally, copy `backend/.env.example` to `backend/.env`, then set 
 
 ## Development progress
 
+**Step 19.6 adds a [guided local speech test](http://127.0.0.1:5173/speech-test)** and a speech comparison in [Benchmark Analytics](http://127.0.0.1:5173/evaluation). Set `SPEECH_TEST_ENABLED=true` in a development process to enable the local test. Read Roman Hindi, record or choose authorized audio, then compare Base and Small sequentially. The lab is optional and separate from citizen chat. Base remains the default. With Small cached, set `WHISPER_SMALL_HINDI_RETRY=true` in development to offer a manual second pass on the same clip. See [speech measurements, sources, limitations and setup](docs/SPEECH_BENCHMARK.md).
+
 **Step 19.5 adds spoken-number understanding and a transcript display choice.** Select **Roman Hindi** for readable Hindi in Latin letters or **Both** to compare it with the original. Review the editable text before sending. You can correct an earlier figure during another question. The demo asks for confirmation and rebuilds the report. See [speech reliability, Edge screenshots and offline tests](docs/SPEECH_RELIABILITY.md).
 
 **Step 19.4 separates microphone, interface and reply languages.** For Hindi speech, choose **Hindi · हिन्दी** under **Microphone language** on [the assistant](http://127.0.0.1:5173/) or [the demo](http://127.0.0.1:5173/demo). See [speech recognition](#speech-recognition) for the microphone check. Faster-Whisper Base on CPU INT8 puts transcription in an editable draft. Browser speech synthesis uses installed voices. No organizer-approved information pack is connected. Only the explicitly enabled demonstration can use fictional pathways in conversation.
@@ -103,7 +105,7 @@ Illustrative deterministic response when no Groq key is configured (the session 
 ## Current limitations
 
 - Groq is used only to classify ambiguous intent when a backend key is configured. It does not extract citizen facts or generate responses in the current design. Step 7.5 rechecked previous schema failures with a larger completion budget, but that remains a small preliminary benchmark.
-- Speech transcription is local, CPU INT8, and limited to Base model quality; Hindi/Hinglish accuracy, real microphones, background noise, accents, and browser/codec combinations need further testing. Text-to-speech uses browser/device voices, whose language coverage, pronunciation, availability, and local-versus-remote behavior vary by platform.
+- Speech transcription is local on CPU INT8 with configurable multilingual Base or Small. Real-world Hindi/Hinglish accuracy, real microphones, background noise, accents, and browser/codec combinations need further testing. Text-to-speech uses browser/device voices, whose language coverage, pronunciation, availability, and local-versus-remote behavior vary by platform.
 - Temporary conversations expire after inactivity (default 30 minutes). Explicitly saved progress uses SQLite with a fixed seven-day default lifetime.
 - No official eligibility decision or live government integration is provided. Live inference has not been validated against a real Groq request in this development step.
 
@@ -204,6 +206,8 @@ The interface, microphone, transcript display and assistant reply settings are i
 | Legacy API client sending Hinglish | `hinglish` | `None` | On |
 
 All routes use `task="transcribe"`, beam size 5, voice activity filtering and no previous-window text conditioning. The local service uses multilingual Base on CPU INT8, four threads by default and one concurrent inference slot. The browser requests echo cancellation, noise suppression, automatic gain and mono capture as preferences, with a 96 kbps target for supported formats. PyAV decodes and resamples to 16 kHz mono. The upload limits remain 5 MB and 30 decoded seconds.
+
+Choose `WHISPER_MODEL=base` or `WHISPER_MODEL=small` before server startup. The existing single-worker default and four CPU threads limit concurrent work. `WHISPER_FALLBACK_BASE=true` allows a cached Base fallback on Small initialization failure. Diagnostics identify the effective model. The lab compares only the requested cached sizes. For Hindi, review the script and figures and use the manual retry if necessary.
 
 #### Physical microphone check
 

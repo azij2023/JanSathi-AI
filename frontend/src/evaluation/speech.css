@@ -1,0 +1,15 @@
+.ev-speech { margin-bottom: 18px; }
+.ev-speech .ev-tools { margin: 12px 0; }
+.ev-speech .ev-row { justify-content: space-between; }
+.ev-speech :is(h3, b) { font-weight: 700; }
+.ev .ev-speech table { min-width: 0; width: 100%; font-size: 12px; border-collapse: collapse; }
+.ev-speech th, .ev-speech td { padding: 5px 6px; text-align: right; border-bottom: 1px solid #e7edf0; }
+.ev-speech th:first-child { text-align: left; }
+.ev-speech tbody th { font-weight: 500; }
+.ev-speech thead, .ev-speech tr:nth-child(even) { background: #f3f8fa; }
+.ev-speech p { margin-top: 12px; font-size: 13px; color: #40586c; line-height: 1.6; }
+@media (max-width: 540px) {
+  .ev-speech.ev-box { padding: 12px; }
+  .ev-speech .ev-tools label { flex: 1 1 42%; }
+  .ev-speech .ev-tools select { min-width: 0; width: 100%; }
+}

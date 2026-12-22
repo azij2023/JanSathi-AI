@@ -359,6 +359,8 @@ async def transcribe(
             processing_time_ms=result.processing_time_ms,
             speech_detected=result.speech_detected,
             model=result.model,
+            requested_model=result.requested_model,
+            hindi_retry_model=result.hindi_retry_model,
             language_probability=result.language_probability,
         )
     finally:

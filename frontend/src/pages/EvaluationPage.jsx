@@ -64,7 +64,7 @@ export default function EvaluationPage() {
   return <div className="page-wrap ev" lang="en">
     <header className="ev-header"><div><span className="eyebrow"><span className="eyebrow-line"/>DEVELOPMENT ONLY</span>
       <h1>Evaluation dashboard</h1></div>
-      <div className="ev-warning"><FlaskConical size={19}/><div><b>Fictional demonstration</b><br/>Synthetic data only · No official decisions</div></div>
+      <div className="ev-warning"><FlaskConical size={19}/><div><b>Fictional demonstration</b><br/>Synthetic cases · Licensed speech metrics · No official decisions</div></div>
     </header>
     <Resource state={state}>{rows => <Dashboard rows={rows}/>}</Resource>
   </div>

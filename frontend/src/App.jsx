@@ -12,6 +12,8 @@ const EvaluationPage = import.meta.env.DEV && ['localhost', '127.0.0.1', '[::1]'
 
 const DemoPage = import.meta.env.DEV && EvaluationPage ? lazy(() => import('./dev/DemoPage')) : null
 
+const SpeechTest = import.meta.env.DEV && EvaluationPage ? lazy(() => import('./dev/SpeechTest')) : null
+
 const fallbackLanguages = [
   { id: 'en', display_name: 'English' },
   { id: 'hi', display_name: 'Hindi' },
@@ -81,6 +83,9 @@ function App() {
               {DemoPage && <Route path="/demo" element={<Suspense fallback={<p role="status">…</p>}>
                 {demoEnabled ? <DemoPage settings={settings} language={language} t={t} /> :
                   <p className="page-wrap" role="status">{demoEnabled === null ? '…' : t.notEvaluated}</p>}
+              </Suspense>} />}
+              {SpeechTest && <Route path="/speech-test" element={<Suspense fallback={<p role="status">Loading…</p>}>
+                <SpeechTest />
               </Suspense>} />}
               <Route path="/report" element={<ReportPage language={language} />} />
               <Route path="/evaluation" element={<Suspense fallback={<p role="status">Loading evaluation…</p>}>

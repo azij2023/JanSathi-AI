@@ -2,6 +2,14 @@
 
 The dashboard shows how the assistant handles **fictional, synthetic examples**. It explains recorded software behavior, including failures. Citizen reports, eligibility decisions and authenticity verification are outside this view.
 
+## Speech comparison in Benchmark Analytics
+
+Step 19.6 keeps the six existing tabs. Choose **Benchmark Analytics** and use the speech section to compare the two local models. Choose synthetic prompts or licensed human speech first. Select language, audio condition and decoding mode. Recharts and the adjacent table use the same measured data. Error rates can exceed 100% when extra words appear. Dashes indicate unavailable measurements, including application facts for general read speech.
+
+[Speech methodology and attribution](SPEECH_BENCHMARK.md) covers generated and public clips, latency, memory, paired transformations and known limitations. The new `/api/v1/evaluation/speech` route uses the dashboard guard and projects only metrics from `evaluation/step19_6_results.json`. It cannot access local clips, session records or raw transcripts. The [guided speech test](http://127.0.0.1:5173/speech-test) additionally requires a loopback development process with `SPEECH_TEST_ENABLED=true`. It runs real local inference on request and never adds the clip to the dashboard dataset.
+
+![Speech comparison](step19-6/dashboard.png)
+
 ## Run locally
 
 Use the existing Python 3.11 environment and installed frontend packages. Run `npm.cmd --prefix frontend ci` after pulling the updated lockfile. Start FastAPI from the repository root in PowerShell.

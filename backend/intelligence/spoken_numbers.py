@@ -74,7 +74,7 @@ _SCALAR = (rf"(?:one and a half|one hundred|{choices(TENS)}[- ]{_SMALL}|"
            rf"(?:{choices(w for w, v in VALUES.items() if isinstance(v, int))}|\d{{1,6}})\s+(?:point|दशमलव|dashamlav)\s+(?:{_DECIMAL}|\d)(?:\s+(?:{_DECIMAL}|\d))?|"
            rf"{_DIGITS}|{_WORD})")
 _SCALE = r"crores?|करोड़|करोड|karod|laakhs?|lakhs?|lacs?|लाख|thousand|हज़ार|हजार|hazaar|hazar|k"
-_PERCENT = r"%|percentage|percent|per\s+cent|प्रतिशत|pratishat|pratishath|फीसदी|फ़ीसदी|fisadi"
+_PERCENT = r"%|percentage|percent|per\s+cent|प्रतिशत|परसेंट|pratishat|pratishath|फीसदी|फ़ीसदी|fisadi"
 # Only expressions carrying a unit are scanned in prose. Standalone cardinals
 # are handled separately for short answers to a numeric question.
 QUANTITY = re.compile(rf"(?<![\w.\u0900-\u0963])(?P<scalar>{_SCALAR})\s*(?P<unit>{_SCALE}|{_PERCENT}|rupees?|रुपये|रुपए|rupaye)(?![\w\u0900-\u0963])", re.I)

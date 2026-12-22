@@ -1,0 +1,57 @@
+{
+  "ram_mib": 16107,
+  "available_mib": 2437,
+  "cpu_pct": 9.1,
+  "logical": 12,
+  "disk_free_gib": 26.08,
+  "python_mib": [
+    51.3,
+    105.1,
+    4.0,
+    4.2,
+    18.8,
+    9.6
+  ],
+  "cache": [
+    "base"
+  ],
+  "model": "base",
+  "threads": 4,
+  "compute": "int8",
+  "device": "cpu",
+  "original_commit": "cc4f061",
+  "installed_mib": 16384,
+  "cpu": "Intel Core i5-13420H",
+  "os": "Windows",
+  "python": "3.11.9",
+  "versions": {
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.9.4",
+    "av": "18.1.1",
+    "onnxruntime": "1.32.0"
+  },
+  "cached_snapshots": {
+    "base": {
+      "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+      "files": {
+        "config.json": 2309,
+        "model.bin": 145217532,
+        "tokenizer.json": 2203239,
+        "vocabulary.txt": 459861
+      },
+      "total": 147882941,
+      "downloaded": false
+    },
+    "small": {
+      "revision": "536b0662742c02347bc0e980a01041f333bce120",
+      "files": {
+        "config.json": 2370,
+        "model.bin": 483546902,
+        "tokenizer.json": 2203239,
+        "vocabulary.txt": 459861
+      },
+      "total": 486212372,
+      "downloaded": true
+    }
+  }
+}

@@ -26,12 +26,21 @@ export function displayTranscript(original, roman, display) {
   return display === 'original' || !roman ? original : roman
 }
 
+// A display change may re-render unedited speech. Only a new recording can
+// offer to replace typed text, and that still needs explicit acceptance.
+export function transcriptTarget({ fresh, edited, hasDraft, pending }) {
+  if (!fresh && edited) return 'preserve'
+  return (fresh && hasDraft) || pending ? 'pending' : 'editor'
+}
+
 export function recognitionDetails(data, selected, capture) {
   return {
     selected, requested: data.requested_language, effective: data.effective_language,
     detected: data.detected_language, task: data.task, model: data.model,
     script: data.output_script, ms: data.processing_time_ms, retry: data.hindi_retry,
     reasons: data.review_reasons,
+    ...(data.hindi_retry_model === 'small' && { retryModel: 'Small' }),
+    ...(data.requested_model && { requestedModel: data.requested_model }),
     ...(data.signal && { signal: data.signal, capture, retained: data.retained_seconds,
       outcome: data.outcome, warnings: data.signal_warnings || [] }),
   }

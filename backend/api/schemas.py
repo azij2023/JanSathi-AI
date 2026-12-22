@@ -102,6 +102,8 @@ class TranscriptionResponse(BaseModel):
     processing_time_ms: int = Field(ge=0)
     speech_detected: bool
     model: str
+    requested_model: str | None = None
+    hindi_retry_model: str | None = None
     language_probability: float | None = Field(
         default=None,
         ge=0,

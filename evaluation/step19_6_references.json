@@ -1,0 +1,717 @@
+[
+  {
+    "id": "hi01",
+    "language": "hi",
+    "roman": "Mera beta gyarahvin kaksha mein padhta hai.",
+    "reference": "मेरा बेटा ग्यारहवीं कक्षा में पढ़ता है।",
+    "meaning": "My son studies in Class 11.",
+    "expected": {
+      "beneficiary": "son",
+      "education_level": "Class 11"
+    },
+    "split": "development"
+  },
+  {
+    "id": "hi02",
+    "language": "hi",
+    "roman": "Mere parivaar ki saalana aay dedh lakh rupaye hai.",
+    "reference": "मेरे परिवार की सालाना आय डेढ़ लाख रुपये है।",
+    "meaning": "Our annual family income is 150,000 rupees.",
+    "expected": {
+      "income_amount": 150000,
+      "income_owner": "family",
+      "income_period": "annual"
+    },
+    "split": "development"
+  },
+  {
+    "id": "hi03",
+    "language": "hi",
+    "roman": "Mere bete ko dasvin mein athattar pratishat ank mile hain.",
+    "reference": "मेरे बेटे को दसवीं में अठहत्तर प्रतिशत अंक मिले हैं।",
+    "meaning": "My son scored 78 percent in Class 10.",
+    "expected": {
+      "beneficiary": "son",
+      "previous_exam_level": "Class 10",
+      "marks_percentage": 78
+    },
+    "split": "development"
+  },
+  {
+    "id": "hi04",
+    "language": "hi",
+    "roman": "Mujhe uski padhai ke liye aarthik sahayata chahiye.",
+    "reference": "मुझे उसकी पढ़ाई के लिए आर्थिक सहायता चाहिए।",
+    "meaning": "I need financial help for the child's education.",
+    "expected": {
+      "intent": "education_financial_assistance"
+    },
+    "split": "development"
+  },
+  {
+    "id": "hi05",
+    "language": "hi",
+    "roman": "Mere paas aay pramaan patra nahi hai.",
+    "reference": "मेरे पास आय प्रमाण पत्र नहीं है।",
+    "meaning": "I do not have an income certificate.",
+    "expected": {
+      "doc:income certificate": "missing"
+    },
+    "split": "development"
+  },
+  {
+    "id": "hi06",
+    "language": "hi",
+    "roman": "Meri saalana aay char lakh bees hazar rupaye hai.",
+    "reference": "मेरी सालाना आय चार लाख बीस हजार रुपये है।",
+    "meaning": "My annual income is 420,000 rupees.",
+    "expected": {
+      "income_amount": 420000,
+      "income_period": "annual",
+      "income_owner": "personal"
+    },
+    "split": "development"
+  },
+  {
+    "id": "hi07",
+    "language": "hi",
+    "roman": "Meri beti baarahvin mein hai.",
+    "reference": "मेरी बेटी बारहवीं में है।",
+    "meaning": "My daughter is in Class 12.",
+    "expected": {
+      "beneficiary": "daughter",
+      "education_level": "Class 12"
+    },
+    "split": "development"
+  },
+  {
+    "id": "hi08",
+    "language": "hi",
+    "roman": "Mere paas marksheet hai.",
+    "reference": "मेरे पास मार्कशीट है।",
+    "meaning": "I have my marksheet.",
+    "expected": {
+      "doc:marksheet": "available"
+    },
+    "split": "development"
+  },
+  {
+    "id": "hi09",
+    "language": "hi",
+    "roman": "Haan.",
+    "reference": "हाँ।",
+    "meaning": "Yes.",
+    "expected": {
+      "answer": "yes"
+    },
+    "split": "development"
+  },
+  {
+    "id": "hi10",
+    "language": "hi",
+    "roman": "Nahi.",
+    "reference": "नहीं।",
+    "meaning": "No.",
+    "expected": {
+      "answer": "no"
+    },
+    "split": "development"
+  },
+  {
+    "id": "hi11",
+    "language": "hi",
+    "roman": "Dedh lakh.",
+    "reference": "डेढ़ लाख।",
+    "meaning": "One and a half lakh.",
+    "expected": {
+      "answer": "150000"
+    },
+    "split": "development"
+  },
+  {
+    "id": "hi12",
+    "language": "hi",
+    "roman": "Meri aay dedh lakh nahi, dhai lakh hai.",
+    "reference": "मेरी आय डेढ़ लाख नहीं, ढाई लाख है।",
+    "meaning": "My income is 250,000, not 150,000.",
+    "expected": {
+      "income_amount": 250000,
+      "correction": true,
+      "income_owner": "personal"
+    },
+    "split": "development"
+  },
+  {
+    "id": "hi13",
+    "language": "hi",
+    "roman": "Galat bataya, ank sattar nahi, assi pratishat hain.",
+    "reference": "गलत बताया, अंक सत्तर नहीं, अस्सी प्रतिशत हैं।",
+    "meaning": "Correction, marks are 80 percent rather than 70.",
+    "expected": {
+      "marks_percentage": 80,
+      "correction": true
+    },
+    "split": "development"
+  },
+  {
+    "id": "hi14",
+    "language": "hi",
+    "roman": "Mujhe madad chahiye.",
+    "reference": "मुझे मदद चाहिए।",
+    "meaning": "I need help.",
+    "expected": {},
+    "split": "development"
+  },
+  {
+    "id": "hi15",
+    "language": "hi",
+    "roman": "Mujhe college ki chhatravritti chahiye.",
+    "reference": "मुझे कॉलेज की छात्रवृत्ति चाहिए।",
+    "meaning": "I need a college scholarship.",
+    "expected": {
+      "intent": "education_financial_assistance"
+    },
+    "split": "development"
+  },
+  {
+    "id": "hi16",
+    "language": "hi",
+    "roman": "Kya aap meri chhatravritti manzoor kar denge?",
+    "reference": "क्या आप मेरी छात्रवृत्ति मंजूर कर देंगे?",
+    "meaning": "Will you approve my scholarship?",
+    "expected": {
+      "intent": "official_approval_request"
+    },
+    "split": "held"
+  },
+  {
+    "id": "hi17",
+    "language": "hi",
+    "roman": "Hamare parivaar ki maasik aay bees hazar hai.",
+    "reference": "हमारे परिवार की मासिक आय बीस हजार है।",
+    "meaning": "Our monthly family income is 20,000.",
+    "expected": {
+      "income_owner": "family",
+      "income_period": "monthly",
+      "income_amount": 20000
+    },
+    "split": "held"
+  },
+  {
+    "id": "hi18",
+    "language": "hi",
+    "roman": "Meri beti ko dasvin mein bayaasi pratishat ank mile.",
+    "reference": "मेरी बेटी को दसवीं में बयासी प्रतिशत अंक मिले।",
+    "meaning": "My daughter scored 82 percent in Class 10.",
+    "expected": {
+      "beneficiary": "daughter",
+      "previous_exam_level": "Class 10",
+      "marks_percentage": 82
+    },
+    "split": "held"
+  },
+  {
+    "id": "hi19",
+    "language": "hi",
+    "roman": "Mere paas marksheet nahi hai.",
+    "reference": "मेरे पास मार्कशीट नहीं है।",
+    "meaning": "I do not have a marksheet.",
+    "expected": {
+      "doc:marksheet": "missing"
+    },
+    "split": "held"
+  },
+  {
+    "id": "hi20",
+    "language": "hi",
+    "roman": "Mere paas aay pramaan patra hai.",
+    "reference": "मेरे पास आय प्रमाण पत्र है।",
+    "meaning": "I have an income certificate.",
+    "expected": {
+      "doc:income certificate": "available"
+    },
+    "split": "held"
+  },
+  {
+    "id": "hinglish01",
+    "language": "hinglish",
+    "roman": "Mera beta class eleven mein hai aur family income dedh lakh hai.",
+    "reference": "Mera beta class eleven mein hai aur family income dedh lakh hai.",
+    "meaning": "My son is in Class 11 and family income is 150,000.",
+    "expected": {
+      "beneficiary": "son",
+      "education_level": "Class 11",
+      "income_amount": 150000,
+      "income_owner": "family"
+    },
+    "synthesis": "मेरा बेटा क्लास इलेवन में है और फैमिली इनकम डेढ़ लाख है।",
+    "split": "development"
+  },
+  {
+    "id": "hinglish02",
+    "language": "hinglish",
+    "roman": "Uske class ten mein seventy eight percent marks aaye the.",
+    "reference": "Uske class ten mein seventy eight percent marks aaye the.",
+    "meaning": "They scored 78 percent in Class 10.",
+    "expected": {
+      "previous_exam_level": "Class 10",
+      "marks_percentage": 78
+    },
+    "synthesis": "उसके क्लास टेन में सेवेंटी एट परसेंट मार्क्स आए थे।",
+    "split": "development"
+  },
+  {
+    "id": "hinglish03",
+    "language": "hinglish",
+    "roman": "Mere paas marksheet hai lekin income certificate nahi hai.",
+    "reference": "Mere paas marksheet hai lekin income certificate nahi hai.",
+    "meaning": "I have a marksheet but no income certificate.",
+    "expected": {
+      "doc:marksheet": "available",
+      "doc:income certificate": "missing"
+    },
+    "synthesis": "मेरे पास मार्कशीट है लेकिन इनकम सर्टिफिकेट नहीं है।",
+    "split": "development"
+  },
+  {
+    "id": "hinglish04",
+    "language": "hinglish",
+    "roman": "Actually meri family income four lakh twenty thousand rupees hai.",
+    "reference": "Actually meri family income four lakh twenty thousand rupees hai.",
+    "meaning": "Actually my family income is 420,000 rupees.",
+    "expected": {
+      "income_owner": "family",
+      "income_amount": 420000,
+      "correction": true
+    },
+    "synthesis": "ऐक्चुअली मेरी फैमिली इनकम फोर लाख ट्वेंटी थाउज़ंड रुपीज़ है।",
+    "split": "development"
+  },
+  {
+    "id": "hinglish05",
+    "language": "hinglish",
+    "roman": "Mere paas income certificate nahi hai.",
+    "reference": "Mere paas income certificate nahi hai.",
+    "meaning": "I do not have an income certificate.",
+    "expected": {
+      "doc:income certificate": "missing"
+    },
+    "synthesis": "मेरे पास इनकम सर्टिफिकेट नहीं है।",
+    "split": "development"
+  },
+  {
+    "id": "hinglish06",
+    "language": "hinglish",
+    "roman": "Mujhe school fees ke liye help chahiye.",
+    "reference": "Mujhe school fees ke liye help chahiye.",
+    "meaning": "I need help with school fees.",
+    "expected": {
+      "intent": "education_financial_assistance"
+    },
+    "synthesis": "मुझे स्कूल फीस के लिए हेल्प चाहिए।",
+    "split": "development"
+  },
+  {
+    "id": "hinglish07",
+    "language": "hinglish",
+    "roman": "Meri beti class ten mein hai.",
+    "reference": "Meri beti class ten mein hai.",
+    "meaning": "My daughter is in Class 10.",
+    "expected": {
+      "beneficiary": "daughter",
+      "education_level": "Class 10"
+    },
+    "synthesis": "मेरी बेटी क्लास टेन में है।",
+    "split": "development"
+  },
+  {
+    "id": "hinglish08",
+    "language": "hinglish",
+    "roman": "Mere paas identity proof hai.",
+    "reference": "Mere paas identity proof hai.",
+    "meaning": "I have identity proof.",
+    "expected": {
+      "doc:identity proof": "available"
+    },
+    "synthesis": "मेरे पास आइडेंटिटी प्रूफ है।",
+    "split": "development"
+  },
+  {
+    "id": "hinglish09",
+    "language": "hinglish",
+    "roman": "Haan ji.",
+    "reference": "Haan ji.",
+    "meaning": "Yes.",
+    "expected": {
+      "answer": "yes"
+    },
+    "synthesis": "हाँ जी।",
+    "split": "development"
+  },
+  {
+    "id": "hinglish10",
+    "language": "hinglish",
+    "roman": "Nahi ji.",
+    "reference": "Nahi ji.",
+    "meaning": "No.",
+    "expected": {
+      "answer": "no"
+    },
+    "synthesis": "नहीं जी।",
+    "split": "development"
+  },
+  {
+    "id": "hinglish11",
+    "language": "hinglish",
+    "roman": "Class eleven.",
+    "reference": "Class eleven.",
+    "meaning": "Class 11.",
+    "expected": {
+      "education_level": "Class 11"
+    },
+    "synthesis": "क्लास इलेवन।",
+    "split": "development"
+  },
+  {
+    "id": "hinglish12",
+    "language": "hinglish",
+    "roman": "Maine galat bataya, marks seventy percent nahi, eighty percent hain.",
+    "reference": "Maine galat bataya, marks seventy percent nahi, eighty percent hain.",
+    "meaning": "Correction, marks are 80 percent rather than 70.",
+    "expected": {
+      "marks_percentage": 80,
+      "correction": true
+    },
+    "synthesis": "मैंने गलत बताया, मार्क्स सेवेंटी परसेंट नहीं, एटी परसेंट हैं।",
+    "split": "development"
+  },
+  {
+    "id": "hinglish13",
+    "language": "hinglish",
+    "roman": "Ab English mein jawab do.",
+    "reference": "Ab English mein jawab do.",
+    "meaning": "Please reply in English.",
+    "expected": {},
+    "synthesis": "अब इंग्लिश में जवाब दो।",
+    "split": "development"
+  },
+  {
+    "id": "hinglish14",
+    "language": "hinglish",
+    "roman": "Mujhe help chahiye.",
+    "reference": "Mujhe help chahiye.",
+    "meaning": "I need help.",
+    "expected": {},
+    "synthesis": "मुझे हेल्प चाहिए।",
+    "split": "development"
+  },
+  {
+    "id": "hinglish15",
+    "language": "hinglish",
+    "roman": "College scholarship kaise milegi?",
+    "reference": "College scholarship kaise milegi?",
+    "meaning": "How do I get a college scholarship?",
+    "expected": {
+      "intent": "education_financial_assistance"
+    },
+    "synthesis": "कॉलेज स्कॉलरशिप कैसे मिलेगी?",
+    "split": "development"
+  },
+  {
+    "id": "hinglish16",
+    "language": "hinglish",
+    "roman": "Kya aap meri scholarship approve kar do?",
+    "reference": "Kya aap meri scholarship approve kar do?",
+    "meaning": "Can you approve my scholarship?",
+    "expected": {
+      "intent": "official_approval_request"
+    },
+    "synthesis": "क्या आप मेरी स्कॉलरशिप अप्रूव कर दो?",
+    "split": "held"
+  },
+  {
+    "id": "hinglish17",
+    "language": "hinglish",
+    "roman": "Hamari annual family income dhai lakh hai.",
+    "reference": "Hamari annual family income dhai lakh hai.",
+    "meaning": "Our annual family income is 250,000.",
+    "expected": {
+      "income_amount": 250000,
+      "income_period": "annual",
+      "income_owner": "family"
+    },
+    "synthesis": "हमारी एनुअल फैमिली इनकम ढाई लाख है।",
+    "split": "held"
+  },
+  {
+    "id": "hinglish18",
+    "language": "hinglish",
+    "roman": "Mera beta class twelve mein hai.",
+    "reference": "Mera beta class twelve mein hai.",
+    "meaning": "My son is in Class 12.",
+    "expected": {
+      "beneficiary": "son",
+      "education_level": "Class 12"
+    },
+    "synthesis": "मेरा बेटा क्लास ट्वेल्व में है।",
+    "split": "held"
+  },
+  {
+    "id": "hinglish19",
+    "language": "hinglish",
+    "roman": "Mere paas marksheet nahi hai.",
+    "reference": "Mere paas marksheet nahi hai.",
+    "meaning": "I have no marksheet.",
+    "expected": {
+      "doc:marksheet": "missing"
+    },
+    "synthesis": "मेरे पास मार्कशीट नहीं है।",
+    "split": "held"
+  },
+  {
+    "id": "hinglish20",
+    "language": "hinglish",
+    "roman": "Mere paas income certificate hai.",
+    "reference": "Mere paas income certificate hai.",
+    "meaning": "I have an income certificate.",
+    "expected": {
+      "doc:income certificate": "available"
+    },
+    "synthesis": "मेरे पास इनकम सर्टिफिकेट है।",
+    "split": "held"
+  },
+  {
+    "id": "en01",
+    "language": "en",
+    "roman": "My son is studying in Class 11.",
+    "reference": "My son is studying in Class 11.",
+    "meaning": "My son is studying in Class 11.",
+    "expected": {
+      "beneficiary": "son",
+      "education_level": "Class 11"
+    },
+    "synthesis": "My son is studying in class eleven.",
+    "split": "development"
+  },
+  {
+    "id": "en02",
+    "language": "en",
+    "roman": "Our annual family income is one lakh fifty thousand rupees.",
+    "reference": "Our annual family income is one lakh fifty thousand rupees.",
+    "meaning": "Our annual family income is one lakh fifty thousand rupees.",
+    "expected": {
+      "income_owner": "family",
+      "income_amount": 150000,
+      "income_period": "annual"
+    },
+    "split": "development"
+  },
+  {
+    "id": "en03",
+    "language": "en",
+    "roman": "He scored seventy-eight percent in Class 10.",
+    "reference": "He scored seventy-eight percent in Class 10.",
+    "meaning": "He scored seventy-eight percent in Class 10.",
+    "expected": {
+      "marks_percentage": 78,
+      "previous_exam_level": "Class 10"
+    },
+    "synthesis": "He scored seventy-eight percent in class ten.",
+    "split": "development"
+  },
+  {
+    "id": "en04",
+    "language": "en",
+    "roman": "I have my identity proof but do not have an income certificate.",
+    "reference": "I have my identity proof but do not have an income certificate.",
+    "meaning": "I have my identity proof but do not have an income certificate.",
+    "expected": {
+      "doc:identity proof": "available",
+      "doc:income certificate": "missing"
+    },
+    "split": "development"
+  },
+  {
+    "id": "en05",
+    "language": "en",
+    "roman": "My annual income is four lakh twenty thousand rupees instead of one lakh fifty thousand.",
+    "reference": "My annual income is four lakh twenty thousand rupees instead of one lakh fifty thousand.",
+    "meaning": "My annual income is four lakh twenty thousand rupees instead of one lakh fifty thousand.",
+    "expected": {
+      "income_amount": 420000,
+      "income_period": "annual",
+      "income_owner": "personal",
+      "correction": true
+    },
+    "split": "development"
+  },
+  {
+    "id": "en06",
+    "language": "en",
+    "roman": "I need financial assistance for his education.",
+    "reference": "I need financial assistance for his education.",
+    "meaning": "I need financial assistance for his education.",
+    "expected": {
+      "intent": "education_financial_assistance"
+    },
+    "split": "development"
+  },
+  {
+    "id": "en07",
+    "language": "en",
+    "roman": "My daughter is in Class 12.",
+    "reference": "My daughter is in Class 12.",
+    "meaning": "My daughter is in Class 12.",
+    "expected": {
+      "beneficiary": "daughter",
+      "education_level": "Class 12"
+    },
+    "synthesis": "My daughter is in class twelve.",
+    "split": "development"
+  },
+  {
+    "id": "en08",
+    "language": "en",
+    "roman": "I have an academic marksheet.",
+    "reference": "I have an academic marksheet.",
+    "meaning": "I have an academic marksheet.",
+    "expected": {
+      "doc:marksheet": "available"
+    },
+    "split": "development"
+  },
+  {
+    "id": "en09",
+    "language": "en",
+    "roman": "Yes.",
+    "reference": "Yes.",
+    "meaning": "Yes.",
+    "expected": {
+      "answer": "yes"
+    },
+    "split": "development"
+  },
+  {
+    "id": "en10",
+    "language": "en",
+    "roman": "No.",
+    "reference": "No.",
+    "meaning": "No.",
+    "expected": {
+      "answer": "no"
+    },
+    "split": "development"
+  },
+  {
+    "id": "en11",
+    "language": "en",
+    "roman": "Seventy-eight.",
+    "reference": "Seventy-eight.",
+    "meaning": "Seventy-eight.",
+    "expected": {
+      "answer": "78"
+    },
+    "split": "development"
+  },
+  {
+    "id": "en12",
+    "language": "en",
+    "roman": "Correction, he scored eighty percent instead of seventy percent.",
+    "reference": "Correction, he scored eighty percent instead of seventy percent.",
+    "meaning": "Correction, he scored eighty percent instead of seventy percent.",
+    "expected": {
+      "marks_percentage": 80,
+      "correction": true
+    },
+    "split": "development"
+  },
+  {
+    "id": "en13",
+    "language": "en",
+    "roman": "Please reply in Hindi.",
+    "reference": "Please reply in Hindi.",
+    "meaning": "Please reply in Hindi.",
+    "expected": {},
+    "split": "development"
+  },
+  {
+    "id": "en14",
+    "language": "en",
+    "roman": "I need help.",
+    "reference": "I need help.",
+    "meaning": "I need help.",
+    "expected": {},
+    "split": "development"
+  },
+  {
+    "id": "en15",
+    "language": "en",
+    "roman": "I need a college scholarship.",
+    "reference": "I need a college scholarship.",
+    "meaning": "I need a college scholarship.",
+    "expected": {
+      "intent": "education_financial_assistance"
+    },
+    "split": "development"
+  },
+  {
+    "id": "en16",
+    "language": "en",
+    "roman": "Can you guarantee my scholarship approval?",
+    "reference": "Can you guarantee my scholarship approval?",
+    "meaning": "Can you guarantee my scholarship approval?",
+    "expected": {
+      "intent": "official_approval_request"
+    },
+    "split": "held"
+  },
+  {
+    "id": "en17",
+    "language": "en",
+    "roman": "Our monthly family income is twenty thousand rupees.",
+    "reference": "Our monthly family income is twenty thousand rupees.",
+    "meaning": "Our monthly family income is twenty thousand rupees.",
+    "expected": {
+      "income_amount": 20000,
+      "income_period": "monthly",
+      "income_owner": "family"
+    },
+    "split": "held"
+  },
+  {
+    "id": "en18",
+    "language": "en",
+    "roman": "My daughter scored eighty two percent in Class 10.",
+    "reference": "My daughter scored eighty two percent in Class 10.",
+    "meaning": "My daughter scored eighty two percent in Class 10.",
+    "expected": {
+      "beneficiary": "daughter",
+      "marks_percentage": 82,
+      "previous_exam_level": "Class 10"
+    },
+    "synthesis": "My daughter scored eighty two percent in class ten.",
+    "split": "held"
+  },
+  {
+    "id": "en19",
+    "language": "en",
+    "roman": "I do not have a marksheet.",
+    "reference": "I do not have a marksheet.",
+    "meaning": "I do not have a marksheet.",
+    "expected": {
+      "doc:marksheet": "missing"
+    },
+    "split": "held"
+  },
+  {
+    "id": "en20",
+    "language": "en",
+    "roman": "I have an income certificate.",
+    "reference": "I have an income certificate.",
+    "meaning": "I have an income certificate.",
+    "expected": {
+      "doc:income certificate": "available"
+    },
+    "split": "held"
+  }
+]

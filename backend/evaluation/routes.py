@@ -2,7 +2,8 @@
 from functools import lru_cache
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
-from pydantic import TypeAdapter
+from pydantic import BaseModel, TypeAdapter
+from typing import Literal
 
 from backend import config
 from backend.knowledge.graph_builder import _shared
@@ -39,6 +40,35 @@ def overview() -> list[Metric]:
 @router.get("/benchmarks")
 def benchmarks() -> list[Metric]:
     return metrics()
+
+
+class SpeechSeries(BaseModel):
+    model: Literal["base", "small"]
+    source: Literal["synthetic", "human", "control"]
+    language: Literal["hi", "en", "hinglish", "none"]
+    mode: Literal["hi", "en", "auto"]
+    condition: str
+    count: int
+    warm: int
+    median_ms: float | None
+    p95_ms: float | None
+    rtf: float | None
+    rates: dict[str, tuple[int, int, float | None]]
+
+
+class SpeechSummary(BaseModel):
+    hardware: str
+    startup: dict[str, dict[str, float]]
+    recommendation: Literal["base", "small"]
+    groups: list[SpeechSeries]
+
+
+@router.get("/speech")
+def speech() -> SpeechSummary:
+    try:
+        return SpeechSummary.model_validate(artifact("step19_6_results"))
+    except ValueError:
+        raise HTTPException(503, "Speech measurements unavailable") from None
 
 
 @router.get("/failures")

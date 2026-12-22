@@ -7,6 +7,8 @@ from backend.intelligence.spoken_numbers import HINDI, ROMAN, key
 _WORDS = {key(word): roman.split("/")[0] for group, roman in zip(HINDI, ROMAN, strict=True)
           for word in group.split("/")}
 _WORDS.update({key(word): latin for word, latin in (pair.split("=") for pair in """
+क्लास=class इलेवन=eleven टेन=ten ट्वेल्व=twelve इनकम=income सर्टिफिकेट=certificate मार्कशीट=marksheet
+फैमिली=family परसेंट=percent मार्क्स=marks आइडेंटिटी=identity प्रूफ=proof जी=ji लेकिन=lekin
 मेरा=mera मेरी=meri मेरे=mere मुझे=mujhe बेटा=beta बेटे=bete बेटी=beti उसकी=uski उसके=uske
 कक्षा=kaksha में=mein पढ़ता=padhta पढ़ती=padhti पढ़ाई=padhai है=hai हैं=hain हूँ=hoon
 दसवीं=dasvin ग्यारहवीं=gyarahvin बारहवीं=barahvin परिवार=parivaar की=ki सालाना=saalana

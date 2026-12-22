@@ -1,0 +1,98 @@
+import { useState } from 'react'
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts'
+import { Resource } from './shared'
+import { useResource } from './data'
+import './speech.css'
+
+const names = { hi: 'Hindi', hinglish: 'Hinglish', en: 'English' }
+const conditions = { clean: 'Clean', paired_clean: 'Stress reference', noisy: 'Added noise · 10 & 20 dB',
+  quiet: 'Quiet', fast: 'Faster', slow: 'Slower', leading: 'Initial silence', trailing: 'Trailing silence' }
+const modes = { hi: 'Forced Hindi', en: 'Forced English', auto: 'Automatic' }
+const rates = { wer: 'Raw WER', cer: 'Raw CER', normalized_wer: 'Normalized WER', normalized_cer: 'Normalized CER',
+  f1: 'Critical F1', numeric: 'Numbers', negation: 'Negation', correction: 'Corrections',
+  unexpected_script: 'Unexpected script', empty: 'Empty', repetition: 'Repetition' }
+const format = (n, unit='') => Number.isFinite(n) ? Number(n.toFixed(2))+unit : '—'
+const rate = (row, name) => row?.rates[name]?.[2]
+
+function Comparison({ summary }) {
+  const [source, setSource] = useState('synthetic')
+  const [language, setLanguage] = useState('hi')
+  const [condition, setCondition] = useState('clean')
+  const [mode, setMode] = useState('hi')
+  const human = source === 'human'
+  const available = summary.groups.filter(g => g.source === source && g.language === language && g.condition === condition)
+  const selected = available.filter(g => g.mode === mode)
+  const base = selected.find(g => g.model === 'base')
+  const small = selected.find(g => g.model === 'small')
+  const graph = (human ? ['wer', 'normalized_wer', 'cer', 'normalized_cer'] :
+    ['f1', 'numeric', 'normalized_wer', 'unexpected_script']).map(key => ({
+    label: rates[key], Base: rate(base, key), Small: rate(small, key),
+  })).filter(row => [row.Base, row.Small].some(Number.isFinite))
+  const stats = [
+    ...Object.entries(rates).map(([key, title]) => [title, row => format(rate(row, key), '%')]),
+    ['Warm median', row => format(row.median_ms, ' ms')],
+    ['Warm p95', row => format(row.p95_ms, ' ms')],
+    ['Real-time factor', row => format(row.rtf, '×')],
+    ['Cold first call¹', row => format(summary.startup[row.model].first_ms, ' ms')],
+    ['Peak process¹', row => format(summary.startup[row.model].peak_mib, ' MiB')],
+  ]
+  function change(lang, type) {
+    setLanguage(lang)
+    setSource(type)
+    setMode(lang === 'en' ? 'en' : 'hi')
+    setCondition('clean')
+  }
+  return <>
+    <div className="ev-tools">
+      <label>Audio source<select value={source} onChange={e => change(language === 'hinglish' ? 'hi' : language, e.target.value)}>
+        <option value="synthetic">Synthetic prompts</option><option value="human">FLEURS · human</option>
+      </select></label>
+      <label>Language<select value={language} onChange={e => change(e.target.value, source)}>
+        {Object.keys(names).filter(k => !human || k !== 'hinglish').map(k => <option key={k} value={k}>{names[k]}</option>)}
+      </select></label>
+      <label>Audio condition<select value={condition} disabled={human} onChange={e => {
+        setCondition(e.target.value); setMode(language === 'en' ? 'en' : 'hi')
+      }}>
+        {Object.keys(conditions).map(k => <option key={k} value={k}>{conditions[k]}</option>)}
+      </select></label>
+      <label>Decoding<select value={mode} onChange={e => setMode(e.target.value)}>
+        {Object.keys(modes).filter(k => available.some(g => g.mode === k)).map(k =>
+          <option key={k} value={k}>{modes[k]}</option>)}
+      </select></label>
+    </div>
+    <p>{human ? 'Google FLEURS · read speech · CC BY 4.0 · no task labels' :
+      language === 'en' ? 'Microsoft David · US voice reading Indian expressions' :
+      'Piper Pratham · synthetic Hindi voice'} · {base?.count} runs per model · {base?.warm} warm</p>
+    <div className="ev-grid">
+      <div>
+        <h3>{names[language]} · {conditions[condition]}</h3>
+        <div className="ev-chart">
+          <ResponsiveContainer width="100%" height="100%" minWidth={0}>
+            <BarChart data={graph} layout="vertical" margin={{ right: 26 }}>
+              <CartesianGrid horizontal={false} stroke="#e3eaf0"/>
+              <XAxis type="number" unit="%" domain={[0, max => Math.max(100, max)]}/>
+              <YAxis type="category" dataKey="label" width={118} tick={{ fill: '#344f68' }}/>
+              <Tooltip formatter={v => format(v, '%')}/><Legend/>
+              <Bar dataKey="Base" fill="#173d60" isAnimationActive={false} radius={[0,4,4,0]}/>
+              <Bar dataKey="Small" fill="#098578" isAnimationActive={false} radius={[0,4,4,0]}/>
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+        <p>Lower word and character error rates (WER, CER) are better. Higher F1 and number accuracy are better. Errors can exceed 100% with extra words.</p>
+        <p>Stress variants reuse two recordings per language. Synthetic voices cannot measure microphone accuracy. A dash means unavailable.</p>
+      </div>
+      <table><thead><tr><th>Measurement</th><th>Base</th><th>Small</th></tr></thead>
+        <tbody>{stats.map(([title, value]) => <tr key={title}><th>{title}</th>
+          <td>{base ? value(base) : '—'}</td><td>{small ? value(small) : '—'}</td></tr>)}</tbody></table>
+    </div>
+    <p>¹ Whole benchmark run · {summary.hardware}. Recommended default <b>{summary.recommendation}</b>.</p>
+  </>
+}
+
+export default function SpeechAnalytics() {
+  const state = useResource('speech')
+  return <section className="ev-box ev-speech">
+    <div className="ev-row"><h2>Speech recognition</h2><a className="ev-link" href="/speech-test">Open local speech test →</a></div>
+    <Resource state={state}>{summary => <Comparison summary={summary}/>}</Resource>
+  </section>
+}

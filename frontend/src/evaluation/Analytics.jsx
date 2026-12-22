@@ -1,6 +1,7 @@
 import { useResource, comparison } from './data'
 import { useState } from 'react'
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts'
+import SpeechAnalytics from './SpeechAnalytics'
 import { Resource, Metrics } from './shared'
 
 export default function Analytics() {
@@ -33,6 +34,7 @@ export function Analysis({ rows }) {
   const languages = group('Language')
   const single = (name, label) => group(name).map(r => ({ name: r.name, [label]: r.value }))
   return <>
+    <SpeechAnalytics />
     <div className="ev-tools ev-box"><label>Retrieval split<select value={split} onChange={e => setSplit(e.target.value)}>
       <option value="overall">All cases</option><option value="development">Development</option><option value="held out">Held out</option>
     </select></label>

@@ -5,8 +5,8 @@ from backend.intelligence.normalization import normalize_indian_number, find_num
 from backend.intelligence.spoken_numbers import SCALAR
 from .state import Turn
 
-YES = {"yes", "correct", "सही है", "sahi hai", "haan", "ha", "हाँ", "हां", "जी", "जी हाँ", "ji", "ji haan"}
-NO = {"no", "nahi", "nahin", "नहीं", "जी नहीं", "ji nahi"}
+YES = {"yes", "correct", "सही है", "sahi hai", "haan", "ha", "हाँ", "हां", "जी", "जी हाँ", "ji", "ji haan", "haan ji", "हाँ जी", "हां जी", "जी हां"}
+NO = {"no", "nahi", "nahin", "नहीं", "जी नहीं", "ji nahi", "nahi ji", "nahin ji", "नहीं जी"}
 SKIP = {"skip", "पता नहीं", "मुझे नहीं पता", "नहीं पता", "mujhe nahi pata", "pata nahi",
         "i do not know", "i don't know", "not sure", "maybe", "छोड़ें", "unsure"}
 REPEAT = {"repeat", "repeat question", "please repeat", "फिर से", "दोहराएं", "dobara"}

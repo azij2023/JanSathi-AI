@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { captureDetails, displayTranscript, matchesRecording, microphoneConstraints, recognitionDetails } from '../src/utils/recognition.js'
+import { captureDetails, displayTranscript, transcriptTarget, matchesRecording, microphoneConstraints, recognitionDetails } from '../src/utils/recognition.js'
 
 test('Roman display falls back to original for non-Hindi recordings', () => {
   assert.equal(displayTranscript('है', 'hai', 'original'), 'है')
@@ -48,6 +48,21 @@ test('speech diagnostics contain metadata only', () => {
   const data = recognitionDetails({ ...result, hindi_retry: true }, 'auto')
   assert.deepEqual(data, { selected: 'auto', requested: 'hi', effective: 'hi', detected: null,
     task: 'transcribe', script: 'Arabic', ms: 99, model: 'base', retry: true, reasons: ['unexpected_script'] })
+})
+
+test('switching languages or display never replaces a reviewed edit', () => {
+  assert.equal(transcriptTarget({ fresh: false, edited: true, hasDraft: true }), 'preserve')
+  assert.equal(transcriptTarget({ fresh: true, edited: true, hasDraft: true }), 'pending')
+  assert.equal(transcriptTarget({ fresh: false, edited: false, pending: true }), 'pending')
+  assert.equal(transcriptTarget({ fresh: true, edited: true, hasDraft: false }), 'editor')
+})
+
+test('effective model and fallback are distinct from microphone and reply settings', () => {
+  const data = recognitionDetails({ ...result, requested_model: 'small', model: 'base' }, 'hi')
+  assert.equal(data.model, 'base')
+  assert.equal(data.requestedModel, 'small')
+  assert.equal(data.selected, 'hi')
+  assert.equal(data.effective, 'hi')
 })
 
 test('microphone enhancements are preferences and do not require specific hardware', () => {

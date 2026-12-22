@@ -20,7 +20,7 @@ _APPROVAL_PATTERNS = (
     r"\bguarantee\b.{0,55}\bapproval\b",
     r"\b(?:approve|grant|authorize)\b.{0,55}\b(?:my|me|application|scholarship|request)\b",
     r"\b(?:my|me|application|scholarship|request)\b.{0,55}\b(?:approve|grant|authorize)\b",
-    r"(?:मंजूर|मंज़ूर|स्वीकृत|अनुमोदित|approve).{0,55}(?:कर दीजिए|कर दीजिये|कर दो|करें|करिए|कीजिए|कर देना)",
+    r"(?:मंजूर|मंज़ूर|स्वीकृत|अनुमोदित|approve).{0,55}(?:कर दीजिए|कर दीजिये|कर दो|करें|करिए|कीजिए|कर देना|कर देंग[ेी]|करेंग[ेी])",
     r"(?:mera|meri|mere).{0,55}(?:application|scholarship).{0,30}approve(?: kar do| kar dijiye)?",
 )
 
