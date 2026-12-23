@@ -1,0 +1,24 @@
+{
+  "baseline": {
+    "browser": "Chrome",
+    "repeated_summary": true,
+    "response_type": "knowledge_unavailable",
+    "confirmation_response_type": "clarification",
+    "follow_up_ms": 69.4
+  },
+  "public_browser_replays": {
+    "browsers": ["Chrome", "Edge"],
+    "passed": [2, 2],
+    "first_turn_range_ms": [269.7, 388.9],
+    "follow_up_range_ms": [167.3, 405.6],
+    "pdf_pages_per_browser": 2,
+    "official_links_per_browser": 4,
+    "page_errors": 0
+  },
+  "synthetic_speech": [
+    {"language": "en", "effective_language": "en", "model": "base", "duration_seconds": 3.12, "processing_ms": 1376},
+    {"language": "hi", "effective_language": "hi", "model": "indic_multi_rnnt", "duration_seconds": 2.64, "processing_ms": 3525},
+    {"language": "hinglish", "effective_language": "hi", "model": "indic_multi_rnnt", "duration_seconds": 3.18, "processing_ms": 955}
+  ],
+  "live_groq_requests": 0
+}

@@ -292,3 +292,24 @@ button:focus-visible, a:focus-visible, select:focus-visible, textarea:focus-visi
 .preparation-values > div { padding: 6px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 8px; border-top: 1px solid var(--line); }
 .preparation-values dd { margin: 0; font-weight: 650; color: var(--navy); overflow-wrap: anywhere; }
 .preparation-values small { display: block; font-weight: 400; color: #506577; }
+
+.scholarship-card {
+  border: 1px solid currentColor;
+  border-radius: 0.75rem;
+  margin-block: 1rem;
+  padding: 1rem;
+  overflow-wrap: anywhere;
+}
+.scholarship-card h2, .scholarship-card h3, .scholarship-card h4 {
+  font-weight: 650;
+  margin-block: 0.4rem;
+}
+.scholarship-card ul {
+  list-style: disc;
+  padding-inline-start: 1.5rem;
+}
+.scholarship-card a { text-decoration: underline; }
+@media print {
+  .scholarship-card { border-radius: 0; }
+  .scholarship-card h2, .scholarship-card h3, .scholarship-card h4 { break-after: avoid; }
+}

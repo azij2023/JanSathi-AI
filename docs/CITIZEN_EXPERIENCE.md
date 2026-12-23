@@ -1,5 +1,7 @@
 # Step 19.7E · Citizen preparation
 
+This document records the Step 19.7E baseline. Public scholarship preparation was added under an explicit backend mode in Step 19.7F. See [public service discovery](SERVICE_DISCOVERY.md) and [operating modes](OPERATING_MODES.md).
+
 The original [assistant](http://127.0.0.1:5173/) helps people organize their own information. The [report](http://127.0.0.1:5173/report) uses the active conversation or a saved conversation resumed by its owner. No approved service pack is connected. The user can print a personal summary without saving it. It cannot be used as an application, proof of eligibility or approval.
 
 ## Diagnosis at 3055393

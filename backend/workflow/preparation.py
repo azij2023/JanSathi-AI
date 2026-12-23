@@ -112,7 +112,12 @@ def prompt(t,key,prefix=""):
 
 def review(t,limit=False):
     text,fields=summary(t)
-    if limit:
+    from backend.knowledge.public_scholarships import available
+    if limit and available():
+        text += " " + local(t, "Ask about scholarships to check the public catalog.",
+            "सार्वजनिक सूची देखने के लिए छात्रवृत्ति के बारे में पूछें।",
+            "Public catalog dekhne ke liye scholarship ke baare mein poochhein.")
+    elif limit:
         text+=" "+local(t,"Verified scheme information is unavailable. I can prepare a summary, but cannot assess eligibility.",
             "सत्यापित योजना की जानकारी उपलब्ध नहीं है। मैं सारांश बना सकता हूँ पर पात्रता नहीं बता सकता।",
             "Verified scheme ki jaankari abhi nahi hai. Main summary bana sakta hoon, eligibility nahi bata sakta.")

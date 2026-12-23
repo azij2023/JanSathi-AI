@@ -42,6 +42,14 @@ def benchmarks() -> list[Metric]:
     return metrics()
 
 
+@router.get("/public-scholarship")
+def public_scholarship():
+    result = artifact("step19_7f_results")
+    if not isinstance(result, dict):
+        raise HTTPException(503, "Public scholarship measurements unavailable")
+    return result
+
+
 class SpeechSeries(BaseModel):
     model: Literal["base", "small", "vosk_hi", "indic_hi", "indic_hi_rnnt", "indic_multi", "indic_multi_rnnt"]
     source: Literal["synthetic", "human", "control", "all"]

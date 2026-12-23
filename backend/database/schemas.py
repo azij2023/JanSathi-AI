@@ -7,6 +7,7 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, AwareDatetime
 
 from backend.workflow.suggestions import Expected
+from backend.knowledge.public_scholarships import Guidance
 from backend.workflow.state import Language, Session
 
 WORKFLOW_VERSION = 1
@@ -41,6 +42,7 @@ class SavedInfo(SessionInfo):
 
 
 class ResumeInfo(SavedInfo):
+    public_scholarship: Guidance | None = None
     summary: str
     question: str
     reassessed: bool
@@ -59,6 +61,10 @@ class Record(BaseModel):
 
 class Context(Record):
     support_requested: bool = False
+    public_discovery: bool = False
+    public_domicile: Literal["", "west_bengal", "other"] = ""
+    public_year: str = Field(default="", pattern=r"^(?:20\d{2}-\d{2})?$")
+    public_board: Literal["", "listed", "other"] = ""
     support_confirmed: bool = False
     corrected_fields: list[str] = []
     question_attempts: int = Field(default=0, ge=0)

@@ -94,5 +94,13 @@ def build_case_file(state: Session, language: Language | None = None, *, revisio
                         observations=observations, limitation=local(lang, "changed" if development else "unavailable"),
                         primary_action=Action(code="prepare", label=local(lang, "prepare"), sources=[]))
         validate_case_file(case, state, revision)
+    if not development and state.public_discovery:
+        from backend.workflow.scholarships import catalog, guidance
+        pack = catalog.available()
+        public = guidance(state.model_copy(update={"preferred_language": lang}), pack)
+        if public:
+            from backend.knowledge.public_scholarships import Guidance
+            case.public_scholarship = Guidance.model_validate(public)
+            case.limitation = case.public_scholarship.status
     case.spoken_summary = build_spoken_summary(case)
     return case

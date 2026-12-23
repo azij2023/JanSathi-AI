@@ -122,7 +122,11 @@ class Referral(Linked):
     destination: None = None
 
 
+from backend.knowledge.public_scholarships import Guidance
+
+
 class CaseFile(Record):
+    public_scholarship: Guidance | None = None
     metadata: Metadata
     citizen_information: list[Fact]
     missing_information: list[str]

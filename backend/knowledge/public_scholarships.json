@@ -1,0 +1,24 @@
+{
+  "version": "svmcm-hs-2025-26.1",
+  "review_status": "reviewed_official_public",
+  "academic_year": "2025-26",
+  "scheme": "Swami Vivekananda Merit-cum-Means Scholarship",
+  "authority": "Department of Higher Education, Government of West Bengal",
+  "jurisdiction": "West Bengal",
+  "scope": "Higher secondary · regular Classes XI–XII · fresh intake preparation",
+  "status": "status_unverified",
+  "published_opening": "2025-11-28",
+  "closing_date": null,
+  "retrieved_on": "2026-12-23",
+  "marks_minimum": 60,
+  "family_income_ceiling": 250000,
+  "monthly_rate": 1000,
+  "sources": {
+    "guidelines": "https://svmcm.wb.gov.in/page/about.php",
+    "application": "https://svmcm.wb.gov.in/page/application_procedure.php",
+    "portal": "https://svmcm.wb.gov.in/",
+    "help": "https://svmcm.wb.gov.in/page/contacts.php",
+    "faq": "https://svmcm.wb.gov.in/page/faq.php",
+    "national_referral": "https://scholarships.gov.in/"
+  }
+}

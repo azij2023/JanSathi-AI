@@ -1,0 +1,128 @@
+{
+  "en": [
+    [
+      "Is there a scholarship for him?",
+      "discover"
+    ],
+    [
+      "Where do I apply?",
+      "apply"
+    ],
+    [
+      "When is the last date?",
+      "deadline"
+    ],
+    [
+      "I do not have an income certificate",
+      "missing"
+    ],
+    [
+      "Can I speak with a person?",
+      "help"
+    ],
+    [
+      "How much would it pay?",
+      "benefit"
+    ],
+    [
+      "Are there any other options?",
+      "alternatives"
+    ],
+    [
+      "Which documents do I need?",
+      "documents"
+    ],
+    [
+      "Can I substitute the income certificate?",
+      "document_alternative"
+    ],
+    [
+      "What is the marks requirement?",
+      "requirements"
+    ]
+  ],
+  "hi": [
+    [
+      "क्या उसके लिए कोई छात्रवृत्ति है?",
+      "discover"
+    ],
+    [
+      "आवेदन कहाँ करें?",
+      "apply"
+    ],
+    [
+      "अंतिम तारीख कब है?",
+      "deadline"
+    ],
+    [
+      "मेरे पास आय प्रमाण पत्र नहीं है",
+      "missing"
+    ],
+    [
+      "किसी इंसान से बात करनी है",
+      "help"
+    ],
+    [
+      "कितनी राशि मिलेगी?",
+      "benefit"
+    ],
+    [
+      "कोई दूसरा विकल्प है?",
+      "alternatives"
+    ],
+    [
+      "कौन से दस्तावेज़ चाहिए?",
+      "documents"
+    ],
+    [
+      "आय प्रमाण पत्र का विकल्प क्या है?",
+      "document_alternative"
+    ],
+    [
+      "कितने अंक चाहिए?",
+      "requirements"
+    ]
+  ],
+  "hinglish": [
+    [
+      "Usamedal ye koee scholarship hai yaa nahi",
+      "discover"
+    ],
+    [
+      "Kahan apply karna hai?",
+      "apply"
+    ],
+    [
+      "Last date kab hai?",
+      "deadline"
+    ],
+    [
+      "Mere paas aay pramaan patra nahi hai",
+      "missing"
+    ],
+    [
+      "Insaan se baat karni hai",
+      "help"
+    ],
+    [
+      "Mere bete ko kitna mil sakta hai?",
+      "benefit"
+    ],
+    [
+      "Aur koi option hai?",
+      "alternatives"
+    ],
+    [
+      "Kaunse documents chahiye?",
+      "documents"
+    ],
+    [
+      "Income certificate ki jagah kya chalega?",
+      "document_alternative"
+    ],
+    [
+      "Marks kam hain toh kya karein?",
+      "requirements"
+    ]
+  ]
+}

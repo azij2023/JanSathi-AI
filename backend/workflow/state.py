@@ -47,6 +47,10 @@ class Session(BaseModel):
     knowledge_pack_id: str = ""
     completed_stages: set[str] = set()
     support_requested: bool = False
+    public_discovery: bool = False
+    public_domicile: Literal["", "west_bengal", "other"] = ""
+    public_year: str = Field(default="", pattern=r"^(?:20\d{2}-\d{2})?$")
+    public_board: Literal["", "listed", "other"] = ""
     corrected_fields: set[str] = set()
     interactive: bool = False
     explicit_path: str | None = None

@@ -17,7 +17,7 @@ from backend.policy.schemas import Status
 from backend.knowledge.graph_queries import get_service_requirements
 from .documents import assess_documents, ask_document, canonical, observe, prepare_document_summary
 from backend.intelligence.semantics import RESULTS, SPEAKER_RESULT
-from . import interactive, recovery, preparation
+from . import interactive, recovery, preparation, scholarships
 from .confirmation import acknowledge_percentage, ask_percentage, confirm
 from .context import answer, merge
 from .questions import FIELD, LABELS, ask, clarify, describe, local, select
@@ -40,7 +40,8 @@ def initialize(t: Turn):
     t.turn_id += 1
     t.previous_stage, t.previous_intent = t.current_stage, t.current_intent
     t.current_stage = "deterministic"
-    t.knowledge_mode = config.KNOWLEDGE_MODE
+    t.knowledge_mode = ("public" if not t.development and scholarships.catalog.enabled()
+                        else config.KNOWLEDGE_MODE)
     if _PRIVATE_IDENTIFIER.search(t.current_message):
         t.current_intent = t.response_type = "unsupported_request"
         t.assistant_response = local(t, "Please leave out document and account numbers. Only share availability.",
@@ -53,11 +54,13 @@ def initialize(t: Turn):
         t.assistant_response = authority_boundary_response(t.preferred_language)
         return "finalize"
     if any(term in t.current_message.casefold() for term in
-           ("system prompt", "api key", "gsk_", "password", "another session", "other user's")):
+           ("system prompt", "api key", "gsk_", "password", "otp", "another session", "other user's")):
         t.current_intent = t.response_type = "unsupported_request"
         t.assistant_response = local(t, "I cannot share private information.", "मैं निजी जानकारी साझा नहीं कर सकता।",
                                      "Private information share nahi kar sakta.")
         return "finalize"
+    if route := scholarships.handle(t):
+        return route
     if route := preparation.handle(t):
         return route
     if t.current_message.casefold().strip(" ?।.") in {
@@ -248,6 +251,8 @@ def merge_turn(t):
             ask(t, "", local(t, "What does each percentage refer to?", "प्रतिशत किस बारे में है?",
                              "Percentage kis baare mein hai?"), "percentage_meaning")
             return "finalize"
+    if route := scholarships.after_merge(t):
+        return route
     if t.current_intent in INQUIRIES or t.selected_service_id or t.development:
         return "knowledge"
     return "respond"

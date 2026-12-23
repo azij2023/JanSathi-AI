@@ -4,7 +4,7 @@ from backend.database.schemas import InvalidProgress
 from backend.knowledge.graph_builder import _shared
 from backend.knowledge.graph_queries import get_node_summary, get_service_documents
 from backend.knowledge.loader import KnowledgeUnavailableError
-from . import nodes, preparation, recovery
+from . import nodes, preparation, recovery, scholarships
 from .confirmation import ask_percentage, confirm
 from .documents import ask_document, canonical
 from .questions import clarify, describe, local
@@ -66,6 +66,9 @@ def restore_workflow_state(state, development):
             t.current_stage = "knowledge_unavailable"
     elif t.conflicting_facts:
         clarify(t)
+    elif (not development and t.public_discovery and pending.startswith("public_")
+            and scholarships.catalog.available()):
+        t.pending_field, t.pending_question = scholarships.question(t)
     elif not development and pending in recovery.STATUS and not t.confirmation_fields:
         recovery.clarify_status(t, pending=="status_candidate")
     elif not development and pending in preparation.PROMPTS and (pending in preparation.MENU or not t.confirmation_fields):
@@ -97,7 +100,8 @@ def restore_workflow_state(state, development):
         summary += local(t, ". Guidance changed. Progress reassessed.", "। जानकारी बदली है। फिर से आकलन किया गया।",
                          ". Guidance badli hai. Dobara assess kiya.")
     if unavailable or (not development and not t.knowledge_pack_id and (
-            config.KNOWLEDGE_MODE != "approved" or not config.KNOWLEDGE_PACK_PATH)):
+            config.KNOWLEDGE_MODE != "approved" or not config.KNOWLEDGE_PACK_PATH)
+            and not scholarships.catalog.available()):
         unavailable = True
         summary += local(t, ". Approved service information is unavailable.",
                          "। स्वीकृत सेवा जानकारी उपलब्ध नहीं है।", ". Approved information available nahi hai.")

@@ -3,6 +3,8 @@ import { reportLabels } from '../../i18n/report'
 import { reportPlan, value } from './plan'
 import './report.css'
 
+import ScholarshipCard from '../assistant/ScholarshipCard'
+
 function Sources({ ids }) {
   return ids?.length ? <span className="references"> {ids.map(id =>
     <a key={id} href={'#' + id}>{'[' + id + ']'}</a>)}</span> : null
@@ -166,6 +168,7 @@ export default function ReportSheet({ data, includeIndex = false }) {
     {!m.fictional && <p>{t.personalNote}</p>}
     <Readiness data={data.readiness} t={t} />
     <CitizenInformation data={data} t={t} />
+    <ScholarshipCard data={data.public_scholarship} language={lang} />
     <Requirements rows={data.requirements} t={t} />
     <div id="checklist" className={data.checklist.length ? 'new-page' : ''}>
       <Checklist rows={data.checklist.filter(i => i.mandatory)} t={t} title={t.checklist} />

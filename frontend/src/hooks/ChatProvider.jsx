@@ -93,6 +93,7 @@ export function ChatProvider({ children, onLanguageChange, demo = null }) {
           id: newMessageId(),
           role: 'assistant',
           text: response.response,
+          scholarship: response.public_scholarship,
           expected: response.expected_answer,
           isMock: response.is_mock,
           route: response.journey?.processing_route ?? response.processing_route,
@@ -192,6 +193,7 @@ export function ChatProvider({ children, onLanguageChange, demo = null }) {
         setMessages(action === 'resume' ? [{
           id: newMessageId(), role: 'assistant', language: result.preferred_language,
           expected: result.expected_answer,
+          scholarship: result.public_scholarship,
           text: [result.summary, result.question].filter(Boolean).join(' '), isMock: true, restored: true,
         }] : [])
         if (action === 'resume') onLanguageChange(result.preferred_language)

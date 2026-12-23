@@ -470,3 +470,9 @@ In the local fictional demo, try the enrollment question, review an uncertain tr
 ## Step 19.7E · Citizen preparation
 
 The original assistant now organizes education requests, confirms volunteered details and prints a personal summary even without approved service information. The separate fictional demo retains its own rules. See [citizen verification and limitations](docs/CITIZEN_EXPERIENCE.md).
+
+## Step 19.7F · Scoped public scholarship preparation
+
+Set `CITIZEN_SERVICE_MODE=public` to use the reviewed West Bengal SVMCM higher-secondary catalog on the original website. The record covers the published 2025–26 cycle. The app displays current application status as unverified. Ask about scholarships, review the supported conditions and document guidance, then open the case file or the official portal.
+
+The default competition mode requires organizer-approved information for scheme guidance. Fictional pathways remain under the existing local demo guard. See [the service walkthrough](docs/SERVICE_DISCOVERY.md), [source review](docs/OFFICIAL_KNOWLEDGE_SOURCES.md) and [startup and mode rules](docs/OPERATING_MODES.md).

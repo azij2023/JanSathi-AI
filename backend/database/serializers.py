@@ -34,6 +34,10 @@ def validated(values, schema=Facts):
 def context(state):
     return Context(
         support_requested=state.support_requested,
+        public_discovery=state.public_discovery,
+        public_domicile=state.public_domicile,
+        public_year=state.public_year,
+        public_board=state.public_board,
         support_confirmed="support_requested" in state.confirmed_facts,
         corrected_fields=sorted(state.corrected_fields & state.collected_facts.keys()),
         question_attempts=state.question_attempts,

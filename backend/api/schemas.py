@@ -82,7 +82,11 @@ class ChatRequest(BaseModel):
         return value
 
 
+from backend.knowledge.public_scholarships import Guidance
+
+
 class ChatResponse(BaseModel):
+    public_scholarship: Guidance | None = None
     expected_answer: Expected | None = None
     success: Literal[True]
     session_id: UUID

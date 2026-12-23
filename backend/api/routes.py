@@ -2,6 +2,8 @@
 
 import asyncio
 from contextvars import ContextVar
+from backend.knowledge.public_scholarships import available as public_catalog
+from backend.workflow.scholarships import guidance as scholarship_guidance
 from datetime import datetime, timezone
 from typing import Annotated
 from uuid import UUID, uuid4
@@ -248,6 +250,7 @@ async def chat(request: ChatRequest, http: Request, response: Response) -> ChatR
     finally:
         _local_only.reset(token)
     return ChatResponse(
+        public_scholarship=scholarship_guidance(turn, public_catalog()),
         expected_answer=expected(turn, turn.saved_revision),
         success=True, session_id=turn.session_id, language=request.language,
         response=turn.assistant_response, current_stage=turn.current_stage,

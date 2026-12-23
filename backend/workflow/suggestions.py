@@ -31,6 +31,9 @@ class StaleChoice(Exception):
 
 # Canonical input is server-owned. UI labels never flow into extraction.
 CHOICES = {
+    "west_bengal": ("west bengal", "West Bengal", "पश्चिम बंगाल", "West Bengal"),
+    "other_state": ("other state", "Another state", "अन्य राज्य", "Doosra state"),
+    "public_skip": ("skip for now", "Skip for now", "अभी छोड़ें", "Abhi chhodein"),
     "confirm_details": ("yes","Confirm details","विवरण सही हैं","Details sahi hain"),
     "edit": ("edit information","Edit details","विवरण सुधारें","Details badlein"),
     "review": ("review details","Review details","विवरण देखें","Details dekhein"),
@@ -97,6 +100,10 @@ def choices(state):
         if "conversion_confirmed" in state.confirmation_fields:
             change = "no"
         return "confirmation", ["correct", change, "unknown"]
+    if key == "public_domicile":
+        return key, ["west_bengal", "other_state", "public_skip"]
+    if key in {"public_year", "public_board"}:
+        return key, ["public_skip"]
     if key.startswith("document:"):
         return "document_availability", ["available", "missing", "pending", "expired", "unknown"]
     if key == "student_status":

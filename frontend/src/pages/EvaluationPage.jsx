@@ -16,6 +16,22 @@ const tabs = [
 const icons = { Knowledge: [Layers, Waypoints, ShieldCheck, ListChecks], Understanding: [Languages],
   Retrieval: [Search], Assessments: [ListChecks], 'Turn latency': [Timer], Routing: [Split] }
 
+function PublicScholarship() {
+  const state = useResource('public-scholarship')
+  return <Resource state={state}>{result => <section className="ev-box">
+    <h2>Public scholarship preparation</h2>
+    <p>Catalog {result.catalog} · {result.academic_year} · current application status unverified</p>
+    <p>One reviewed public scheme. Zero organizer-approved packs in the checkout.</p>
+    <h3>Pre-implementation follow-up prompts</h3>
+    <ul>{Object.entries(result.frozen_intents).map(([language, score]) =>
+      <li key={language}>{language} {score.passed.join(' / ')}</li>)}</ul>
+    <p>Numeric boundary combinations {result.numeric_comparison.join(' / ')}</p>
+    <p>Synthetic workflow replays {result.journeys.passed.join(' / ')} across {result.journeys.turns} turns</p>
+    <p>First turn {result.journeys.first_ms} ms · warm median {result.journeys.warm_median_ms} ms</p>
+    <p>Live Groq requests {result.live_groq_requests}</p>
+  </section>}</Resource>
+}
+
 export function Overview({ rows }) {
   return <div className="ev-overview">
     {[...new Set(rows.map(r => r.group))].map(group => <section key={group}>
@@ -31,6 +47,7 @@ export function Overview({ rows }) {
       })}</div>
     </section>)}
     <p>Open any source label for the method and limitations. Each benchmark measures a different task.</p>
+    <PublicScholarship />
   </div>
 }
 

@@ -11,6 +11,7 @@ from backend.database.schemas import ResumeInfo, SavedInfo, RevisionConflict, Sa
 from backend.intelligence.llm import generate_reply
 from backend.knowledge.graph_builder import _shared
 from backend.knowledge.loader import KnowledgeUnavailableError
+from backend.workflow.scholarships import catalog, guidance
 from .graph import compile_graph
 from .suggestions import expected, resolve, StaleChoice
 from .memory import Sessions
@@ -58,6 +59,7 @@ class Workflow:
                                        event="resume", route="restore",
                                        outcome="knowledge_unavailable" if unavailable else "restored")
         return ResumeInfo(**info.model_dump(), summary=summary, question=turn.pending_question,
+                          public_scholarship=guidance(turn, catalog.available()) if not self.development else None,
                           expected_answer=expected(turn, info.revision),
                           reassessed=changed, knowledge_unavailable=unavailable)
 

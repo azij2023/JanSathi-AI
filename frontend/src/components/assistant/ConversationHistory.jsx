@@ -1,3 +1,4 @@
+import ScholarshipCard from './ScholarshipCard'
 import { responseSource } from '../../utils/responseSource'
 import { isCurrentQuestion } from '../../utils/currentQuestion'
 import { useEffect, useRef, useState } from 'react'
@@ -121,6 +122,7 @@ function ConversationHistory({ messages, onAnswer, disabled, revision, isProcess
         )}
         <div ref={bottomRef} />
       </div>
+      <ScholarshipCard data={latestAssistantMessage?.scholarship} language={latestAssistantMessage?.language} />
     </section>
   )
 }
