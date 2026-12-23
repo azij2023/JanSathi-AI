@@ -7,7 +7,7 @@ from langsmith import tracing_context
 
 from backend import config
 from backend.database.repository import Repository
-from backend.database.schemas import ResumeInfo, RevisionConflict, SavedUnavailable
+from backend.database.schemas import ResumeInfo, SavedInfo, RevisionConflict, SavedUnavailable
 from backend.intelligence.llm import generate_reply
 from backend.knowledge.graph_builder import _shared
 from backend.knowledge.loader import KnowledgeUnavailableError
@@ -46,7 +46,7 @@ class Workflow:
                 raise SavedUnavailable
             info = await asyncio.to_thread(self.repository.save_progress, owner, entry.state, consent=consent)
             self.memory.reset(owner, sid)
-            return info
+            return SavedInfo(**info.model_dump(), expected_answer=expected(entry.state, info.revision))
 
     async def resume(self, owner, sid):
         if not self.repository:

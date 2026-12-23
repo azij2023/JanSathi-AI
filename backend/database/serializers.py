@@ -33,6 +33,9 @@ def validated(values, schema=Facts):
 
 def context(state):
     return Context(
+        support_requested=state.support_requested,
+        support_confirmed="support_requested" in state.confirmed_facts,
+        corrected_fields=sorted(state.corrected_fields & state.collected_facts.keys()),
         question_attempts=state.question_attempts,
         turn_id=state.turn_id, current_intent=state.current_intent, previous_intent=state.previous_intent,
         pending_percentage=state.pending_percentage,
@@ -125,7 +128,9 @@ def restore_workflow_state(db, row):
             knowledge_pack_version=row["knowledge_version"], knowledge_mode=row["knowledge_mode"],
             collected_facts=validated(values), fact_provenance=provenance, confirmed_facts=confirmed,
             document_statuses=documents, document_ids=ids, document_conflicts=conflicts,
-            conflicting_facts=proposed, **ctx.model_dump(exclude={"conflicting_facts"}))
+            conflicting_facts=proposed, **ctx.model_dump(exclude={"conflicting_facts","support_confirmed"}))
+        if ctx.support_requested and ctx.support_confirmed:
+            state.confirmed_facts.add("support_requested")
         return Saved(metadata, state)
     except (ValueError, TypeError, InvalidOperation, RecursionError):
         raise InvalidProgress from None

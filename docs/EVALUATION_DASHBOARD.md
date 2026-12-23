@@ -148,3 +148,7 @@ Open Benchmarks and choose a replay set under Conversation context. The protecte
 ## Step 19.7D · Short-answer recovery
 
 The protected recovery endpoint serves recorded summary data. The benchmark tab separates word errors, contextual state matches, simulated retry gains, button recovery and scripted journey outcomes. See [methods, results and limitations](CONVERSATION_RECOVERY.md).
+
+## Step 19.7E · Citizen preparation
+
+The citizen preparation panel compares paired fact sets, conflict agreement, held-out results, isolation, report and PDF content, startup and warm timing. The parity API requires development mode and the existing local dashboard access guard. See [citizen verification and limitations](CITIZEN_EXPERIENCE.md).

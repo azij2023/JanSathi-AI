@@ -1,10 +1,15 @@
+import { Link } from 'react-router-dom'
+import { reportLabels } from '../../i18n/report'
+import { value } from '../report/plan'
 import { CheckCircle2, CircleHelp, FileCheck2, Info, Layers3 } from 'lucide-react'
 import StatusBadge from '../common/StatusBadge'
 import NextActionCard from './NextActionCard'
 import DocumentList from './DocumentList'
 import { formatIndicator } from '../../dev/preview'
 
-function ReadinessPanel({ t, assessment, language }) {
+function ReadinessPanel({ t, assessment, language, preparation, loading, error }) {
+  const labels = reportLabels(language)
+  const facts = preparation?.citizen_information.filter(f => f.value != null)
   const action = assessment?.primary_action
   const target = assessment?.items.flatMap(i => [i, ...i.alternatives])
     .find(i => i.document_id === action?.document_id)
@@ -35,14 +40,21 @@ function ReadinessPanel({ t, assessment, language }) {
       {assessment ? <DocumentList data={assessment} language={language} t={t} /> : <>
         <section className="readiness-empty" aria-labelledby="collected-heading">
           <h3 id="collected-heading"><CheckCircle2 size={16} aria-hidden="true" />{t.collectedTitle}</h3>
-          <p>{t.noCollected}</p>
+          {loading || error ? <p role="status">{error ? labels.failed : t.processingMessage}</p>
+            : facts?.length ? <dl className="preparation-values">{facts.map(f =>
+              <div key={f.field}><dt>{f.label}</dt><dd>
+                {value(labels, f.field, f.value)}
+                <small>{f.pending ? labels.pendingCheck : labels[f.status]}</small>
+              </dd></div>)}</dl> : <p>{t.noCollected}</p>}
         </section>
         <section className="readiness-empty missing-documents" aria-labelledby="missing-heading">
           <h3 id="missing-heading"><FileCheck2 size={16} aria-hidden="true" />{t.missingTitle}</h3>
           <p>{t.noMissing}</p>
         </section>
       </>}
-      <NextActionCard t={t} action={actionText} />
+      {preparation || error ? <Link className="preparation-link" to="/report">
+        <NextActionCard t={t} action={t.navReport} />
+      </Link> : !loading && <NextActionCard t={t} action={actionText} />}
     </aside>
   )
 }

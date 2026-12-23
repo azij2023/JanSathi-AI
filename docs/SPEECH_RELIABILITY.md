@@ -102,3 +102,7 @@ Review the Roman draft before sending. With a draft present, replace it, append 
 ## Step 19.7D · Short-answer recovery
 
 Short Hindi or Hinglish replies can be retried once in English from a temporary local clip. Compare alternatives manually, especially for negations. Raw and Roman text may differ substantially even when the decoder preserves loanword sounds. See [methods, results and limitations](CONVERSATION_RECOVERY.md).
+
+## Step 19.7E · Citizen preparation
+
+The citizen browser was exercised with synthetic Hindi, English and mixed speech on the actual local models. Browser chat requests set local_only, including edited transcripts. The optional English retry should be checked for lost negation. See [citizen verification and limitations](CITIZEN_EXPERIENCE.md).

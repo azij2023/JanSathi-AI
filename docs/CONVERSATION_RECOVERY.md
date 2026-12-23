@@ -87,3 +87,7 @@ foreach ($mode in 'typed','voice','extras','lab') {
 ```
 
 On a machine with the preinstalled synthetic voices and models, run `evaluation/decode_step19_7d.py prepare` then the decoder script with one of `indic_multi_rnnt`, `indic_hi`, `vosk_hi`, `base` or `small` to populate its private resumable cache. Small Hindi may take minutes per clip. Scoring and browser runs refresh their corresponding D artifacts. The text check leaves the recorded baseline and results unchanged. Historical audio checks rescore cached decodes without new downloads.
+
+## Step 19.7E · Citizen preparation
+
+Citizen users can confirm, review, edit or print their information. Choosing the optional school attendance edit enables the same scoped phonetic proposals used in the demo. Without that question, a damaged reply asks for clarification. See [citizen verification and limitations](CITIZEN_EXPERIENCE.md).

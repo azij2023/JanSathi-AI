@@ -1,0 +1,32 @@
+{
+  "decodes": [
+    {
+      "model": "base",
+      "processing_time_ms": 595,
+      "audio_duration_seconds": 3.12,
+      "effective_language": "en"
+    },
+    {
+      "model": "base",
+      "processing_time_ms": 941,
+      "audio_duration_seconds": 3.12,
+      "effective_language": "en"
+    },
+    {
+      "model": "indic_multi_rnnt",
+      "processing_time_ms": 908,
+      "audio_duration_seconds": 2.64,
+      "effective_language": "hi"
+    },
+    {
+      "model": "indic_multi_rnnt",
+      "processing_time_ms": 940,
+      "audio_duration_seconds": 2.16,
+      "effective_language": "hi"
+    }
+  ],
+  "retry_ms": 512,
+  "tts_control": true,
+  "append_undo": true,
+  "summary": true
+}

@@ -36,8 +36,11 @@ class SessionInfo(BaseModel):
     revision: int = Field(gt=0)
 
 
-class ResumeInfo(SessionInfo):
+class SavedInfo(SessionInfo):
     expected_answer: Expected | None = None
+
+
+class ResumeInfo(SavedInfo):
     summary: str
     question: str
     reassessed: bool
@@ -55,6 +58,9 @@ class Record(BaseModel):
 
 
 class Context(Record):
+    support_requested: bool = False
+    support_confirmed: bool = False
+    corrected_fields: list[str] = []
     question_attempts: int = Field(default=0, ge=0)
     turn_id: int = Field(ge=0)
     current_intent: str

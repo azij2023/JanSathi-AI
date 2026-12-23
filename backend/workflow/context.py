@@ -54,7 +54,7 @@ def answer(t: Turn) -> bool:
         t.operation = "support"
         t.pending_field = t.pending_question = ""
         return True
-    if t.interactive and key == "income_period":
+    if (t.interactive or not t.development) and key == "income_period" and not t.confirmation_fields:
         if text in {"annual", "annually", "yearly", "per year", "सालाना", "वार्षिक", "saalana", "salana"}:
             t.incoming["income_period"] = "annual"
         elif text in {"monthly", "per month", "मासिक", "har mahine"}:
@@ -136,6 +136,7 @@ def answer(t: Turn) -> bool:
                     t.uncertain_facts.clear()
                     t.fact_provenance.clear()
                     t.correction_history.clear()
+                    t.corrected_fields.clear()
                     t.conflicting_facts.clear()
                     t.deferred_fields.clear()
                     t.evidence_references.clear()
@@ -209,7 +210,9 @@ def answer(t: Turn) -> bool:
             t.operation = "ambiguous"
             return True
         t.operation = "number"
-        t.correction = t.correction or key in t.conflicting_facts or (t.interactive and key in t.uncertain_facts)
+        t.correction = (t.correction or key in t.conflicting_facts or (t.interactive and key in t.uncertain_facts)
+                        or (not t.development and not t.confirmation_fields and not t.selected_service_id
+                            and key in t.collected_facts))
     t.pending_percentage = None
     t.pending_field = t.pending_question = ""
     t.confirmation_fields = []
@@ -232,7 +235,7 @@ def merge(t: Turn):
         old.pop("admission_context")
         t.fact_provenance.pop("admission_context", None)
         t.changed.add("admission_context")
-    if t.interactive and t.correction:
+    if (t.interactive or not t.development) and t.correction:
         # Replace mutually exclusive current study descriptions. Keep previous exam history.
         superseded = set()
         if "education_level" in new and not ({"education_stage", "course"} & new.keys()):
@@ -276,6 +279,7 @@ def merge(t: Turn):
     for key, value in new.items():
         if old.get(key) != value:
             if key in old:
+                t.corrected_fields.add(key)
                 t.correction_history = [*t.correction_history[-15:], (key, old[key], value, t.turn_id)]
             t.changed.add(key)
             t.confirmed_facts.discard(key)

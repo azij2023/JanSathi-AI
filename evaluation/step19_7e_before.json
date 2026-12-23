@@ -1,0 +1,57 @@
+{
+  "turns": [
+    {
+      "ms": 55,
+      "reply": "Samajh gaya ki aap education support dhoondh rahe hain. Approved service information abhi connected nahi hai, isliye main scheme recommend ya eligibility assess nahi kar sakta.",
+      "route": "deterministic",
+      "label": "Backend mock response · not AI-generated",
+      "field": null
+    }
+  ],
+  "initial": {
+    "facts": {
+      "previous_exam_level": "Class 10",
+      "education_level": "Class 11",
+      "marks_percentage": 78.0,
+      "income_amount": 150000.0,
+      "income_period": "annual",
+      "income_owner": "family",
+      "beneficiary": "son"
+    },
+    "display": "Previous exam class\nClass 10\nSelf-reported\nEducation level\nClass 11\nSelf-reported\nMarks (%)\n78%\nSelf-reported\nIncome\n₹1,50,000\nSelf-reported\nIncome period\nAnnual\nSelf-reported\nIncome owner\nFamily\nSelf-reported\nBeneficiary\nSon\nSelf-reported",
+    "pages": 1,
+    "pdf_values": [
+      "Class11",
+      "Class10",
+      "78%",
+      "1,50,000",
+      "Son",
+      "Family",
+      "Annual"
+    ],
+    "report_ms": 648,
+    "pdf_ms": 95
+  },
+  "resume": "Saved progress — class: Class 11; pichhli exam ki class: Class 10; beneficiary: son; income: 150000.0; marks (%): 78.0; income period: annual; income owner: family. Approved information available nahi hai.",
+  "restored": {
+    "facts": {
+      "previous_exam_level": "Class 10",
+      "education_level": "Class 11",
+      "marks_percentage": 78.0,
+      "income_amount": 150000.0,
+      "income_period": "annual",
+      "income_owner": "family",
+      "beneficiary": "son"
+    },
+    "display": "Pichhli exam ki class\nClass 10\nAapke mutabik\nClass\nClass 11\nAapke mutabik\nMarks (%)\n78%\nAapke mutabik\nIncome\n₹1,50,000\nAapke mutabik\nIncome period\nSaalana\nAapke mutabik\nIncome owner\nParivaar\nAapke mutabik\nBeneficiary\nBeta\nAapke mutabik",
+    "pages": 1,
+    "pdf_values": [
+      "Class11",
+      "Class10",
+      "78%",
+      "1,50,000"
+    ],
+    "report_ms": 564,
+    "pdf_ms": 94
+  }
+}

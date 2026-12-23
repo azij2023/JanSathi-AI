@@ -126,6 +126,8 @@ export async function sendChatMessage(request, { signal } = {}) {
     message: request.message,
     ...(request.selection && { selection: request.selection }),
     language: request.language,
+    // Keep reviewed speech and typed preparation details on the local server.
+    local_only: true,
     session_id: request.session_id ?? null,
     revision: request.revision,
   }, { signal })

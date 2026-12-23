@@ -1,12 +1,12 @@
 import { reportKey } from '../services/report'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, RefreshCw } from 'lucide-react'
 import SavedSessionsPanel from '../components/assistant/SavedSessionsPanel'
 import ReportView from '../components/report/ReportView'
 import { useChat } from '../hooks/useChat'
 import { reportLabels } from '../i18n/report'
-import { getCaseReport } from '../services/api'
+import { useCitizenReport } from '../hooks/useCitizenReport'
 
 export function ReportState({ language, data, error }) {
   const t = reportLabels(language)
@@ -16,14 +16,7 @@ export function ReportState({ language, data, error }) {
 }
 
 function CurrentReport({ id, language }) {
-  const [result, setResult] = useState({})
-  useEffect(() => {
-    const controller = new AbortController()
-    getCaseReport(id, language, controller.signal)
-      .then(data => { if (!controller.signal.aborted) setResult({ data }) })
-      .catch(() => { if (!controller.signal.aborted) setResult({ error: true }) })
-    return () => controller.abort()
-  }, [id, language])
+  const result = useCitizenReport(id, language)
   return <ReportState language={language} {...result} />
 }
 

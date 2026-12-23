@@ -136,3 +136,7 @@ The check mode prints scores without writing benchmark files. The before, result
 ## Step 19.7D · Short-answer recovery
 
 Enrollment proposals are scoped to school attendance. Short replies are resolved against the pending field. A negative answer to a proposed interpretation reopens the choices. A proof identity check cannot establish possession. See [methods, results and limitations](CONVERSATION_RECOVERY.md).
+
+## Step 19.7E · Citizen preparation
+
+The citizen preparation summary combines the seven personal fields and the requested education goal. An unexplained number after a class question remains ambiguous. It cannot establish annual family income. See [citizen verification and limitations](CITIZEN_EXPERIENCE.md).

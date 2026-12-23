@@ -4,7 +4,7 @@ from backend.database.schemas import InvalidProgress
 from backend.knowledge.graph_builder import _shared
 from backend.knowledge.graph_queries import get_node_summary, get_service_documents
 from backend.knowledge.loader import KnowledgeUnavailableError
-from . import nodes
+from . import nodes, preparation, recovery
 from .confirmation import ask_percentage, confirm
 from .documents import ask_document, canonical
 from .questions import clarify, describe, local
@@ -66,6 +66,10 @@ def restore_workflow_state(state, development):
             t.current_stage = "knowledge_unavailable"
     elif t.conflicting_facts:
         clarify(t)
+    elif not development and pending in recovery.STATUS and not t.confirmation_fields:
+        recovery.clarify_status(t, pending=="status_candidate")
+    elif not development and pending in preparation.PROMPTS and (pending in preparation.MENU or not t.confirmation_fields):
+        preparation.prompt(t, pending)
     elif pending == "percentage_meaning" and t.pending_percentage is not None:
         ask_percentage(t)
     elif pending == "exam_context" and "marks_percentage" in t.collected_facts:
@@ -80,7 +84,7 @@ def restore_workflow_state(state, development):
         t.pending_question = local(t, "What would you like to add or correct?",
                                    "आप क्या जोड़ना या सुधारना चाहते हैं?", "Kya add ya correct karna chahenge?")
     summary = local(t, "Saved progress", "सुरक्षित प्रगति", "Saved progress")
-    details = describe(t, t.collected_facts)
+    details = preparation.summary(t)[0] if not development and t.support_requested else describe(t, t.collected_facts)
     if details:
         summary += " — " + details
     if t.document_statuses:

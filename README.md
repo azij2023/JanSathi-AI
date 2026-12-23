@@ -466,3 +466,7 @@ Explore the existing NetworkX graph, follow citations and inspect 13 recorded sy
 ## Step 19.7D · Short-answer recovery
 
 In the local fictional demo, try the enrollment question, review an uncertain transcript or use a suggested answer. The new benchmark includes held-out misses and separate voice and assisted results. See [methods, results and limitations](docs/CONVERSATION_RECOVERY.md).
+
+## Step 19.7E · Citizen preparation
+
+The original assistant now organizes education requests, confirms volunteered details and prints a personal summary even without approved service information. The separate fictional demo retains its own rules. See [citizen verification and limitations](docs/CITIZEN_EXPERIENCE.md).

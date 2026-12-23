@@ -1,0 +1,113 @@
+{
+  "currency": "INR",
+  "amount": 150000,
+  "trace": [
+    {
+      "node": "initialize",
+      "incoming": {},
+      "state": {},
+      "conflicts": [],
+      "intent": "unknown"
+    },
+    {
+      "node": "extract",
+      "incoming": {
+        "beneficiary": "son",
+        "education_level": "Class 11",
+        "previous_exam_level": "Class 10",
+        "marks_percentage": 78.0,
+        "income_amount": 150000.0,
+        "income_period": "annual",
+        "income_owner": "family",
+        "marks_context": "previous"
+      },
+      "state": {},
+      "conflicts": [],
+      "intent": "education_financial_assistance"
+    },
+    {
+      "node": "merge",
+      "incoming": {
+        "beneficiary": "son",
+        "education_level": "Class 11",
+        "previous_exam_level": "Class 10",
+        "marks_percentage": 78.0,
+        "income_amount": 150000.0,
+        "income_period": "annual",
+        "income_owner": "family",
+        "marks_context": "previous"
+      },
+      "state": {
+        "beneficiary": "son",
+        "education_level": "Class 11",
+        "previous_exam_level": "Class 10",
+        "marks_percentage": 78.0,
+        "income_amount": 150000.0,
+        "income_period": "annual",
+        "income_owner": "family",
+        "support_requested": true
+      },
+      "conflicts": [],
+      "intent": "education_financial_assistance"
+    },
+    {
+      "node": "knowledge",
+      "incoming": {
+        "beneficiary": "son",
+        "education_level": "Class 11",
+        "previous_exam_level": "Class 10",
+        "marks_percentage": 78.0,
+        "income_amount": 150000.0,
+        "income_period": "annual",
+        "income_owner": "family",
+        "marks_context": "previous"
+      },
+      "state": {
+        "beneficiary": "son",
+        "education_level": "Class 11",
+        "previous_exam_level": "Class 10",
+        "marks_percentage": 78.0,
+        "income_amount": 150000.0,
+        "income_period": "annual",
+        "income_owner": "family",
+        "support_requested": true
+      },
+      "conflicts": [],
+      "intent": "education_financial_assistance"
+    },
+    {
+      "node": "finalize",
+      "incoming": {
+        "beneficiary": "son",
+        "education_level": "Class 11",
+        "previous_exam_level": "Class 10",
+        "marks_percentage": 78.0,
+        "income_amount": 150000.0,
+        "income_period": "annual",
+        "income_owner": "family",
+        "marks_context": "previous"
+      },
+      "state": {
+        "beneficiary": "son",
+        "education_level": "Class 11",
+        "previous_exam_level": "Class 10",
+        "marks_percentage": 78.0,
+        "income_amount": 150000.0,
+        "income_period": "annual",
+        "income_owner": "family",
+        "support_requested": true
+      },
+      "conflicts": [],
+      "intent": "education_financial_assistance"
+    }
+  ],
+  "first_ms": 16.422,
+  "warm_median_ms": 4.0504999999999995,
+  "node_median_ms": {
+    "initialize": 0.0874,
+    "extract": 1.5601,
+    "merge": 0.0203,
+    "knowledge": 0.0471,
+    "finalize": 0.0029
+  }
+}

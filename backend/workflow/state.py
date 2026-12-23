@@ -47,6 +47,7 @@ class Session(BaseModel):
     knowledge_pack_id: str = ""
     completed_stages: set[str] = set()
     support_requested: bool = False
+    corrected_fields: set[str] = set()
     interactive: bool = False
     explicit_path: str | None = None
     question_attempts: int = 0

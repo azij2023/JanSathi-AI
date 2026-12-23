@@ -1,6 +1,7 @@
 """HTTP route handlers for JanSathi AI."""
 
 import asyncio
+from contextvars import ContextVar
 from datetime import datetime, timezone
 from typing import Annotated
 from uuid import UUID, uuid4
@@ -12,7 +13,7 @@ from starlette.concurrency import run_in_threadpool
 from backend import config
 from backend.workflow.suggestions import StaleChoice, expected
 from backend.database.session_repository import SQLiteSessions
-from backend.database.schemas import Consent, SessionInfo, ResumeInfo
+from backend.database.schemas import Consent, ResumeInfo, SavedInfo
 from backend.api.schemas import (
     ChatRequest,
     ChatResponse,
@@ -35,6 +36,7 @@ from backend.voice.roman import roman_hindi
 from backend.voice.transcription import TranscriptionServiceError, transcribe_audio
 
 router = APIRouter()
+_local_only = ContextVar("citizen_local_only", default=False)
 
 
 async def generate_reply(message, language):
@@ -42,6 +44,8 @@ async def generate_reply(message, language):
 
 
 async def _generate(message, language):
+    if _local_only.get():
+        return await classify(message, language, allow_provider=False)
     return await generate_reply(message, language)
 
 
@@ -105,7 +109,7 @@ async def session_report(session_id: UUID, http: Request, response: Response, la
     return await get_case_report(workflow, owner, session_id, language)
 
 
-@router.post("/api/v1/sessions/{session_id}/save", response_model=SessionInfo)
+@router.post("/api/v1/sessions/{session_id}/save", response_model=SavedInfo)
 async def save_progress(session_id: UUID, request: Consent, http: Request, response: Response):
     owner = _owner(http, response)
     if not request.consent:
@@ -228,6 +232,7 @@ def _safe_ai_error(language: str, kind: str) -> tuple[int, str]:
     },
 )
 async def chat(request: ChatRequest, http: Request, response: Response) -> ChatResponse:
+    token = _local_only.set(request.local_only)
     try:
         turn = await workflow.run(_owner(http, response), request.message, request.language, request.session_id,
                                   revision=request.revision, selection=request.selection)
@@ -240,6 +245,8 @@ async def chat(request: ChatRequest, http: Request, response: Response) -> ChatR
     except LLMServiceError as error:
         status_code, detail = _safe_ai_error(request.language, error.kind)
         raise HTTPException(status_code=status_code, detail=detail) from None
+    finally:
+        _local_only.reset(token)
     return ChatResponse(
         expected_answer=expected(turn, turn.saved_revision),
         success=True, session_id=turn.session_id, language=request.language,

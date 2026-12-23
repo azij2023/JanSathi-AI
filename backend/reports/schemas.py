@@ -29,6 +29,8 @@ class Metadata(Record):
 
 
 class Fact(Record):
+    pending: bool = False
+    corrected: bool = False
     field: str
     label: str
     value: Value | None

@@ -1,5 +1,6 @@
 export const translations = {
   en: {
+    reviewDetails: 'Review your details', preparationHint: 'Organize your information without a service assessment.',
     languageName: 'English', tagline: 'Speak your need. Know your next step.', languageNameLabel: 'Interface language', navAssistant: 'Assistant', navReport: 'Readiness report', navEvaluation: 'System evaluation',
     prototype: 'Prototype', prototypeNotice: 'Prototype · guidance only', footer: 'Designed for clarity and access',
     pageEyebrow: 'YOUR CITIZEN SERVICE COMPANION', assistantTitle: 'A good next step starts with a conversation.',
@@ -25,6 +26,7 @@ export const translations = {
     noAffiliation: 'Independent prototype · no government affiliation', clear: 'Clear',
   },
   hi: {
+    reviewDetails: 'जानकारी जाँचें', preparationHint: 'सेवा का आकलन किए बिना अपनी जानकारी व्यवस्थित करें।',
     languageName: 'हिन्दी', tagline: 'अपनी ज़रूरत बताइए। अगला कदम जानिए।', languageNameLabel: 'इंटरफ़ेस की भाषा', navAssistant: 'सहायक', navReport: 'तैयारी रिपोर्ट', navEvaluation: 'सिस्टम मूल्यांकन',
     prototype: 'प्रोटोटाइप', prototypeNotice: 'प्रोटोटाइप · केवल मार्गदर्शन', footer: 'स्पष्टता और पहुँच के लिए बनाया गया',
     pageEyebrow: 'आपकी नागरिक सेवा सहयोगी', assistantTitle: 'अगला सही कदम बातचीत से शुरू होता है।',
@@ -50,6 +52,7 @@ export const translations = {
     noAffiliation: 'स्वतंत्र प्रोटोटाइप · सरकारी संबंध नहीं', clear: 'साफ़ करें',
   },
   hinglish: {
+    reviewDetails: 'Details check karein', preparationHint: 'Service assessment ke bina apni details taiyaar karein.',
     languageName: 'Hinglish', tagline: 'Apni need bataiye. Agla step jaaniye.', languageNameLabel: 'Interface ki language', navAssistant: 'Assistant', navReport: 'Readiness report', navEvaluation: 'System evaluation',
     prototype: 'Prototype', prototypeNotice: 'Prototype · sirf guidance', footer: 'Clarity aur access ke liye banaya gaya',
     pageEyebrow: 'AAPKA CITIZEN SERVICE COMPANION', assistantTitle: 'Agla sahi step ek conversation se shuru hota hai.',

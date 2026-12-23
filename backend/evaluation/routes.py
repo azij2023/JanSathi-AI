@@ -164,3 +164,25 @@ def recovery_results() -> dict:
         return runs
     except (KeyError, TypeError):
         raise HTTPException(503, "Recovery measurements unavailable") from None
+
+
+@router.get("/parity")
+def parity_results() -> dict:
+    if config.APP_ENV != "development":
+        raise HTTPException(404, "Evaluation unavailable")
+    try:
+        runs = {key: artifact("step19_7e_" + key)["summary"]
+                for key in ("baseline", "results", "journeys")}
+        restart = artifact("step19_7e_restart")
+        runs["startup_ms"] = restart["startup_ms"]
+        runs["warm_ms"] = artifact("step19_7e_trace")["warm_median_ms"]
+        checks = [artifact("step19_7e_" + key) for key in ("before", "chrome", "edge")]
+        runs["browser"] = [
+            {"turns_ms": [r["ms"] for r in run["turns"]],
+             "fields": len(run["initial"]["facts"]),
+             "printed": len(run["initial"]["pdf_values"]),
+             "pdf_ms": run["initial"]["pdf_ms"]}
+            for run in checks]
+        return runs
+    except (KeyError, TypeError):
+        raise HTTPException(503, "Citizen measurements unavailable") from None

@@ -31,6 +31,18 @@ class StaleChoice(Exception):
 
 # Canonical input is server-owned. UI labels never flow into extraction.
 CHOICES = {
+    "confirm_details": ("yes","Confirm details","विवरण सही हैं","Details sahi hain"),
+    "edit": ("edit information","Edit details","विवरण सुधारें","Details badlein"),
+    "review": ("review details","Review details","विवरण देखें","Details dekhein"),
+    "summary": ("prepare summary","Prepare summary","सारांश बनाएं","Summary banayein"),
+    "continue": ("continue conversation","Continue conversation","बात जारी रखें","Baat jaari rakhein"),
+    "study_status": ("update school status","School attendance","स्कूल की स्थिति","School ka status"),
+    "education": ("update education","Update class","कक्षा बदलें","Class badlein"),
+    "beneficiary": ("change beneficiary","Change person","व्यक्ति बदलें","Vyakti badlein"),
+    "owner": ("change income owner","Whose income","किसकी आय","Kiski income"),
+    "period": ("change income period","Income period","आय की अवधि","Income period"),
+    "family": ("family","Family","परिवार","Parivaar"),
+    "personal": ("personal","Personal","व्यक्तिगत","Personal"),
     "yes": ("yes", "Yes", "हाँ", "Haan"),
     "correct": ("yes", "Yes, correct", "हाँ, सही है", "Haan, sahi hai"),
     "no": ("no", "No", "नहीं", "Nahi"),
@@ -63,6 +75,12 @@ CHOICES = {
 def choices(state):
     key = state.pending_field
     proposal = state.conflicting_facts.get(key)
+    if key == "details":
+        return "confirmation", ["confirm_details","edit","summary","continue"]
+    if key == "actions":
+        return key, ["review","edit","summary","continue"]
+    if key == "edit_details":
+        return key, ["change_income","change_marks","education","study_status","beneficiary","period","owner","continue"]
     if key == "proof_candidate":
         return "document_identity", ["yes", "no", "another", "unknown"]
     if key == "status_candidate":
@@ -70,7 +88,7 @@ def choices(state):
     if proposal:
         kind = "currency_confirmation" if "currency_candidate" in proposal else "correction_confirmation"
         return kind, ["yes", "no", "unknown"]
-    if key == "beneficiary":
+    if key == "beneficiary" and not state.confirmation_fields:
         return key, ["self", "son", "daughter", "other"]
     if proposal is not None:
         return "correction", []
@@ -85,6 +103,8 @@ def choices(state):
         return key, ["enrolled", "applying", "waiting", "not_enrolled", "unknown"]
     if key == "income_period":
         return key, ["monthly","annual","weekly","daily","unknown"]
+    if key == "income_owner" and not state.interactive and not state.selected_service_id:
+        return key, ["family","personal","unknown"]
     if key in {"income_owner","academic_record_state"}:
         return key, ["yes","no","unknown"]
     if key == "support":
@@ -99,7 +119,7 @@ def expected(state, revision=None):
         return None
     kind, keys = choices(state)
     index = {"en":1,"hi":2,"hinglish":3}[state.preferred_language]
-    identity = (state.session_id, state.turn_id, state.pending_field, kind, tuple(keys),
+    identity = (state.interactive, state.session_id, state.turn_id, state.pending_field, kind, tuple(keys),
                 state.preferred_language, revision)
     return Expected(question_id=sha256(str(identity).encode()).hexdigest()[:24],
                     field=state.pending_field, kind=kind, attempts=state.question_attempts,
@@ -112,4 +132,9 @@ def resolve(state, selection, revision=None):
     if (not question or question.question_id != selection.question_id
             or selection.value not in {o.value for o in question.options}):
         raise StaleChoice
+    if question.field=="edit_details":
+        if selection.value=="change_income":
+            return "change income"
+        if selection.value=="change_marks":
+            return "correct marks"
     return CHOICES[selection.value][0]

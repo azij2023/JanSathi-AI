@@ -99,7 +99,7 @@ def handle(t):
                           "विद्यार्थी से आपका क्या रिश्ता है? नाम न बताएं।",
                           "Student se aapka kya rishta hai? Naam na batayein."), "relationship")
         return "finalize"
-    if not t.interactive:
+    if not t.interactive and (t.development or t.selected_service_id or key not in STATUS):
         return
     if key in {"income_amount","marks_percentage"} and t.confirmation_fields and text in {"maybe","shayad","शायद"}:
         t.assistant_response = local(t,"Please check the number, or choose Not sure.",

@@ -95,7 +95,8 @@ export function ChatProvider({ children, onLanguageChange, demo = null }) {
           text: response.response,
           expected: response.expected_answer,
           isMock: response.is_mock,
-          route: response.journey?.processing_route,
+          route: response.journey?.processing_route ?? response.processing_route,
+          prepared: !demo && selection?.value === 'summary',
           language: response.language,
         },
       ])
@@ -180,7 +181,11 @@ export function ChatProvider({ children, onLanguageChange, demo = null }) {
       if (action === 'resume' && sessionId && id !== sessionId) {
         void resetChat(sessionId, saved?.revision).catch(() => {})
       }
-      if (action !== 'save') {
+      if (action === 'save') {
+        setMessages(current => current.map((item, index) =>
+          index === current.length - 1 && item.role === 'assistant'
+            ? { ...item, expected: result.expected_answer } : item))
+      } else {
         setErrorCode(null)
         setRetryDraft(null)
         setSessionId(result?.session_id ?? null)

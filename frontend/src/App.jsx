@@ -30,7 +30,7 @@ function App() {
   const [demoEnabled, setDemoEnabled] = useState(null)
   const [languageOptions, setLanguageOptions] = useState(fallbackLanguages)
   const [connectionAttempt, setConnectionAttempt] = useState(0)
-  const t = { ...translations[language], ...integrationTranslations[language] }
+  const t = { ...translations[language], ...integrationTranslations[language], sourceLanguage: ['en', 'hi', 'hinglish'].indexOf(language) }
 
   useEffect(() => {
     const controller = new AbortController()

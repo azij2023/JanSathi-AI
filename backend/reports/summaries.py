@@ -8,11 +8,13 @@ from .translations import FIELDS, label, local, name
 def build_citizen_summary(state, lang, needed):
     values = state.collected_facts
     rows = []
-    if state.interactive and state.support_requested:
+    if state.support_requested:
         title, value = {"en": ("Support requested", "Education expenses"),
                         "hi": ("मांगी गई मदद", "पढ़ाई का खर्च"),
                         "hinglish": ("Maangi gayi madad", "Padhai ka kharch")}[lang]
-        rows.append(Fact(field="support_requested", label=title, value=value, status="self_reported"))
+        rows.append(Fact(field="support_requested", label=title, value=value,
+                         status="confirmed" if "support_requested" in state.confirmed_facts else "self_reported",
+                         pending="support_requested" in state.confirmation_fields))
     for key in FIELDS:
         if key not in values and key not in needed and key not in state.conflicting_facts:
             continue
@@ -21,7 +23,8 @@ def build_citizen_summary(state, lang, needed):
                   else "approximate" if approximate else "uncertain" if key in state.uncertain_facts
                   else "confirmed" if key in state.confirmed_facts else "self_reported")
         rows.append(Fact(field=key, label=label(lang, key), value=values.get(key), status=status,
-                         proposed=state.conflicting_facts.get(key, {}).get(key), approximate=approximate))
+                         proposed=state.conflicting_facts.get(key, {}).get(key), approximate=approximate,
+                         corrected=key in state.corrected_fields, pending=key in state.confirmation_fields))
     return rows
 
 

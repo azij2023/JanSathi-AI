@@ -201,3 +201,7 @@ Initialization over 20 new files took 31.1394 / 43.4846 ms (median / p95).
 A PostgreSQL adapter can implement the [repository protocol](../backend/database/repository.py) with pooled connections, native typed columns, versioned migrations and the same owner, expiry and revision predicates. The workflow can retain its validation and consent behavior. SQLite remains suitable for this single-server prototype. It has no distributed locking strategy across application hosts, account recovery or managed backup service.
 
 The [Step 17 report reader](CASE_FILE_GENERATION.md) loads owned, unexpired structured progress and checks the revision again before returning a report. The browser handles PDF printing. The database stores no PDF or case file.
+
+## Step 19.7E · Citizen preparation
+
+Backward-compatible context keys retain the education goal, its confirmation and the names of corrected fields. The save response refreshes question metadata for the new revision. Session listings remain metadata-only. See [citizen verification and limitations](CITIZEN_EXPERIENCE.md).

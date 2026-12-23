@@ -17,7 +17,7 @@ from backend.policy.schemas import Status
 from backend.knowledge.graph_queries import get_service_requirements
 from .documents import assess_documents, ask_document, canonical, observe, prepare_document_summary
 from backend.intelligence.semantics import RESULTS, SPEAKER_RESULT
-from . import interactive, recovery
+from . import interactive, recovery, preparation
 from .confirmation import acknowledge_percentage, ask_percentage, confirm
 from .context import answer, merge
 from .questions import FIELD, LABELS, ask, clarify, describe, local, select
@@ -58,6 +58,8 @@ def initialize(t: Turn):
         t.assistant_response = local(t, "I cannot share private information.", "मैं निजी जानकारी साझा नहीं कर सकता।",
                                      "Private information share nahi kar sakta.")
         return "finalize"
+    if route := preparation.handle(t):
+        return route
     if t.current_message.casefold().strip(" ?।.") in {
         "summary", "summarize my information", "what have i told you", "सारांश", "summary dikhao"
     }:
@@ -125,7 +127,8 @@ async def extract(t, generator):
     if (t.interactive and re.search(r"\b(?:under (?:a |the )?guardian['’]s care|guardian ki care mein hai)\b",t.current_message,re.I)
             and not re.search(r"\?|not|never|nahi|maybe|might|if ",t.current_message,re.I)):
         t.incoming["guardian_care"] = True
-    if t.interactive and "student_status" in t.incoming and (
+    guard_status = t.interactive or (not t.development and t.incoming.get("student_status") == "enrolled")
+    if guard_status and "student_status" in t.incoming and (
             "?" in t.current_message or re.search(r"\b(?:maybe|might|previously|probably|if|was|isn't|never|not yet)\b|शायद|shayad",t.current_message,re.I)):
         t.incoming.pop("student_status")
     if t.correction and "income_amount" in t.collected_facts and "income_amount" not in t.incoming:
@@ -218,7 +221,7 @@ def merge_turn(t):
     if (t.previous_question_field == "status_candidate" and t.operation == "status"
             and "student_status" in t.incoming and not t.conflicting_facts):
         t.confirmed_facts.add("student_status")
-    if t.interactive and t.current_intent == "education_financial_assistance" and not t.conflicting_facts:
+    if (t.interactive or not t.development) and t.current_intent == "education_financial_assistance" and not t.conflicting_facts:
         t.support_requested = True
     if t.changed or t.conflicting_facts or t.operation:
         t.invalidate_assessments()
@@ -260,6 +263,13 @@ def unavailable(t):
 
 
 def knowledge(t):
+    if (not t.development and not t.selected_service_id and t.support_requested
+            and t.current_intent == "education_financial_assistance"
+            and (t.knowledge_mode != "approved" or not config.KNOWLEDGE_PACK_PATH)
+            and not (t.collected_facts.get("education_stage") or t.collected_facts.get("course"))):
+        preparation.review(t, limit=True)
+        t.workflow_status = "knowledge_unavailable"
+        return "finalize"
     if (t.collected_facts.get("education_stage") or t.collected_facts.get("course")) and (
             t.development or t.knowledge_mode != "approved" or not config.KNOWLEDGE_PACK_PATH):
         t.selected_service_id = None
@@ -432,6 +442,32 @@ def question(t):
 
 
 def respond(t):
+    if not t.development and not t.selected_service_id and not t.error and not t.conflicting_facts:
+        if t.previous_question_field in recovery.STATUS and t.operation in {"status","defer"}:
+            preparation.review(t)
+            return "finalize"
+        if t.operation == "confirm" and t.support_requested:
+            preparation.prompt(t, "actions", local(t, "Confirmed.", "पुष्टि हो गई।", "Confirm ho gaya."))
+            return "finalize"
+        if t.operation == "deny" and t.support_requested:
+            preparation.prompt(t, "edit_details")
+            return "finalize"
+        if t.operation in {"period", "owner", "number"} and t.incoming:
+            if "income_period" in t.incoming and "income_owner" not in t.collected_facts:
+                preparation.prompt(t, "income_owner")
+            else:
+                field = "income_amount" if "income_amount" in t.collected_facts and t.operation != "number" else next(iter(t.incoming))
+                confirm(t, field)
+            return "finalize"
+        if t.operation == "defer" and t.support_requested:
+            preparation.prompt(t, "actions")
+            return "finalize"
+        if t.previous_question_field in preparation.MENU and not t.changed and not t.operation and not t.percentages:
+            preparation.prompt(t, "actions", local(t, "Please rephrase or choose an option.",
+                "दोबारा बताएं या विकल्प चुनें।", "Phir se batayein ya option chunein."))
+            t.clarification_required = True
+            t.response_type = "clarification"
+            return "finalize"
     if t.operation == "repeat":
         return "finalize"
     if t.operation == "ambiguous":

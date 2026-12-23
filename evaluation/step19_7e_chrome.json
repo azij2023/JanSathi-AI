@@ -1,0 +1,215 @@
+{
+  "turns": [
+    {
+      "ms": 53,
+      "reply": "Aapko padhai ke kharch ke liye madad chahiye. Aapka beta abhi Class 11 mein hai. Class 10 mein 78% marks mile. Family ki saalana income ₹1,50,000 hai. Verified scheme ki jaankari abhi nahi hai. Main summary bana sakta hoon, eligibility nahi bata sakta. Kya ye details sahi hain?",
+      "route": "deterministic",
+      "label": "Local rule-based processing",
+      "field": "details"
+    },
+    {
+      "ms": 83,
+      "reply": "Details confirm ho gayi hain. Summary dekhein ya aur details jodein.",
+      "route": "contextual",
+      "label": "Local rule-based processing",
+      "field": "actions"
+    },
+    {
+      "ms": 102,
+      "reply": "Kya family ki income ₹4,20,000 saalana hai?",
+      "route": "deterministic",
+      "label": "Local rule-based processing",
+      "field": "income_amount"
+    },
+    {
+      "ms": 80,
+      "reply": "Confirm ho gaya. Summary dekhein ya aur details jodein.",
+      "route": "contextual",
+      "label": "Local rule-based processing",
+      "field": "actions"
+    }
+  ],
+  "initial": {
+    "facts": {
+      "support_requested": "Education expenses",
+      "previous_exam_level": "Class 10",
+      "education_level": "Class 11",
+      "marks_percentage": 78.0,
+      "income_amount": 150000.0,
+      "income_period": "annual",
+      "income_owner": "family",
+      "beneficiary": "son"
+    },
+    "display": "Support requested\nEducation expenses\nConfirmed by you\nPrevious exam class\nClass 10\nConfirmed by you\nEducation level\nClass 11\nConfirmed by you\nMarks (%)\n78%\nConfirmed by you\nIncome\n₹1,50,000\nConfirmed by you\nIncome period\nAnnual\nConfirmed by you\nIncome owner\nFamily\nConfirmed by you\nBeneficiary\nSon\nConfirmed by you",
+    "pages": 1,
+    "pdf_values": [
+      "Class11",
+      "Class10",
+      "78%",
+      "1,50,000",
+      "Son",
+      "Family",
+      "Annual",
+      "Educationexpenses"
+    ],
+    "report_ms": 611,
+    "pdf_ms": 117,
+    "confirmed": [
+      "support_requested",
+      "previous_exam_level",
+      "education_level",
+      "marks_percentage",
+      "income_amount",
+      "income_period",
+      "income_owner",
+      "beneficiary"
+    ],
+    "updated": []
+  },
+  "resume": "Saved progress — Aapko padhai ke kharch ke liye madad chahiye. Aapka beta abhi Class 11 mein hai. Class 10 mein 78% marks mile. Family ki saalana income ₹1,50,000 hai.. Approved information available nahi hai.",
+  "restored": {
+    "facts": {
+      "support_requested": "Education expenses",
+      "previous_exam_level": "Class 10",
+      "education_level": "Class 11",
+      "marks_percentage": 78.0,
+      "income_amount": 150000.0,
+      "income_period": "annual",
+      "income_owner": "family",
+      "beneficiary": "son"
+    },
+    "display": "Support requested\nEducation expenses\nConfirmed by you\nPrevious exam class\nClass 10\nConfirmed by you\nEducation level\nClass 11\nConfirmed by you\nMarks (%)\n78%\nConfirmed by you\nIncome\n₹1,50,000\nConfirmed by you\nIncome period\nAnnual\nConfirmed by you\nIncome owner\nFamily\nConfirmed by you\nBeneficiary\nSon\nConfirmed by you",
+    "pages": 1,
+    "pdf_values": [
+      "Class11",
+      "Class10",
+      "78%",
+      "1,50,000",
+      "Son",
+      "Family",
+      "Annual",
+      "Educationexpenses"
+    ],
+    "report_ms": 485,
+    "pdf_ms": 268,
+    "confirmed": [
+      "support_requested",
+      "previous_exam_level",
+      "education_level",
+      "marks_percentage",
+      "income_amount",
+      "income_period",
+      "income_owner",
+      "beneficiary"
+    ],
+    "updated": []
+  },
+  "corrected": {
+    "facts": {
+      "support_requested": "Education expenses",
+      "previous_exam_level": "Class 10",
+      "education_level": "Class 11",
+      "marks_percentage": 78.0,
+      "income_amount": 420000.0,
+      "income_period": "annual",
+      "income_owner": "family",
+      "beneficiary": "son"
+    },
+    "display": "Support requested\nEducation expenses\nConfirmed by you\nPrevious exam class\nClass 10\nConfirmed by you\nEducation level\nClass 11\nConfirmed by you\nMarks (%)\n78%\nConfirmed by you\nIncome\n₹4,20,000\nConfirmed by you · Corrected by you\nIncome period\nAnnual\nConfirmed by you\nIncome owner\nFamily\nConfirmed by you\nBeneficiary\nSon\nConfirmed by you",
+    "pages": 1,
+    "pdf_values": [
+      "Class11",
+      "Class10",
+      "78%",
+      "4,20,000",
+      "Son",
+      "Family",
+      "Annual",
+      "Educationexpenses"
+    ],
+    "report_ms": 607,
+    "pdf_ms": 140,
+    "confirmed": [
+      "support_requested",
+      "previous_exam_level",
+      "education_level",
+      "marks_percentage",
+      "income_amount",
+      "income_period",
+      "income_owner",
+      "beneficiary"
+    ],
+    "updated": [
+      "income_amount"
+    ]
+  },
+  "hi": {
+    "facts": {
+      "support_requested": "पढ़ाई का खर्च",
+      "previous_exam_level": "Class 10",
+      "education_level": "Class 11",
+      "marks_percentage": 78.0,
+      "income_amount": 420000.0,
+      "income_period": "annual",
+      "income_owner": "family",
+      "beneficiary": "son"
+    },
+    "display": "मांगी गई मदद\nपढ़ाई का खर्च\nआपने पुष्टि की\nपिछली परीक्षा की कक्षा\nकक्षा 10\nआपने पुष्टि की\nशिक्षा स्तर\nकक्षा 11\nआपने पुष्टि की\nअंक (%)\n78%\nआपने पुष्टि की\nआय\n₹4,20,000\nआपने पुष्टि की · आपने सुधार किया\nआय की अवधि\nवार्षिक\nआपने पुष्टि की\nआय किसकी है\nपरिवार\nआपने पुष्टि की\nलाभार्थी\nबेटा\nआपने पुष्टि की",
+    "pages": 2,
+    "pdf_values": [
+      "78%",
+      "4,20,000"
+    ],
+    "report_ms": 652,
+    "pdf_ms": 416,
+    "confirmed": [
+      "support_requested",
+      "previous_exam_level",
+      "education_level",
+      "marks_percentage",
+      "income_amount",
+      "income_period",
+      "income_owner",
+      "beneficiary"
+    ],
+    "updated": [
+      "income_amount"
+    ]
+  },
+  "hinglish": {
+    "facts": {
+      "support_requested": "Padhai ka kharch",
+      "previous_exam_level": "Class 10",
+      "education_level": "Class 11",
+      "marks_percentage": 78.0,
+      "income_amount": 420000.0,
+      "income_period": "annual",
+      "income_owner": "family",
+      "beneficiary": "son"
+    },
+    "display": "Maangi gayi madad\nPadhai ka kharch\nAapne confirm kiya\nPichhli exam ki class\nClass 10\nAapne confirm kiya\nClass\nClass 11\nAapne confirm kiya\nMarks (%)\n78%\nAapne confirm kiya\nIncome\n₹4,20,000\nAapne confirm kiya · Aapne sudhaara\nIncome period\nSaalana\nAapne confirm kiya\nIncome owner\nParivaar\nAapne confirm kiya\nBeneficiary\nBeta\nAapne confirm kiya",
+    "pages": 2,
+    "pdf_values": [
+      "Class11",
+      "Class10",
+      "78%",
+      "4,20,000"
+    ],
+    "report_ms": 577,
+    "pdf_ms": 237,
+    "confirmed": [
+      "support_requested",
+      "previous_exam_level",
+      "education_level",
+      "marks_percentage",
+      "income_amount",
+      "income_period",
+      "income_owner",
+      "beneficiary"
+    ],
+    "updated": [
+      "income_amount"
+    ]
+  },
+  "deleted": true
+}

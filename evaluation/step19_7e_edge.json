@@ -1,0 +1,129 @@
+{
+  "turns": [
+    {
+      "ms": 126,
+      "reply": "Aapko padhai ke kharch ke liye madad chahiye. Aapka beta abhi Class 11 mein hai. Class 10 mein 78% marks mile. Family ki saalana income ₹1,50,000 hai. Verified scheme ki jaankari abhi nahi hai. Main summary bana sakta hoon, eligibility nahi bata sakta. Kya ye details sahi hain?",
+      "route": "deterministic",
+      "label": "Local rule-based processing",
+      "field": "details"
+    },
+    {
+      "ms": 127,
+      "reply": "Details confirmed. You can review your summary or add more details.",
+      "route": "contextual",
+      "label": "Local rule-based processing",
+      "field": "actions"
+    },
+    {
+      "ms": 78,
+      "reply": "Kya family ki income ₹4,20,000 saalana hai?",
+      "route": "deterministic",
+      "label": "Local rule-based processing",
+      "field": "income_amount"
+    },
+    {
+      "ms": 56,
+      "reply": "Confirm ho gaya. Summary dekhein ya aur details jodein.",
+      "route": "contextual",
+      "label": "Local rule-based processing",
+      "field": "actions"
+    }
+  ],
+  "initial": {
+    "facts": {
+      "support_requested": "Education expenses",
+      "previous_exam_level": "Class 10",
+      "education_level": "Class 11",
+      "marks_percentage": 78.0,
+      "income_amount": 150000.0,
+      "income_period": "annual",
+      "income_owner": "family",
+      "beneficiary": "son"
+    },
+    "display": "Support requested\nEducation expenses\nSelf-reported · Pending confirmation\nPrevious exam class\nClass 10\nSelf-reported · Pending confirmation\nEducation level\nClass 11\nSelf-reported · Pending confirmation\nMarks (%)\n78%\nSelf-reported · Pending confirmation\nIncome\n₹1,50,000\nSelf-reported · Pending confirmation\nIncome period\nAnnual\nSelf-reported · Pending confirmation\nIncome owner\nFamily\nSelf-reported · Pending confirmation\nBeneficiary\nSon\nSelf-reported · Pending confirmation",
+    "pages": 1,
+    "pdf_values": [
+      "Class11",
+      "Class10",
+      "78%",
+      "1,50,000",
+      "Son",
+      "Family",
+      "Annual",
+      "Educationexpenses"
+    ],
+    "report_ms": 524,
+    "pdf_ms": 187,
+    "confirmed": [],
+    "updated": []
+  },
+  "resume": "Saved progress — Aapko padhai ke kharch ke liye madad chahiye. Aapka beta abhi Class 11 mein hai. Class 10 mein 78% marks mile. Family ki saalana income ₹1,50,000 hai.. Approved information available nahi hai.",
+  "restored": {
+    "facts": {
+      "support_requested": "Education expenses",
+      "previous_exam_level": "Class 10",
+      "education_level": "Class 11",
+      "marks_percentage": 78.0,
+      "income_amount": 150000.0,
+      "income_period": "annual",
+      "income_owner": "family",
+      "beneficiary": "son"
+    },
+    "display": "Support requested\nEducation expenses\nSelf-reported · Pending confirmation\nPrevious exam class\nClass 10\nSelf-reported · Pending confirmation\nEducation level\nClass 11\nSelf-reported · Pending confirmation\nMarks (%)\n78%\nSelf-reported · Pending confirmation\nIncome\n₹1,50,000\nSelf-reported · Pending confirmation\nIncome period\nAnnual\nSelf-reported · Pending confirmation\nIncome owner\nFamily\nSelf-reported · Pending confirmation\nBeneficiary\nSon\nSelf-reported · Pending confirmation",
+    "pages": 1,
+    "pdf_values": [
+      "Class11",
+      "Class10",
+      "78%",
+      "1,50,000",
+      "Son",
+      "Family",
+      "Annual",
+      "Educationexpenses"
+    ],
+    "report_ms": 525,
+    "pdf_ms": 115,
+    "confirmed": [],
+    "updated": []
+  },
+  "corrected": {
+    "facts": {
+      "support_requested": "Education expenses",
+      "previous_exam_level": "Class 10",
+      "education_level": "Class 11",
+      "marks_percentage": 78.0,
+      "income_amount": 420000.0,
+      "income_period": "annual",
+      "income_owner": "family",
+      "beneficiary": "son"
+    },
+    "display": "Support requested\nEducation expenses\nConfirmed by you\nPrevious exam class\nClass 10\nConfirmed by you\nEducation level\nClass 11\nConfirmed by you\nMarks (%)\n78%\nConfirmed by you\nIncome\n₹4,20,000\nConfirmed by you · Corrected by you\nIncome period\nAnnual\nConfirmed by you\nIncome owner\nFamily\nConfirmed by you\nBeneficiary\nSon\nConfirmed by you",
+    "pages": 1,
+    "pdf_values": [
+      "Class11",
+      "Class10",
+      "78%",
+      "4,20,000",
+      "Son",
+      "Family",
+      "Annual",
+      "Educationexpenses"
+    ],
+    "report_ms": 612,
+    "pdf_ms": 206,
+    "confirmed": [
+      "support_requested",
+      "previous_exam_level",
+      "education_level",
+      "marks_percentage",
+      "income_amount",
+      "income_period",
+      "income_owner",
+      "beneficiary"
+    ],
+    "updated": [
+      "income_amount"
+    ]
+  },
+  "deleted": true
+}

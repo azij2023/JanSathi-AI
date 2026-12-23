@@ -1,3 +1,4 @@
+import CitizenAnalytics from './CitizenAnalytics'
 import { useResource, comparison } from './data'
 import { useState } from 'react'
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts'
@@ -37,6 +38,7 @@ export function Analysis({ rows }) {
   const single = (name, label) => group(name).map(r => ({ name: r.name, [label]: r.value }))
   return <>
     <SpeechAnalytics />
+    <CitizenAnalytics />
     <RecoveryAnalytics />
     <ContextAnalytics />
     <div className="ev-tools ev-box"><label>Retrieval split<select value={split} onChange={e => setSplit(e.target.value)}>

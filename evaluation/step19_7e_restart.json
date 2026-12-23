@@ -1,0 +1,9 @@
+{
+  "startup_ms": 4461,
+  "restart_ms": 3368,
+  "chat_ms": 21.35,
+  "confirm_ms": 14.47,
+  "report_ms": 5.77,
+  "confirmed": 8,
+  "demo_blocked": true
+}

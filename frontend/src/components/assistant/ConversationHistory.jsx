@@ -1,3 +1,4 @@
+import { responseSource } from '../../utils/responseSource'
 import { isCurrentQuestion } from '../../utils/currentQuestion'
 import { useEffect, useRef, useState } from 'react'
 import { Check, Copy, Volume2 } from 'lucide-react'
@@ -49,7 +50,7 @@ function ConversationHistory({ messages, onAnswer, disabled, revision, isProcess
   const bottomRef = useRef(null)
   const follow = useRef(true)
   const latestAssistantMessage = [...messages].reverse().find((message) => message.role === 'assistant')
-  const label = message => t.routes?.[message.route] ?? (message.isMock ? t.backendMockLabel : t.liveAiLabel)
+  const label = message => responseSource(message, t)
   const responseModeLabel = latestAssistantMessage
     ? label(latestAssistantMessage)
     : t.responseModePending

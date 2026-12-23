@@ -192,3 +192,7 @@ A confirmed income can select a candidate only after direct evidence checks. The
 ## Step 19.7D · Short-answer recovery
 
 The workflow validates structured selections against the latest turn before parsing canonical text. A temporary transaction or stored revision check protects against replay. Clarifications retain the pending question, and unresolved enrollment can be deferred. See [methods, results and limitations](CONVERSATION_RECOVERY.md).
+
+## Step 19.7E · Citizen preparation
+
+The citizen knowledge gate can return a personal fact review without service discovery or policy evaluation. A separate preparation handler accepts validated choices and preserves contextual confirmations. The interactive workflow keeps its fictional retrieval and assessment branches. See [citizen verification and limitations](CITIZEN_EXPERIENCE.md).

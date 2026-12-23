@@ -1,6 +1,11 @@
 import { translations } from './translations'
 
 const copy = {
+  pendingCheck: ['Pending confirmation', 'पुष्टि बाकी है', 'Confirmation baaki hai'],
+  correctedValue: ['Corrected by you', 'आपने सुधार किया', 'Aapne sudhaara'],
+  personalNote: ['Personal preparation only. This is not an application or eligibility certificate. Keep your PDF private.',
+    'केवल निजी तैयारी के लिए। यह आवेदन या पात्रता प्रमाणपत्र नहीं है। अपनी PDF निजी रखें।',
+    'Sirf aapki taiyaari ke liye. Yeh application ya eligibility certificate nahi hai. Apni PDF private rakhein.'],
   noCollected: ['No personal details recorded yet.', 'अभी कोई जानकारी दर्ज नहीं है।', 'Abhi koi details record nahi hui hain.'],
   overview: ['Overview', 'सारांश', 'Summary'],
   proofs: ['Checklist', 'दस्तावेज़ सूची', 'Checklist'],

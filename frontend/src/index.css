@@ -285,3 +285,10 @@ button:focus-visible, a:focus-visible, select:focus-visible, textarea:focus-visi
   .answer-options button { flex: 1 1 120px; }
   .conversation-history:has(.answer-options) { max-height: 60vh; }
 }
+
+.preparation-link { display: block; text-decoration: none; }
+.preparation-link:focus-visible { outline: 3px solid var(--teal); }
+.preparation-values { margin: 8px 0 0; font-size: 12px; }
+.preparation-values > div { padding: 6px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 8px; border-top: 1px solid var(--line); }
+.preparation-values dd { margin: 0; font-weight: 650; color: var(--navy); overflow-wrap: anywhere; }
+.preparation-values small { display: block; font-weight: 400; color: #506577; }

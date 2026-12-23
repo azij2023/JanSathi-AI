@@ -1,3 +1,5 @@
+import { useCitizenReport } from '../hooks/useCitizenReport'
+import { reportKey } from '../services/report'
 import { Link } from 'react-router-dom'
 import { useChat } from '../hooks/useChat'
 import JourneyProgress from '../components/journey/JourneyProgress'
@@ -5,7 +7,10 @@ import ReadinessPanel from '../components/journey/ReadinessPanel'
 import VoiceAssistant from '../components/assistant/VoiceAssistant'
 
 function AssistantPage({ language, t, demoEnabled, settings }) {
-  const { workspaceKey } = useChat()
+  const chat = useChat()
+  const { sessionId, isProcessing, progressBusy } = chat
+  const active = sessionId && !isProcessing && !progressBusy
+  const { workspaceKey } = chat
   return (
     <div className="page-wrap assistant-page" lang={language === 'hi' ? 'hi' : 'en'}>
       <div className="page-intro">
@@ -17,12 +22,18 @@ function AssistantPage({ language, t, demoEnabled, settings }) {
         </Link>}
       </div>
       <div className="assistant-layout">
-        <JourneyProgress t={t} />
+        <JourneyProgress t={t} preparing={Boolean(chat.sessionId)} field={chat.messages.at(-1)?.expected?.field} />
         <VoiceAssistant settings={settings} key={workspaceKey} language={language} t={t} />
-        <ReadinessPanel t={t} />
+        {active ? <Overview key={reportKey(chat, language, 0)} id={chat.sessionId} language={language} t={t} />
+          : <ReadinessPanel t={t} loading={Boolean(chat.sessionId)} />}
       </div>
     </div>
   )
+}
+
+function Overview({ id, language, t }) {
+  const { data, error } = useCitizenReport(id, language)
+  return <ReadinessPanel t={t} language={language} preparation={data} loading={!data && !error} error={error} />
 }
 
 export default AssistantPage

@@ -4,7 +4,7 @@ from datetime import datetime
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator, model_validator
 
 from backend.voice.audio_validation import Signal
 from backend.workflow.suggestions import Selection, Expected
@@ -44,7 +44,9 @@ class LanguagesResponse(BaseModel):
 
 
 class ChatRequest(BaseModel):
+    local_only: bool = Field(default=False, strict=True)
     model_config = ConfigDict(
+        extra="forbid",
         json_schema_extra={
             "examples": [
                 {
@@ -63,6 +65,14 @@ class ChatRequest(BaseModel):
     )
     language: LanguageId = Field(description="Supported internal language identifier: hi, en, or hinglish.")
     session_id: UUID | None = Field(default=None, description="Optional session UUID; generated if omitted.")
+
+    @model_validator(mode="before")
+    @classmethod
+    def discard_legacy_preview_flags(cls, data):
+        # Old clients included these ignored preview hints. Never forward them to a workflow.
+        if isinstance(data, dict) and isinstance(data.get("development"), bool):
+            return {key: value for key, value in data.items() if key not in {"development", "service_id"}}
+        return data
 
     @field_validator("message")
     @classmethod

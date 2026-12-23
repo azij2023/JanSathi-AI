@@ -10,12 +10,14 @@ const stageIcons = {
   FileText,
 }
 
-function JourneyProgress({ t }) {
+function JourneyProgress({ t, preparing, field }) {
+  const stages = preparing ? journeyStages.filter(s => ['understand', 'collect', 'review', 'report'].includes(s.id)) : journeyStages
+  const current = !preparing ? 0 : field === 'actions' ? 3 : field === 'details' ? 2 : 1
   const stageLabels = {
     understand: t.stageUnderstand,
     identify: t.stageIdentify,
     collect: t.stageCollect,
-    review: t.stageReview,
+    review: preparing ? t.reviewDetails : t.stageReview,
     documents: t.stageDocuments,
     report: t.stageReport,
   }
@@ -23,20 +25,20 @@ function JourneyProgress({ t }) {
   return (
     <section className="panel journey-panel" aria-labelledby="journey-heading">
       <div className="panel-heading">
-        <div><span className="section-kicker">01 — 06</span><h2 id="journey-heading">{t.journeyTitle}</h2></div>
+        <div><span className="section-kicker">01 — 0{stages.length}</span><h2 id="journey-heading">{t.journeyTitle}</h2></div>
         <span className="journey-icon" aria-hidden="true">↗</span>
       </div>
-      <p className="panel-intro">{t.journeyHint}</p>
+      <p className="panel-intro">{preparing ? t.preparationHint : t.journeyHint}</p>
       <ol className="journey-list">
-        {journeyStages.map((stage, index) => {
-          const isCurrent = index === 0
+        {stages.map((stage, index) => {
+          const isCurrent = index === current
           const Icon = stageIcons[stage.icon]
           return (
             <li className={`journey-stage${isCurrent ? ' stage-current' : ''}`} key={stage.id} aria-current={isCurrent ? 'step' : undefined}>
-              <span className="stage-marker" aria-hidden="true">{isCurrent ? <Icon size={15} /> : <span>{stage.number.slice(1)}</span>}</span>
+              <span className="stage-marker" aria-hidden="true">{isCurrent ? <Icon size={15} /> : <span>{index + 1}</span>}</span>
               <span className="stage-label">{stageLabels[stage.id]}</span>
-              <span className="sr-only">{isCurrent ? t.current : t.pending}</span>
-              {index < journeyStages.length - 1 && <span className="stage-connector" aria-hidden="true" />}
+              <span className="sr-only">{isCurrent ? t.current : index < current ? t.completed : t.pending}</span>
+              {index < stages.length - 1 && <span className="stage-connector" aria-hidden="true" />}
             </li>
           )
         })}

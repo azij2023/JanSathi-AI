@@ -33,7 +33,9 @@ function CitizenInformation({ t, data }) {
     {data.citizen_information.length ? <dl className="case-facts">{data.citizen_information.map(f =>
       <div key={f.field}><dt>{f.label}</dt><dd><b>{value(t, f.field, f.value)}
         {f.proposed != null && ' / ' + value(t, f.field, f.proposed)}</b>
-        <small>{t[f.status]}{f.approximate && f.status !== 'approximate' && ' · ' + t.approximate}</small></dd></div>)}</dl>
+        <small>{t[f.status]}
+          {!data.metadata.fictional && f.pending && ' · ' + t.pendingCheck}
+          {!data.metadata.fictional && f.corrected && ' · ' + t.correctedValue}{f.approximate && f.status !== 'approximate' && ' · ' + t.approximate}</small></dd></div>)}</dl>
       : <p>{t.noCollected}</p>}
     {data.observations.map(o => <p key={o.name}>{o.name} · {t[o.citizen_reported_status]}
       {o.conflicting_status && ' / ' + t[o.conflicting_status] + ' · ' + t.conflicting}</p>)}
@@ -161,6 +163,7 @@ export default function ReportSheet({ data, includeIndex = false }) {
       <strong>{summary.title}</strong>
       <p>{summary.detail}<Sources ids={summary.sources} /></p>
     </section>
+    {!m.fictional && <p>{t.personalNote}</p>}
     <Readiness data={data.readiness} t={t} />
     <CitizenInformation data={data} t={t} />
     <Requirements rows={data.requirements} t={t} />

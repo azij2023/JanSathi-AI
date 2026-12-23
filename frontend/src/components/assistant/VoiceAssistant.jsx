@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
 import { AudioLines, Pause, Play, RotateCcw, RotateCw, Settings2, Square, Volume2, X } from 'lucide-react'
 import { RecognitionSettings, RecognitionReview } from './RecognitionSettings'
@@ -40,6 +41,13 @@ function VoiceAssistant({ language, t, settings }) {
   const seenAssistantMessagesRef = useRef(new Set(messages.filter((message) => message.role === 'assistant').map((message) => message.id)))
   const pendingAutoSpeechRef = useRef(null)
   const previousLanguageRef = useRef(language)
+  const navigate = useNavigate()
+  const lastSeen = useRef(messages.at(-1)?.id)
+  useEffect(() => {
+    const latest = messages.at(-1)
+    if (latest?.prepared && latest.id !== lastSeen.current) navigate('/report')
+    lastSeen.current = latest?.id
+  }, [messages, navigate])
   const expectedKind = messages.at(-1)?.expected?.kind
   const voice = useVoiceRecorder(['student_status', 'status_confirmation', 'document_availability', 'confirmation'].includes(expectedKind))
   const busy = ['requesting', 'recording', 'processing'].includes(voice.status)

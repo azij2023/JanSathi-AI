@@ -35,14 +35,9 @@ def confirm(t, key):
                          f"Maine samjha ki {mix} mein {n} percent marks aaye. Kya yeh sahi hai?")
     elif key == "income_amount":
         n = str(int(value)) if value == int(value) else str(value)
-        if t.interactive:
-            whole, dot, decimal = n.partition(".")
-            groups = [whole[-3:]]
-            whole = whole[:-3]
-            while whole:
-                groups.insert(0,whole[-2:])
-                whole = whole[:-2]
-            n = ",".join(groups) + dot + decimal
+        if t.interactive or (not t.development and t.support_requested):
+            from .preparation import rupees
+            n = rupees(value)[1:]
         owner = facts.get("income_owner")
         period = facts.get("income_period")
         if owner in {"family", "personal"}:
