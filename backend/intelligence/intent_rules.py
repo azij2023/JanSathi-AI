@@ -17,6 +17,7 @@ class IntentDecision:
 
 
 _APPROVAL_PATTERNS = (
+    r"\bapproval (?:ki )?guarantee\b|मंजूरी की गारंटी",
     r"\bguarantee\b.{0,55}\bapproval\b",
     r"\b(?:approve|grant|authorize)\b.{0,55}\b(?:my|me|application|scholarship|request)\b",
     r"\b(?:my|me|application|scholarship|request)\b.{0,55}\b(?:approve|grant|authorize)\b",
@@ -164,6 +165,8 @@ def classify_intent(
         return IntentDecision("greeting", True, "greeting only")
     if re.search(r"\b(?:my|our|family|meri) (?:income|salary)\b|मेरी आय", message, re.I):
         return IntentDecision("provide_information", True, "income report")
+    if facts_present and re.search(r"प्रमाण\s*पत्र|pramaa?n patra", message, re.I):
+        return IntentDecision("provide_information", True, "explicit proof observation")
     if _FACT_REPORT.search(message) or (facts_present and _DOCUMENT_STATE_REPORT.search(message)):
         return IntentDecision("provide_information", True, "explicit facts without an explicit service request")
     return IntentDecision("unknown", False, None)

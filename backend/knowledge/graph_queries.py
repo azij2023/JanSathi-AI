@@ -138,12 +138,19 @@ ROUTES = (
 )
 
 
+_ROUTE_SUFFIXES = frozenset(route[i:] for route in ROUTES for i in range(len(route)))
+_NEXT_STEPS = {
+    prefix: sorted({route[len(prefix)] for route in _ROUTE_SUFFIXES
+                    if route[:len(prefix)] == prefix and len(route) > len(prefix)})
+    for prefix in {r[:i] for r in _ROUTE_SUFFIXES for i in range(len(r))}
+}
+
+
 def dependency_paths(source_node: str, target_node: str, max_depth: int = 3,
                      limit: int = 10, *, _graph: nx.MultiDiGraph | None = None) -> list[list[Hop]]:
     g = _shared() if _graph is None else _graph
     if source_node not in g or target_node not in g or limit <= 0:
         return []
-    routes = {route[i:] for route in ROUTES for i in range(len(route))}
     queue: deque[tuple[str, tuple[str, ...], list[Hop]]] = deque([(source_node, (), [])])
     seen = {(source_node, ())}
     results = []
@@ -151,7 +158,7 @@ def dependency_paths(source_node: str, target_node: str, max_depth: int = 3,
         n, prefix, path = queue.popleft()
         if len(path) >= max_depth:
             continue
-        options = sorted({r[len(prefix)] for r in routes if r[:len(prefix)] == prefix and len(r) > len(prefix)})
+        options = _NEXT_STEPS.get(prefix, ())
         for step in options:
             reverse = step.startswith("-")
             edges = g.in_edges if reverse else g.out_edges
@@ -188,7 +195,10 @@ def trace_evidence(service_id: str, target_type: str, target_id: str) -> Evidenc
     }
     if root not in g or (root != target and not g.has_edge(root, target)):
         return result
-    paths = dependency_paths(root, target, _graph=g) if root != target else [[]]
+    # Only the first admissible evidence path is displayed. Rules need the
+    # deeper requirement link even when a direct service edge exists.
+    limit = 10 if target_type == "rule" else 1
+    paths = dependency_paths(root, target, limit=limit, _graph=g) if root != target else [[]]
     # Explain a rule through its own requirement rather than only its owner.
     if target_type == "rule":
         paths = [p for p in paths if p[-1]["relationship"] == "GOVERNED_BY"]

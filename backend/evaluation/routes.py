@@ -136,3 +136,20 @@ def source(source_id: Identifier) -> Evidence:
     if rows := catalog.evidence(source=source_id):
         return rows[0]
     raise HTTPException(404, "Unknown source")
+
+
+class ContextRun(BaseModel):
+    groups: dict[str, dict[str, tuple[int, int]]]
+    failures: list[str]
+    cold_ms: float
+    warm_ms: float
+    p95_ms: float
+
+
+@router.get("/context")
+def context_results() -> dict[str, ContextRun]:
+    try:
+        return {key: ContextRun.model_validate(artifact("step19_7c_" + key))
+                for key in ("before", "results", "revised")}
+    except ValueError:
+        raise HTTPException(503, "Context measurements unavailable") from None

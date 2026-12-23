@@ -69,6 +69,10 @@ class Facts(Record):
     academic_year: Literal["first", "second", "third", "final"] | None = None
     semester: int | None = Field(default=None, ge=1, le=99)
     course: Literal["BSc", "MSc", "BTech", "MTech", "BA", "MA", "BCom", "MCom", "Bachelor", "Master", "Diploma"] | None = None
+    age: int | None = Field(default=None, ge=1, le=120)
+    cgpa: float | None = Field(default=None, ge=0, le=10)
+    previous_class: str | None = Field(default=None, max_length=20)
+    intended_education_level: str | None = Field(default=None, max_length=20)
     previous_exam_level: str | None = Field(default=None, max_length=80)
     marks_context: Literal["achieved", "previous", "reported", "unattributed"] | None = None
     completed_education_level: str | None = Field(default=None, max_length=80)

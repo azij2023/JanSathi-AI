@@ -25,6 +25,10 @@ function Scenarios({ rows, navigate }) {
 }
 
 export function Playback({ recording, turn, navigate }) {
+  const previous = recording.turns[recording.turns.indexOf(turn) - 1]
+  const changes = turn.stages.filter(stage => stage.status !== 'skipped' && stage.outputs &&
+    Object.keys(stage.outputs).length && JSON.stringify(stage.outputs) !==
+      JSON.stringify(previous?.stages.find(item => item.node === stage.node)?.outputs))
   const isolated = recording.fixture !== 'canonical'
   const links = ids => <div className="ev-row">{ids.map(id => <EvidenceLink key={id} id={id} navigate={navigate} isolated={isolated}/>)}</div>
   return <>
@@ -33,6 +37,8 @@ export function Playback({ recording, turn, navigate }) {
       <section className="ev-box">
         <span className="ev-kicker">Citizen input · {turn.language} · {turn.ms} ms</span>
         <blockquote>{turn.message}</blockquote>
+        <h2>{previous ? 'Stage outputs changed since last turn' : 'Recorded stage outputs'}</h2>
+        <p>{changes.map(stage => stage.title).join(' · ') || 'No changes recorded'}</p>
         <h2>Execution order</h2>
         {turn.stages.map((s, i) => <details className="ev-stage" key={s.node}>
           <summary>{s.status === 'skipped' ? <MinusCircle size={16}/> : ['failed', 'unavailable'].includes(s.status) ? <CircleAlert size={16}/> : <CheckCircle2 size={16}/>}

@@ -1,0 +1,7 @@
+{
+  "empty_validation": true,
+  "loading": true,
+  "invalid_response_injected": true,
+  "retry": true,
+  "trace_keyboard": true
+}

@@ -184,3 +184,7 @@ Step 14 could consume confirmed, correctly scoped facts and versioned rule
 definitions after collection, return unresolved dependencies for clarification
 and attach citations to deterministic outcomes. This step executes no policy,
 readiness scoring, PDF generation or official decisions.
+
+## Step 19.7C
+
+A confirmed income can select a candidate only after direct evidence checks. The assessment from that comparison can be reused for that turn. It never enters the session snapshot. On correction, the report is rebuilt from the new state. See [method, measurements and limitations](CONTEXTUAL_INTELLIGENCE.md).

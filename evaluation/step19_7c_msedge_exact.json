@@ -1,0 +1,1089 @@
+{
+  "turns": [
+    {
+      "message": "Mera beta gyarahvin kaksha mein padhta hai mere parivaar ki saalana aay dedh lakh rupaye hai mere bete ko dasvin mein athattar pratishat ank milaa hai mujhe uski padhai ke liye aarthik sahayata chahiye",
+      "language": "hinglish",
+      "reply": "Aapka beta abhi Class 11 mein hai. Class 10 mein 78% marks mile. Kya family ki income ₹150000 saalana hai?",
+      "ms": 437,
+      "pending": "income_amount",
+      "methods": [
+        "lexical",
+        "semantic",
+        "graph"
+      ],
+      "service": null,
+      "facts": [
+        {
+          "field": "support_requested",
+          "label": "Maangi gayi madad",
+          "value": "Padhai ka kharch",
+          "status": "self_reported",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "previous_exam_level",
+          "label": "pichhli exam ki class",
+          "value": "Class 10",
+          "status": "self_reported",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "education_level",
+          "label": "class",
+          "value": "Class 11",
+          "status": "self_reported",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "marks_percentage",
+          "label": "marks (%)",
+          "value": 78.0,
+          "status": "self_reported",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "income_amount",
+          "label": "income",
+          "value": 150000.0,
+          "status": "self_reported",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "income_period",
+          "label": "income period",
+          "value": "annual",
+          "status": "self_reported",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "income_owner",
+          "label": "income owner",
+          "value": "family",
+          "status": "self_reported",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "beneficiary",
+          "label": "beneficiary",
+          "value": "son",
+          "status": "self_reported",
+          "proposed": null,
+          "approximate": false
+        }
+      ],
+      "conflicts": [],
+      "readiness": null,
+      "checklist": [],
+      "requirements": [],
+      "sources": []
+    },
+    {
+      "message": "Ji haan",
+      "language": "hinglish",
+      "reply": "Demo Student Support Pathway A · Maine samjha ki Class 10 ki exam mein 78 percent marks aaye. Kya yeh sahi hai?",
+      "ms": 199,
+      "pending": "marks_percentage",
+      "methods": [
+        "lexical",
+        "semantic",
+        "graph"
+      ],
+      "service": "demo-student-support-a",
+      "facts": [
+        {
+          "field": "support_requested",
+          "label": "Maangi gayi madad",
+          "value": "Padhai ka kharch",
+          "status": "self_reported",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "previous_exam_level",
+          "label": "pichhli exam ki class",
+          "value": "Class 10",
+          "status": "self_reported",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "education_level",
+          "label": "class",
+          "value": "Class 11",
+          "status": "self_reported",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "student_status",
+          "label": "student status",
+          "value": null,
+          "status": "missing",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "marks_percentage",
+          "label": "marks (%)",
+          "value": 78.0,
+          "status": "self_reported",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "income_amount",
+          "label": "income",
+          "value": 150000.0,
+          "status": "confirmed",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "income_period",
+          "label": "income period",
+          "value": "annual",
+          "status": "confirmed",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "income_owner",
+          "label": "income owner",
+          "value": "family",
+          "status": "confirmed",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "beneficiary",
+          "label": "beneficiary",
+          "value": "son",
+          "status": "self_reported",
+          "proposed": null,
+          "approximate": false
+        }
+      ],
+      "conflicts": [],
+      "readiness": {
+        "information_completeness": {
+          "numerator": 2,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 50.0,
+          "status": "assessed"
+        },
+        "document_readiness": {
+          "numerator": 0,
+          "denominator": 3,
+          "unresolved": 2,
+          "percentage": null,
+          "status": "provisional"
+        },
+        "evidence_coverage": {
+          "numerator": 3,
+          "denominator": 3,
+          "unresolved": 2,
+          "percentage": null,
+          "status": "provisional"
+        },
+        "document_status_completeness": {
+          "numerator": 0,
+          "denominator": 3,
+          "unresolved": 2,
+          "percentage": null,
+          "status": "provisional"
+        },
+        "mandatory_counts": {
+          "SATISFIED_DIRECTLY": 0,
+          "SATISFIED_BY_ALTERNATIVE": 0,
+          "PENDING": 0,
+          "MISSING": 0,
+          "EXPIRED": 0,
+          "UNKNOWN": 3,
+          "CLARIFICATION_REQUIRED": 0,
+          "HUMAN_REVIEW": 0
+        },
+        "optional_count": 0,
+        "exempt_count": 0,
+        "review_count": 0
+      },
+      "checklist": [
+        [
+          "Admission certificate",
+          "unknown"
+        ],
+        [
+          "Bank account proof",
+          "unknown"
+        ],
+        [
+          "Identity proof",
+          "unknown"
+        ],
+        [
+          "Income certificate",
+          "unknown"
+        ],
+        [
+          "Academic marksheet",
+          "unknown"
+        ]
+      ],
+      "requirements": [
+        [
+          "education_level",
+          "HUMAN_REVIEW"
+        ],
+        [
+          "income_amount",
+          "APPEARS_SATISFIED"
+        ],
+        [
+          "marks_percentage",
+          "CLARIFICATION_REQUIRED"
+        ],
+        [
+          "student_status",
+          "INFORMATION_MISSING"
+        ]
+      ],
+      "sources": [
+        "src-documents",
+        "src-exception",
+        "src-facts",
+        "src-overview",
+        "src-rule-a"
+      ]
+    },
+    {
+      "message": "Haan sahi hai",
+      "language": "hinglish",
+      "reply": "Demo Student Support Pathway A · Student enrolled hai, apply kar raha hai ya guardian ki care mein hai?",
+      "ms": 160,
+      "pending": "student_status",
+      "methods": [
+        "lexical",
+        "semantic",
+        "graph"
+      ],
+      "service": "demo-student-support-a",
+      "facts": [
+        {
+          "field": "support_requested",
+          "label": "Maangi gayi madad",
+          "value": "Padhai ka kharch",
+          "status": "self_reported",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "previous_exam_level",
+          "label": "pichhli exam ki class",
+          "value": "Class 10",
+          "status": "confirmed",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "education_level",
+          "label": "class",
+          "value": "Class 11",
+          "status": "self_reported",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "student_status",
+          "label": "student status",
+          "value": null,
+          "status": "missing",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "marks_percentage",
+          "label": "marks (%)",
+          "value": 78.0,
+          "status": "confirmed",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "income_amount",
+          "label": "income",
+          "value": 150000.0,
+          "status": "confirmed",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "income_period",
+          "label": "income period",
+          "value": "annual",
+          "status": "confirmed",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "income_owner",
+          "label": "income owner",
+          "value": "family",
+          "status": "confirmed",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "beneficiary",
+          "label": "beneficiary",
+          "value": "son",
+          "status": "self_reported",
+          "proposed": null,
+          "approximate": false
+        }
+      ],
+      "conflicts": [],
+      "readiness": {
+        "information_completeness": {
+          "numerator": 3,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 75.0,
+          "status": "assessed"
+        },
+        "document_readiness": {
+          "numerator": 0,
+          "denominator": 3,
+          "unresolved": 2,
+          "percentage": null,
+          "status": "provisional"
+        },
+        "evidence_coverage": {
+          "numerator": 3,
+          "denominator": 3,
+          "unresolved": 2,
+          "percentage": null,
+          "status": "provisional"
+        },
+        "document_status_completeness": {
+          "numerator": 0,
+          "denominator": 3,
+          "unresolved": 2,
+          "percentage": null,
+          "status": "provisional"
+        },
+        "mandatory_counts": {
+          "SATISFIED_DIRECTLY": 0,
+          "SATISFIED_BY_ALTERNATIVE": 0,
+          "PENDING": 0,
+          "MISSING": 0,
+          "EXPIRED": 0,
+          "UNKNOWN": 3,
+          "CLARIFICATION_REQUIRED": 0,
+          "HUMAN_REVIEW": 0
+        },
+        "optional_count": 0,
+        "exempt_count": 0,
+        "review_count": 0
+      },
+      "checklist": [
+        [
+          "Admission certificate",
+          "unknown"
+        ],
+        [
+          "Bank account proof",
+          "unknown"
+        ],
+        [
+          "Identity proof",
+          "unknown"
+        ],
+        [
+          "Income certificate",
+          "unknown"
+        ],
+        [
+          "Academic marksheet",
+          "unknown"
+        ]
+      ],
+      "requirements": [
+        [
+          "education_level",
+          "HUMAN_REVIEW"
+        ],
+        [
+          "income_amount",
+          "APPEARS_SATISFIED"
+        ],
+        [
+          "marks_percentage",
+          "APPEARS_SATISFIED"
+        ],
+        [
+          "student_status",
+          "INFORMATION_MISSING"
+        ]
+      ],
+      "sources": [
+        "src-documents",
+        "src-exception",
+        "src-facts",
+        "src-overview",
+        "src-rule-a"
+      ]
+    },
+    {
+      "message": "enrolled",
+      "language": "hinglish",
+      "reply": "Demo Student Support Pathway A · Kya aapke paas admission certificate hai?",
+      "ms": 133,
+      "pending": "document:admission certificate",
+      "methods": [
+        "lexical",
+        "semantic",
+        "graph"
+      ],
+      "service": "demo-student-support-a",
+      "facts": [
+        {
+          "field": "support_requested",
+          "label": "Maangi gayi madad",
+          "value": "Padhai ka kharch",
+          "status": "self_reported",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "previous_exam_level",
+          "label": "pichhli exam ki class",
+          "value": "Class 10",
+          "status": "confirmed",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "education_level",
+          "label": "class",
+          "value": "Class 11",
+          "status": "self_reported",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "student_status",
+          "label": "student status",
+          "value": "enrolled",
+          "status": "self_reported",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "marks_percentage",
+          "label": "marks (%)",
+          "value": 78.0,
+          "status": "confirmed",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "income_amount",
+          "label": "income",
+          "value": 150000.0,
+          "status": "confirmed",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "income_period",
+          "label": "income period",
+          "value": "annual",
+          "status": "confirmed",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "income_owner",
+          "label": "income owner",
+          "value": "family",
+          "status": "confirmed",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "beneficiary",
+          "label": "beneficiary",
+          "value": "son",
+          "status": "self_reported",
+          "proposed": null,
+          "approximate": false
+        }
+      ],
+      "conflicts": [],
+      "readiness": {
+        "information_completeness": {
+          "numerator": 4,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_readiness": {
+          "numerator": 0,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 0.0,
+          "status": "assessed"
+        },
+        "evidence_coverage": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_status_completeness": {
+          "numerator": 0,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 0.0,
+          "status": "assessed"
+        },
+        "mandatory_counts": {
+          "SATISFIED_DIRECTLY": 0,
+          "SATISFIED_BY_ALTERNATIVE": 0,
+          "PENDING": 0,
+          "MISSING": 0,
+          "EXPIRED": 0,
+          "UNKNOWN": 5,
+          "CLARIFICATION_REQUIRED": 0,
+          "HUMAN_REVIEW": 0
+        },
+        "optional_count": 0,
+        "exempt_count": 0,
+        "review_count": 0
+      },
+      "checklist": [
+        [
+          "Admission certificate",
+          "unknown"
+        ],
+        [
+          "Bank account proof",
+          "unknown"
+        ],
+        [
+          "Identity proof",
+          "unknown"
+        ],
+        [
+          "Income certificate",
+          "unknown"
+        ],
+        [
+          "Academic marksheet",
+          "unknown"
+        ]
+      ],
+      "requirements": [
+        [
+          "education_level",
+          "HUMAN_REVIEW"
+        ],
+        [
+          "income_amount",
+          "APPEARS_SATISFIED"
+        ],
+        [
+          "marks_percentage",
+          "APPEARS_SATISFIED"
+        ],
+        [
+          "student_status",
+          "HUMAN_REVIEW"
+        ]
+      ],
+      "sources": [
+        "src-documents",
+        "src-exception",
+        "src-facts",
+        "src-overview",
+        "src-rule-a"
+      ]
+    },
+    {
+      "message": "Mere paas aae pramaan patra nahi hain.",
+      "language": "hinglish",
+      "reply": "Demo Student Support Pathway A · admission certificate ke liye haan, nahi, pending ya skip bol sakte hain.",
+      "ms": 148,
+      "pending": "document:admission certificate",
+      "methods": [
+        "lexical",
+        "semantic",
+        "graph"
+      ],
+      "service": "demo-student-support-a",
+      "facts": [
+        {
+          "field": "support_requested",
+          "label": "Maangi gayi madad",
+          "value": "Padhai ka kharch",
+          "status": "self_reported",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "previous_exam_level",
+          "label": "pichhli exam ki class",
+          "value": "Class 10",
+          "status": "confirmed",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "education_level",
+          "label": "class",
+          "value": "Class 11",
+          "status": "self_reported",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "student_status",
+          "label": "student status",
+          "value": "enrolled",
+          "status": "self_reported",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "marks_percentage",
+          "label": "marks (%)",
+          "value": 78.0,
+          "status": "confirmed",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "income_amount",
+          "label": "income",
+          "value": 150000.0,
+          "status": "confirmed",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "income_period",
+          "label": "income period",
+          "value": "annual",
+          "status": "confirmed",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "income_owner",
+          "label": "income owner",
+          "value": "family",
+          "status": "confirmed",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "beneficiary",
+          "label": "beneficiary",
+          "value": "son",
+          "status": "self_reported",
+          "proposed": null,
+          "approximate": false
+        }
+      ],
+      "conflicts": [],
+      "readiness": {
+        "information_completeness": {
+          "numerator": 4,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_readiness": {
+          "numerator": 0,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 0.0,
+          "status": "assessed"
+        },
+        "evidence_coverage": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_status_completeness": {
+          "numerator": 1,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 20.0,
+          "status": "assessed"
+        },
+        "mandatory_counts": {
+          "SATISFIED_DIRECTLY": 0,
+          "SATISFIED_BY_ALTERNATIVE": 0,
+          "PENDING": 0,
+          "MISSING": 1,
+          "EXPIRED": 0,
+          "UNKNOWN": 4,
+          "CLARIFICATION_REQUIRED": 0,
+          "HUMAN_REVIEW": 0
+        },
+        "optional_count": 0,
+        "exempt_count": 0,
+        "review_count": 0
+      },
+      "checklist": [
+        [
+          "Admission certificate",
+          "unknown"
+        ],
+        [
+          "Bank account proof",
+          "unknown"
+        ],
+        [
+          "Identity proof",
+          "unknown"
+        ],
+        [
+          "Income certificate",
+          "missing"
+        ],
+        [
+          "Academic marksheet",
+          "unknown"
+        ]
+      ],
+      "requirements": [
+        [
+          "education_level",
+          "HUMAN_REVIEW"
+        ],
+        [
+          "income_amount",
+          "APPEARS_SATISFIED"
+        ],
+        [
+          "marks_percentage",
+          "APPEARS_SATISFIED"
+        ],
+        [
+          "student_status",
+          "HUMAN_REVIEW"
+        ]
+      ],
+      "sources": [
+        "src-actions",
+        "src-documents",
+        "src-exception",
+        "src-facts",
+        "src-overview",
+        "src-rule-a"
+      ]
+    },
+    {
+      "message": "Actually it is ₹4,20,000.",
+      "language": "en",
+      "reply": "Is the family income ₹420000 a year?",
+      "ms": 124,
+      "pending": "income_amount",
+      "methods": [
+        "lexical",
+        "semantic",
+        "graph"
+      ],
+      "service": null,
+      "facts": [
+        {
+          "field": "support_requested",
+          "label": "Support requested",
+          "value": "Education expenses",
+          "status": "self_reported",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "previous_exam_level",
+          "label": "previous exam class",
+          "value": "Class 10",
+          "status": "confirmed",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "education_level",
+          "label": "education level",
+          "value": "Class 11",
+          "status": "self_reported",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "student_status",
+          "label": "student status",
+          "value": "enrolled",
+          "status": "self_reported",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "marks_percentage",
+          "label": "marks (%)",
+          "value": 78.0,
+          "status": "confirmed",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "income_amount",
+          "label": "income",
+          "value": 420000,
+          "status": "self_reported",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "income_period",
+          "label": "income period",
+          "value": "annual",
+          "status": "confirmed",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "income_owner",
+          "label": "income owner",
+          "value": "family",
+          "status": "confirmed",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "beneficiary",
+          "label": "beneficiary",
+          "value": "son",
+          "status": "self_reported",
+          "proposed": null,
+          "approximate": false
+        }
+      ],
+      "conflicts": [],
+      "readiness": null,
+      "checklist": [],
+      "requirements": [],
+      "sources": []
+    },
+    {
+      "message": "Yes, correct",
+      "language": "en",
+      "reply": "Demo Student Support Pathway B · Is the academic record unclear?",
+      "ms": 184,
+      "pending": "academic_record_state",
+      "methods": [
+        "lexical",
+        "semantic",
+        "graph"
+      ],
+      "service": "demo-student-support-b",
+      "facts": [
+        {
+          "field": "support_requested",
+          "label": "Support requested",
+          "value": "Education expenses",
+          "status": "self_reported",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "previous_exam_level",
+          "label": "previous exam class",
+          "value": "Class 10",
+          "status": "confirmed",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "education_level",
+          "label": "education level",
+          "value": "Class 11",
+          "status": "self_reported",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "student_status",
+          "label": "student status",
+          "value": "enrolled",
+          "status": "self_reported",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "marks_percentage",
+          "label": "marks (%)",
+          "value": 78.0,
+          "status": "confirmed",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "income_amount",
+          "label": "income",
+          "value": 420000,
+          "status": "confirmed",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "income_period",
+          "label": "income period",
+          "value": "annual",
+          "status": "confirmed",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "income_owner",
+          "label": "income owner",
+          "value": "family",
+          "status": "confirmed",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "beneficiary",
+          "label": "beneficiary",
+          "value": "son",
+          "status": "self_reported",
+          "proposed": null,
+          "approximate": false
+        },
+        {
+          "field": "academic_record_state",
+          "label": "academic record",
+          "value": null,
+          "status": "missing",
+          "proposed": null,
+          "approximate": false
+        }
+      ],
+      "conflicts": [],
+      "readiness": {
+        "information_completeness": {
+          "numerator": 4,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_readiness": {
+          "numerator": 0,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 0.0,
+          "status": "assessed"
+        },
+        "evidence_coverage": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_status_completeness": {
+          "numerator": 1,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 20.0,
+          "status": "assessed"
+        },
+        "mandatory_counts": {
+          "SATISFIED_DIRECTLY": 0,
+          "SATISFIED_BY_ALTERNATIVE": 0,
+          "PENDING": 0,
+          "MISSING": 1,
+          "EXPIRED": 0,
+          "UNKNOWN": 3,
+          "CLARIFICATION_REQUIRED": 1,
+          "HUMAN_REVIEW": 0
+        },
+        "optional_count": 0,
+        "exempt_count": 0,
+        "review_count": 0
+      },
+      "checklist": [
+        [
+          "Admission certificate",
+          "unknown"
+        ],
+        [
+          "Bank account proof",
+          "unknown"
+        ],
+        [
+          "Identity proof",
+          "unknown"
+        ],
+        [
+          "Income certificate",
+          "missing"
+        ],
+        [
+          "Academic marksheet",
+          "unknown"
+        ]
+      ],
+      "requirements": [
+        [
+          "education_level",
+          "HUMAN_REVIEW"
+        ],
+        [
+          "income_amount",
+          "APPEARS_SATISFIED"
+        ],
+        [
+          "marks_percentage",
+          "INFORMATION_MISSING"
+        ],
+        [
+          "student_status",
+          "HUMAN_REVIEW"
+        ]
+      ],
+      "sources": [
+        "src-documents",
+        "src-exception",
+        "src-facts",
+        "src-overview",
+        "src-rule-b"
+      ]
+    }
+  ],
+  "pdf_a": {
+    "pages": 3,
+    "outline_entries": 2,
+    "evidence": 6
+  },
+  "pdf_b": {
+    "pages": 3,
+    "outline_entries": 2,
+    "evidence": 5
+  }
+}

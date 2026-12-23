@@ -59,12 +59,14 @@ _COMPLETION_CUE = re.compile(
 )
 
 
+INCOME_PROOF_ALIASES = ("income ka certificate", "aay certificate", "aay ka certificate",
+                        "aay pramaan patra", "aay praman patra", "aae pramaan patra", "aae praman patra")
 _DOCUMENTS = (
     ("identity proof", re.compile(r"\bidentity proof\b|पहचान प्रमाण|आइडेंटिटी प्रूफ़?", re.I)),
     ("Aadhaar card", re.compile(r"aadhaar(?:\s+card)?|आधार(?:\s+कार्ड)?", re.IGNORECASE)),
     ("marksheet", re.compile(r"mark\s*sheet|marksheet|अंकतालिका|मार्क\s*शीट", re.IGNORECASE)),
     ("admission certificate", re.compile(r"admission certificate|प्रवेश प्रमाण\s*पत्र", re.IGNORECASE)),
-    ("income certificate", re.compile(r"income certificate|आय प्रमाण\s*पत्र|इनकम\s+सर्टिफ़?िकेट", re.IGNORECASE)),
+    ("income certificate", re.compile(r"\b(?:" + "|".join(INCOME_PROOF_ALIASES) + r")\b|income certificate|आय प्रमाण\s*पत्र|इनकम\s+सर्टिफ़?िकेट", re.IGNORECASE)),
     ("birth certificate", re.compile(r"birth certificate|जन्म प्रमाणपत्र", re.IGNORECASE)),
     ("bank passbook", re.compile(r"bank passbook|बैंक पासबुक", re.IGNORECASE)),
     ("school ID", re.compile(r"school\s*(?:id|identity)(?:\s+card)?|विद्यालय पहचान पत्र", re.IGNORECASE)),
@@ -82,7 +84,7 @@ _DOCUMENT_NEGATION = re.compile(
     re.IGNORECASE,
 )
 _DOCUMENT_POSSESSION = re.compile(
-    r"\b(?:i have|we have|have|received|got|mil gaya|mil gayi|मिल गया|मिल गई)\b|मेरे पास|हमारे पास|पास है|\b(?:mere paas|hamare paas)\b",
+    r"\b(?:i have|we have|have|received|got|mil gaya|mil gayi)\b|मिल गया|मिल गई|मेरे पास|हमारे पास|पास है|\b(?:mere paas|hamare paas)\b",
     re.IGNORECASE,
 )
 _DOCUMENT_EXPIRED = re.compile(
@@ -133,6 +135,15 @@ def _education_levels(message: str, observations):
             context = left + " " + right
             if re.search(r"\bnot\s*$", left, re.I) or re.match(r"\s*(?:mein\s+|में\s+)?(?:nahin?|नहीं)", right, re.I):
                 continue
+            value = FieldEvidence(f"Class {number}", "deterministic", match[0])
+            if re.search(r"\b(?:wants?|plans?|hopes?) to (?:join|enter|study in)\b|"
+                         r"join karna chaht|प्रवेश लेना चाह", context, re.I):
+                levels.setdefault("intended_education_level", []).append(value)
+                continue
+            if (re.search(r"\bwas in\b|last year|पिछले साल|pich+h?le saal", context, re.I)
+                    and not re.search(r"exam|score|marks|passed|completed|%|प्रतिशत|percent|pratishat", context, re.I)):
+                levels.setdefault("previous_class", []).append(value)
+                continue
             completed = _COMPLETION_CUE.search(context)
             current = (re.search(r"stud(?:y|ies)|currently|enrolled|पढ़|padht|अभी", context, re.I)
                        or re.search(r"\b(?:is|am|are) in\s*$", left, re.I)
@@ -142,7 +153,6 @@ def _education_levels(message: str, observations):
                 match.start()-len(left) <= p.mention.start < match.end()+len(right) for p in observations))
             if not current and not completed and re.search(r"target|want to|लाना|lana hai", context, re.I):
                 continue
-            value = FieldEvidence(f"Class {number}", "deterministic", match[0])
             if completed:
                 levels["completed_education_level"].append(value)
             if exam:
@@ -188,6 +198,15 @@ def extract_deterministic_facts(message: str) -> DeterministicExtraction:
             "corrected_value": FieldEvidence(updated, "deterministic", updated),
         })
     levels = _education_levels(message, observations)
+    for key, pattern, low, high in (
+        ("age", r"(?<![\w.+-])(\d{1,3})\s+(?:years? old|साल (?:का|की)|saal (?:ki|ka))", 1, 120),
+        ("cgpa", r"(?<![\w.+-])(\d{1,2}(?:\.\d+)?)\s*cgpa\b", 0, 10),
+    ):
+        for match in re.finditer(pattern, message, re.I):
+            value = int(match[1]) if key == "age" else float(match[1])
+            if low <= value <= high and not re.search(
+                    r"target|aim|goal|want|minimum|लक्ष्य|chahiye|\bnot\b", " ".join(clause(message, *match.span())), re.I):
+                levels.setdefault(key, []).append(FieldEvidence(value, "deterministic", match[0]))
     for key, value, phrase in higher_education(message):
         levels.setdefault(key, []).append(FieldEvidence(value, "deterministic", phrase))
     relations = beneficiaries(message, any(levels.get(k) for k in (
@@ -341,7 +360,14 @@ def extract_document_states(message: str, matches=None):
             and re.search(r"no longer|अब नहीं|nahi raha|nahi rahi|अब मेरे पास नहीं", message[match.end():match.end() + 70], re.IGNORECASE)
         )
         uncertain = bool(_DOCUMENT_UNCERTAIN.search(nearby if len(document_matches) == 1 else clause))
-        if uncertain or re.search(r"\b(?:not|haven't|never) (?:yet )?applied\b", clause, re.I):
+        # Resolve a following pronoun only for a single named proof and an
+        # explicit, affirmative receipt. A future or negated receipt is unsafe.
+        received_now = len(document_matches) == 1 and re.fullmatch(
+            r"\s*(?:lekin ab mil gay[ai](?: hai)?|लेकिन अब मिल ग[यई]ा?(?: है)?|but now i (?:have|got) it)[.!। ]*",
+            message[clause_end:], re.I)
+        if received_now and not uncertain:
+            state = "available"
+        elif uncertain or re.search(r"\b(?:not|haven't|never) (?:yet )?applied\b", clause, re.I):
             state = "unknown"
             uncertain_documents.append(FieldEvidence(canonical, "deterministic", nearby, True))
         elif historical_loss or re.match(r"\s+(?:is|was reported as) missing\b", message[match.end():clause_end], re.I):
@@ -377,6 +403,10 @@ def extract_document_states(message: str, matches=None):
                 or cue_distance(nearest_negative) <= cue_distance(nearest_positive)
             ):
                 state = "missing"
+            elif (document_states and re.search(r"mere paas [^.!?]{1,60}nahin? hain? lekin\s*$", preceding, re.I)
+                  and not clause[:local_document_start].strip()
+                  and re.fullmatch(r"\s*hain?\s*", message[match.end():clause_end], re.I)):
+                state = "available"
             elif (document_states and re.search(r"(?:मेरे|हमारे) पास [^।.!?]{1,60}नहीं है लेकिन\s*$", preceding)
                   and not clause[:local_document_start].strip()
                   and re.fullmatch(r"\s*है\s*", message[match.end():clause_end])):

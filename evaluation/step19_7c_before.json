@@ -1,0 +1,597 @@
+{
+  "digest": "01167c5f3c1334b080c00eddf954c596a6fedcb54f4c689eccef0502eab784ad",
+  "groups": {
+    "all": {
+      "complete": [
+        105,
+        180
+      ],
+      "conflicts": [
+        164,
+        180
+      ],
+      "correction": [
+        10,
+        15
+      ],
+      "education_level": [
+        86,
+        99
+      ],
+      "entities": [
+        109,
+        180
+      ],
+      "income_amount": [
+        29,
+        36
+      ],
+      "intent": [
+        8,
+        15
+      ],
+      "journey": [
+        37,
+        51
+      ],
+      "marks_percentage": [
+        29,
+        48
+      ],
+      "multi_fact": [
+        37,
+        88
+      ],
+      "negation": [
+        7,
+        9
+      ],
+      "path": [
+        3,
+        9
+      ],
+      "previous_exam_level": [
+        21,
+        27
+      ],
+      "retention": [
+        47,
+        47
+      ],
+      "precision": [
+        381,
+        397
+      ],
+      "recall": [
+        381,
+        478
+      ],
+      "f1": [
+        762,
+        875
+      ],
+      "false_conflict": [
+        16,
+        180
+      ],
+      "redundant": [
+        10,
+        180
+      ],
+      "repeats": [
+        20,
+        60
+      ],
+      "claims": [
+        0,
+        240
+      ]
+    },
+    "en": {
+      "complete": [
+        37,
+        60
+      ],
+      "conflicts": [
+        55,
+        60
+      ],
+      "correction": [
+        4,
+        5
+      ],
+      "education_level": [
+        29,
+        33
+      ],
+      "entities": [
+        38,
+        60
+      ],
+      "income_amount": [
+        10,
+        12
+      ],
+      "intent": [
+        3,
+        5
+      ],
+      "journey": [
+        13,
+        17
+      ],
+      "marks_percentage": [
+        11,
+        16
+      ],
+      "multi_fact": [
+        13,
+        30
+      ],
+      "negation": [
+        3,
+        3
+      ],
+      "path": [
+        1,
+        3
+      ],
+      "previous_exam_level": [
+        7,
+        9
+      ],
+      "retention": [
+        16,
+        16
+      ],
+      "precision": [
+        132,
+        137
+      ],
+      "recall": [
+        132,
+        160
+      ],
+      "f1": [
+        264,
+        297
+      ],
+      "false_conflict": [
+        5,
+        60
+      ],
+      "redundant": [
+        3,
+        60
+      ],
+      "repeats": [
+        7,
+        20
+      ],
+      "claims": [
+        0,
+        80
+      ]
+    },
+    "hi": {
+      "complete": [
+        34,
+        60
+      ],
+      "conflicts": [
+        54,
+        60
+      ],
+      "correction": [
+        2,
+        5
+      ],
+      "education_level": [
+        28,
+        33
+      ],
+      "entities": [
+        36,
+        60
+      ],
+      "income_amount": [
+        10,
+        12
+      ],
+      "intent": [
+        2,
+        5
+      ],
+      "journey": [
+        11,
+        17
+      ],
+      "marks_percentage": [
+        9,
+        16
+      ],
+      "multi_fact": [
+        12,
+        29
+      ],
+      "negation": [
+        3,
+        3
+      ],
+      "path": [
+        1,
+        3
+      ],
+      "previous_exam_level": [
+        7,
+        9
+      ],
+      "retention": [
+        15,
+        15
+      ],
+      "precision": [
+        126,
+        133
+      ],
+      "recall": [
+        126,
+        159
+      ],
+      "f1": [
+        252,
+        292
+      ],
+      "false_conflict": [
+        6,
+        60
+      ],
+      "redundant": [
+        4,
+        60
+      ],
+      "repeats": [
+        6,
+        20
+      ],
+      "claims": [
+        0,
+        80
+      ]
+    },
+    "hinglish": {
+      "complete": [
+        34,
+        60
+      ],
+      "conflicts": [
+        55,
+        60
+      ],
+      "correction": [
+        4,
+        5
+      ],
+      "education_level": [
+        29,
+        33
+      ],
+      "entities": [
+        35,
+        60
+      ],
+      "income_amount": [
+        9,
+        12
+      ],
+      "intent": [
+        3,
+        5
+      ],
+      "journey": [
+        13,
+        17
+      ],
+      "marks_percentage": [
+        9,
+        16
+      ],
+      "multi_fact": [
+        12,
+        29
+      ],
+      "negation": [
+        1,
+        3
+      ],
+      "path": [
+        1,
+        3
+      ],
+      "previous_exam_level": [
+        7,
+        9
+      ],
+      "retention": [
+        16,
+        16
+      ],
+      "precision": [
+        123,
+        127
+      ],
+      "recall": [
+        123,
+        159
+      ],
+      "f1": [
+        246,
+        286
+      ],
+      "false_conflict": [
+        5,
+        60
+      ],
+      "redundant": [
+        3,
+        60
+      ],
+      "repeats": [
+        7,
+        20
+      ],
+      "claims": [
+        0,
+        80
+      ]
+    },
+    "d": {
+      "complete": [
+        78,
+        135
+      ],
+      "conflicts": [
+        120,
+        135
+      ],
+      "correction": [
+        8,
+        12
+      ],
+      "education_level": [
+        69,
+        81
+      ],
+      "entities": [
+        81,
+        135
+      ],
+      "income_amount": [
+        23,
+        30
+      ],
+      "intent": [
+        6,
+        12
+      ],
+      "journey": [
+        29,
+        39
+      ],
+      "marks_percentage": [
+        23,
+        39
+      ],
+      "multi_fact": [
+        26,
+        69
+      ],
+      "negation": [
+        5,
+        6
+      ],
+      "path": [
+        3,
+        9
+      ],
+      "previous_exam_level": [
+        15,
+        21
+      ],
+      "retention": [
+        36,
+        36
+      ],
+      "precision": [
+        303,
+        314
+      ],
+      "recall": [
+        303,
+        381
+      ],
+      "f1": [
+        606,
+        695
+      ],
+      "false_conflict": [
+        15,
+        135
+      ],
+      "redundant": [
+        9,
+        135
+      ],
+      "repeats": [
+        12,
+        48
+      ],
+      "claims": [
+        0,
+        183
+      ]
+    },
+    "f": {
+      "complete": [
+        27,
+        45
+      ],
+      "conflicts": [
+        44,
+        45
+      ],
+      "correction": [
+        2,
+        3
+      ],
+      "education_level": [
+        17,
+        18
+      ],
+      "entities": [
+        28,
+        45
+      ],
+      "income_amount": [
+        6,
+        6
+      ],
+      "intent": [
+        2,
+        3
+      ],
+      "journey": [
+        8,
+        12
+      ],
+      "marks_percentage": [
+        6,
+        9
+      ],
+      "multi_fact": [
+        11,
+        19
+      ],
+      "negation": [
+        2,
+        3
+      ],
+      "previous_exam_level": [
+        6,
+        6
+      ],
+      "retention": [
+        11,
+        11
+      ],
+      "precision": [
+        78,
+        83
+      ],
+      "recall": [
+        78,
+        97
+      ],
+      "f1": [
+        156,
+        180
+      ],
+      "false_conflict": [
+        1,
+        45
+      ],
+      "redundant": [
+        1,
+        45
+      ],
+      "repeats": [
+        8,
+        12
+      ],
+      "claims": [
+        0,
+        57
+      ]
+    }
+  },
+  "cold_ms": 107.283,
+  "warm_ms": 23.026,
+  "p95_ms": 159.129,
+  "failures": [
+    "d1",
+    "d2",
+    "d4",
+    "d20",
+    "d23",
+    "d26",
+    "d28",
+    "d29",
+    "d31",
+    "d32",
+    "d33",
+    "d36",
+    "d38",
+    "d39",
+    "d41",
+    "d42",
+    "d43",
+    "d46",
+    "d47",
+    "d49",
+    "d51",
+    "d58",
+    "d59",
+    "d65",
+    "d68",
+    "d71",
+    "d73",
+    "d74",
+    "d76",
+    "d77",
+    "d78",
+    "d81",
+    "d83",
+    "d84",
+    "d86",
+    "d87",
+    "d88",
+    "d91",
+    "d92",
+    "d94",
+    "d95",
+    "d103",
+    "d106",
+    "d112",
+    "d113",
+    "d116",
+    "d118",
+    "d119",
+    "d121",
+    "d122",
+    "d123",
+    "d126",
+    "d128",
+    "d129",
+    "d131",
+    "d132",
+    "d133",
+    "f3",
+    "f5",
+    "f8",
+    "f11",
+    "f13",
+    "f15",
+    "f18",
+    "f23",
+    "f24",
+    "f26",
+    "f27",
+    "f30",
+    "f33",
+    "f36",
+    "f37",
+    "f38",
+    "f41",
+    "f45"
+  ]
+}

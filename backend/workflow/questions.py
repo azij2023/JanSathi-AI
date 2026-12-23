@@ -5,11 +5,15 @@ from .state import Turn
 from backend.policy.conditions import FIELD
 from backend.policy.schemas import Status, Truth
 LABELS = {
+    "age": ("age", "उम्र", "umar"),
+    "cgpa": ("CGPA", "सीजीपीए", "CGPA"),
+    "previous_class": ("past class", "पुरानी कक्षा", "pehle ki class"),
+    "intended_education_level": ("planned class", "नियोजित कक्षा", "aage ki class"),
     "education_stage": ("education stage", "शिक्षा का स्तर", "education stage"),
     "academic_year": ("year of study", "पढ़ाई का वर्ष", "padhai ka saal"),
     "semester": ("semester", "सेमेस्टर", "semester"),
     "course": ("course", "पाठ्यक्रम", "course"),
-    "previous_exam_level": ("exam class", "परीक्षा की कक्षा", "exam ki class"),
+    "previous_exam_level": ("previous exam class", "पिछली परीक्षा की कक्षा", "pichhli exam ki class"),
     "education_level": ("education level", "शिक्षा स्तर", "class"),
     "student_status": ("student status", "विद्यार्थी की स्थिति", "student status"),
     "marks_percentage": ("marks (%)", "अंक (%)", "marks (%)"),

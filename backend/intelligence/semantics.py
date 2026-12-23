@@ -4,7 +4,14 @@ import re
 
 from .normalization import NumericMention, find_numeric_mentions, has_correction_cue, replacement_index
 
-BOUNDARY = re.compile(r"[,;!?।]|\.(?!\d)|\b(?:and|but|whereas|while|aur|lekin)\b|और|लेकिन|मगर", re.I)
+# Split only where a completed predicate is followed by a fresh subject.
+# Matching on the original string keeps numeric offsets valid for evidence.
+BOUNDARY = re.compile(
+    r"[,;!?।]|\.(?!\d)|\b(?:and|but|whereas|while|however|aur|lekin|balki|actually)\b|और|लेकिन|मगर|बल्कि"
+    r"|(?:(?<=\bhai)|(?<=\bhain)|(?<=है)|(?<=हैं)|(?<=था)|(?<=थी)|(?<=\btha)|(?<=\bthi))"
+    r"\s+(?=mer[aei]\b|us(?:ne|ki|ka|ko)\b|mujhe\b|मेर[ाेी]|उस(?:ने|की|का|को)|मुझे|class\s+\d)"
+    r"|\s+(?=(?:he|she|they)\s+(?:got|scored|studies|is)\b|(?:our|my)\s+(?:annual|family|income)\b|i need\b)",
+    re.I)
 RESULTS = {"previous", "achieved", "reported"}
 SPEAKER_RESULT = re.compile(
     r"\b(?:i (?:got|scored|achieved|passed)|my (?:own )?(?:marks\b|result|score)|mere (?:marks\b|\d+\s*(?:%|percent)))"
@@ -37,7 +44,7 @@ _CUES = (
                r"|लक्ष्य|लाना|चाहत|लाने|अगले साल"),
     ("ambiguous", r"didn['’]t|did not|not sure|maybe|if i|could i|can i|क्या|पता नहीं|शायद|pata nahi|shayad|नहीं (?:आए|मिले)|nahi (?:aaye|mile)"),
     ("previous", r"previous|last (?:exam|test|year|term)|पिछल|pich+h?l"),
-    ("achieved", r"\b(?:scored|got|received|obtained|achieved|secured|aaye|aye|mila|mile|kiy[ae]|passed|completed)\b"
+    ("achieved", r"\b(?:scored|got|received|obtained|achieved|secured|aaye|aye|milaa?|mile|kiy[ae]|passed|completed)\b"
                  r"|मिले|मिला|प्राप्त|आए|आये|हासिल|पास की"),
     ("reported", r"\b(?:marks?|score|result|percentage|ank)\b|अंक|मार्क्स|नंबर|परिणाम"),
 )
@@ -59,6 +66,13 @@ def percentages(text: str) -> tuple[Percentage, ...]:
         kind = next((k for k, pattern in _PATTERNS if pattern.search(context)), "ambiguous")
         if kind == "scholarship" and re.search(r"marks|scored|अंक", context, re.I):
             kind = next((k for k, pattern in _PATTERNS if k != "scholarship" and pattern.search(context)), kind)
+        if "out of" in item.original_text.lower() and kind in RESULTS | {"ambiguous"}:
+            if re.fullmatch(r"\s*\d+\s+out of\s+\d+[.!। ]*", text, re.I):
+                kind = "ambiguous"
+            elif not re.search(r"\b(?:marks?|scores?|scored|result|exam|ank|class|grade)\b|अंक|परीक्षा", phrase, re.I):
+                kind = "other"
+            elif kind == "ambiguous" and re.search(r"\bmarks?\b", item.original_text, re.I):
+                kind = "reported"
         if not 0 <= item.value <= 100:
             kind = "invalid"
         results.append(Percentage(item, kind, phrase))

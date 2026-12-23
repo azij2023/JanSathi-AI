@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { captureDetails, displayTranscript, transcriptTarget, matchesRecording, microphoneConstraints, recognitionDetails } from '../src/utils/recognition.js'
+import { appendTranscript, captureDetails, displayTranscript, transcriptTarget, matchesRecording, microphoneConstraints, recognitionDetails } from '../src/utils/recognition.js'
 
 test('Roman display falls back to original for non-Hindi recordings', () => {
   assert.equal(displayTranscript('है', 'hai', 'original'), 'है')
@@ -95,4 +95,16 @@ test('Hinglish still accepts the automatic Whisper route with real detection', (
   const draft = { ...result, requested_language: 'hinglish', detected_language: 'en', effective_language: 'en' }
   assert.ok(matchesRecording(draft, 'hinglish', false))
   assert.equal(matchesRecording({ ...draft, detected_language: null }, 'hinglish', false), false)
+})
+
+test('append keeps reviewed wording, decimals and negation', () => {
+  assert.equal(appendTranscript('Mera beta hai', ' 1.5 lakh nahi hai').value, 'Mera beta hai. 1.5 lakh nahi hai')
+  assert.equal(appendTranscript('मेरी बात', 'सुनें').value, 'मेरी बात। सुनें')
+  assert.equal(appendTranscript('Edited!', 'New').value, 'Edited! New')
+})
+
+test('append rejects duplicates and overflow without truncation', () => {
+  assert.equal(appendTranscript('Edited. New', 'New').error, 'duplicate')
+  assert.equal(appendTranscript('x'.repeat(1997), 'y').value.length, 2000)
+  assert.equal(appendTranscript('x'.repeat(1998), 'y').error, 'tooLong')
 })

@@ -15,8 +15,8 @@ from .questions import ask, local
 
 SCHOOL = re.compile(r"\b(?:student|school|education|scholarships?|class|tuition|padhai|fees?)\b"
                     r"|छात्रवृत्ति|शिक्षा|पढ़ाई|स्कूल|कक्षा|फीस", re.I)
-OTHER = re.compile(r"\b(?:housing|pension|medical|healthcare|farm|agriculture|ration|jobs?|employment|passport|visa)\b"
-                   r"|पेंशन|आवास|राशन|कृषि|इलाज|नौकरी", re.I)
+OTHER = re.compile(r"\b(?:housing|pension|medical|healthcare|farm|agriculture|ration|jobs?(?!\s+kart[ai]\b)|employment|passport|visa)\b"
+                   r"|पासपोर्ट|पेंशन|आवास|राशन|कृषि|इलाज|नौकरी", re.I)
 COLLEGE = re.compile(r"\b(?:college|university|undergraduate|postgraduate)\b|कॉलेज|विश्वविद्यालय|स्नातक", re.I)
 
 
@@ -88,6 +88,11 @@ def ask_income(t, records):
             prompt = local(t, "The pathways use different income ranges. ",
                            "दोनों मार्गों की आय सीमाएँ अलग हैं। ",
                            "Dono pathways ki income ranges alag hain. ") + prompt
+        if t.previous_question_field == "income_amount" and "income_amount" not in facts:
+            prompt = local(t,
+                "You can type the annual family income in digits, or say ‘skip’ if you don’t know it.",
+                "परिवार की सालाना आय अंकों में लिखें। पता न हो तो ‘पता नहीं’ कहें।",
+                "Family ki saalana income digits mein likhein. Agar nahi maloom to ‘pata nahi’ bol sakte hain.")
         ask(t, "income_amount", prompt)
     elif facts.get("income_owner") != "family":
         if facts.get("income_owner") or "income_owner" in t.deferred_fields:
@@ -167,13 +172,40 @@ async def route(t):
             or SCHOOL.search(text) and t.current_intent in {"document_inquiry", "service_inquiry", "provide_information"})):
         if t.documents:
             observe(t, {d["document_id"]: d for sid in services for d in graph.get_service_documents(sid)})
+            if t.previous_question_field == "support":
+                ask(t, "support", local(t,
+                    "I've updated the document details. Which school expense is this for?",
+                    "दस्तावेज़ की जानकारी बदल दी है। यह स्कूल के किस खर्च के लिए है?",
+                    "Document details update ho gayi. Yeh school ke kis kharch ke liye hai?"))
+                return "finalize"
+            ask(t, "support", local(t,
+                "I've noted your document information. What school expenses do you need help with?",
+                "दस्तावेज़ की बात दर्ज कर ली है। स्कूल के किस खर्च में मदद चाहिए?",
+                "Document ki baat note kar li hai. School ke kis kharch mein madad chahiye?"))
+            return "finalize"
+        if t.correction and "income_amount" in t.changed:
+            ask(t, "support", local(t,
+                "I've updated the amount. Is this for school fees or another education expense?",
+                "राशि बदल दी है। क्या मदद स्कूल की फीस या पढ़ाई के दूसरे खर्च के लिए चाहिए?",
+                "Amount update kar diya. Kya school fees ya padhai ke kisi aur kharch ke liye madad chahiye?"))
+            return "finalize"
+        if "income_amount" in facts:
+            ask(t, "support", local(t,
+                "I've noted the income. What help do you need with school expenses?",
+                "आय दर्ज कर ली है। स्कूल के खर्च में कैसी मदद चाहिए?",
+                "Income note kar li hai. School ke kharch ke liye kya madad chahiye?"))
+            return "finalize"
         return stop(t, "unsupported_request", local(t,
             "This demo only covers student support. You can ask about school expenses.",
             "यह डेमो केवल विद्यार्थी सहायता के लिए है। स्कूल के खर्च के बारे में पूछ सकते हैं।",
             "Yeh demo sirf student support ke liye hai. School fees ke baare mein pooch sakte hain."))
+    same_pack = (t.knowledge_pack_id, t.knowledge_pack_version) == (g.graph["knowledge_pack_id"], g.graph["knowledge_version"])
     t.knowledge_pack_id = g.graph["knowledge_pack_id"]
     t.knowledge_pack_version = g.graph["knowledge_version"]
-    if not t.candidate_service_ids or t.current_intent in {"education_financial_assistance", "document_inquiry"}:
+    # A follow-up about a document cannot expand an already complete
+    # candidate set in the same validated demo pack.
+    if (not same_pack or set(t.candidate_service_ids) != services.keys()
+            or t.current_intent == "education_financial_assistance"):
         t.candidate_service_ids = await discover(t, services)
     if not t.candidate_service_ids or not set(t.candidate_service_ids) <= services.keys():
         return unavailable(t)
@@ -198,13 +230,14 @@ async def route(t):
             report = evaluate_service_requirements(sid, facts, conflicts=t.assessment_conflicts(), development=True)
             row = next(r for r in report.requirements if r.requirement_id == record["requirement_id"])
             if row.assessment_status == Status.APPEARS_SATISFIED and row.rules and row.evidence_references:
-                matches.append(sid)
+                matches.append(report)
         if len(matches) != 1:
             return stop(t, "human_referral", local(t,
                 "The income does not identify a single pathway. Review the figures or choose a pathway to explore.",
                 "आय से एक मार्ग तय नहीं हुआ। राशि जाँचें या देखने के लिए मार्ग चुनें।",
                 "Income se ek pathway select nahi hua. Amount check karein ya pathway choose karein."))
-        t.selected_service_id = matches[0]
+        t.matched_policy = matches[0]
+        t.selected_service_id = t.matched_policy.service_id
     if was != t.selected_service_id:
         t.deferred_fields.discard("academic_record_state")
     return "assess"
@@ -219,6 +252,24 @@ def check_answer(t):
         confirm(t, key)
         return True
     return False
+
+
+def study_summary(t):
+    facts = t.collected_facts
+    if (t.conflicting_facts or "education_level" not in t.changed or not t.pending_question
+            or t.uncertain_facts & {"marks_percentage", "education_level"}):
+        return ""
+    grade = facts["education_level"]
+    exam, score = facts.get("previous_exam_level"), facts.get("marks_percentage")
+    if not exam or score is None or facts.get("marks_context") != "previous":
+        return ""
+    who = {"son": ("Your son", "आपका बेटा", "Aapka beta"),
+           "daughter": ("Your daughter", "आपकी बेटी", "Aapki beti")}.get(
+               facts.get("beneficiary"), ("The student", "विद्यार्थी", "Student"))
+    return local(t,
+        f"{who[0]} is in {grade} and scored {score:g}% in {exam}. ",
+        f"{who[1]} अभी कक्षा {grade.split()[-1]} में है। कक्षा {exam.split()[-1]} में {score:g} प्रतिशत अंक मिले। ",
+        f"{who[2]} abhi {grade} mein hai. {exam} mein {score:g}% marks mile. ")
 
 
 def finish(t):
@@ -269,3 +320,4 @@ def finish(t):
                 "बताई गई जानकारी डेमो की एक शर्त से मेल नहीं खाती। रिपोर्ट देखें। ",
                 "Ek detail demo rule se match nahi karti. Report dekhein. ") + t.assistant_response
     t.current_stage = t.response_type
+    t.assistant_response = study_summary(t) + t.assistant_response

@@ -10,7 +10,7 @@ import MicrophoneButton from './MicrophoneButton'
 import Button from '../common/Button'
 import StatusBadge from '../common/StatusBadge'
 import { useChat } from '../../hooks/useChat'
-import { displayTranscript, transcriptTarget } from '../../utils/recognition'
+import { appendTranscript, displayTranscript, transcriptTarget } from '../../utils/recognition'
 import { useVoiceRecorder } from '../../hooks/useVoiceRecorder'
 import { speechTranslations, voiceTranslations } from '../../i18n/translations'
 import { useSpeechSynthesis } from '../../hooks/useSpeechSynthesis'
@@ -23,6 +23,8 @@ function VoiceAssistant({ language, t, settings }) {
   const replyLanguage = settings.reply === 'follow' ? language : settings.reply
   const [draft, setDraft] = useState('')
   const [pendingTranscript, setPendingTranscript] = useState(null)
+  const [undoDraft, setUndoDraft] = useState(null)
+  const append = pendingTranscript && appendTranscript(draft, pendingTranscript)
   const [showSpeechSettings, setShowSpeechSettings] = useState(false)
   const {
     messages, saved, progressBusy, sessionId, demo,
@@ -117,6 +119,8 @@ function VoiceAssistant({ language, t, settings }) {
   function handleSubmit(event) {
     event?.preventDefault()
     if (sendMessage(draft, replyLanguage)) {
+      setUndoDraft(null)
+      if (busy) voice.cancelRecording()
       draftRef.current = ''
       setDraft('')
       setPendingTranscript(null)
@@ -125,6 +129,7 @@ function VoiceAssistant({ language, t, settings }) {
   }
 
   function changeDraft(nextValue) {
+    setUndoDraft(null)
     edited.current = true
     draftRef.current = nextValue
     setDraft(nextValue)
@@ -146,6 +151,7 @@ function VoiceAssistant({ language, t, settings }) {
     speech.clearReplayTarget()
     pendingAutoSpeechRef.current = null
     voice.cancelRecording()
+    setUndoDraft(null)
     draftRef.current = ''
     setDraft('')
     setPendingTranscript(null)
@@ -154,6 +160,7 @@ function VoiceAssistant({ language, t, settings }) {
 
   function usePendingTranscript() {
     if (!pendingTranscript) return
+    setUndoDraft(null)
     edited.current = false
     draftRef.current = pendingTranscript
     setDraft(pendingTranscript)
@@ -165,7 +172,15 @@ function VoiceAssistant({ language, t, settings }) {
     voice.clearTranscript()
   }
 
+  function appendPending() {
+    if (!append?.value || draftRef.current !== draft) return
+    changeDraft(append.value)
+    setUndoDraft(draft)
+    setPendingTranscript(null)
+  }
+
   function clearVoiceDraft() {
+    setUndoDraft(null)
     draftRef.current = ''
     setDraft('')
     setPendingTranscript(null)
@@ -251,9 +266,14 @@ function VoiceAssistant({ language, t, settings }) {
             <blockquote>{pendingTranscript}</blockquote>
             <div className="transcript-actions">
               <Button onClick={usePendingTranscript}>{voiceT.useTranscript}</Button>
+              <Button onClick={appendPending} disabled={!!append.error}>{voiceT.append}</Button>
               <Button onClick={keepCurrentDraft}>{voiceT.keepDraft}</Button>
             </div>
+            {append.error && <p>{append.error === 'duplicate' ? voiceT.duplicate : t.tooLong}</p>}
           </div>
+        )}
+        {undoDraft !== null && !busy && !pendingTranscript && (
+          <Button icon={RotateCcw} onClick={() => { changeDraft(undoDraft); voice.clearTranscript() }}>{voiceT.undo}</Button>
         )}
         {voice.status === 'transcribed' && !pendingTranscript && (
           <Button className="voice-retry-button" onClick={clearVoiceDraft}>{voiceT.clearTranscript}</Button>

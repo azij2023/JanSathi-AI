@@ -8,6 +8,11 @@ from .translations import FIELDS, label, local, name
 def build_citizen_summary(state, lang, needed):
     values = state.collected_facts
     rows = []
+    if state.interactive and state.support_requested:
+        title, value = {"en": ("Support requested", "Education expenses"),
+                        "hi": ("मांगी गई मदद", "पढ़ाई का खर्च"),
+                        "hinglish": ("Maangi gayi madad", "Padhai ka kharch")}[lang]
+        rows.append(Fact(field="support_requested", label=title, value=value, status="self_reported"))
     for key in FIELDS:
         if key not in values and key not in needed and key not in state.conflicting_facts:
             continue

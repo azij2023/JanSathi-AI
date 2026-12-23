@@ -124,6 +124,14 @@ def find_numeric_mentions(text: str) -> list[NumericMention]:
     source = _canonical_digits(text)
     mentions: list[NumericMention] = []
 
+    # Preserve the whole ratio as a single item. Academic scope is checked
+    # separately in semantics, just as for a literal percentage.
+    for match in re.finditer(
+            r"(?<![\w.,+/-])(\d{1,5})\s+(?:marks?\s+)?out of\s+(\d{1,5})(?!\w|[.,]\d|%|/)", source, re.I):
+        obtained, total = map(int, match.groups())
+        if total and obtained <= total:
+            mentions.append(NumericMention(100 * obtained / total, "percent", *match.span(), text[slice(*match.span())]))
+
     for value, unit, start, end in quantities(source):
         if unit != "percent":
             continue
@@ -152,7 +160,7 @@ def normalize_indian_number(expression: str) -> NormalizedNumber | None:
 
 
 _INCOME_ANCHOR = re.compile(
-    r"\b(?:income|salary|earnings|earns?|aamdani|aamdanee|kamai|kamaai|aay)\b(?!\s+certificate)"
+    r"\b(?:income|salary|earnings|earns?|aamdani|aamdanee|kamai|kamaai|aay)\b(?!\s+(?:(?:ka )?certificate|pramaa?n patra))"
     r"|(?<![\wा-ौ])इनकम(?![\wा-ौ]|\s*(?:सर्टि|प्रमाण|certificate|टैक्स|tax))"
     r"|(?<![\wा-ौ])आय(?![\wा-ौ]|\s+प्रमाण)|आमदनी|कमाई|वेतन|कमाता|कमाती", re.I,
 )
@@ -175,11 +183,21 @@ def income_amount_mentions(text: str) -> list[NumericMention]:
     if re.fullmatch(r"\s*(?:i have no income|my family has no income)[.!। ]*", source, re.I):
         m = re.search(r"no income", source, re.I)
         return [NumericMention(0,"rupees",*m.span(),m[0])]
+    # A compact capital L after a number is ambiguous. Require an explicit
+    # INR confirmation even with an income anchor. Never infer it for volumes.
+    compact = re.fullmatch(
+        r"(?i:(?:our |हमारे )?(?:annual family income|family annual income|परिवार की सालाना आय)(?: is)?)"
+        r"\s+(\d{1,3}(?:\.\d{1,2})?)L(?: hai| है)?[.। ]*", source)
+    if compact:
+        return [NumericMention(int(Decimal(compact[1])*100000), "rupees", compact.start(1),
+                               compact.end(1)+1, compact[1]+"L", "conflict")]
     tokens = money_tokens(text)
     change = has_correction_cue(text) or re.search(r"this year|इस साल|इस वर्ष", source, re.I)
     amounts = []
     for token in sorted(tokens, key=lambda n: n.start):
         prefix, suffix = source[:token.start], source[token.end:]
+        if re.search(r"\bout of\s*$", prefix, re.I) or re.match(r"\s*cgpa\b", suffix, re.I):
+            continue
         if token.unit == "percent" or _NON_AMOUNT_SUFFIX.match(suffix) or token.value >= 1_000_000_000:
             continue
         if token.unit == "number" and (0 < token.value < 100 or 1900 <= token.value <= 2100
@@ -241,6 +259,8 @@ def replacement_index(text, first, second):
 
 def contextual_income_change(text: str, known: int | float) -> NormalizedIncome | None:
     """A fieldless contrast is meaningful only if the old amount matches memory."""
+    if re.fullmatch(r"(?:actually|correction|i meant|सुधार)[, :]+(?:it is |it's )?₹\s*[\d,]+(?:\.\d{1,2})?(?: hai| है)?[.। ]*", text, re.I):
+        return normalize_income_details("income " + text[text.index("₹"):])
     if not has_correction_cue(text) or not re.fullmatch(
             r"(?:i meant|actually|correction)?[\s:,₹\d.]+(?:lakhs?\s*,?\s*)?(?:instead of|rather than|not)[\s₹\d,.]+(?:lakhs?)?", text.strip().rstrip("."), re.I):
         return None

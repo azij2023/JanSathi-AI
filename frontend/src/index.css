@@ -133,7 +133,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, textarea:focus-visi
 .voice-status-dot { width: 6px; height: 6px; background: #dda914; border-radius: 50%; }
 .voice-status--recording .voice-status-dot { background: #c44e4e; }.voice-status--processing .voice-status-dot { background: #488fbd; }.voice-status--error { color: #9b403d; }.voice-status--error .voice-status-dot { background: #c44e4e; }.voice-status--transcribed .voice-status-dot { background: #19826f; }
 .voice-notice { margin: 8px 12px 0; padding: 8px 11px; color: #6a5310; background: #fff8df; border: 1px solid #f2e3ad; border-radius: 8px; font-size: 10px; line-height: 1.45; text-align: center; }
-.voice-notice { max-width: 100%; overflow-wrap: anywhere; }.voice-notice p { margin: 0; }.voice-notice blockquote { margin: 7px 0; color: #344f5d; font-weight: 650; }.transcript-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 7px; }.transcript-actions .button { min-height: 34px; padding: 0 9px; font-size: 9px; }
+.voice-notice { max-width: 100%; overflow-wrap: anywhere; }.voice-notice p { margin: 0; }.voice-notice blockquote { margin: 7px 0; color: #344f5d; font-weight: 650; }.transcript-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 7px; }.transcript-actions .button { min-height: 44px; padding: 6px 12px; font-size: 13px; white-space: normal; }
 .voice-cancel-button, .voice-retry-button { min-height: 34px; margin-top: 5px; padding: 0 9px; font-size: 9px; }
 .conversation-section { padding-top: 15px; border-top: 1px solid #edf1f4; }
 .conversation-heading-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }

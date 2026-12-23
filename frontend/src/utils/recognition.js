@@ -48,3 +48,15 @@ export function recognitionDetails(data, selected, capture) {
       outcome: data.outcome, warnings: data.signal_warnings || [] }),
   }
 }
+
+export function appendTranscript(draft, transcript, limit = 2000) {
+  const text = transcript.trim()
+  const base = draft.trimEnd()
+  const tail = base.slice(-text.length)
+  if (!text || (tail === text && (!base.slice(0, -text.length) || /\s$/.test(base.slice(0, -text.length))))) {
+    return { error: 'duplicate' }
+  }
+  const separator = !base ? '' : /[.!?।,:;…]$/.test(base) ? ' ' : /[\u0900-\u097f]$/.test(base) ? '। ' : '. '
+  const value = base + separator + text
+  return value.length > limit ? { error: 'tooLong' } : { value }
+}

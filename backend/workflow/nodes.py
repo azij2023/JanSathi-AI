@@ -79,7 +79,7 @@ def initialize(t: Turn):
             t.current_message, re.I):
         return "extract"
     if answer(t):
-        t.current_intent = "provide_information"
+        t.current_intent = "education_financial_assistance" if t.operation == "support" else "provide_information"
         t.processing_route = "contextual"
         if t.interactive and t.operation == "ambiguous" and t.candidate_service_ids:
             return "merge"
@@ -98,6 +98,21 @@ async def extract(t, generator):
     t.correction = a.correction_detected or a.intent == "correct_information"
     values = a.model_dump(exclude_none=True)
     t.incoming = {k: v for k, v in values.items() if k in LABELS or k == "income_approximate"}
+    # A third-person reference cannot silently switch the active student.
+    relation = t.collected_facts.get("beneficiary")
+    # An age mentioned by the speaker outside a student context is not
+    # evidence of the beneficiary's age. Keep it out of saved case facts.
+    if "age" in t.incoming and "beneficiary" not in t.incoming and (
+            not relation or relation != "self" and re.search(
+                r"\bi am\b|\bmy age\b|मैं|मेरी उम्र|\bmain\b", t.current_message, re.I)):
+        t.incoming.pop("age")
+    pronoun = re.match(r"^(he|his|him|she|her)\b", t.current_message.strip(), re.I)
+    if pronoun and "beneficiary" not in t.incoming and (
+            (relation in {"son", "brother"} and pronoun[1].lower() in {"she", "her"}) or
+            (relation in {"daughter", "sister"} and pronoun[1].lower() in {"he", "his", "him"})):
+        t.conflicting_facts["beneficiary"] = {}
+        t.incoming.clear()
+        return "merge"
     if t.correction and "income_amount" in t.collected_facts and "income_amount" not in t.incoming:
         change = contextual_income_change(t.current_message, t.collected_facts["income_amount"])
         if change:
@@ -185,6 +200,8 @@ async def extract(t, generator):
 
 def merge_turn(t):
     merge(t)
+    if t.interactive and t.current_intent == "education_financial_assistance" and not t.conflicting_facts:
+        t.support_requested = True
     if t.changed or t.conflicting_facts or t.operation:
         t.invalidate_assessments()
     if t.correction and t.changed and t.selected_service_id and t.knowledge_pack_id:
@@ -288,7 +305,7 @@ def knowledge(t):
 def assess(t):
     t.invalidate_assessments()
     try:
-        report = evaluate_service_requirements(t.selected_service_id, t.collected_facts,
+        report = t.matched_policy or evaluate_service_requirements(t.selected_service_id, t.collected_facts,
             conflicts=t.assessment_conflicts(),
             development=t.development)
     except (KnowledgeUnavailableError, ValueError, OSError):

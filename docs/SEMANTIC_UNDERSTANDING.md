@@ -122,3 +122,7 @@ The recorded 101 turns averaged 3.092 ms including LangGraph execution, excludin
 - Step 7.5 matched 34/36 intents, 90.28% entity F1, 9/9 numeric values, 6/6 correction flags and 16/18 document states. Differences remain for relationship labels F02, F03 and F30, certificate states F26 and F33, and intent F33 and F36. The historical inputs and results were preserved.
 - The 25-turn workflow replay passed its checks. Policy, document and report benchmarks matched 54/54, 48/48 and 40/40. Prior evaluators ran against temporary output locations.
 - Rule coverage remains limited for complex pronouns, multiple people, novel course spellings, overlapping clauses and unusual monetary expressions. A course label does not establish eligibility. Approved service data, live inference and speech accuracy were outside this evaluation. No speech, frontend, production security or billing settings changed.
+
+## Step 19.7C
+
+Bounded predicate cues separate current study, previous exam, completed qualification, past class and planned study. Age and CGPA are separate from policy inputs. The ratio parser retains source spans and rejects impossible totals. See [method, measurements and limitations](CONTEXTUAL_INTELLIGENCE.md).

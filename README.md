@@ -46,6 +46,8 @@ To enable Groq locally, copy `backend/.env.example` to `backend/.env`, then set 
 
 ## Development progress
 
+**Step 19.7C** adds [contextual extraction and reviewed speech](docs/CONTEXTUAL_INTELLIGENCE.md). In the [fictional demo](http://127.0.0.1:5173/demo), review or append recordings, then confirm income and exam marks separately. The contextual replay matched 169/180 cases including 34/45 held out. View the [local dashboard](http://127.0.0.1:5173/evaluation) for before, first-run and revised measurements.
+
 **Step 19.7B** compares [seven local decoders](docs/INDIAN_SPEECH_BENCHMARK.md) on matched Hindi and Hinglish recordings. Multilingual IndicConformer 600M RNN-T reached 96.63% Hindi and 88.89% Hinglish critical-field F1 on labeled synthetic prompts. In the [speech lab](http://127.0.0.1:5173/speech-test), select Hindi recognition and **All 7 Hindi decoders**. With approved snapshots installed and both development flags enabled, Hindi and Hinglish microphone choices use the 600M Hindi head. English and automatic recognition retain Whisper. Check income periods, documents and corrections before sending.
 
 **Step 19.7A** adds [Indian currency normalization](docs/CURRENCY_NORMALIZATION.md). Income accepts grouped rupee figures and spoken amounts. Conflicting currency markers need confirmation. The local speech test shows the original and normalized transcript alongside the income interpretation.

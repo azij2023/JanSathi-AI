@@ -94,3 +94,7 @@ Only English Windows voices were available locally. Hindi, code-mixed, human and
 | Median workflow ms | 8.352 | 8.388 | 8.047 | 8.236 |
 
 The first semantic retrieval dominated one turn at 26.79 s. Text workflow p95 was 27.91 ms. The separate 112-turn API journey run measured 25.41 s first turn, 64.34 ms median and 102.14 ms p95. The historical Step 19.2 replay remains 85/90 with extra clarification in hi16, hinglish16, en23, hi23 and hinglish27. No historical expectation was overwritten.
+
+## Step 19.7C
+
+Review the Roman draft before sending. With a draft present, replace it, append the next transcript or keep the text. Undo is available until the next edit. Appending checks length and duplicates. An ambiguous proof name or currency still needs review. See [method, measurements and limitations](CONTEXTUAL_INTELLIGENCE.md).

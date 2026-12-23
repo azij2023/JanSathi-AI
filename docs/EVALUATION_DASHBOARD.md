@@ -140,3 +140,7 @@ npm.cmd --prefix frontend ls --all
 ```
 
 For an optional Windows browser check with Playwright and Chrome already installed, free ports 5173 and 18816 and run `python evaluation/check_step18_browser.py`. It starts local servers with a temporary database and an empty provider key, checks all tabs at three widths, tests assistant and report navigation, and captures the six desktop views. It performs no microphone or live provider evaluation.
+
+## Step 19.7C
+
+Open Benchmarks and choose a replay set under Conversation context. The protected context endpoint returns fixed aggregate counts and failure IDs. The trace view compares stage outputs with the previous recorded turn. See [method, measurements and limitations](CONTEXTUAL_INTELLIGENCE.md).

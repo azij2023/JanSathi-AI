@@ -1,0 +1,135 @@
+{
+  "initialization_ms": 15891,
+  "rows": [
+    {
+      "id": "hi05",
+      "expected": {
+        "doc:income certificate": "missing"
+      },
+      "original": "मेरे पास हाई प्रमाण पत्र नहीं है",
+      "roman": "Mere paas haaee pramaan patra nahi hai",
+      "raw_fields": {},
+      "reviewed_fields": {},
+      "preparation_ms": 418.25,
+      "inference_ms": 8558
+    },
+    {
+      "id": "hi19",
+      "expected": {
+        "doc:marksheet": "missing"
+      },
+      "original": "मेरे पास मार्कशीट नहीं है",
+      "roman": "Mere paas marksheet nahi hai",
+      "raw_fields": {
+        "doc:marksheet": "missing"
+      },
+      "reviewed_fields": {
+        "doc:marksheet": "missing"
+      },
+      "preparation_ms": 56.0,
+      "inference_ms": 2026
+    },
+    {
+      "id": "hinglish03",
+      "expected": {
+        "doc:marksheet": "available",
+        "doc:income certificate": "missing"
+      },
+      "original": "मेरे पास मार्कशीट है लेकिन इनकम सर्टिफ़िकेट नहीं है",
+      "roman": "Mere paas marksheet hai lekin income certificate nahi hai",
+      "raw_fields": {
+        "doc:marksheet": "available",
+        "doc:income certificate": "missing"
+      },
+      "reviewed_fields": {
+        "doc:marksheet": "available",
+        "doc:income certificate": "missing"
+      },
+      "preparation_ms": 46.25,
+      "inference_ms": 2104
+    },
+    {
+      "id": "hinglish05",
+      "expected": {
+        "doc:income certificate": "missing"
+      },
+      "original": "मेरे पास इनकम सर्टिफ़िकेट नहीं है",
+      "roman": "Mere paas income certificate nahi hai",
+      "raw_fields": {
+        "doc:income certificate": "missing"
+      },
+      "reviewed_fields": {
+        "doc:income certificate": "missing"
+      },
+      "preparation_ms": 39.57,
+      "inference_ms": 1304
+    },
+    {
+      "id": "hinglish19",
+      "expected": {
+        "doc:marksheet": "missing"
+      },
+      "original": "मेरे पास मार्कशीट नहीं है",
+      "roman": "Mere paas marksheet nahi hai",
+      "raw_fields": {
+        "doc:marksheet": "missing"
+      },
+      "reviewed_fields": {
+        "doc:marksheet": "missing"
+      },
+      "preparation_ms": 69.08,
+      "inference_ms": 1980
+    },
+    {
+      "id": "b_hi2",
+      "expected": {
+        "doc:marksheet": "missing",
+        "doc:income certificate": "available"
+      },
+      "original": "मेरे पास मार्कशीट नहीं है लेकिन आय प्रमाण पत्र है",
+      "roman": "Mere paas marksheet nahi hai lekin aay pramaan patra hai",
+      "raw_fields": {
+        "doc:marksheet": "missing",
+        "doc:income certificate": "available"
+      },
+      "reviewed_fields": {
+        "doc:marksheet": "missing",
+        "doc:income certificate": "unknown"
+      },
+      "preparation_ms": 75.27,
+      "inference_ms": 1724
+    },
+    {
+      "id": "b_hinglish3",
+      "expected": {
+        "doc:identity proof": "missing"
+      },
+      "original": "मेरे पास आइडेंटिटी प्रूफ़ नहीं है",
+      "roman": "Mere paas identity proof nahi hai",
+      "raw_fields": {
+        "doc:identity proof": "missing"
+      },
+      "reviewed_fields": {
+        "doc:identity proof": "missing"
+      },
+      "preparation_ms": 44.75,
+      "inference_ms": 1145
+    },
+    {
+      "id": "b_hinglish10",
+      "expected": {
+        "doc:marksheet": "missing"
+      },
+      "original": "नहीं मेरे पास मार्कशीट नहीं है",
+      "roman": "Nahi mere paas marksheet nahi hai",
+      "raw_fields": {
+        "doc:marksheet": "missing"
+      },
+      "reviewed_fields": {
+        "doc:marksheet": "missing"
+      },
+      "preparation_ms": 38.68,
+      "inference_ms": 1435
+    }
+  ]
+}

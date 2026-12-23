@@ -4,12 +4,14 @@ import re
 from backend.documents.checklist import build_checklist
 from backend.documents.resolver import get_candidate_documents
 from backend.documents.schemas import DocumentObservation
-from backend.intelligence.deterministic_extraction import extract_document_states
+from backend.intelligence.deterministic_extraction import INCOME_PROOF_ALIASES, extract_document_states
 from .questions import ask, local
 
 
 def names(doc):
     aliases = {name for group in doc["aliases"].values() for name in group} | set(doc["document_name"].values())
+    if "income certificate" in aliases:
+        aliases.update(INCOME_PROOF_ALIASES)
     return aliases | {name.replace("प्रमाण पत्र", "प्रमाणपत्र") for name in aliases}
 
 
@@ -83,6 +85,10 @@ def ask_document(t, doc, conflict=False):
     name = canonical(doc)
     prompt = local(t, f"Do you have {name}?", f"क्या आपके पास {doc['document_name']['hi']} है?",
                    f"Kya aapke paas {name} hai?")
+    if t.interactive and t.previous_question_field == "document:" + name and not conflict:
+        prompt = local(t, f"For {name}, say yes, no, pending or skip.",
+                       f"{doc['document_name']['hi']} के लिए हाँ, नहीं, लंबित या पता नहीं कहें।",
+                       f"{name} ke liye haan, nahi, pending ya skip bol sakte hain.")
     ask(t, "document:" + name, prompt, "conflicting_reports" if conflict else "")
 
 

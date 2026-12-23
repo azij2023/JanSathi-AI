@@ -212,6 +212,10 @@ async def generate_reply(
                 retry_transient=retry_transient,
             )
             semantic_intent = inferred[0].intent
+            # Unknown input cannot justify a correction, official outcome or
+            # specific pathway from the semantic classifier alone.
+            if semantic_intent in {"correct_information", "official_approval_request", "education_financial_assistance"}:
+                semantic_intent = "clarification"
             latency_ms = inferred[1]
             usage = inferred[2]
             prompt_tokens = getattr(usage, "prompt_tokens", None) if usage else None
@@ -352,7 +356,8 @@ def _to_structured_reply(
         "beneficiary": values.get("beneficiary"),
         "education_level": values.get("education_level"),
         **{k: values.get(k) for k in ("education_stage", "academic_year", "semester", "course",
-                                    "student_status", "previous_exam_level")},
+                                    "student_status", "previous_exam_level", "previous_class",
+                                    "intended_education_level", "age", "cgpa")},
         "completed_education_level": (values.get("completed_education_level")
             if "completed_education_level" in values and not merged.fields["completed_education_level"].requires_confirmation
             else None),

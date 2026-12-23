@@ -5,7 +5,7 @@ from backend.intelligence.normalization import normalize_indian_number, find_num
 from backend.intelligence.spoken_numbers import SCALAR
 from .state import Turn
 
-YES = {"yes", "correct", "सही है", "sahi hai", "haan", "ha", "हाँ", "हां", "जी", "जी हाँ", "ji", "ji haan", "haan ji", "हाँ जी", "हां जी", "जी हां"}
+YES = {"yes, correct", "yes correct", "that’s right", "that's right", "bilkul", "haan sahi hai", "yes", "correct", "सही है", "sahi hai", "haan", "ha", "हाँ", "हां", "जी", "जी हाँ", "ji", "ji haan", "haan ji", "हाँ जी", "हां जी", "जी हां"}
 NO = {"no", "nahi", "nahin", "नहीं", "जी नहीं", "ji nahi", "nahi ji", "nahin ji", "नहीं जी"}
 SKIP = {"skip", "पता नहीं", "मुझे नहीं पता", "नहीं पता", "mujhe nahi pata", "pata nahi",
         "i do not know", "i don't know", "not sure", "maybe", "छोड़ें", "unsure"}
@@ -17,13 +17,19 @@ def answer(t: Turn) -> bool:
     text = t.current_message.casefold().strip(" \n\t.!?।")
     key = t.pending_field
     if key == "income_amount" and "currency_candidate" in t.conflicting_facts.get(key, {}):
-        if text in {"inr", "yes inr", "yes, inr", "rupees", "indian rupees", "हाँ रुपये", "haan rupaye"}:
+        if text in {"yes, indian rupees", "yes indian rupees", "haan rupaye mein", "inr", "yes inr", "yes, inr", "rupees", "indian rupees", "हाँ रुपये", "haan rupaye"}:
             text = "yes"
         if text in NO:
             t.conflicting_facts[key] = {}
             t.operation = "deny"
             return True
     if t.interactive and key.startswith("document:"):
+        if text in {"i am not sure whether i have it", "not sure if i have it", "i'm not sure if i have it"}:
+            t.documents[key[9:]] = "unknown"
+            t.deferred_fields.add(key)
+            t.operation = "document"
+            t.pending_field = t.pending_question = ""
+            return True
         if text in {"mere paas hai", "hai", "मेरे पास है", "है", "i have it", "available"}:
             text = "yes"
         elif text in {"abhi nahi hai", "nahi hai", "नहीं है", "अभी नहीं है", "missing", "i don't have it"}:
@@ -33,6 +39,10 @@ def answer(t: Turn) -> bool:
             t.operation = "document"
             t.pending_field = t.pending_question = ""
             return True
+    if t.interactive and key == "support" and text in {"school fees", "fees", "school ki fees", "स्कूल की फीस", "फीस"}:
+        t.operation = "support"
+        t.pending_field = t.pending_question = ""
+        return True
     if t.interactive and key == "income_period":
         if text in {"annual", "annually", "yearly", "per year", "सालाना", "वार्षिक", "saalana", "salana"}:
             t.incoming["income_period"] = "annual"
@@ -104,6 +114,7 @@ def answer(t: Turn) -> bool:
             t.conflicting_facts.pop(key)
             if yes:
                 if key == "beneficiary":
+                    t.support_requested = False
                     t.collected_facts.clear()
                     t.document_statuses.clear()
                     t.document_ids.clear()
@@ -194,10 +205,16 @@ def answer(t: Turn) -> bool:
 
 def merge(t: Turn):
     old, new = t.collected_facts, t.incoming
+    if (new.get("beneficiary") == "child" and old.get("beneficiary") in {"son","daughter"}
+            and not t.correction and "beneficiary" not in t.conflicting_facts):
+        new.pop("beneficiary")
     if ("beneficiary" in new and old and old.get("beneficiary") != new["beneficiary"]
             and ("beneficiary" in old or set(old) - INCOME)):
         t.conflicting_facts["beneficiary"] = {"beneficiary": new["beneficiary"]}
         return
+    if (new.get("income_owner") == "other" and old.get("income_owner") in {"personal", "family"}
+            and t.operation != "resolve"):
+        t.conflicting_facts["income_amount"] = {k:new.pop(k) for k in list(new) if k in INCOME}
     if t.interactive and t.correction:
         # Replace mutually exclusive current study descriptions. Keep previous exam history.
         superseded = set()

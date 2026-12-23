@@ -5,7 +5,7 @@ export function value(t, field, raw) {
   if (raw == null) return '—'
   if (field === 'income_amount') return '₹' + Number(raw).toLocaleString('en-IN', { maximumFractionDigits: 10 })
   if (field === 'marks_percentage') return raw + '%'
-  if (field === 'education_level' && t.languageName === 'हिन्दी') return String(raw).replace(/^Class /, 'कक्षा ')
+  if (['education_level', 'previous_exam_level', 'previous_class', 'intended_education_level', 'completed_education_level'].includes(field) && t.languageName === 'हिन्दी') return String(raw).replace(/^Class /, 'कक्षा ')
   return Object.hasOwn(t, raw) ? t[raw] : String(raw)
 }
 

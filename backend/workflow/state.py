@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field
 from backend.documents.schemas import DocumentChecklist
 from backend.intelligence.schemas import DocumentStatus
 from backend.intelligence.semantics import Percentage
-from backend.policy.schemas import EvaluationSummary, RequirementAssessment
+from backend.policy.schemas import EvaluationSummary, RequirementAssessment, ServiceAssessment
 
 Value = str | float | int | bool | Decimal
 Language = Literal["en", "hi", "hinglish"]
@@ -46,6 +46,7 @@ class Session(BaseModel):
     knowledge_pack_version: str = ""
     knowledge_pack_id: str = ""
     completed_stages: set[str] = set()
+    support_requested: bool = False
     interactive: bool = False
     explicit_path: str | None = None
     question_attempts: int = 0
@@ -78,6 +79,8 @@ class Session(BaseModel):
 
 
 class Turn(Session):
+    # Transient, valid only between identification and assessment on this turn.
+    matched_policy: ServiceAssessment | None = Field(default=None, exclude=True, repr=False)
     saved_revision: int | None = None
     current_message: str = Field(min_length=1, max_length=2000, repr=False)
     development: bool = False
