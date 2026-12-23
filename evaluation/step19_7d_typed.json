@@ -1,0 +1,1114 @@
+{
+  "turns": [
+    {
+      "answer": "Mera beta gyarahvin kaksha mein padhta hai mere parivaar ki saalana aay dedh lakh rupaye hai mere bete ko dasvin mein athattar pratishat ank milaa hai mujhe uski padhai ke liye aarthik sahayata chahiye",
+      "ms": 175,
+      "response": "Aapka beta abhi Class 11 mein hai. Class 10 mein 78% marks mile. Kya family ki income ₹1,50,000 saalana hai?",
+      "pending": "income_amount",
+      "options": [
+        "correct",
+        "change_income",
+        "unknown"
+      ],
+      "service": null,
+      "facts": {
+        "support_requested": "Padhai ka kharch",
+        "previous_exam_level": "Class 10",
+        "education_level": "Class 11",
+        "marks_percentage": 78.0,
+        "income_amount": 150000.0,
+        "income_period": "annual",
+        "income_owner": "family",
+        "beneficiary": "son"
+      },
+      "readiness": null,
+      "documents": {},
+      "evidence": [],
+      "requirements": []
+    },
+    {
+      "answer": "Ji haan",
+      "ms": 63,
+      "response": "Maine samjha ki Class 10 ki exam mein 78 percent marks aaye. Kya yeh sahi hai?",
+      "pending": "marks_percentage",
+      "options": [
+        "correct",
+        "change_marks",
+        "unknown"
+      ],
+      "service": "demo-student-support-a",
+      "facts": {
+        "support_requested": "Padhai ka kharch",
+        "previous_exam_level": "Class 10",
+        "education_level": "Class 11",
+        "student_status": null,
+        "marks_percentage": 78.0,
+        "income_amount": 150000.0,
+        "income_period": "annual",
+        "income_owner": "family",
+        "beneficiary": "son"
+      },
+      "readiness": {
+        "information_completeness": {
+          "numerator": 2,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 50.0,
+          "status": "assessed"
+        },
+        "document_readiness": {
+          "numerator": 0,
+          "denominator": 3,
+          "unresolved": 2,
+          "percentage": null,
+          "status": "provisional"
+        },
+        "evidence_coverage": {
+          "numerator": 3,
+          "denominator": 3,
+          "unresolved": 2,
+          "percentage": null,
+          "status": "provisional"
+        },
+        "document_status_completeness": {
+          "numerator": 0,
+          "denominator": 3,
+          "unresolved": 2,
+          "percentage": null,
+          "status": "provisional"
+        },
+        "mandatory_counts": {
+          "SATISFIED_DIRECTLY": 0,
+          "SATISFIED_BY_ALTERNATIVE": 0,
+          "PENDING": 0,
+          "MISSING": 0,
+          "EXPIRED": 0,
+          "UNKNOWN": 3,
+          "CLARIFICATION_REQUIRED": 0,
+          "HUMAN_REVIEW": 0
+        },
+        "optional_count": 0,
+        "exempt_count": 0,
+        "review_count": 0
+      },
+      "documents": {
+        "Admission certificate": "unknown",
+        "Bank account proof": "unknown",
+        "Identity proof": "unknown",
+        "Income certificate": "unknown",
+        "Academic marksheet": "unknown"
+      },
+      "evidence": [
+        "src-documents",
+        "src-exception",
+        "src-facts",
+        "src-overview",
+        "src-rule-a"
+      ],
+      "requirements": [
+        "HUMAN_REVIEW",
+        "APPEARS_SATISFIED",
+        "CLARIFICATION_REQUIRED",
+        "INFORMATION_MISSING"
+      ]
+    },
+    {
+      "answer": "Ji haan",
+      "ms": 58,
+      "response": "Kya aapka beta abhi school mein padh raha hai?",
+      "pending": "student_status",
+      "options": [
+        "enrolled",
+        "applying",
+        "waiting",
+        "not_enrolled",
+        "unknown"
+      ],
+      "service": "demo-student-support-a",
+      "facts": {
+        "support_requested": "Padhai ka kharch",
+        "previous_exam_level": "Class 10",
+        "education_level": "Class 11",
+        "student_status": null,
+        "marks_percentage": 78.0,
+        "income_amount": 150000.0,
+        "income_period": "annual",
+        "income_owner": "family",
+        "beneficiary": "son"
+      },
+      "readiness": {
+        "information_completeness": {
+          "numerator": 3,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 75.0,
+          "status": "assessed"
+        },
+        "document_readiness": {
+          "numerator": 0,
+          "denominator": 3,
+          "unresolved": 2,
+          "percentage": null,
+          "status": "provisional"
+        },
+        "evidence_coverage": {
+          "numerator": 3,
+          "denominator": 3,
+          "unresolved": 2,
+          "percentage": null,
+          "status": "provisional"
+        },
+        "document_status_completeness": {
+          "numerator": 0,
+          "denominator": 3,
+          "unresolved": 2,
+          "percentage": null,
+          "status": "provisional"
+        },
+        "mandatory_counts": {
+          "SATISFIED_DIRECTLY": 0,
+          "SATISFIED_BY_ALTERNATIVE": 0,
+          "PENDING": 0,
+          "MISSING": 0,
+          "EXPIRED": 0,
+          "UNKNOWN": 3,
+          "CLARIFICATION_REQUIRED": 0,
+          "HUMAN_REVIEW": 0
+        },
+        "optional_count": 0,
+        "exempt_count": 0,
+        "review_count": 0
+      },
+      "documents": {
+        "Admission certificate": "unknown",
+        "Bank account proof": "unknown",
+        "Identity proof": "unknown",
+        "Income certificate": "unknown",
+        "Academic marksheet": "unknown"
+      },
+      "evidence": [
+        "src-documents",
+        "src-exception",
+        "src-facts",
+        "src-overview",
+        "src-rule-a"
+      ],
+      "requirements": [
+        "HUMAN_REVIEW",
+        "APPEARS_SATISFIED",
+        "APPEARS_SATISFIED",
+        "INFORMATION_MISSING"
+      ]
+    },
+    {
+      "answer": "Stoodent olaredi enarold hai",
+      "ms": 46,
+      "response": "Kya aapka matlab hai ki admission pehle hi ho chuka hai?",
+      "pending": "status_candidate",
+      "options": [
+        "yes",
+        "no",
+        "unknown"
+      ],
+      "service": "demo-student-support-a",
+      "facts": {
+        "support_requested": "Padhai ka kharch",
+        "previous_exam_level": "Class 10",
+        "education_level": "Class 11",
+        "student_status": null,
+        "marks_percentage": 78.0,
+        "income_amount": 150000.0,
+        "income_period": "annual",
+        "income_owner": "family",
+        "beneficiary": "son"
+      },
+      "readiness": {
+        "information_completeness": {
+          "numerator": 3,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 75.0,
+          "status": "assessed"
+        },
+        "document_readiness": {
+          "numerator": 0,
+          "denominator": 3,
+          "unresolved": 2,
+          "percentage": null,
+          "status": "provisional"
+        },
+        "evidence_coverage": {
+          "numerator": 3,
+          "denominator": 3,
+          "unresolved": 2,
+          "percentage": null,
+          "status": "provisional"
+        },
+        "document_status_completeness": {
+          "numerator": 0,
+          "denominator": 3,
+          "unresolved": 2,
+          "percentage": null,
+          "status": "provisional"
+        },
+        "mandatory_counts": {
+          "SATISFIED_DIRECTLY": 0,
+          "SATISFIED_BY_ALTERNATIVE": 0,
+          "PENDING": 0,
+          "MISSING": 0,
+          "EXPIRED": 0,
+          "UNKNOWN": 3,
+          "CLARIFICATION_REQUIRED": 0,
+          "HUMAN_REVIEW": 0
+        },
+        "optional_count": 0,
+        "exempt_count": 0,
+        "review_count": 0
+      },
+      "documents": {
+        "Admission certificate": "unknown",
+        "Bank account proof": "unknown",
+        "Identity proof": "unknown",
+        "Income certificate": "unknown",
+        "Academic marksheet": "unknown"
+      },
+      "evidence": [
+        "src-documents",
+        "src-exception",
+        "src-facts",
+        "src-overview",
+        "src-rule-a"
+      ],
+      "requirements": [
+        "HUMAN_REVIEW",
+        "APPEARS_SATISFIED",
+        "APPEARS_SATISFIED",
+        "INFORMATION_MISSING"
+      ]
+    },
+    {
+      "answer": "Stoodent an hain. Stoodent olaredi inad hain",
+      "ms": 43,
+      "response": "Koi baat nahi. Neeche sahi option chunein, ya ‘Pata nahi’ se aage badhein.",
+      "pending": "student_status",
+      "options": [
+        "enrolled",
+        "applying",
+        "waiting",
+        "not_enrolled",
+        "unknown"
+      ],
+      "service": "demo-student-support-a",
+      "facts": {
+        "support_requested": "Padhai ka kharch",
+        "previous_exam_level": "Class 10",
+        "education_level": "Class 11",
+        "student_status": null,
+        "marks_percentage": 78.0,
+        "income_amount": 150000.0,
+        "income_period": "annual",
+        "income_owner": "family",
+        "beneficiary": "son"
+      },
+      "readiness": {
+        "information_completeness": {
+          "numerator": 3,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 75.0,
+          "status": "assessed"
+        },
+        "document_readiness": {
+          "numerator": 0,
+          "denominator": 3,
+          "unresolved": 2,
+          "percentage": null,
+          "status": "provisional"
+        },
+        "evidence_coverage": {
+          "numerator": 3,
+          "denominator": 3,
+          "unresolved": 2,
+          "percentage": null,
+          "status": "provisional"
+        },
+        "document_status_completeness": {
+          "numerator": 0,
+          "denominator": 3,
+          "unresolved": 2,
+          "percentage": null,
+          "status": "provisional"
+        },
+        "mandatory_counts": {
+          "SATISFIED_DIRECTLY": 0,
+          "SATISFIED_BY_ALTERNATIVE": 0,
+          "PENDING": 0,
+          "MISSING": 0,
+          "EXPIRED": 0,
+          "UNKNOWN": 3,
+          "CLARIFICATION_REQUIRED": 0,
+          "HUMAN_REVIEW": 0
+        },
+        "optional_count": 0,
+        "exempt_count": 0,
+        "review_count": 0
+      },
+      "documents": {
+        "Admission certificate": "unknown",
+        "Bank account proof": "unknown",
+        "Identity proof": "unknown",
+        "Income certificate": "unknown",
+        "Academic marksheet": "unknown"
+      },
+      "evidence": [
+        "src-documents",
+        "src-exception",
+        "src-facts",
+        "src-overview",
+        "src-rule-a"
+      ],
+      "requirements": [
+        "HUMAN_REVIEW",
+        "APPEARS_SATISFIED",
+        "APPEARS_SATISFIED",
+        "INFORMATION_MISSING"
+      ]
+    },
+    {
+      "answer": "enrolled",
+      "ms": 62,
+      "response": "Kya aapke paas admission certificate hai?",
+      "pending": "document:admission certificate",
+      "options": [
+        "available",
+        "missing",
+        "pending",
+        "expired",
+        "unknown"
+      ],
+      "service": "demo-student-support-a",
+      "facts": {
+        "support_requested": "Padhai ka kharch",
+        "previous_exam_level": "Class 10",
+        "education_level": "Class 11",
+        "student_status": "enrolled",
+        "marks_percentage": 78.0,
+        "income_amount": 150000.0,
+        "income_period": "annual",
+        "income_owner": "family",
+        "beneficiary": "son"
+      },
+      "readiness": {
+        "information_completeness": {
+          "numerator": 4,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_readiness": {
+          "numerator": 0,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 0.0,
+          "status": "assessed"
+        },
+        "evidence_coverage": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_status_completeness": {
+          "numerator": 0,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 0.0,
+          "status": "assessed"
+        },
+        "mandatory_counts": {
+          "SATISFIED_DIRECTLY": 0,
+          "SATISFIED_BY_ALTERNATIVE": 0,
+          "PENDING": 0,
+          "MISSING": 0,
+          "EXPIRED": 0,
+          "UNKNOWN": 5,
+          "CLARIFICATION_REQUIRED": 0,
+          "HUMAN_REVIEW": 0
+        },
+        "optional_count": 0,
+        "exempt_count": 0,
+        "review_count": 0
+      },
+      "documents": {
+        "Admission certificate": "unknown",
+        "Bank account proof": "unknown",
+        "Identity proof": "unknown",
+        "Income certificate": "unknown",
+        "Academic marksheet": "unknown"
+      },
+      "evidence": [
+        "src-documents",
+        "src-exception",
+        "src-facts",
+        "src-overview",
+        "src-rule-a"
+      ],
+      "requirements": [
+        "HUMAN_REVIEW",
+        "APPEARS_SATISFIED",
+        "APPEARS_SATISFIED",
+        "HUMAN_REVIEW"
+      ]
+    },
+    {
+      "answer": "Mere paas aay pramaan patra nahi hai.",
+      "ms": 66,
+      "response": "admission certificate ke liye haan, nahi, pending ya skip bol sakte hain.",
+      "pending": "document:admission certificate",
+      "options": [
+        "available",
+        "missing",
+        "pending",
+        "expired",
+        "unknown"
+      ],
+      "service": "demo-student-support-a",
+      "facts": {
+        "support_requested": "Padhai ka kharch",
+        "previous_exam_level": "Class 10",
+        "education_level": "Class 11",
+        "student_status": "enrolled",
+        "marks_percentage": 78.0,
+        "income_amount": 150000.0,
+        "income_period": "annual",
+        "income_owner": "family",
+        "beneficiary": "son"
+      },
+      "readiness": {
+        "information_completeness": {
+          "numerator": 4,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_readiness": {
+          "numerator": 0,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 0.0,
+          "status": "assessed"
+        },
+        "evidence_coverage": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_status_completeness": {
+          "numerator": 1,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 20.0,
+          "status": "assessed"
+        },
+        "mandatory_counts": {
+          "SATISFIED_DIRECTLY": 0,
+          "SATISFIED_BY_ALTERNATIVE": 0,
+          "PENDING": 0,
+          "MISSING": 1,
+          "EXPIRED": 0,
+          "UNKNOWN": 4,
+          "CLARIFICATION_REQUIRED": 0,
+          "HUMAN_REVIEW": 0
+        },
+        "optional_count": 0,
+        "exempt_count": 0,
+        "review_count": 0
+      },
+      "documents": {
+        "Admission certificate": "unknown",
+        "Bank account proof": "unknown",
+        "Identity proof": "unknown",
+        "Income certificate": "missing",
+        "Academic marksheet": "unknown"
+      },
+      "evidence": [
+        "src-actions",
+        "src-documents",
+        "src-exception",
+        "src-facts",
+        "src-overview",
+        "src-rule-a"
+      ],
+      "requirements": [
+        "HUMAN_REVIEW",
+        "APPEARS_SATISFIED",
+        "APPEARS_SATISFIED",
+        "HUMAN_REVIEW"
+      ]
+    },
+    {
+      "answer": "available",
+      "ms": 55,
+      "response": "Kya aapke paas bank proof hai?",
+      "pending": "document:bank proof",
+      "options": [
+        "available",
+        "missing",
+        "pending",
+        "expired",
+        "unknown"
+      ],
+      "service": "demo-student-support-a",
+      "facts": {
+        "support_requested": "Padhai ka kharch",
+        "previous_exam_level": "Class 10",
+        "education_level": "Class 11",
+        "student_status": "enrolled",
+        "marks_percentage": 78.0,
+        "income_amount": 150000.0,
+        "income_period": "annual",
+        "income_owner": "family",
+        "beneficiary": "son"
+      },
+      "readiness": {
+        "information_completeness": {
+          "numerator": 4,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_readiness": {
+          "numerator": 1,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 20.0,
+          "status": "assessed"
+        },
+        "evidence_coverage": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_status_completeness": {
+          "numerator": 2,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 40.0,
+          "status": "assessed"
+        },
+        "mandatory_counts": {
+          "SATISFIED_DIRECTLY": 1,
+          "SATISFIED_BY_ALTERNATIVE": 0,
+          "PENDING": 0,
+          "MISSING": 1,
+          "EXPIRED": 0,
+          "UNKNOWN": 3,
+          "CLARIFICATION_REQUIRED": 0,
+          "HUMAN_REVIEW": 0
+        },
+        "optional_count": 0,
+        "exempt_count": 0,
+        "review_count": 0
+      },
+      "documents": {
+        "Admission certificate": "available",
+        "Bank account proof": "unknown",
+        "Identity proof": "unknown",
+        "Income certificate": "missing",
+        "Academic marksheet": "unknown"
+      },
+      "evidence": [
+        "src-actions",
+        "src-documents",
+        "src-exception",
+        "src-facts",
+        "src-overview",
+        "src-rule-a"
+      ],
+      "requirements": [
+        "HUMAN_REVIEW",
+        "APPEARS_SATISFIED",
+        "APPEARS_SATISFIED",
+        "HUMAN_REVIEW"
+      ]
+    },
+    {
+      "answer": "available",
+      "ms": 56,
+      "response": "Kya aapke paas identity card hai?",
+      "pending": "document:identity card",
+      "options": [
+        "available",
+        "missing",
+        "pending",
+        "expired",
+        "unknown"
+      ],
+      "service": "demo-student-support-a",
+      "facts": {
+        "support_requested": "Padhai ka kharch",
+        "previous_exam_level": "Class 10",
+        "education_level": "Class 11",
+        "student_status": "enrolled",
+        "marks_percentage": 78.0,
+        "income_amount": 150000.0,
+        "income_period": "annual",
+        "income_owner": "family",
+        "beneficiary": "son"
+      },
+      "readiness": {
+        "information_completeness": {
+          "numerator": 4,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_readiness": {
+          "numerator": 2,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 40.0,
+          "status": "assessed"
+        },
+        "evidence_coverage": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_status_completeness": {
+          "numerator": 3,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 60.0,
+          "status": "assessed"
+        },
+        "mandatory_counts": {
+          "SATISFIED_DIRECTLY": 2,
+          "SATISFIED_BY_ALTERNATIVE": 0,
+          "PENDING": 0,
+          "MISSING": 1,
+          "EXPIRED": 0,
+          "UNKNOWN": 2,
+          "CLARIFICATION_REQUIRED": 0,
+          "HUMAN_REVIEW": 0
+        },
+        "optional_count": 0,
+        "exempt_count": 0,
+        "review_count": 0
+      },
+      "documents": {
+        "Admission certificate": "available",
+        "Bank account proof": "available",
+        "Identity proof": "unknown",
+        "Income certificate": "missing",
+        "Academic marksheet": "unknown"
+      },
+      "evidence": [
+        "src-actions",
+        "src-documents",
+        "src-exception",
+        "src-facts",
+        "src-overview",
+        "src-rule-a"
+      ],
+      "requirements": [
+        "HUMAN_REVIEW",
+        "APPEARS_SATISFIED",
+        "APPEARS_SATISFIED",
+        "HUMAN_REVIEW"
+      ]
+    },
+    {
+      "answer": "available",
+      "ms": 62,
+      "response": "Kya aapke paas marksheet hai?",
+      "pending": "document:marksheet",
+      "options": [
+        "available",
+        "missing",
+        "pending",
+        "expired",
+        "unknown"
+      ],
+      "service": "demo-student-support-a",
+      "facts": {
+        "support_requested": "Padhai ka kharch",
+        "previous_exam_level": "Class 10",
+        "education_level": "Class 11",
+        "student_status": "enrolled",
+        "marks_percentage": 78.0,
+        "income_amount": 150000.0,
+        "income_period": "annual",
+        "income_owner": "family",
+        "beneficiary": "son"
+      },
+      "readiness": {
+        "information_completeness": {
+          "numerator": 4,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_readiness": {
+          "numerator": 3,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 60.0,
+          "status": "assessed"
+        },
+        "evidence_coverage": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_status_completeness": {
+          "numerator": 4,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 80.0,
+          "status": "assessed"
+        },
+        "mandatory_counts": {
+          "SATISFIED_DIRECTLY": 3,
+          "SATISFIED_BY_ALTERNATIVE": 0,
+          "PENDING": 0,
+          "MISSING": 1,
+          "EXPIRED": 0,
+          "UNKNOWN": 1,
+          "CLARIFICATION_REQUIRED": 0,
+          "HUMAN_REVIEW": 0
+        },
+        "optional_count": 0,
+        "exempt_count": 0,
+        "review_count": 0
+      },
+      "documents": {
+        "Admission certificate": "available",
+        "Bank account proof": "available",
+        "Identity proof": "available",
+        "Income certificate": "missing",
+        "Academic marksheet": "unknown"
+      },
+      "evidence": [
+        "src-actions",
+        "src-documents",
+        "src-exception",
+        "src-facts",
+        "src-overview",
+        "src-rule-a"
+      ],
+      "requirements": [
+        "HUMAN_REVIEW",
+        "APPEARS_SATISFIED",
+        "APPEARS_SATISFIED",
+        "HUMAN_REVIEW"
+      ]
+    },
+    {
+      "answer": "available",
+      "ms": 40,
+      "response": "Demo Student Support Pathway A · Bataye gaye documents 4/5. Missing proof dekhein — Income certificate. Kuch requirements ko human review chahiye. Report dekhein.",
+      "pending": "",
+      "options": [],
+      "service": "demo-student-support-a",
+      "facts": {
+        "support_requested": "Padhai ka kharch",
+        "previous_exam_level": "Class 10",
+        "education_level": "Class 11",
+        "student_status": "enrolled",
+        "marks_percentage": 78.0,
+        "income_amount": 150000.0,
+        "income_period": "annual",
+        "income_owner": "family",
+        "beneficiary": "son"
+      },
+      "readiness": {
+        "information_completeness": {
+          "numerator": 4,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_readiness": {
+          "numerator": 4,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 80.0,
+          "status": "assessed"
+        },
+        "evidence_coverage": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_status_completeness": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "mandatory_counts": {
+          "SATISFIED_DIRECTLY": 4,
+          "SATISFIED_BY_ALTERNATIVE": 0,
+          "PENDING": 0,
+          "MISSING": 1,
+          "EXPIRED": 0,
+          "UNKNOWN": 0,
+          "CLARIFICATION_REQUIRED": 0,
+          "HUMAN_REVIEW": 0
+        },
+        "optional_count": 0,
+        "exempt_count": 0,
+        "review_count": 0
+      },
+      "documents": {
+        "Admission certificate": "available",
+        "Bank account proof": "available",
+        "Identity proof": "available",
+        "Income certificate": "missing",
+        "Academic marksheet": "available"
+      },
+      "evidence": [
+        "src-actions",
+        "src-documents",
+        "src-exception",
+        "src-facts",
+        "src-overview",
+        "src-rule-a"
+      ],
+      "requirements": [
+        "HUMAN_REVIEW",
+        "APPEARS_SATISFIED",
+        "APPEARS_SATISFIED",
+        "HUMAN_REVIEW"
+      ]
+    },
+    {
+      "answer": "Actually meri family ki saalana income dedh lakh nahi chaar lakh bees hazaar rupaye hai.",
+      "ms": 49,
+      "response": "Kya family ki income ₹4,20,000 saalana hai?",
+      "pending": "income_amount",
+      "options": [
+        "correct",
+        "change_income",
+        "unknown"
+      ],
+      "service": null,
+      "facts": {
+        "support_requested": "Padhai ka kharch",
+        "previous_exam_level": "Class 10",
+        "education_level": "Class 11",
+        "student_status": "enrolled",
+        "marks_percentage": 78.0,
+        "income_amount": 420000.0,
+        "income_period": "annual",
+        "income_owner": "family",
+        "beneficiary": "son"
+      },
+      "readiness": null,
+      "documents": {},
+      "evidence": [],
+      "requirements": []
+    },
+    {
+      "answer": "correct",
+      "ms": 57,
+      "response": "Kya academic record unclear hai?",
+      "pending": "academic_record_state",
+      "options": [
+        "yes",
+        "no",
+        "unknown"
+      ],
+      "service": "demo-student-support-b",
+      "facts": {
+        "support_requested": "Padhai ka kharch",
+        "previous_exam_level": "Class 10",
+        "education_level": "Class 11",
+        "student_status": "enrolled",
+        "marks_percentage": 78.0,
+        "income_amount": 420000.0,
+        "income_period": "annual",
+        "income_owner": "family",
+        "beneficiary": "son",
+        "academic_record_state": null
+      },
+      "readiness": {
+        "information_completeness": {
+          "numerator": 4,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_readiness": {
+          "numerator": 3,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 60.0,
+          "status": "assessed"
+        },
+        "evidence_coverage": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_status_completeness": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "mandatory_counts": {
+          "SATISFIED_DIRECTLY": 3,
+          "SATISFIED_BY_ALTERNATIVE": 0,
+          "PENDING": 0,
+          "MISSING": 1,
+          "EXPIRED": 0,
+          "UNKNOWN": 0,
+          "CLARIFICATION_REQUIRED": 1,
+          "HUMAN_REVIEW": 0
+        },
+        "optional_count": 0,
+        "exempt_count": 0,
+        "review_count": 0
+      },
+      "documents": {
+        "Admission certificate": "available",
+        "Bank account proof": "available",
+        "Identity proof": "available",
+        "Income certificate": "missing",
+        "Academic marksheet": "available"
+      },
+      "evidence": [
+        "src-documents",
+        "src-exception",
+        "src-facts",
+        "src-overview",
+        "src-rule-b"
+      ],
+      "requirements": [
+        "HUMAN_REVIEW",
+        "APPEARS_SATISFIED",
+        "INFORMATION_MISSING",
+        "HUMAN_REVIEW"
+      ]
+    },
+    {
+      "answer": "yes",
+      "ms": 50,
+      "response": "Demo Student Support Pathway B · Bataye gaye documents 3/5. Authorized review lein — Academic marksheet. Kuch requirements ko human review chahiye. Report dekhein.",
+      "pending": "",
+      "options": [],
+      "service": "demo-student-support-b",
+      "facts": {
+        "support_requested": "Padhai ka kharch",
+        "previous_exam_level": "Class 10",
+        "education_level": "Class 11",
+        "student_status": "enrolled",
+        "marks_percentage": 78.0,
+        "income_amount": 420000.0,
+        "income_period": "annual",
+        "income_owner": "family",
+        "beneficiary": "son",
+        "academic_record_state": "ambiguous"
+      },
+      "readiness": {
+        "information_completeness": {
+          "numerator": 4,
+          "denominator": 4,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_readiness": {
+          "numerator": 3,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 60.0,
+          "status": "assessed"
+        },
+        "evidence_coverage": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "document_status_completeness": {
+          "numerator": 5,
+          "denominator": 5,
+          "unresolved": 0,
+          "percentage": 100.0,
+          "status": "assessed"
+        },
+        "mandatory_counts": {
+          "SATISFIED_DIRECTLY": 3,
+          "SATISFIED_BY_ALTERNATIVE": 0,
+          "PENDING": 0,
+          "MISSING": 1,
+          "EXPIRED": 0,
+          "UNKNOWN": 0,
+          "CLARIFICATION_REQUIRED": 0,
+          "HUMAN_REVIEW": 1
+        },
+        "optional_count": 0,
+        "exempt_count": 0,
+        "review_count": 1
+      },
+      "documents": {
+        "Admission certificate": "available",
+        "Bank account proof": "available",
+        "Identity proof": "available",
+        "Income certificate": "missing",
+        "Academic marksheet": "available"
+      },
+      "evidence": [
+        "src-actions",
+        "src-documents",
+        "src-exception",
+        "src-facts",
+        "src-overview",
+        "src-rule-b"
+      ],
+      "requirements": [
+        "HUMAN_REVIEW",
+        "APPEARS_SATISFIED",
+        "HUMAN_REVIEW",
+        "HUMAN_REVIEW"
+      ]
+    }
+  ],
+  "pdf_a": {
+    "pages": 3,
+    "outline": 2,
+    "sources": 6
+  },
+  "pdf_b": {
+    "pages": 3,
+    "outline": 2,
+    "sources": 6
+  },
+  "voice": null
+}

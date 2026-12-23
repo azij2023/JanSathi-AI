@@ -28,7 +28,7 @@ function recordingError(error) {
   return 'generic'
 }
 
-export function useVoiceRecorder() {
+export function useVoiceRecorder(allowEnglishRetry = false) {
   const [status, setStatus] = useState('idle')
   const [durationSeconds, setDurationSeconds] = useState(0)
   const [level, setLevel] = useState(0)
@@ -49,6 +49,8 @@ export function useVoiceRecorder() {
   const startedAtRef = useRef(0)
   const [details, setDetails] = useState(null)
   const [canRetryHindi, setCanRetryHindi] = useState(false)
+  const [canRetryEnglish, setCanRetryEnglish] = useState(false)
+  const [alternative, setAlternative] = useState(false)
   const retryClip = useRef(null)
   const retryTimer = useRef(null)
 
@@ -56,6 +58,7 @@ export function useVoiceRecorder() {
     window.clearTimeout(retryTimer.current)
     retryClip.current = null
     setCanRetryHindi(false)
+    setCanRetryEnglish(false)
   }, [])
 
   const updateStatus = useCallback((nextStatus) => {
@@ -137,13 +140,15 @@ export function useVoiceRecorder() {
 
   const recognize = useCallback(async (blob, selected, generation, retry = false) => {
     const controller = new AbortController()
+    setAlternative(retry === 'english')
     requestControllerRef.current = controller
     setRoman(null)
     setTranscript(null)
     setDetails(null)
     updateStatus('processing')
     try {
-      const response = await transcribeAudio(blob, retry ? 'hi' : selected, controller.signal, retry)
+      const language = retry === 'english' ? 'en' : retry ? 'hi' : selected
+      const response = await transcribeAudio(blob, language, controller.signal, retry === true)
       if (generation !== generationRef.current || controller.signal.aborted) return
       setDetails(recognitionDetails(response, selected, capture.current))
       if (!response.speech_detected || !response.transcript.trim()) {
@@ -152,9 +157,11 @@ export function useVoiceRecorder() {
         return
       }
       // Offer one user-initiated local re-decode. Never persist or silently resend audio.
-      if (!retry && (selected !== 'hi' || response.review_reasons.length)) {
+      const mixedAnswer = allowEnglishRetry && ['hi', 'hinglish'].includes(selected) && response.audio_duration_seconds <= 12
+      if (!retry && (mixedAnswer || selected !== 'hi' || response.review_reasons.length)) {
         retryClip.current = { blob, selected }
-        setCanRetryHindi(true)
+        setCanRetryHindi(selected !== 'hi' || response.review_reasons.length > 0)
+        setCanRetryEnglish(mixedAnswer)
         retryTimer.current = window.setTimeout(forgetClip, 60000)
       }
       setRoman(response.roman_transcript || null)
@@ -167,13 +174,13 @@ export function useVoiceRecorder() {
     } finally {
       if (generation === generationRef.current) requestControllerRef.current = null
     }
-  }, [forgetClip, updateStatus])
+  }, [allowEnglishRetry, forgetClip, updateStatus])
 
-  const retryHindi = useCallback(() => {
+  const retryHindi = useCallback((alternative = false) => {
     const clip = retryClip.current
     if (!clip || statusRef.current !== 'transcribed') return
     forgetClip()
-    void recognize(clip.blob, clip.selected, ++generationRef.current, true)
+    void recognize(clip.blob, clip.selected, ++generationRef.current, alternative === 'english' ? 'english' : true)
   }, [forgetClip, recognize])
 
   const startRecording = useCallback(async (language) => {
@@ -267,6 +274,8 @@ export function useVoiceRecorder() {
     clearTranscript: cancelRecording,
     details,
     canRetryHindi,
+    canRetryEnglish,
+    alternative,
     retryHindi,
     maxRecordingSeconds: MAX_RECORDING_SECONDS,
   }

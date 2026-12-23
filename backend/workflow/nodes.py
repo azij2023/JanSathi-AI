@@ -17,7 +17,7 @@ from backend.policy.schemas import Status
 from backend.knowledge.graph_queries import get_service_requirements
 from .documents import assess_documents, ask_document, canonical, observe, prepare_document_summary
 from backend.intelligence.semantics import RESULTS, SPEAKER_RESULT
-from . import interactive
+from . import interactive, recovery
 from .confirmation import acknowledge_percentage, ask_percentage, confirm
 from .context import answer, merge
 from .questions import FIELD, LABELS, ask, clarify, describe, local, select
@@ -78,6 +78,15 @@ def initialize(t: Turn):
             r"\d|%|₹|\b(?:income|salary|marks|class|lakh|laakh|aay|exam)\b|आय|अंक|कक्षा|लाख|प्रतिशत",
             t.current_message, re.I):
         return "extract"
+    if t.interactive and t.current_message.strip(" .!?।").casefold() in {
+            "human help","human review","talk to a person","insaan se baat","किसी से बात करनी है"}:
+        t.response_type = "human_referral"
+        t.assistant_response = local(t,"You can share the partial report with a person you trust. This demo cannot connect a live agent.",
+            "अधूरी रिपोर्ट किसी भरोसेमंद व्यक्ति को दिखा सकते हैं। यहाँ किसी अधिकारी से संपर्क नहीं होता।",
+            "Adhoori report kisi bharosemand vyakti ko dikha sakte hain. Is demo mein live agent nahi hai.")
+        return "finalize"
+    if route := recovery.handle(t):
+        return route
     if answer(t):
         t.current_intent = "education_financial_assistance" if t.operation == "support" else "provide_information"
         t.processing_route = "contextual"
@@ -113,6 +122,12 @@ async def extract(t, generator):
         t.conflicting_facts["beneficiary"] = {}
         t.incoming.clear()
         return "merge"
+    if (t.interactive and re.search(r"\b(?:under (?:a |the )?guardian['’]s care|guardian ki care mein hai)\b",t.current_message,re.I)
+            and not re.search(r"\?|not|never|nahi|maybe|might|if ",t.current_message,re.I)):
+        t.incoming["guardian_care"] = True
+    if t.interactive and "student_status" in t.incoming and (
+            "?" in t.current_message or re.search(r"\b(?:maybe|might|previously|probably|if|was|isn't|never|not yet)\b|शायद|shayad",t.current_message,re.I)):
+        t.incoming.pop("student_status")
     if t.correction and "income_amount" in t.collected_facts and "income_amount" not in t.incoming:
         change = contextual_income_change(t.current_message, t.collected_facts["income_amount"])
         if change:
@@ -200,6 +215,9 @@ async def extract(t, generator):
 
 def merge_turn(t):
     merge(t)
+    if (t.previous_question_field == "status_candidate" and t.operation == "status"
+            and "student_status" in t.incoming and not t.conflicting_facts):
+        t.confirmed_facts.add("student_status")
     if t.interactive and t.current_intent == "education_financial_assistance" and not t.conflicting_facts:
         t.support_requested = True
     if t.changed or t.conflicting_facts or t.operation:

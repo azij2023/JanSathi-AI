@@ -15,6 +15,8 @@ LABELS = {
     "course": ("course", "पाठ्यक्रम", "course"),
     "previous_exam_level": ("previous exam class", "पिछली परीक्षा की कक्षा", "pichhli exam ki class"),
     "education_level": ("education level", "शिक्षा स्तर", "class"),
+    "guardian_care": ("guardian care", "अभिभावक की देखरेख", "guardian ki dekhrekh"),
+    "admission_context": ("admission history", "प्रवेश की स्थिति", "admission ki jaankari"),
     "student_status": ("student status", "विद्यार्थी की स्थिति", "student status"),
     "marks_percentage": ("marks (%)", "अंक (%)", "marks (%)"),
     "income_amount": ("income", "आय", "income"),
@@ -133,7 +135,11 @@ def select(t: Turn):
                                   "Kya yeh family ki saalana income hai?"), "income_scope")
                 t.confirmation_fields = ["income_amount"]
             else:
-                ask(t, key, questions[key])
+                if key == "student_status" and t.interactive:
+                    from .recovery import status_question
+                    ask(t, key, status_question(t))
+                else:
+                    ask(t, key, questions[key])
             return
     if "academic_record_state" in t.policy_missing_fields and "academic_record_state" not in t.deferred_fields:
         ask(t, "academic_record_state", local(t, "Is the academic record unclear?",

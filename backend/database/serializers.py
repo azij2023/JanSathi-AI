@@ -33,6 +33,7 @@ def validated(values, schema=Facts):
 
 def context(state):
     return Context(
+        question_attempts=state.question_attempts,
         turn_id=state.turn_id, current_intent=state.current_intent, previous_intent=state.previous_intent,
         pending_percentage=state.pending_percentage,
         confirmation_fields=state.confirmation_fields, uncertain_facts=sorted(state.uncertain_facts),

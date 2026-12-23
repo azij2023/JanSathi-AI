@@ -1,0 +1,115 @@
+"""Project the current question. Rebuild its choices inside the session transaction."""
+from hashlib import sha256
+
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class Selection(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    question_id: str = Field(pattern=r"^[0-9a-f]{24}$")
+    value: str = Field(pattern=r"^[a-z_]{1,32}$")
+
+
+class Option(BaseModel):
+    value: str
+    label: str
+
+
+class Expected(BaseModel):
+    question_id: str
+    field: str
+    kind: str
+    attempts: int
+    revision: int | None
+    confirmations: list[str]
+    options: list[Option]
+
+
+class StaleChoice(Exception):
+    pass
+
+
+# Canonical input is server-owned. UI labels never flow into extraction.
+CHOICES = {
+    "yes": ("yes", "Yes", "हाँ", "Haan"),
+    "correct": ("yes", "Yes, correct", "हाँ, सही है", "Haan, sahi hai"),
+    "no": ("no", "No", "नहीं", "Nahi"),
+    "change_income": ("no", "Change income", "आय बदलें", "Income badlein"),
+    "change_marks": ("no", "Correct marks", "अंक सुधारें", "Marks sudhaarein"),
+    "unknown": ("not sure", "Not sure", "पता नहीं", "Pata nahi"),
+    "enrolled": ("enrolled", "Already enrolled", "अभी पढ़ रहे हैं", "Abhi padh rahe hain"),
+    "applying": ("applying", "Applying for admission", "प्रवेश के लिए आवेदन", "Admission ke liye apply kar rahe hain"),
+    "not_enrolled": ("not enrolled", "Not currently enrolled", "दाखिला नहीं है", "Admission nahi hai"),
+    "waiting": ("admission pending", "Waiting for admission", "प्रवेश का इंतज़ार", "Admission ka intezaar"),
+    "available": ("available", "Available", "है", "Mere paas hai"),
+    "missing": ("missing", "Missing", "नहीं है", "Nahi hai"),
+    "pending": ("pending", "Applied for", "आवेदन किया है", "Apply kiya hai"),
+    "expired": ("expired", "Expired", "अवधि समाप्त", "Expire ho gaya"),
+    "another": ("another document", "Another document", "दूसरा दस्तावेज़", "Doosra document"),
+    "monthly": ("monthly", "Monthly", "मासिक", "Har mahine"),
+    "annual": ("annual", "Annual", "सालाना", "Saalana"),
+    "weekly": ("weekly", "Weekly", "साप्ताहिक", "Har hafte"),
+    "daily": ("daily", "Daily", "रोज़", "Roz"),
+    "self": ("for myself", "Myself", "अपने लिए", "Apne liye"),
+    "other": ("someone else", "Someone else", "कोई और", "Koi aur"),
+    "son": ("my son", "My son", "मेरा बेटा", "Mera beta"),
+    "daughter": ("my daughter", "My daughter", "मेरी बेटी", "Meri beti"),
+    "school": ("school fees", "School fees", "स्कूल की फीस", "School ki fees"),
+    "actual": ("actual marks", "Actual marks", "प्राप्त अंक", "Asli marks"),
+    "target": ("target", "Target", "लक्ष्य", "Target"),
+}
+
+
+def choices(state):
+    key = state.pending_field
+    proposal = state.conflicting_facts.get(key)
+    if key == "proof_candidate":
+        return "document_identity", ["yes", "no", "another", "unknown"]
+    if key == "status_candidate":
+        return "status_confirmation", ["yes", "no", "unknown"]
+    if proposal:
+        kind = "currency_confirmation" if "currency_candidate" in proposal else "correction_confirmation"
+        return kind, ["yes", "no", "unknown"]
+    if key == "beneficiary":
+        return key, ["self", "son", "daughter", "other"]
+    if proposal is not None:
+        return "correction", []
+    if state.confirmation_fields or key == "exam_context":
+        change = {"income_amount":"change_income", "marks_percentage":"change_marks"}.get(key,"no")
+        if "conversion_confirmed" in state.confirmation_fields:
+            change = "no"
+        return "confirmation", ["correct", change, "unknown"]
+    if key.startswith("document:"):
+        return "document_availability", ["available", "missing", "pending", "expired", "unknown"]
+    if key == "student_status":
+        return key, ["enrolled", "applying", "waiting", "not_enrolled", "unknown"]
+    if key == "income_period":
+        return key, ["monthly","annual","weekly","daily","unknown"]
+    if key in {"income_owner","academic_record_state"}:
+        return key, ["yes","no","unknown"]
+    if key == "support":
+        return "service_selection", ["school"]
+    if key == "percentage_meaning":
+        return key, ["actual","target","unknown"]
+    return key or "free_text", []
+
+
+def expected(state, revision=None):
+    if not state.pending_question or not state.pending_field:
+        return None
+    kind, keys = choices(state)
+    index = {"en":1,"hi":2,"hinglish":3}[state.preferred_language]
+    identity = (state.session_id, state.turn_id, state.pending_field, kind, tuple(keys),
+                state.preferred_language, revision)
+    return Expected(question_id=sha256(str(identity).encode()).hexdigest()[:24],
+                    field=state.pending_field, kind=kind, attempts=state.question_attempts,
+                    confirmations=state.confirmation_fields, revision=revision,
+                    options=[Option(value=k,label=CHOICES[k][index]) for k in keys])
+
+
+def resolve(state, selection, revision=None):
+    question = expected(state, revision)
+    if (not question or question.question_id != selection.question_id
+            or selection.value not in {o.value for o in question.options}):
+        raise StaleChoice
+    return CHOICES[selection.value][0]

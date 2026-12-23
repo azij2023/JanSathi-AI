@@ -12,6 +12,7 @@ from backend.intelligence.llm import generate_reply
 from backend.knowledge.graph_builder import _shared
 from backend.knowledge.loader import KnowledgeUnavailableError
 from .graph import compile_graph
+from .suggestions import expected, resolve, StaleChoice
 from .memory import Sessions
 from .restoration import restore_workflow_state
 from .state import Session, Turn, Language
@@ -57,6 +58,7 @@ class Workflow:
                                        event="resume", route="restore",
                                        outcome="knowledge_unavailable" if unavailable else "restored")
         return ResumeInfo(**info.model_dump(), summary=summary, question=turn.pending_question,
+                          expected_answer=expected(turn, info.revision),
                           reassessed=changed, knowledge_unavailable=unavailable)
 
     async def delete_saved(self, owner, sid):
@@ -73,8 +75,10 @@ class Workflow:
             await asyncio.to_thread(self.repository.detach, owner, sid, revision)
 
     async def run(self, owner: str, message: str, language: Language = "en",
-                  sid: UUID | None = None, *, service_id: str | None = None, revision: int | None = None) -> Turn:
+                  sid: UUID | None = None, *, service_id: str | None = None, revision: int | None = None, selection=None) -> Turn:
         start = perf_counter()
+        if selection and not sid:
+            raise StaleChoice
         if revision is not None:
             if not self.repository or not sid:
                 raise SavedUnavailable
@@ -86,6 +90,8 @@ class Workflow:
             if changed or (unavailable and saved.state.selected_service_id):
                 # Revisit the new question before interpreting a contextual reply.
                 raise RevisionConflict
+            if selection:
+                message = resolve(restored, selection, revision)
             t = await self._turn(restored.snapshot(), message, language, start)
             info = await asyncio.to_thread(self.repository.update_session, owner, t.snapshot(), revision,
                                            changed=t.changed, route=t.processing_route, outcome=t.response_type)
@@ -104,6 +110,8 @@ class Workflow:
                 if (meta.get("knowledge_pack_id"), meta.get("knowledge_version")) != (
                         session.knowledge_pack_id, session.knowledge_pack_version):
                     session = Session(session_id=session.session_id, turn_id=session.turn_id)
+            if selection:
+                message = resolve(session, selection)
             t = await self._turn(session, message, language, start, service_id)
             entry.state = t.snapshot()
             return t

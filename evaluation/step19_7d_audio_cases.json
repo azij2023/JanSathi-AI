@@ -1,0 +1,128 @@
+[
+  {
+    "id": "d19_1",
+    "language": "hinglish",
+    "reference": "Student already enrolled hai",
+    "synthesis": "स्टूडेंट ऑलरेडी एनरोल्ड है",
+    "expected": "enrolled"
+  },
+  {
+    "id": "d19_2",
+    "language": "en",
+    "reference": "Already enrolled",
+    "expected": "enrolled"
+  },
+  {
+    "id": "d19_3",
+    "language": "hi",
+    "reference": "वह अभी स्कूल जाता है",
+    "expected": "enrolled"
+  },
+  {
+    "id": "d19_4",
+    "language": "hinglish",
+    "reference": "Admission lena hai",
+    "synthesis": "एडमिशन लेना है",
+    "expected": "applying"
+  },
+  {
+    "id": "d19_5",
+    "language": "en",
+    "reference": "Not enrolled yet",
+    "expected": "not_enrolled"
+  },
+  {
+    "id": "d19_6",
+    "language": "hi",
+    "reference": "मेरा बेटा स्कूल में पढ़ता है",
+    "expected": "enrolled"
+  },
+  {
+    "id": "d19_7",
+    "language": "hinglish",
+    "reference": "Admission pending hai",
+    "synthesis": "एडमिशन पेंडिंग है",
+    "expected": "pending"
+  },
+  {
+    "id": "d19_8",
+    "language": "en",
+    "reference": "He is currently attending school",
+    "expected": "enrolled"
+  },
+  {
+    "id": "d19_9",
+    "language": "hi",
+    "reference": "मेरे पास आय प्रमाण पत्र नहीं है",
+    "expected": "missing"
+  },
+  {
+    "id": "d19_10",
+    "language": "hinglish",
+    "reference": "Income certificate nahi hai",
+    "synthesis": "इनकम सर्टिफिकेट नहीं है",
+    "expected": "missing"
+  },
+  {
+    "id": "d19_11",
+    "language": "en",
+    "reference": "Yes correct",
+    "expected": "yes"
+  },
+  {
+    "id": "d19_12",
+    "language": "hi",
+    "reference": "जी हाँ",
+    "expected": "yes"
+  },
+  {
+    "id": "d19_13",
+    "language": "en",
+    "reference": "Applying for admission",
+    "expected": "applying"
+  },
+  {
+    "id": "d19_14",
+    "language": "hinglish",
+    "reference": "Admission ho gaya hai",
+    "synthesis": "एडमिशन हो गया है",
+    "expected": "enrolled"
+  },
+  {
+    "id": "d19_15",
+    "language": "hi",
+    "reference": "अभी दाखिला नहीं हुआ है",
+    "expected": "not_enrolled"
+  },
+  {
+    "id": "d19_16",
+    "language": "hinglish",
+    "reference": "Mujhe pata nahi",
+    "synthesis": "मुझे पता नहीं",
+    "expected": "unknown"
+  },
+  {
+    "id": "d19_17",
+    "language": "en",
+    "reference": "I have it",
+    "expected": "available"
+  },
+  {
+    "id": "d19_18",
+    "language": "en",
+    "reference": "Actually our annual family income is four lakh twenty thousand rupees",
+    "expected": "420000"
+  },
+  {
+    "id": "d19_19",
+    "language": "en",
+    "reference": "He dropped out last year",
+    "expected": "previous"
+  },
+  {
+    "id": "d19_20",
+    "language": "hi",
+    "reference": "नहीं",
+    "expected": "no"
+  }
+]

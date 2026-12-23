@@ -7,6 +7,7 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
 
 from backend.voice.audio_validation import Signal
+from backend.workflow.suggestions import Selection, Expected
 from backend.voice.quality import Issue, Script, Outcome
 
 LanguageId = Literal["hi", "en", "hinglish"]
@@ -56,6 +57,7 @@ class ChatRequest(BaseModel):
     )
 
     revision: int | None = Field(default=None, ge=1, strict=True)
+    selection: Selection | None = None
     message: ChatMessage = Field(
         description="Turn text. Structured facts are retained temporarily, not a transcript. Max 2000 characters."
     )
@@ -71,6 +73,7 @@ class ChatRequest(BaseModel):
 
 
 class ChatResponse(BaseModel):
+    expected_answer: Expected | None = None
     success: Literal[True]
     session_id: UUID
     language: LanguageId

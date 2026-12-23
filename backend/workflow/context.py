@@ -16,6 +16,10 @@ INCOME = {"income_amount", "income_owner", "income_period", "income_approximate"
 def answer(t: Turn) -> bool:
     text = t.current_message.casefold().strip(" \n\t.!?।")
     key = t.pending_field
+    if key and text in {"galat hai", "badalna hai", "गलत है", "no, change it"} and t.confirmation_fields:
+        text = "no"
+    if key and text in {"shayad","शायद","i am not sure","i'm not sure"}:
+        text = "not sure"
     if key == "income_amount" and "currency_candidate" in t.conflicting_facts.get(key, {}):
         if text in {"yes, indian rupees", "yes indian rupees", "haan rupaye mein", "inr", "yes inr", "yes, inr", "rupees", "indian rupees", "हाँ रुपये", "haan rupaye"}:
             text = "yes"
@@ -24,7 +28,14 @@ def answer(t: Turn) -> bool:
             t.operation = "deny"
             return True
     if t.interactive and key.startswith("document:"):
-        if text in {"i am not sure whether i have it", "not sure if i have it", "i'm not sure if i have it"}:
+        from .recovery import RECEIPT, APPLIED, NEGATIVE
+        if text in RECEIPT:
+            text = "yes"
+        elif text in NEGATIVE:
+            text = "no"
+        elif text in APPLIED:
+            text = "pending"
+        if text in SKIP | {"i am not sure whether i have it", "not sure if i have it", "i'm not sure if i have it"}:
             t.documents[key[9:]] = "unknown"
             t.deferred_fields.add(key)
             t.operation = "document"
@@ -48,6 +59,8 @@ def answer(t: Turn) -> bool:
             t.incoming["income_period"] = "annual"
         elif text in {"monthly", "per month", "मासिक", "har mahine"}:
             t.incoming["income_period"] = "monthly"
+        elif text in {"weekly", "daily"}:
+            t.incoming["income_period"] = text
         if t.incoming:
             t.operation = "period"
             t.pending_field = t.pending_question = ""
@@ -215,6 +228,10 @@ def merge(t: Turn):
     if (new.get("income_owner") == "other" and old.get("income_owner") in {"personal", "family"}
             and t.operation != "resolve"):
         t.conflicting_facts["income_amount"] = {k:new.pop(k) for k in list(new) if k in INCOME}
+    if "student_status" in new and "admission_context" in old:
+        old.pop("admission_context")
+        t.fact_provenance.pop("admission_context", None)
+        t.changed.add("admission_context")
     if t.interactive and t.correction:
         # Replace mutually exclusive current study descriptions. Keep previous exam history.
         superseded = set()

@@ -98,3 +98,7 @@ The first semantic retrieval dominated one turn at 26.79 s. Text workflow p95 wa
 ## Step 19.7C
 
 Review the Roman draft before sending. With a draft present, replace it, append the next transcript or keep the text. Undo is available until the next edit. Appending checks length and duplicates. An ambiguous proof name or currency still needs review. See [method, measurements and limitations](CONTEXTUAL_INTELLIGENCE.md).
+
+## Step 19.7D · Short-answer recovery
+
+Short Hindi or Hinglish replies can be retried once in English from a temporary local clip. Compare alternatives manually, especially for negations. Raw and Roman text may differ substantially even when the decoder preserves loanword sounds. See [methods, results and limitations](CONVERSATION_RECOVERY.md).

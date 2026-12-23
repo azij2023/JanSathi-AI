@@ -10,6 +10,7 @@ from fastapi import APIRouter, File, Form, HTTPException, UploadFile, Request, R
 from starlette.concurrency import run_in_threadpool
 
 from backend import config
+from backend.workflow.suggestions import StaleChoice, expected
 from backend.database.session_repository import SQLiteSessions
 from backend.database.schemas import Consent, SessionInfo, ResumeInfo
 from backend.api.schemas import (
@@ -229,15 +230,18 @@ def _safe_ai_error(language: str, kind: str) -> tuple[int, str]:
 async def chat(request: ChatRequest, http: Request, response: Response) -> ChatResponse:
     try:
         turn = await workflow.run(_owner(http, response), request.message, request.language, request.session_id,
-                                  revision=request.revision)
+                                  revision=request.revision, selection=request.selection)
         if turn.saved_revision:
             response.headers["X-Session-Revision"] = str(turn.saved_revision)
+    except StaleChoice:
+        raise HTTPException(409, "Question changed") from None
     except SessionUnavailable:
         raise HTTPException(409, "Session unavailable. Restart the conversation.") from None
     except LLMServiceError as error:
         status_code, detail = _safe_ai_error(request.language, error.kind)
         raise HTTPException(status_code=status_code, detail=detail) from None
     return ChatResponse(
+        expected_answer=expected(turn, turn.saved_revision),
         success=True, session_id=turn.session_id, language=request.language,
         response=turn.assistant_response, current_stage=turn.current_stage,
         is_mock=turn.processing_route != "groq_semantic_intent",

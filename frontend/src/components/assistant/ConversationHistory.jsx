@@ -1,3 +1,4 @@
+import { isCurrentQuestion } from '../../utils/currentQuestion'
 import { useEffect, useRef, useState } from 'react'
 import { Check, Copy, Volume2 } from 'lucide-react'
 import { conversationText } from '../../utils/conversationText'
@@ -44,8 +45,9 @@ function ConversationHeading({ messages, t, responseModeLabel }) {
   )
 }
 
-function ConversationHistory({ messages, isProcessing, t, onReplay, activeMessageId, isSpeaking, isPaused, speechT }) {
+function ConversationHistory({ messages, onAnswer, disabled, revision, isProcessing, t, onReplay, activeMessageId, isSpeaking, isPaused, speechT }) {
   const bottomRef = useRef(null)
+  const follow = useRef(true)
   const latestAssistantMessage = [...messages].reverse().find((message) => message.role === 'assistant')
   const label = message => t.routes?.[message.route] ?? (message.isMock ? t.backendMockLabel : t.liveAiLabel)
   const responseModeLabel = latestAssistantMessage
@@ -53,13 +55,16 @@ function ConversationHistory({ messages, isProcessing, t, onReplay, activeMessag
     : t.responseModePending
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
+    const list = bottomRef.current?.parentElement
+    if (list && follow.current) list.scrollTop = list.scrollHeight
   }, [messages, isProcessing])
 
   return (
     <section className="conversation-section" aria-labelledby="conversation-heading">
       <ConversationHeading key={messages.at(-1)?.id} messages={messages} t={t} responseModeLabel={responseModeLabel} />
-      <div className="conversation-history" aria-live="polite" aria-relevant="additions text">
+      <div className="conversation-history" onScroll={({ currentTarget: list }) => {
+        follow.current = list.scrollHeight - list.scrollTop - list.clientHeight < 50
+      }} aria-live="polite" aria-relevant="additions text">
         <article className="message-row assistant-message">
           <span className="message-avatar assistant-avatar" aria-hidden="true">J</span>
           <div className="message-content">
@@ -75,6 +80,14 @@ function ConversationHistory({ messages, isProcessing, t, onReplay, activeMessag
             <div className={`message-content${message.id === activeMessageId && isSpeaking ? ' message-speaking' : ''}`}>
               <span className="message-author">{message.role === 'assistant' ? t.assistantLabel : t.youLabel}</span>
               <p>{message.text}</p>
+              {isCurrentQuestion(messages, message, revision, isProcessing) && (
+                  <div className="answer-options" role="group" aria-label={message.text}>
+                    {message.expected.options.map(option => (
+                      <button key={option.value} type="button" disabled={disabled}
+                        onClick={() => onAnswer(message.expected, option)}>{option.label}</button>
+                    ))}
+                  </div>
+                )}
               {message.role === 'citizen' && message.delivery === 'failed' && (
                 <span className="message-delivery-error">{t.messageFailed}</span>
               )}

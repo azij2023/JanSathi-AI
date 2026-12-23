@@ -40,7 +40,8 @@ function VoiceAssistant({ language, t, settings }) {
   const seenAssistantMessagesRef = useRef(new Set(messages.filter((message) => message.role === 'assistant').map((message) => message.id)))
   const pendingAutoSpeechRef = useRef(null)
   const previousLanguageRef = useRef(language)
-  const voice = useVoiceRecorder()
+  const expectedKind = messages.at(-1)?.expected?.kind
+  const voice = useVoiceRecorder(['student_status', 'status_confirmation', 'document_availability', 'confirmation'].includes(expectedKind))
   const busy = ['requesting', 'recording', 'processing'].includes(voice.status)
   const speech = useSpeechSynthesis()
   const stopSpeech = speech.stop
@@ -115,6 +116,14 @@ function VoiceAssistant({ language, t, settings }) {
       speakSpeech(message.text, message.language || language, { messageId: message.id })
     }
   }, [autoSpeak, language, speakSpeech, speech.availableVoices, voice.status])
+
+  function chooseAnswer(question, option) {
+    if (busy || isProcessing || progressBusy || messages.at(-1)?.expected !== question) return
+    if (sendMessage(option.label, replyLanguage, { question_id: question.question_id, value: option.value })) {
+      voice.clearTranscript()
+      setPendingTranscript(null)
+    }
+  }
 
   function handleSubmit(event) {
     event?.preventDefault()
@@ -257,19 +266,23 @@ function VoiceAssistant({ language, t, settings }) {
           <span className="voice-status-dot" aria-hidden="true" />{statusText}
         </span>
         <RecognitionReview display={settings.display} language={language} voice={voice} pending={pendingTranscript} />
+        {voice.canRetryEnglish && !pendingTranscript && (
+          <button type="button" className="speech-settings-button english-retry"
+            onClick={() => voice.retryHindi('english')}>{voiceT.englishRetry}</button>
+        )}
         {busy && (
           <Button className="voice-cancel-button" icon={X} onClick={voice.cancelRecording}>{voiceT.cancel}</Button>
         )}
         {pendingTranscript && (
           <div className="voice-notice" role="status">
-            <p>{voiceT.pendingTranscript}</p>
+            <p>{voice.alternative ? voiceT.compare : voiceT.pendingTranscript}</p>
             <blockquote>{pendingTranscript}</blockquote>
             <div className="transcript-actions">
               <Button onClick={usePendingTranscript}>{voiceT.useTranscript}</Button>
-              <Button onClick={appendPending} disabled={!!append.error}>{voiceT.append}</Button>
+              {!voice.alternative && <Button onClick={appendPending} disabled={!!append.error}>{voiceT.append}</Button>}
               <Button onClick={keepCurrentDraft}>{voiceT.keepDraft}</Button>
             </div>
-            {append.error && <p>{append.error === 'duplicate' ? voiceT.duplicate : t.tooLong}</p>}
+            {!voice.alternative && append.error && <p>{append.error === 'duplicate' ? voiceT.duplicate : t.tooLong}</p>}
           </div>
         )}
         {undoDraft !== null && !busy && !pendingTranscript && (
@@ -332,6 +345,9 @@ function VoiceAssistant({ language, t, settings }) {
       </div>
       <ConversationHistory
         messages={messages}
+        onAnswer={chooseAnswer}
+        disabled={busy || progressBusy}
+        revision={saved?.revision ?? null}
         isProcessing={isProcessing}
         t={t}
         onReplay={replayMessage}

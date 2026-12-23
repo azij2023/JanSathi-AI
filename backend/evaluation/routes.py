@@ -153,3 +153,14 @@ def context_results() -> dict[str, ContextRun]:
                 for key in ("before", "results", "revised")}
     except ValueError:
         raise HTTPException(503, "Context measurements unavailable") from None
+
+
+@router.get("/recovery")
+def recovery_results() -> dict:
+    try:
+        runs = {key: artifact("step19_7d_" + key)["summary"]
+                for key in ("before", "results", "journeys")}
+        runs["audio"] = artifact("step19_7d_audio")["metrics"]
+        return runs
+    except (KeyError, TypeError):
+        raise HTTPException(503, "Recovery measurements unavailable") from None

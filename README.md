@@ -462,3 +462,7 @@ Open the [dashboard guide](docs/EVALUATION_DASHBOARD.md) for setup, screenshots 
 Explore the existing NetworkX graph, follow citations and inspect 13 recorded synthetic LangGraph scenarios. The dashboard compares retrieval methods, displays measured benchmark limitations and retains earlier failures. The flag defaults to off. Production builds exclude the interactive dashboard. The evaluation endpoints read only bundled fictional knowledge and synthetic artifacts.
 
 ![Step 18 evaluation overview](docs/evaluation/overview.png)
+
+## Step 19.7D · Short-answer recovery
+
+In the local fictional demo, try the enrollment question, review an uncertain transcript or use a suggested answer. The new benchmark includes held-out misses and separate voice and assisted results. See [methods, results and limitations](docs/CONVERSATION_RECOVERY.md).

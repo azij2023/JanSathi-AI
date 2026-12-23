@@ -132,3 +132,7 @@ python evaluation/verify_step19_7c_browser.py lab
 ```
 
 The check mode prints scores without writing benchmark files. The before, results and revised modes create new files exclusively. For baseline reproduction copy the runner, cases and profiler to a separate b3dc2dd checkout with the same local resources. Browser and audio scripts regenerate their own Step 19.7C evidence. No original speech recording is stored.
+
+## Step 19.7D · Short-answer recovery
+
+Enrollment proposals are scoped to school attendance. Short replies are resolved against the pending field. A negative answer to a proposed interpretation reopens the choices. A proof identity check cannot establish possession. See [methods, results and limitations](CONVERSATION_RECOVERY.md).

@@ -17,6 +17,7 @@ from backend.reports.summaries import build_spoken_summary
 from backend.workflow.memory import SessionUnavailable
 from backend.workflow.service import Workflow
 from backend.workflow.state import Language
+from backend.workflow.suggestions import Selection, Expected, StaleChoice, expected
 
 BASE = "/api/v1/demo"
 COOKIE = "jansathi_demo_owner"
@@ -63,6 +64,7 @@ class View(SessionRef):
 
 
 class Message(View):
+    selection: Selection | None = None
     message: Annotated[str, StringConstraints(min_length=1, max_length=2000, strip_whitespace=True)]
 
 
@@ -90,6 +92,7 @@ class Journey(Record):
 
 
 class Reply(View):
+    expected_answer: Expected | None = None
     response: str
     journey: Journey
 
@@ -208,7 +211,10 @@ async def report(request: Request, ref: View) -> CaseFile:
 async def chat(request: Request, message: Message) -> Reply:
     key, entry = bound(request, message)
     try:
-        turn = await workflow.run(key, message.message, message.language, message.session_id)
+        turn = await workflow.run(key, message.message, message.language, message.session_id,
+                                  selection=message.selection)
+    except StaleChoice:
+        raise HTTPException(409, "Question changed") from None
     except SessionUnavailable:
         raise HTTPException(404, "Demo session unavailable") from None
     case, choices, evidence = await project(key, entry, message, turn.turn_id)
@@ -222,7 +228,7 @@ async def chat(request: Request, message: Message) -> Reply:
         pending_confirmations=["marks_percentage"] if turn.pending_field == "exam_context" else turn.confirmation_fields,
         pending_field=turn.pending_field,
         question=turn.pending_question, report_available=True, report=case)
-    return Reply(session_id=turn.session_id, language=message.language, response=turn.assistant_response, journey=journey)
+    return Reply(expected_answer=expected(turn), session_id=turn.session_id, language=message.language, response=turn.assistant_response, journey=journey)
 
 
 router.include_router(demo)

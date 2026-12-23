@@ -365,7 +365,11 @@ def extract_document_states(message: str, matches=None):
         received_now = len(document_matches) == 1 and re.fullmatch(
             r"\s*(?:lekin ab mil gay[ai](?: hai)?|लेकिन अब मिल ग[यई]ा?(?: है)?|but now i (?:have|got) it)[.!। ]*",
             message[clause_end:], re.I)
-        if received_now and not uncertain:
+        expired_now = len(document_matches)==1 and re.fullmatch(
+            r"\s*lekin (?:ab )?expire ho gaya(?: hai)?[.। ]*",message[clause_end:],re.I)
+        if expired_now and not uncertain:
+            state = "expired"
+        elif received_now and not uncertain:
             state = "available"
         elif uncertain or re.search(r"\b(?:not|haven't|never) (?:yet )?applied\b", clause, re.I):
             state = "unknown"

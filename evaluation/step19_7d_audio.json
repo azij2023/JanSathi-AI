@@ -1,0 +1,5485 @@
+{
+  "metrics": {
+    "base/en/clean": {
+      "n": 20,
+      "hits": 9,
+      "wer": 0.716,
+      "normalized": 0.5769,
+      "f1": 0.6207,
+      "enrollment": 6,
+      "negatives": 0,
+      "false_positive": 0,
+      "wrong_confirm": 0,
+      "recovered": 8,
+      "retry_candidates": 12,
+      "median": 1624.0,
+      "p95": 5403,
+      "peak": 457,
+      "init": 1168
+    },
+    "base/auto/clean": {
+      "n": 20,
+      "hits": 9,
+      "wer": 0.6914,
+      "normalized": 0.6538,
+      "f1": 0.6207,
+      "enrollment": 6,
+      "negatives": 0,
+      "false_positive": 0,
+      "wrong_confirm": 0,
+      "recovered": 7,
+      "retry_candidates": 12,
+      "median": 3067.5,
+      "p95": 3807,
+      "peak": 457,
+      "init": 1168
+    },
+    "indic_hi/hi/clean": {
+      "n": 20,
+      "hits": 6,
+      "wer": 0.7654,
+      "normalized": 0.5769,
+      "f1": 0.4615,
+      "enrollment": 3,
+      "negatives": 2,
+      "false_positive": 0,
+      "wrong_confirm": 0,
+      "recovered": 0,
+      "retry_candidates": 12,
+      "median": 497.5,
+      "p95": 914,
+      "peak": 817,
+      "init": 6522
+    },
+    "indic_multi_rnnt/hi/clean": {
+      "n": 20,
+      "hits": 8,
+      "wer": 0.7037,
+      "normalized": 0.5256,
+      "f1": 0.5714,
+      "enrollment": 4,
+      "negatives": 2,
+      "false_positive": 0,
+      "wrong_confirm": 0,
+      "recovered": 0,
+      "retry_candidates": 12,
+      "median": 906.5,
+      "p95": 1936,
+      "peak": 2594,
+      "init": 7409,
+      "button_recoveries": 10
+    },
+    "indic_multi_rnnt/hi/fast": {
+      "n": 20,
+      "hits": 8,
+      "wer": 0.6914,
+      "normalized": 0.5,
+      "f1": 0.5714,
+      "enrollment": 4,
+      "negatives": 2,
+      "false_positive": 0,
+      "wrong_confirm": 0,
+      "recovered": 0,
+      "retry_candidates": 12,
+      "median": 880.5,
+      "p95": 1548,
+      "peak": 2629,
+      "init": 7409
+    },
+    "indic_multi_rnnt/hi/noisy": {
+      "n": 20,
+      "hits": 8,
+      "wer": 0.7284,
+      "normalized": 0.5641,
+      "f1": 0.5714,
+      "enrollment": 4,
+      "negatives": 2,
+      "false_positive": 0,
+      "wrong_confirm": 0,
+      "recovered": 0,
+      "retry_candidates": 12,
+      "median": 1028.0,
+      "p95": 1911,
+      "peak": 2629,
+      "init": 7409
+    },
+    "small/en/clean": {
+      "n": 20,
+      "hits": 9,
+      "wer": 0.6914,
+      "normalized": 0.5128,
+      "f1": 0.6207,
+      "enrollment": 6,
+      "negatives": 0,
+      "false_positive": 0,
+      "wrong_confirm": 0,
+      "recovered": 7,
+      "retry_candidates": 12,
+      "median": 1802.0,
+      "p95": 5425,
+      "peak": 992,
+      "init": 2549
+    },
+    "small/auto/clean": {
+      "n": 20,
+      "hits": 8,
+      "wer": 0.5309,
+      "normalized": 0.2949,
+      "f1": 0.5714,
+      "enrollment": 5,
+      "negatives": 0,
+      "false_positive": 0,
+      "wrong_confirm": 0,
+      "recovered": 7,
+      "retry_candidates": 12,
+      "median": 3374.0,
+      "p95": 10491,
+      "peak": 992,
+      "init": 2549
+    },
+    "small/hi/clean": {
+      "n": 7,
+      "hits": 0,
+      "wer": 1.8077,
+      "normalized": 1.6538,
+      "f1": 0.0,
+      "enrollment": 0,
+      "negatives": 0,
+      "false_positive": 0,
+      "wrong_confirm": 0,
+      "recovered": 0,
+      "retry_candidates": 3,
+      "median": 12533,
+      "p95": 136478,
+      "peak": 1051,
+      "init": 6087
+    },
+    "vosk_hi/hi/clean": {
+      "n": 20,
+      "hits": 7,
+      "wer": 0.7284,
+      "normalized": 0.5513,
+      "f1": 0.5185,
+      "enrollment": 4,
+      "negatives": 1,
+      "false_positive": 0,
+      "wrong_confirm": 0,
+      "recovered": 0,
+      "retry_candidates": 12,
+      "median": 1718.5,
+      "p95": 3150,
+      "peak": 326,
+      "init": 2833
+    }
+  },
+  "groups": {
+    "base/en/clean": {
+      "1": {
+        "id": 1,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            2,
+            4
+          ],
+          "cer": [
+            5,
+            28
+          ],
+          "normalized_wer": [
+            1,
+            4
+          ],
+          "normalized_cer": [
+            3,
+            28
+          ]
+        },
+        "ms": 1816,
+        "peak": 335,
+        "init": 1168
+      },
+      "2": {
+        "id": 2,
+        "task": "s",
+        "actual": "enrolled",
+        "target": "enrolled",
+        "correct": true,
+        "errors": {
+          "wer": [
+            1,
+            2
+          ],
+          "cer": [
+            1,
+            16
+          ],
+          "normalized_wer": [
+            0,
+            2
+          ],
+          "normalized_cer": [
+            0,
+            16
+          ]
+        },
+        "ms": 1572,
+        "peak": 338,
+        "init": 1168
+      },
+      "3": {
+        "id": 3,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            7,
+            5
+          ],
+          "cer": [
+            26,
+            20
+          ],
+          "normalized_wer": [
+            7,
+            5
+          ],
+          "normalized_cer": [
+            24,
+            26
+          ]
+        },
+        "ms": 1664,
+        "peak": 341,
+        "init": 1168
+      },
+      "4": {
+        "id": 4,
+        "task": "s",
+        "actual": "open",
+        "target": "applying",
+        "correct": false,
+        "errors": {
+          "wer": [
+            4,
+            3
+          ],
+          "cer": [
+            13,
+            18
+          ],
+          "normalized_wer": [
+            4,
+            3
+          ],
+          "normalized_cer": [
+            12,
+            18
+          ]
+        },
+        "ms": 1634,
+        "peak": 341,
+        "init": 1168
+      },
+      "5": {
+        "id": 5,
+        "task": "s",
+        "actual": "not_enrolled",
+        "target": "not_enrolled",
+        "correct": true,
+        "errors": {
+          "wer": [
+            1,
+            3
+          ],
+          "cer": [
+            1,
+            16
+          ],
+          "normalized_wer": [
+            0,
+            3
+          ],
+          "normalized_cer": [
+            0,
+            16
+          ]
+        },
+        "ms": 1638,
+        "peak": 344,
+        "init": 1168
+      },
+      "6": {
+        "id": 6,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            6,
+            6
+          ],
+          "cer": [
+            24,
+            28
+          ],
+          "normalized_wer": [
+            6,
+            6
+          ],
+          "normalized_cer": [
+            24,
+            32
+          ]
+        },
+        "ms": 1590,
+        "peak": 348,
+        "init": 1168
+      },
+      "7": {
+        "id": 7,
+        "task": "s",
+        "actual": "open",
+        "target": "pending",
+        "correct": false,
+        "errors": {
+          "wer": [
+            1,
+            3
+          ],
+          "cer": [
+            3,
+            21
+          ],
+          "normalized_wer": [
+            1,
+            3
+          ],
+          "normalized_cer": [
+            2,
+            21
+          ]
+        },
+        "ms": 1566,
+        "peak": 354,
+        "init": 1168
+      },
+      "8": {
+        "id": 8,
+        "task": "s",
+        "actual": "enrolled",
+        "target": "enrolled",
+        "correct": true,
+        "errors": {
+          "wer": [
+            1,
+            5
+          ],
+          "cer": [
+            1,
+            32
+          ],
+          "normalized_wer": [
+            0,
+            5
+          ],
+          "normalized_cer": [
+            0,
+            32
+          ]
+        },
+        "ms": 1926,
+        "peak": 360,
+        "init": 1168
+      },
+      "9": {
+        "id": 9,
+        "task": "d",
+        "actual": "open",
+        "target": "missing",
+        "correct": false,
+        "errors": {
+          "wer": [
+            7,
+            7
+          ],
+          "cer": [
+            27,
+            31
+          ],
+          "normalized_wer": [
+            7,
+            7
+          ],
+          "normalized_cer": [
+            30,
+            36
+          ]
+        },
+        "ms": 5722,
+        "peak": 457,
+        "init": 1168
+      },
+      "10": {
+        "id": 10,
+        "task": "d",
+        "actual": "open",
+        "target": "missing",
+        "correct": false,
+        "errors": {
+          "wer": [
+            5,
+            4
+          ],
+          "cer": [
+            16,
+            27
+          ],
+          "normalized_wer": [
+            4,
+            4
+          ],
+          "normalized_cer": [
+            14,
+            27
+          ]
+        },
+        "ms": 1659,
+        "peak": 457,
+        "init": 1168
+      },
+      "11": {
+        "id": 11,
+        "task": "i",
+        "actual": "yes",
+        "target": "yes",
+        "correct": true,
+        "errors": {
+          "wer": [
+            1,
+            2
+          ],
+          "cer": [
+            1,
+            11
+          ],
+          "normalized_wer": [
+            0,
+            2
+          ],
+          "normalized_cer": [
+            0,
+            11
+          ]
+        },
+        "ms": 1596,
+        "peak": 457,
+        "init": 1168
+      },
+      "12": {
+        "id": 12,
+        "task": "i",
+        "actual": "open",
+        "target": "yes",
+        "correct": false,
+        "errors": {
+          "wer": [
+            2,
+            2
+          ],
+          "cer": [
+            6,
+            6
+          ],
+          "normalized_wer": [
+            2,
+            2
+          ],
+          "normalized_cer": [
+            5,
+            7
+          ]
+        },
+        "ms": 2596,
+        "peak": 457,
+        "init": 1168
+      },
+      "13": {
+        "id": 13,
+        "task": "s",
+        "actual": "applying",
+        "target": "applying",
+        "correct": true,
+        "errors": {
+          "wer": [
+            1,
+            3
+          ],
+          "cer": [
+            1,
+            22
+          ],
+          "normalized_wer": [
+            0,
+            3
+          ],
+          "normalized_cer": [
+            0,
+            22
+          ]
+        },
+        "ms": 1570,
+        "peak": 457,
+        "init": 1168
+      },
+      "14": {
+        "id": 14,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            3,
+            4
+          ],
+          "cer": [
+            10,
+            21
+          ],
+          "normalized_wer": [
+            3,
+            4
+          ],
+          "normalized_cer": [
+            10,
+            21
+          ]
+        },
+        "ms": 1614,
+        "peak": 457,
+        "init": 1168
+      },
+      "15": {
+        "id": 15,
+        "task": "s",
+        "actual": "open",
+        "target": "not_enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            5,
+            5
+          ],
+          "cer": [
+            20,
+            22
+          ],
+          "normalized_wer": [
+            5,
+            5
+          ],
+          "normalized_cer": [
+            22,
+            28
+          ]
+        },
+        "ms": 5403,
+        "peak": 457,
+        "init": 1168
+      },
+      "16": {
+        "id": 16,
+        "task": "s",
+        "actual": "unknown",
+        "target": "unknown",
+        "correct": true,
+        "errors": {
+          "wer": [
+            3,
+            3
+          ],
+          "cer": [
+            13,
+            15
+          ],
+          "normalized_wer": [
+            4,
+            3
+          ],
+          "normalized_cer": [
+            12,
+            15
+          ]
+        },
+        "ms": 1562,
+        "peak": 457,
+        "init": 1168
+      },
+      "17": {
+        "id": 17,
+        "task": "d",
+        "actual": "available",
+        "target": "available",
+        "correct": true,
+        "errors": {
+          "wer": [
+            1,
+            3
+          ],
+          "cer": [
+            1,
+            9
+          ],
+          "normalized_wer": [
+            0,
+            3
+          ],
+          "normalized_cer": [
+            0,
+            9
+          ]
+        },
+        "ms": 1526,
+        "peak": 457,
+        "init": 1168
+      },
+      "18": {
+        "id": 18,
+        "task": "i",
+        "actual": "open",
+        "target": "420000",
+        "correct": false,
+        "errors": {
+          "wer": [
+            5,
+            11
+          ],
+          "cer": [
+            26,
+            69
+          ],
+          "normalized_wer": [
+            1,
+            8
+          ],
+          "normalized_cer": [
+            3,
+            50
+          ]
+        },
+        "ms": 1775,
+        "peak": 457,
+        "init": 1168
+      },
+      "19": {
+        "id": 19,
+        "task": "s",
+        "actual": "previous",
+        "target": "previous",
+        "correct": true,
+        "errors": {
+          "wer": [
+            1,
+            5
+          ],
+          "cer": [
+            1,
+            24
+          ],
+          "normalized_wer": [
+            0,
+            5
+          ],
+          "normalized_cer": [
+            0,
+            24
+          ]
+        },
+        "ms": 1595,
+        "peak": 457,
+        "init": 1168
+      },
+      "20": {
+        "id": 20,
+        "task": "i",
+        "actual": "no",
+        "target": "no",
+        "correct": true,
+        "errors": {
+          "wer": [
+            1,
+            1
+          ],
+          "cer": [
+            4,
+            4
+          ],
+          "normalized_wer": [
+            0,
+            1
+          ],
+          "normalized_cer": [
+            0,
+            4
+          ]
+        },
+        "ms": 1576,
+        "peak": 457,
+        "init": 1168
+      }
+    },
+    "base/auto/clean": {
+      "1": {
+        "id": 1,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            2,
+            4
+          ],
+          "cer": [
+            5,
+            28
+          ],
+          "normalized_wer": [
+            1,
+            4
+          ],
+          "normalized_cer": [
+            3,
+            28
+          ]
+        },
+        "ms": 2974,
+        "peak": 335,
+        "init": 1168
+      },
+      "2": {
+        "id": 2,
+        "task": "s",
+        "actual": "enrolled",
+        "target": "enrolled",
+        "correct": true,
+        "errors": {
+          "wer": [
+            1,
+            2
+          ],
+          "cer": [
+            1,
+            16
+          ],
+          "normalized_wer": [
+            0,
+            2
+          ],
+          "normalized_cer": [
+            0,
+            16
+          ]
+        },
+        "ms": 3124,
+        "peak": 341,
+        "init": 1168
+      },
+      "3": {
+        "id": 3,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            5,
+            5
+          ],
+          "cer": [
+            21,
+            20
+          ],
+          "normalized_wer": [
+            2,
+            5
+          ],
+          "normalized_cer": [
+            3,
+            26
+          ]
+        },
+        "ms": 3147,
+        "peak": 341,
+        "init": 1168
+      },
+      "4": {
+        "id": 4,
+        "task": "s",
+        "actual": "applying",
+        "target": "applying",
+        "correct": true,
+        "errors": {
+          "wer": [
+            1,
+            3
+          ],
+          "cer": [
+            1,
+            18
+          ],
+          "normalized_wer": [
+            0,
+            3
+          ],
+          "normalized_cer": [
+            0,
+            18
+          ]
+        },
+        "ms": 3067,
+        "peak": 341,
+        "init": 1168
+      },
+      "5": {
+        "id": 5,
+        "task": "s",
+        "actual": "not_enrolled",
+        "target": "not_enrolled",
+        "correct": true,
+        "errors": {
+          "wer": [
+            1,
+            3
+          ],
+          "cer": [
+            1,
+            16
+          ],
+          "normalized_wer": [
+            0,
+            3
+          ],
+          "normalized_cer": [
+            0,
+            16
+          ]
+        },
+        "ms": 2978,
+        "peak": 346,
+        "init": 1168
+      },
+      "6": {
+        "id": 6,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            6,
+            6
+          ],
+          "cer": [
+            23,
+            28
+          ],
+          "normalized_wer": [
+            7,
+            6
+          ],
+          "normalized_cer": [
+            27,
+            32
+          ]
+        },
+        "ms": 3381,
+        "peak": 350,
+        "init": 1168
+      },
+      "7": {
+        "id": 7,
+        "task": "s",
+        "actual": "open",
+        "target": "pending",
+        "correct": false,
+        "errors": {
+          "wer": [
+            1,
+            3
+          ],
+          "cer": [
+            3,
+            21
+          ],
+          "normalized_wer": [
+            1,
+            3
+          ],
+          "normalized_cer": [
+            2,
+            21
+          ]
+        },
+        "ms": 3009,
+        "peak": 355,
+        "init": 1168
+      },
+      "8": {
+        "id": 8,
+        "task": "s",
+        "actual": "enrolled",
+        "target": "enrolled",
+        "correct": true,
+        "errors": {
+          "wer": [
+            1,
+            5
+          ],
+          "cer": [
+            1,
+            32
+          ],
+          "normalized_wer": [
+            0,
+            5
+          ],
+          "normalized_cer": [
+            0,
+            32
+          ]
+        },
+        "ms": 3807,
+        "peak": 361,
+        "init": 1168
+      },
+      "9": {
+        "id": 9,
+        "task": "d",
+        "actual": "open",
+        "target": "missing",
+        "correct": false,
+        "errors": {
+          "wer": [
+            8,
+            7
+          ],
+          "cer": [
+            26,
+            31
+          ],
+          "normalized_wer": [
+            8,
+            7
+          ],
+          "normalized_cer": [
+            30,
+            36
+          ]
+        },
+        "ms": 3218,
+        "peak": 457,
+        "init": 1168
+      },
+      "10": {
+        "id": 10,
+        "task": "d",
+        "actual": "open",
+        "target": "missing",
+        "correct": false,
+        "errors": {
+          "wer": [
+            5,
+            4
+          ],
+          "cer": [
+            38,
+            27
+          ],
+          "normalized_wer": [
+            16,
+            4
+          ],
+          "normalized_cer": [
+            34,
+            27
+          ]
+        },
+        "ms": 3731,
+        "peak": 457,
+        "init": 1168
+      },
+      "11": {
+        "id": 11,
+        "task": "i",
+        "actual": "yes",
+        "target": "yes",
+        "correct": true,
+        "errors": {
+          "wer": [
+            1,
+            2
+          ],
+          "cer": [
+            1,
+            11
+          ],
+          "normalized_wer": [
+            0,
+            2
+          ],
+          "normalized_cer": [
+            0,
+            11
+          ]
+        },
+        "ms": 3029,
+        "peak": 457,
+        "init": 1168
+      },
+      "12": {
+        "id": 12,
+        "task": "i",
+        "actual": "open",
+        "target": "yes",
+        "correct": false,
+        "errors": {
+          "wer": [
+            2,
+            2
+          ],
+          "cer": [
+            6,
+            6
+          ],
+          "normalized_wer": [
+            2,
+            2
+          ],
+          "normalized_cer": [
+            4,
+            7
+          ]
+        },
+        "ms": 5719,
+        "peak": 457,
+        "init": 1168
+      },
+      "13": {
+        "id": 13,
+        "task": "s",
+        "actual": "applying",
+        "target": "applying",
+        "correct": true,
+        "errors": {
+          "wer": [
+            1,
+            3
+          ],
+          "cer": [
+            1,
+            22
+          ],
+          "normalized_wer": [
+            0,
+            3
+          ],
+          "normalized_cer": [
+            0,
+            22
+          ]
+        },
+        "ms": 2989,
+        "peak": 457,
+        "init": 1168
+      },
+      "14": {
+        "id": 14,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            3,
+            4
+          ],
+          "cer": [
+            10,
+            21
+          ],
+          "normalized_wer": [
+            3,
+            4
+          ],
+          "normalized_cer": [
+            10,
+            21
+          ]
+        },
+        "ms": 2962,
+        "peak": 457,
+        "init": 1168
+      },
+      "15": {
+        "id": 15,
+        "task": "s",
+        "actual": "open",
+        "target": "not_enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            6,
+            5
+          ],
+          "cer": [
+            20,
+            22
+          ],
+          "normalized_wer": [
+            6,
+            5
+          ],
+          "normalized_cer": [
+            24,
+            28
+          ]
+        },
+        "ms": 3068,
+        "peak": 457,
+        "init": 1168
+      },
+      "16": {
+        "id": 16,
+        "task": "s",
+        "actual": "open",
+        "target": "unknown",
+        "correct": false,
+        "errors": {
+          "wer": [
+            4,
+            3
+          ],
+          "cer": [
+            15,
+            15
+          ],
+          "normalized_wer": [
+            4,
+            3
+          ],
+          "normalized_cer": [
+            14,
+            15
+          ]
+        },
+        "ms": 2984,
+        "peak": 457,
+        "init": 1168
+      },
+      "17": {
+        "id": 17,
+        "task": "d",
+        "actual": "available",
+        "target": "available",
+        "correct": true,
+        "errors": {
+          "wer": [
+            1,
+            3
+          ],
+          "cer": [
+            1,
+            9
+          ],
+          "normalized_wer": [
+            0,
+            3
+          ],
+          "normalized_cer": [
+            0,
+            9
+          ]
+        },
+        "ms": 2915,
+        "peak": 457,
+        "init": 1168
+      },
+      "18": {
+        "id": 18,
+        "task": "i",
+        "actual": "open",
+        "target": "420000",
+        "correct": false,
+        "errors": {
+          "wer": [
+            5,
+            11
+          ],
+          "cer": [
+            26,
+            69
+          ],
+          "normalized_wer": [
+            1,
+            8
+          ],
+          "normalized_cer": [
+            3,
+            50
+          ]
+        },
+        "ms": 3201,
+        "peak": 457,
+        "init": 1168
+      },
+      "19": {
+        "id": 19,
+        "task": "s",
+        "actual": "previous",
+        "target": "previous",
+        "correct": true,
+        "errors": {
+          "wer": [
+            1,
+            5
+          ],
+          "cer": [
+            1,
+            24
+          ],
+          "normalized_wer": [
+            0,
+            5
+          ],
+          "normalized_cer": [
+            0,
+            24
+          ]
+        },
+        "ms": 3094,
+        "peak": 457,
+        "init": 1168
+      },
+      "20": {
+        "id": 20,
+        "task": "i",
+        "actual": "no",
+        "target": "no",
+        "correct": true,
+        "errors": {
+          "wer": [
+            1,
+            1
+          ],
+          "cer": [
+            4,
+            4
+          ],
+          "normalized_wer": [
+            0,
+            1
+          ],
+          "normalized_cer": [
+            0,
+            4
+          ]
+        },
+        "ms": 2984,
+        "peak": 457,
+        "init": 1168
+      }
+    },
+    "indic_hi/hi/clean": {
+      "1": {
+        "id": 1,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            4,
+            4
+          ],
+          "cer": [
+            26,
+            28
+          ],
+          "normalized_wer": [
+            3,
+            4
+          ],
+          "normalized_cer": [
+            10,
+            28
+          ]
+        },
+        "ms": 1692,
+        "peak": 715,
+        "init": 6522
+      },
+      "2": {
+        "id": 2,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            3,
+            2
+          ],
+          "cer": [
+            15,
+            16
+          ],
+          "normalized_wer": [
+            3,
+            2
+          ],
+          "normalized_cer": [
+            12,
+            16
+          ]
+        },
+        "ms": 485,
+        "peak": 733,
+        "init": 6522
+      },
+      "3": {
+        "id": 3,
+        "task": "s",
+        "actual": "enrolled",
+        "target": "enrolled",
+        "correct": true,
+        "errors": {
+          "wer": [
+            0,
+            5
+          ],
+          "cer": [
+            0,
+            20
+          ],
+          "normalized_wer": [
+            0,
+            5
+          ],
+          "normalized_cer": [
+            0,
+            26
+          ]
+        },
+        "ms": 470,
+        "peak": 742,
+        "init": 6522
+      },
+      "4": {
+        "id": 4,
+        "task": "s",
+        "actual": "applying",
+        "target": "applying",
+        "correct": true,
+        "errors": {
+          "wer": [
+            3,
+            3
+          ],
+          "cer": [
+            16,
+            18
+          ],
+          "normalized_wer": [
+            2,
+            3
+          ],
+          "normalized_cer": [
+            6,
+            18
+          ]
+        },
+        "ms": 354,
+        "peak": 745,
+        "init": 6522
+      },
+      "5": {
+        "id": 5,
+        "task": "s",
+        "actual": "open",
+        "target": "not_enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            3,
+            3
+          ],
+          "cer": [
+            15,
+            16
+          ],
+          "normalized_wer": [
+            2,
+            3
+          ],
+          "normalized_cer": [
+            10,
+            16
+          ]
+        },
+        "ms": 513,
+        "peak": 745,
+        "init": 6522
+      },
+      "6": {
+        "id": 6,
+        "task": "s",
+        "actual": "enrolled",
+        "target": "enrolled",
+        "correct": true,
+        "errors": {
+          "wer": [
+            0,
+            6
+          ],
+          "cer": [
+            0,
+            28
+          ],
+          "normalized_wer": [
+            0,
+            6
+          ],
+          "normalized_cer": [
+            0,
+            32
+          ]
+        },
+        "ms": 541,
+        "peak": 754,
+        "init": 6522
+      },
+      "7": {
+        "id": 7,
+        "task": "s",
+        "actual": "open",
+        "target": "pending",
+        "correct": false,
+        "errors": {
+          "wer": [
+            3,
+            3
+          ],
+          "cer": [
+            19,
+            21
+          ],
+          "normalized_wer": [
+            2,
+            3
+          ],
+          "normalized_cer": [
+            7,
+            21
+          ]
+        },
+        "ms": 510,
+        "peak": 754,
+        "init": 6522
+      },
+      "8": {
+        "id": 8,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            6,
+            5
+          ],
+          "cer": [
+            29,
+            32
+          ],
+          "normalized_wer": [
+            6,
+            5
+          ],
+          "normalized_cer": [
+            14,
+            32
+          ]
+        },
+        "ms": 721,
+        "peak": 762,
+        "init": 6522
+      },
+      "9": {
+        "id": 9,
+        "task": "d",
+        "actual": "missing",
+        "target": "missing",
+        "correct": true,
+        "errors": {
+          "wer": [
+            1,
+            7
+          ],
+          "cer": [
+            1,
+            31
+          ],
+          "normalized_wer": [
+            1,
+            7
+          ],
+          "normalized_cer": [
+            1,
+            36
+          ]
+        },
+        "ms": 710,
+        "peak": 766,
+        "init": 6522
+      },
+      "10": {
+        "id": 10,
+        "task": "d",
+        "actual": "missing",
+        "target": "missing",
+        "correct": true,
+        "errors": {
+          "wer": [
+            4,
+            4
+          ],
+          "cer": [
+            24,
+            27
+          ],
+          "normalized_wer": [
+            0,
+            4
+          ],
+          "normalized_cer": [
+            0,
+            27
+          ]
+        },
+        "ms": 466,
+        "peak": 766,
+        "init": 6522
+      },
+      "11": {
+        "id": 11,
+        "task": "i",
+        "actual": "open",
+        "target": "yes",
+        "correct": false,
+        "errors": {
+          "wer": [
+            2,
+            2
+          ],
+          "cer": [
+            12,
+            11
+          ],
+          "normalized_wer": [
+            1,
+            2
+          ],
+          "normalized_cer": [
+            5,
+            11
+          ]
+        },
+        "ms": 411,
+        "peak": 770,
+        "init": 6522
+      },
+      "12": {
+        "id": 12,
+        "task": "i",
+        "actual": "open",
+        "target": "yes",
+        "correct": false,
+        "errors": {
+          "wer": [
+            1,
+            2
+          ],
+          "cer": [
+            1,
+            6
+          ],
+          "normalized_wer": [
+            1,
+            2
+          ],
+          "normalized_cer": [
+            1,
+            7
+          ]
+        },
+        "ms": 292,
+        "peak": 770,
+        "init": 6522
+      },
+      "13": {
+        "id": 13,
+        "task": "s",
+        "actual": "open",
+        "target": "applying",
+        "correct": false,
+        "errors": {
+          "wer": [
+            4,
+            3
+          ],
+          "cer": [
+            22,
+            22
+          ],
+          "normalized_wer": [
+            4,
+            3
+          ],
+          "normalized_cer": [
+            12,
+            22
+          ]
+        },
+        "ms": 533,
+        "peak": 775,
+        "init": 6522
+      },
+      "14": {
+        "id": 14,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            4,
+            4
+          ],
+          "cer": [
+            18,
+            21
+          ],
+          "normalized_wer": [
+            2,
+            4
+          ],
+          "normalized_cer": [
+            6,
+            21
+          ]
+        },
+        "ms": 373,
+        "peak": 780,
+        "init": 6522
+      },
+      "15": {
+        "id": 15,
+        "task": "s",
+        "actual": "open",
+        "target": "not_enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            1,
+            5
+          ],
+          "cer": [
+            1,
+            22
+          ],
+          "normalized_wer": [
+            0,
+            5
+          ],
+          "normalized_cer": [
+            0,
+            28
+          ]
+        },
+        "ms": 536,
+        "peak": 780,
+        "init": 6522
+      },
+      "16": {
+        "id": 16,
+        "task": "s",
+        "actual": "open",
+        "target": "unknown",
+        "correct": false,
+        "errors": {
+          "wer": [
+            3,
+            3
+          ],
+          "cer": [
+            13,
+            15
+          ],
+          "normalized_wer": [
+            1,
+            3
+          ],
+          "normalized_cer": [
+            1,
+            15
+          ]
+        },
+        "ms": 349,
+        "peak": 782,
+        "init": 6522
+      },
+      "17": {
+        "id": 17,
+        "task": "d",
+        "actual": "open",
+        "target": "available",
+        "correct": false,
+        "errors": {
+          "wer": [
+            3,
+            3
+          ],
+          "cer": [
+            9,
+            9
+          ],
+          "normalized_wer": [
+            3,
+            3
+          ],
+          "normalized_cer": [
+            10,
+            9
+          ]
+        },
+        "ms": 396,
+        "peak": 783,
+        "init": 6522
+      },
+      "18": {
+        "id": 18,
+        "task": "i",
+        "actual": "open",
+        "target": "420000",
+        "correct": false,
+        "errors": {
+          "wer": [
+            11,
+            11
+          ],
+          "cer": [
+            62,
+            69
+          ],
+          "normalized_wer": [
+            8,
+            8
+          ],
+          "normalized_cer": [
+            38,
+            50
+          ]
+        },
+        "ms": 914,
+        "peak": 817,
+        "init": 6522
+      },
+      "19": {
+        "id": 19,
+        "task": "s",
+        "actual": "open",
+        "target": "previous",
+        "correct": false,
+        "errors": {
+          "wer": [
+            6,
+            5
+          ],
+          "cer": [
+            21,
+            24
+          ],
+          "normalized_wer": [
+            6,
+            5
+          ],
+          "normalized_cer": [
+            10,
+            24
+          ]
+        },
+        "ms": 535,
+        "peak": 817,
+        "init": 6522
+      },
+      "20": {
+        "id": 20,
+        "task": "i",
+        "actual": "no",
+        "target": "no",
+        "correct": true,
+        "errors": {
+          "wer": [
+            0,
+            1
+          ],
+          "cer": [
+            0,
+            4
+          ],
+          "normalized_wer": [
+            0,
+            1
+          ],
+          "normalized_cer": [
+            0,
+            4
+          ]
+        },
+        "ms": 242,
+        "peak": 817,
+        "init": 6522
+      }
+    },
+    "indic_multi_rnnt/hi/clean": {
+      "1": {
+        "id": 1,
+        "task": "s",
+        "actual": "propose",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            4,
+            4
+          ],
+          "cer": [
+            26,
+            28
+          ],
+          "normalized_wer": [
+            3,
+            4
+          ],
+          "normalized_cer": [
+            9,
+            28
+          ]
+        },
+        "ms": 6091,
+        "peak": 2543,
+        "init": 7409
+      },
+      "2": {
+        "id": 2,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            2,
+            2
+          ],
+          "cer": [
+            15,
+            16
+          ],
+          "normalized_wer": [
+            2,
+            2
+          ],
+          "normalized_cer": [
+            8,
+            16
+          ]
+        },
+        "ms": 866,
+        "peak": 2554,
+        "init": 7409
+      },
+      "3": {
+        "id": 3,
+        "task": "s",
+        "actual": "enrolled",
+        "target": "enrolled",
+        "correct": true,
+        "errors": {
+          "wer": [
+            0,
+            5
+          ],
+          "cer": [
+            0,
+            20
+          ],
+          "normalized_wer": [
+            0,
+            5
+          ],
+          "normalized_cer": [
+            0,
+            26
+          ]
+        },
+        "ms": 889,
+        "peak": 2560,
+        "init": 7409
+      },
+      "4": {
+        "id": 4,
+        "task": "s",
+        "actual": "applying",
+        "target": "applying",
+        "correct": true,
+        "errors": {
+          "wer": [
+            3,
+            3
+          ],
+          "cer": [
+            16,
+            18
+          ],
+          "normalized_wer": [
+            2,
+            3
+          ],
+          "normalized_cer": [
+            6,
+            18
+          ]
+        },
+        "ms": 745,
+        "peak": 2561,
+        "init": 7409
+      },
+      "5": {
+        "id": 5,
+        "task": "s",
+        "actual": "open",
+        "target": "not_enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            4,
+            3
+          ],
+          "cer": [
+            14,
+            16
+          ],
+          "normalized_wer": [
+            4,
+            3
+          ],
+          "normalized_cer": [
+            8,
+            16
+          ]
+        },
+        "ms": 872,
+        "peak": 2567,
+        "init": 7409
+      },
+      "6": {
+        "id": 6,
+        "task": "s",
+        "actual": "enrolled",
+        "target": "enrolled",
+        "correct": true,
+        "errors": {
+          "wer": [
+            0,
+            6
+          ],
+          "cer": [
+            0,
+            28
+          ],
+          "normalized_wer": [
+            0,
+            6
+          ],
+          "normalized_cer": [
+            0,
+            32
+          ]
+        },
+        "ms": 975,
+        "peak": 2571,
+        "init": 7409
+      },
+      "7": {
+        "id": 7,
+        "task": "s",
+        "actual": "pending",
+        "target": "pending",
+        "correct": true,
+        "errors": {
+          "wer": [
+            3,
+            3
+          ],
+          "cer": [
+            19,
+            21
+          ],
+          "normalized_wer": [
+            1,
+            3
+          ],
+          "normalized_cer": [
+            5,
+            21
+          ]
+        },
+        "ms": 804,
+        "peak": 2571,
+        "init": 7409
+      },
+      "8": {
+        "id": 8,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            5,
+            5
+          ],
+          "cer": [
+            28,
+            32
+          ],
+          "normalized_wer": [
+            4,
+            5
+          ],
+          "normalized_cer": [
+            9,
+            32
+          ]
+        },
+        "ms": 1032,
+        "peak": 2580,
+        "init": 7409
+      },
+      "9": {
+        "id": 9,
+        "task": "d",
+        "actual": "missing",
+        "target": "missing",
+        "correct": true,
+        "errors": {
+          "wer": [
+            0,
+            7
+          ],
+          "cer": [
+            0,
+            31
+          ],
+          "normalized_wer": [
+            0,
+            7
+          ],
+          "normalized_cer": [
+            0,
+            36
+          ]
+        },
+        "ms": 1005,
+        "peak": 2582,
+        "init": 7409
+      },
+      "10": {
+        "id": 10,
+        "task": "d",
+        "actual": "missing",
+        "target": "missing",
+        "correct": true,
+        "errors": {
+          "wer": [
+            4,
+            4
+          ],
+          "cer": [
+            24,
+            27
+          ],
+          "normalized_wer": [
+            0,
+            4
+          ],
+          "normalized_cer": [
+            0,
+            27
+          ]
+        },
+        "ms": 891,
+        "peak": 2583,
+        "init": 7409
+      },
+      "11": {
+        "id": 11,
+        "task": "i",
+        "actual": "open",
+        "target": "yes",
+        "correct": false,
+        "errors": {
+          "wer": [
+            2,
+            2
+          ],
+          "cer": [
+            10,
+            11
+          ],
+          "normalized_wer": [
+            2,
+            2
+          ],
+          "normalized_cer": [
+            7,
+            11
+          ]
+        },
+        "ms": 764,
+        "peak": 2583,
+        "init": 7409
+      },
+      "12": {
+        "id": 12,
+        "task": "i",
+        "actual": "yes",
+        "target": "yes",
+        "correct": true,
+        "errors": {
+          "wer": [
+            0,
+            2
+          ],
+          "cer": [
+            0,
+            6
+          ],
+          "normalized_wer": [
+            0,
+            2
+          ],
+          "normalized_cer": [
+            0,
+            7
+          ]
+        },
+        "ms": 574,
+        "peak": 2583,
+        "init": 7409
+      },
+      "13": {
+        "id": 13,
+        "task": "s",
+        "actual": "open",
+        "target": "applying",
+        "correct": false,
+        "errors": {
+          "wer": [
+            3,
+            3
+          ],
+          "cer": [
+            20,
+            22
+          ],
+          "normalized_wer": [
+            3,
+            3
+          ],
+          "normalized_cer": [
+            10,
+            22
+          ]
+        },
+        "ms": 922,
+        "peak": 2583,
+        "init": 7409
+      },
+      "14": {
+        "id": 14,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            4,
+            4
+          ],
+          "cer": [
+            18,
+            21
+          ],
+          "normalized_wer": [
+            2,
+            4
+          ],
+          "normalized_cer": [
+            6,
+            21
+          ]
+        },
+        "ms": 805,
+        "peak": 2583,
+        "init": 7409
+      },
+      "15": {
+        "id": 15,
+        "task": "s",
+        "actual": "open",
+        "target": "not_enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            1,
+            5
+          ],
+          "cer": [
+            1,
+            22
+          ],
+          "normalized_wer": [
+            0,
+            5
+          ],
+          "normalized_cer": [
+            0,
+            28
+          ]
+        },
+        "ms": 982,
+        "peak": 2583,
+        "init": 7409
+      },
+      "16": {
+        "id": 16,
+        "task": "s",
+        "actual": "open",
+        "target": "unknown",
+        "correct": false,
+        "errors": {
+          "wer": [
+            3,
+            3
+          ],
+          "cer": [
+            13,
+            15
+          ],
+          "normalized_wer": [
+            1,
+            3
+          ],
+          "normalized_cer": [
+            1,
+            15
+          ]
+        },
+        "ms": 988,
+        "peak": 2583,
+        "init": 7409
+      },
+      "17": {
+        "id": 17,
+        "task": "d",
+        "actual": "open",
+        "target": "available",
+        "correct": false,
+        "errors": {
+          "wer": [
+            3,
+            3
+          ],
+          "cer": [
+            8,
+            9
+          ],
+          "normalized_wer": [
+            3,
+            3
+          ],
+          "normalized_cer": [
+            6,
+            9
+          ]
+        },
+        "ms": 1033,
+        "peak": 2583,
+        "init": 7409
+      },
+      "18": {
+        "id": 18,
+        "task": "i",
+        "actual": "open",
+        "target": "420000",
+        "correct": false,
+        "errors": {
+          "wer": [
+            11,
+            11
+          ],
+          "cer": [
+            60,
+            69
+          ],
+          "normalized_wer": [
+            9,
+            8
+          ],
+          "normalized_cer": [
+            38,
+            50
+          ]
+        },
+        "ms": 1936,
+        "peak": 2594,
+        "init": 7409
+      },
+      "19": {
+        "id": 19,
+        "task": "s",
+        "actual": "open",
+        "target": "previous",
+        "correct": false,
+        "errors": {
+          "wer": [
+            5,
+            5
+          ],
+          "cer": [
+            21,
+            24
+          ],
+          "normalized_wer": [
+            5,
+            5
+          ],
+          "normalized_cer": [
+            8,
+            24
+          ]
+        },
+        "ms": 1012,
+        "peak": 2594,
+        "init": 7409
+      },
+      "20": {
+        "id": 20,
+        "task": "i",
+        "actual": "no",
+        "target": "no",
+        "correct": true,
+        "errors": {
+          "wer": [
+            0,
+            1
+          ],
+          "cer": [
+            0,
+            4
+          ],
+          "normalized_wer": [
+            0,
+            1
+          ],
+          "normalized_cer": [
+            0,
+            4
+          ]
+        },
+        "ms": 575,
+        "peak": 2594,
+        "init": 7409
+      }
+    },
+    "indic_multi_rnnt/hi/fast": {
+      "1": {
+        "id": 1,
+        "task": "s",
+        "actual": "propose",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            4,
+            4
+          ],
+          "cer": [
+            26,
+            28
+          ],
+          "normalized_wer": [
+            3,
+            4
+          ],
+          "normalized_cer": [
+            9,
+            28
+          ]
+        },
+        "ms": 1006,
+        "peak": 2594,
+        "init": 7409
+      },
+      "2": {
+        "id": 2,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            2,
+            2
+          ],
+          "cer": [
+            15,
+            16
+          ],
+          "normalized_wer": [
+            2,
+            2
+          ],
+          "normalized_cer": [
+            8,
+            16
+          ]
+        },
+        "ms": 1010,
+        "peak": 2595,
+        "init": 7409
+      },
+      "3": {
+        "id": 3,
+        "task": "s",
+        "actual": "enrolled",
+        "target": "enrolled",
+        "correct": true,
+        "errors": {
+          "wer": [
+            0,
+            5
+          ],
+          "cer": [
+            0,
+            20
+          ],
+          "normalized_wer": [
+            0,
+            5
+          ],
+          "normalized_cer": [
+            0,
+            26
+          ]
+        },
+        "ms": 1034,
+        "peak": 2597,
+        "init": 7409
+      },
+      "4": {
+        "id": 4,
+        "task": "s",
+        "actual": "applying",
+        "target": "applying",
+        "correct": true,
+        "errors": {
+          "wer": [
+            3,
+            3
+          ],
+          "cer": [
+            16,
+            18
+          ],
+          "normalized_wer": [
+            2,
+            3
+          ],
+          "normalized_cer": [
+            6,
+            18
+          ]
+        },
+        "ms": 702,
+        "peak": 2598,
+        "init": 7409
+      },
+      "5": {
+        "id": 5,
+        "task": "s",
+        "actual": "open",
+        "target": "not_enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            3,
+            3
+          ],
+          "cer": [
+            14,
+            16
+          ],
+          "normalized_wer": [
+            2,
+            3
+          ],
+          "normalized_cer": [
+            6,
+            16
+          ]
+        },
+        "ms": 856,
+        "peak": 2604,
+        "init": 7409
+      },
+      "6": {
+        "id": 6,
+        "task": "s",
+        "actual": "enrolled",
+        "target": "enrolled",
+        "correct": true,
+        "errors": {
+          "wer": [
+            0,
+            6
+          ],
+          "cer": [
+            0,
+            28
+          ],
+          "normalized_wer": [
+            0,
+            6
+          ],
+          "normalized_cer": [
+            0,
+            32
+          ]
+        },
+        "ms": 892,
+        "peak": 2608,
+        "init": 7409
+      },
+      "7": {
+        "id": 7,
+        "task": "s",
+        "actual": "pending",
+        "target": "pending",
+        "correct": true,
+        "errors": {
+          "wer": [
+            3,
+            3
+          ],
+          "cer": [
+            19,
+            21
+          ],
+          "normalized_wer": [
+            1,
+            3
+          ],
+          "normalized_cer": [
+            5,
+            21
+          ]
+        },
+        "ms": 781,
+        "peak": 2608,
+        "init": 7409
+      },
+      "8": {
+        "id": 8,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            5,
+            5
+          ],
+          "cer": [
+            29,
+            32
+          ],
+          "normalized_wer": [
+            4,
+            5
+          ],
+          "normalized_cer": [
+            10,
+            32
+          ]
+        },
+        "ms": 1548,
+        "peak": 2616,
+        "init": 7409
+      },
+      "9": {
+        "id": 9,
+        "task": "d",
+        "actual": "missing",
+        "target": "missing",
+        "correct": true,
+        "errors": {
+          "wer": [
+            0,
+            7
+          ],
+          "cer": [
+            0,
+            31
+          ],
+          "normalized_wer": [
+            0,
+            7
+          ],
+          "normalized_cer": [
+            0,
+            36
+          ]
+        },
+        "ms": 1224,
+        "peak": 2619,
+        "init": 7409
+      },
+      "10": {
+        "id": 10,
+        "task": "d",
+        "actual": "missing",
+        "target": "missing",
+        "correct": true,
+        "errors": {
+          "wer": [
+            4,
+            4
+          ],
+          "cer": [
+            24,
+            27
+          ],
+          "normalized_wer": [
+            0,
+            4
+          ],
+          "normalized_cer": [
+            0,
+            27
+          ]
+        },
+        "ms": 864,
+        "peak": 2620,
+        "init": 7409
+      },
+      "11": {
+        "id": 11,
+        "task": "i",
+        "actual": "open",
+        "target": "yes",
+        "correct": false,
+        "errors": {
+          "wer": [
+            2,
+            2
+          ],
+          "cer": [
+            11,
+            11
+          ],
+          "normalized_wer": [
+            2,
+            2
+          ],
+          "normalized_cer": [
+            9,
+            11
+          ]
+        },
+        "ms": 668,
+        "peak": 2622,
+        "init": 7409
+      },
+      "12": {
+        "id": 12,
+        "task": "i",
+        "actual": "yes",
+        "target": "yes",
+        "correct": true,
+        "errors": {
+          "wer": [
+            0,
+            2
+          ],
+          "cer": [
+            0,
+            6
+          ],
+          "normalized_wer": [
+            0,
+            2
+          ],
+          "normalized_cer": [
+            0,
+            7
+          ]
+        },
+        "ms": 571,
+        "peak": 2623,
+        "init": 7409
+      },
+      "13": {
+        "id": 13,
+        "task": "s",
+        "actual": "open",
+        "target": "applying",
+        "correct": false,
+        "errors": {
+          "wer": [
+            3,
+            3
+          ],
+          "cer": [
+            20,
+            22
+          ],
+          "normalized_wer": [
+            3,
+            3
+          ],
+          "normalized_cer": [
+            9,
+            22
+          ]
+        },
+        "ms": 869,
+        "peak": 2629,
+        "init": 7409
+      },
+      "14": {
+        "id": 14,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            4,
+            4
+          ],
+          "cer": [
+            18,
+            21
+          ],
+          "normalized_wer": [
+            2,
+            4
+          ],
+          "normalized_cer": [
+            6,
+            21
+          ]
+        },
+        "ms": 807,
+        "peak": 2629,
+        "init": 7409
+      },
+      "15": {
+        "id": 15,
+        "task": "s",
+        "actual": "open",
+        "target": "not_enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            1,
+            5
+          ],
+          "cer": [
+            1,
+            22
+          ],
+          "normalized_wer": [
+            0,
+            5
+          ],
+          "normalized_cer": [
+            0,
+            28
+          ]
+        },
+        "ms": 996,
+        "peak": 2629,
+        "init": 7409
+      },
+      "16": {
+        "id": 16,
+        "task": "s",
+        "actual": "open",
+        "target": "unknown",
+        "correct": false,
+        "errors": {
+          "wer": [
+            3,
+            3
+          ],
+          "cer": [
+            13,
+            15
+          ],
+          "normalized_wer": [
+            1,
+            3
+          ],
+          "normalized_cer": [
+            1,
+            15
+          ]
+        },
+        "ms": 719,
+        "peak": 2629,
+        "init": 7409
+      },
+      "17": {
+        "id": 17,
+        "task": "d",
+        "actual": "open",
+        "target": "available",
+        "correct": false,
+        "errors": {
+          "wer": [
+            3,
+            3
+          ],
+          "cer": [
+            8,
+            9
+          ],
+          "normalized_wer": [
+            3,
+            3
+          ],
+          "normalized_cer": [
+            7,
+            9
+          ]
+        },
+        "ms": 930,
+        "peak": 2629,
+        "init": 7409
+      },
+      "18": {
+        "id": 18,
+        "task": "i",
+        "actual": "open",
+        "target": "420000",
+        "correct": false,
+        "errors": {
+          "wer": [
+            11,
+            11
+          ],
+          "cer": [
+            60,
+            69
+          ],
+          "normalized_wer": [
+            9,
+            8
+          ],
+          "normalized_cer": [
+            38,
+            50
+          ]
+        },
+        "ms": 2014,
+        "peak": 2629,
+        "init": 7409
+      },
+      "19": {
+        "id": 19,
+        "task": "s",
+        "actual": "open",
+        "target": "previous",
+        "correct": false,
+        "errors": {
+          "wer": [
+            5,
+            5
+          ],
+          "cer": [
+            22,
+            24
+          ],
+          "normalized_wer": [
+            5,
+            5
+          ],
+          "normalized_cer": [
+            11,
+            24
+          ]
+        },
+        "ms": 964,
+        "peak": 2629,
+        "init": 7409
+      },
+      "20": {
+        "id": 20,
+        "task": "i",
+        "actual": "no",
+        "target": "no",
+        "correct": true,
+        "errors": {
+          "wer": [
+            0,
+            1
+          ],
+          "cer": [
+            0,
+            4
+          ],
+          "normalized_wer": [
+            0,
+            1
+          ],
+          "normalized_cer": [
+            0,
+            4
+          ]
+        },
+        "ms": 542,
+        "peak": 2629,
+        "init": 7409
+      }
+    },
+    "indic_multi_rnnt/hi/noisy": {
+      "1": {
+        "id": 1,
+        "task": "s",
+        "actual": "propose",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            4,
+            4
+          ],
+          "cer": [
+            26,
+            28
+          ],
+          "normalized_wer": [
+            3,
+            4
+          ],
+          "normalized_cer": [
+            9,
+            28
+          ]
+        },
+        "ms": 1155,
+        "peak": 2629,
+        "init": 7409
+      },
+      "2": {
+        "id": 2,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            4,
+            2
+          ],
+          "cer": [
+            15,
+            16
+          ],
+          "normalized_wer": [
+            4,
+            2
+          ],
+          "normalized_cer": [
+            9,
+            16
+          ]
+        },
+        "ms": 1009,
+        "peak": 2629,
+        "init": 7409
+      },
+      "3": {
+        "id": 3,
+        "task": "s",
+        "actual": "enrolled",
+        "target": "enrolled",
+        "correct": true,
+        "errors": {
+          "wer": [
+            0,
+            5
+          ],
+          "cer": [
+            0,
+            20
+          ],
+          "normalized_wer": [
+            0,
+            5
+          ],
+          "normalized_cer": [
+            0,
+            26
+          ]
+        },
+        "ms": 877,
+        "peak": 2629,
+        "init": 7409
+      },
+      "4": {
+        "id": 4,
+        "task": "s",
+        "actual": "applying",
+        "target": "applying",
+        "correct": true,
+        "errors": {
+          "wer": [
+            3,
+            3
+          ],
+          "cer": [
+            16,
+            18
+          ],
+          "normalized_wer": [
+            2,
+            3
+          ],
+          "normalized_cer": [
+            6,
+            18
+          ]
+        },
+        "ms": 785,
+        "peak": 2629,
+        "init": 7409
+      },
+      "5": {
+        "id": 5,
+        "task": "s",
+        "actual": "open",
+        "target": "not_enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            5,
+            3
+          ],
+          "cer": [
+            18,
+            16
+          ],
+          "normalized_wer": [
+            5,
+            3
+          ],
+          "normalized_cer": [
+            17,
+            16
+          ]
+        },
+        "ms": 967,
+        "peak": 2629,
+        "init": 7409
+      },
+      "6": {
+        "id": 6,
+        "task": "s",
+        "actual": "enrolled",
+        "target": "enrolled",
+        "correct": true,
+        "errors": {
+          "wer": [
+            0,
+            6
+          ],
+          "cer": [
+            0,
+            28
+          ],
+          "normalized_wer": [
+            0,
+            6
+          ],
+          "normalized_cer": [
+            0,
+            32
+          ]
+        },
+        "ms": 1911,
+        "peak": 2629,
+        "init": 7409
+      },
+      "7": {
+        "id": 7,
+        "task": "s",
+        "actual": "pending",
+        "target": "pending",
+        "correct": true,
+        "errors": {
+          "wer": [
+            3,
+            3
+          ],
+          "cer": [
+            19,
+            21
+          ],
+          "normalized_wer": [
+            1,
+            3
+          ],
+          "normalized_cer": [
+            5,
+            21
+          ]
+        },
+        "ms": 1286,
+        "peak": 2629,
+        "init": 7409
+      },
+      "8": {
+        "id": 8,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            5,
+            5
+          ],
+          "cer": [
+            28,
+            32
+          ],
+          "normalized_wer": [
+            4,
+            5
+          ],
+          "normalized_cer": [
+            13,
+            32
+          ]
+        },
+        "ms": 1368,
+        "peak": 2629,
+        "init": 7409
+      },
+      "9": {
+        "id": 9,
+        "task": "d",
+        "actual": "missing",
+        "target": "missing",
+        "correct": true,
+        "errors": {
+          "wer": [
+            0,
+            7
+          ],
+          "cer": [
+            0,
+            31
+          ],
+          "normalized_wer": [
+            0,
+            7
+          ],
+          "normalized_cer": [
+            0,
+            36
+          ]
+        },
+        "ms": 1368,
+        "peak": 2629,
+        "init": 7409
+      },
+      "10": {
+        "id": 10,
+        "task": "d",
+        "actual": "missing",
+        "target": "missing",
+        "correct": true,
+        "errors": {
+          "wer": [
+            4,
+            4
+          ],
+          "cer": [
+            24,
+            27
+          ],
+          "normalized_wer": [
+            0,
+            4
+          ],
+          "normalized_cer": [
+            0,
+            27
+          ]
+        },
+        "ms": 1013,
+        "peak": 2629,
+        "init": 7409
+      },
+      "11": {
+        "id": 11,
+        "task": "i",
+        "actual": "open",
+        "target": "yes",
+        "correct": false,
+        "errors": {
+          "wer": [
+            2,
+            2
+          ],
+          "cer": [
+            11,
+            11
+          ],
+          "normalized_wer": [
+            2,
+            2
+          ],
+          "normalized_cer": [
+            9,
+            11
+          ]
+        },
+        "ms": 1043,
+        "peak": 2629,
+        "init": 7409
+      },
+      "12": {
+        "id": 12,
+        "task": "i",
+        "actual": "yes",
+        "target": "yes",
+        "correct": true,
+        "errors": {
+          "wer": [
+            0,
+            2
+          ],
+          "cer": [
+            0,
+            6
+          ],
+          "normalized_wer": [
+            0,
+            2
+          ],
+          "normalized_cer": [
+            0,
+            7
+          ]
+        },
+        "ms": 705,
+        "peak": 2629,
+        "init": 7409
+      },
+      "13": {
+        "id": 13,
+        "task": "s",
+        "actual": "open",
+        "target": "applying",
+        "correct": false,
+        "errors": {
+          "wer": [
+            3,
+            3
+          ],
+          "cer": [
+            20,
+            22
+          ],
+          "normalized_wer": [
+            3,
+            3
+          ],
+          "normalized_cer": [
+            10,
+            22
+          ]
+        },
+        "ms": 1229,
+        "peak": 2629,
+        "init": 7409
+      },
+      "14": {
+        "id": 14,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            4,
+            4
+          ],
+          "cer": [
+            18,
+            21
+          ],
+          "normalized_wer": [
+            2,
+            4
+          ],
+          "normalized_cer": [
+            6,
+            21
+          ]
+        },
+        "ms": 1060,
+        "peak": 2629,
+        "init": 7409
+      },
+      "15": {
+        "id": 15,
+        "task": "s",
+        "actual": "open",
+        "target": "not_enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            0,
+            5
+          ],
+          "cer": [
+            0,
+            22
+          ],
+          "normalized_wer": [
+            0,
+            5
+          ],
+          "normalized_cer": [
+            0,
+            28
+          ]
+        },
+        "ms": 874,
+        "peak": 2629,
+        "init": 7409
+      },
+      "16": {
+        "id": 16,
+        "task": "s",
+        "actual": "open",
+        "target": "unknown",
+        "correct": false,
+        "errors": {
+          "wer": [
+            3,
+            3
+          ],
+          "cer": [
+            13,
+            15
+          ],
+          "normalized_wer": [
+            1,
+            3
+          ],
+          "normalized_cer": [
+            1,
+            15
+          ]
+        },
+        "ms": 721,
+        "peak": 2629,
+        "init": 7409
+      },
+      "17": {
+        "id": 17,
+        "task": "d",
+        "actual": "open",
+        "target": "available",
+        "correct": false,
+        "errors": {
+          "wer": [
+            3,
+            3
+          ],
+          "cer": [
+            9,
+            9
+          ],
+          "normalized_wer": [
+            3,
+            3
+          ],
+          "normalized_cer": [
+            9,
+            9
+          ]
+        },
+        "ms": 732,
+        "peak": 2629,
+        "init": 7409
+      },
+      "18": {
+        "id": 18,
+        "task": "i",
+        "actual": "open",
+        "target": "420000",
+        "correct": false,
+        "errors": {
+          "wer": [
+            11,
+            11
+          ],
+          "cer": [
+            61,
+            69
+          ],
+          "normalized_wer": [
+            9,
+            8
+          ],
+          "normalized_cer": [
+            38,
+            50
+          ]
+        },
+        "ms": 1920,
+        "peak": 2629,
+        "init": 7409
+      },
+      "19": {
+        "id": 19,
+        "task": "s",
+        "actual": "open",
+        "target": "previous",
+        "correct": false,
+        "errors": {
+          "wer": [
+            5,
+            5
+          ],
+          "cer": [
+            22,
+            24
+          ],
+          "normalized_wer": [
+            5,
+            5
+          ],
+          "normalized_cer": [
+            13,
+            24
+          ]
+        },
+        "ms": 1043,
+        "peak": 2629,
+        "init": 7409
+      },
+      "20": {
+        "id": 20,
+        "task": "i",
+        "actual": "no",
+        "target": "no",
+        "correct": true,
+        "errors": {
+          "wer": [
+            0,
+            1
+          ],
+          "cer": [
+            0,
+            4
+          ],
+          "normalized_wer": [
+            0,
+            1
+          ],
+          "normalized_cer": [
+            0,
+            4
+          ]
+        },
+        "ms": 563,
+        "peak": 2629,
+        "init": 7409
+      }
+    },
+    "indic_multi_rnnt/hi/silence": {
+      "1": {
+        "id": 1,
+        "task": "s",
+        "actual": "open",
+        "target": "open",
+        "correct": true,
+        "errors": {
+          "wer": [
+            4,
+            4
+          ],
+          "cer": [
+            28,
+            28
+          ],
+          "normalized_wer": [
+            4,
+            4
+          ],
+          "normalized_cer": [
+            28,
+            28
+          ]
+        },
+        "ms": 0,
+        "peak": 2629,
+        "init": 7409
+      }
+    },
+    "small/en/clean": {
+      "1": {
+        "id": 1,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            2,
+            4
+          ],
+          "cer": [
+            5,
+            28
+          ],
+          "normalized_wer": [
+            1,
+            4
+          ],
+          "normalized_cer": [
+            3,
+            28
+          ]
+        },
+        "ms": 5425,
+        "peak": 712,
+        "init": 2549
+      },
+      "2": {
+        "id": 2,
+        "task": "s",
+        "actual": "enrolled",
+        "target": "enrolled",
+        "correct": true,
+        "errors": {
+          "wer": [
+            1,
+            2
+          ],
+          "cer": [
+            1,
+            16
+          ],
+          "normalized_wer": [
+            0,
+            2
+          ],
+          "normalized_cer": [
+            0,
+            16
+          ]
+        },
+        "ms": 5058,
+        "peak": 712,
+        "init": 2549
+      },
+      "3": {
+        "id": 3,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            7,
+            5
+          ],
+          "cer": [
+            28,
+            20
+          ],
+          "normalized_wer": [
+            6,
+            5
+          ],
+          "normalized_cer": [
+            22,
+            26
+          ]
+        },
+        "ms": 5310,
+        "peak": 712,
+        "init": 2549
+      },
+      "4": {
+        "id": 4,
+        "task": "s",
+        "actual": "open",
+        "target": "applying",
+        "correct": false,
+        "errors": {
+          "wer": [
+            2,
+            3
+          ],
+          "cer": [
+            6,
+            18
+          ],
+          "normalized_wer": [
+            2,
+            3
+          ],
+          "normalized_cer": [
+            5,
+            18
+          ]
+        },
+        "ms": 5055,
+        "peak": 712,
+        "init": 2549
+      },
+      "5": {
+        "id": 5,
+        "task": "s",
+        "actual": "not_enrolled",
+        "target": "not_enrolled",
+        "correct": true,
+        "errors": {
+          "wer": [
+            2,
+            3
+          ],
+          "cer": [
+            2,
+            16
+          ],
+          "normalized_wer": [
+            0,
+            3
+          ],
+          "normalized_cer": [
+            0,
+            16
+          ]
+        },
+        "ms": 5216,
+        "peak": 712,
+        "init": 2549
+      },
+      "6": {
+        "id": 6,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            6,
+            6
+          ],
+          "cer": [
+            26,
+            28
+          ],
+          "normalized_wer": [
+            6,
+            6
+          ],
+          "normalized_cer": [
+            24,
+            32
+          ]
+        },
+        "ms": 5430,
+        "peak": 712,
+        "init": 2549
+      },
+      "7": {
+        "id": 7,
+        "task": "s",
+        "actual": "pending",
+        "target": "pending",
+        "correct": true,
+        "errors": {
+          "wer": [
+            2,
+            3
+          ],
+          "cer": [
+            4,
+            21
+          ],
+          "normalized_wer": [
+            1,
+            3
+          ],
+          "normalized_cer": [
+            4,
+            21
+          ]
+        },
+        "ms": 5372,
+        "peak": 712,
+        "init": 2549
+      },
+      "8": {
+        "id": 8,
+        "task": "s",
+        "actual": "enrolled",
+        "target": "enrolled",
+        "correct": true,
+        "errors": {
+          "wer": [
+            1,
+            5
+          ],
+          "cer": [
+            1,
+            32
+          ],
+          "normalized_wer": [
+            0,
+            5
+          ],
+          "normalized_cer": [
+            0,
+            32
+          ]
+        },
+        "ms": 1717,
+        "peak": 712,
+        "init": 2549
+      },
+      "9": {
+        "id": 9,
+        "task": "d",
+        "actual": "open",
+        "target": "missing",
+        "correct": false,
+        "errors": {
+          "wer": [
+            7,
+            7
+          ],
+          "cer": [
+            31,
+            31
+          ],
+          "normalized_wer": [
+            7,
+            7
+          ],
+          "normalized_cer": [
+            31,
+            36
+          ]
+        },
+        "ms": 1694,
+        "peak": 712,
+        "init": 2549
+      },
+      "10": {
+        "id": 10,
+        "task": "d",
+        "actual": "open",
+        "target": "missing",
+        "correct": false,
+        "errors": {
+          "wer": [
+            2,
+            4
+          ],
+          "cer": [
+            9,
+            27
+          ],
+          "normalized_wer": [
+            2,
+            4
+          ],
+          "normalized_cer": [
+            9,
+            27
+          ]
+        },
+        "ms": 1508,
+        "peak": 712,
+        "init": 2549
+      },
+      "11": {
+        "id": 11,
+        "task": "i",
+        "actual": "yes",
+        "target": "yes",
+        "correct": true,
+        "errors": {
+          "wer": [
+            2,
+            2
+          ],
+          "cer": [
+            2,
+            11
+          ],
+          "normalized_wer": [
+            0,
+            2
+          ],
+          "normalized_cer": [
+            0,
+            11
+          ]
+        },
+        "ms": 1462,
+        "peak": 712,
+        "init": 2549
+      },
+      "12": {
+        "id": 12,
+        "task": "i",
+        "actual": "open",
+        "target": "yes",
+        "correct": false,
+        "errors": {
+          "wer": [
+            2,
+            2
+          ],
+          "cer": [
+            7,
+            6
+          ],
+          "normalized_wer": [
+            2,
+            2
+          ],
+          "normalized_cer": [
+            4,
+            7
+          ]
+        },
+        "ms": 2032,
+        "peak": 979,
+        "init": 2549
+      },
+      "13": {
+        "id": 13,
+        "task": "s",
+        "actual": "applying",
+        "target": "applying",
+        "correct": true,
+        "errors": {
+          "wer": [
+            0,
+            3
+          ],
+          "cer": [
+            0,
+            22
+          ],
+          "normalized_wer": [
+            0,
+            3
+          ],
+          "normalized_cer": [
+            0,
+            22
+          ]
+        },
+        "ms": 1740,
+        "peak": 982,
+        "init": 2549
+      },
+      "14": {
+        "id": 14,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            3,
+            4
+          ],
+          "cer": [
+            10,
+            21
+          ],
+          "normalized_wer": [
+            3,
+            4
+          ],
+          "normalized_cer": [
+            9,
+            21
+          ]
+        },
+        "ms": 1413,
+        "peak": 982,
+        "init": 2549
+      },
+      "15": {
+        "id": 15,
+        "task": "s",
+        "actual": "open",
+        "target": "not_enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            6,
+            5
+          ],
+          "cer": [
+            25,
+            22
+          ],
+          "normalized_wer": [
+            6,
+            5
+          ],
+          "normalized_cer": [
+            25,
+            28
+          ]
+        },
+        "ms": 4456,
+        "peak": 992,
+        "init": 2549
+      },
+      "16": {
+        "id": 16,
+        "task": "s",
+        "actual": "open",
+        "target": "unknown",
+        "correct": false,
+        "errors": {
+          "wer": [
+            2,
+            3
+          ],
+          "cer": [
+            2,
+            15
+          ],
+          "normalized_wer": [
+            0,
+            3
+          ],
+          "normalized_cer": [
+            0,
+            15
+          ]
+        },
+        "ms": 1708,
+        "peak": 992,
+        "init": 2549
+      },
+      "17": {
+        "id": 17,
+        "task": "d",
+        "actual": "available",
+        "target": "available",
+        "correct": true,
+        "errors": {
+          "wer": [
+            1,
+            3
+          ],
+          "cer": [
+            1,
+            9
+          ],
+          "normalized_wer": [
+            0,
+            3
+          ],
+          "normalized_cer": [
+            0,
+            9
+          ]
+        },
+        "ms": 1624,
+        "peak": 992,
+        "init": 2549
+      },
+      "18": {
+        "id": 18,
+        "task": "i",
+        "actual": "open",
+        "target": "420000",
+        "correct": false,
+        "errors": {
+          "wer": [
+            6,
+            11
+          ],
+          "cer": [
+            20,
+            69
+          ],
+          "normalized_wer": [
+            3,
+            8
+          ],
+          "normalized_cer": [
+            11,
+            50
+          ]
+        },
+        "ms": 1864,
+        "peak": 992,
+        "init": 2549
+      },
+      "19": {
+        "id": 19,
+        "task": "s",
+        "actual": "previous",
+        "target": "previous",
+        "correct": true,
+        "errors": {
+          "wer": [
+            1,
+            5
+          ],
+          "cer": [
+            1,
+            24
+          ],
+          "normalized_wer": [
+            0,
+            5
+          ],
+          "normalized_cer": [
+            0,
+            24
+          ]
+        },
+        "ms": 1671,
+        "peak": 992,
+        "init": 2549
+      },
+      "20": {
+        "id": 20,
+        "task": "i",
+        "actual": "no",
+        "target": "no",
+        "correct": true,
+        "errors": {
+          "wer": [
+            1,
+            1
+          ],
+          "cer": [
+            4,
+            4
+          ],
+          "normalized_wer": [
+            1,
+            1
+          ],
+          "normalized_cer": [
+            3,
+            4
+          ]
+        },
+        "ms": 1615,
+        "peak": 992,
+        "init": 2549
+      }
+    },
+    "small/auto/clean": {
+      "1": {
+        "id": 1,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            2,
+            4
+          ],
+          "cer": [
+            5,
+            28
+          ],
+          "normalized_wer": [
+            1,
+            4
+          ],
+          "normalized_cer": [
+            3,
+            28
+          ]
+        },
+        "ms": 9756,
+        "peak": 712,
+        "init": 2549
+      },
+      "2": {
+        "id": 2,
+        "task": "s",
+        "actual": "enrolled",
+        "target": "enrolled",
+        "correct": true,
+        "errors": {
+          "wer": [
+            1,
+            2
+          ],
+          "cer": [
+            1,
+            16
+          ],
+          "normalized_wer": [
+            0,
+            2
+          ],
+          "normalized_cer": [
+            0,
+            16
+          ]
+        },
+        "ms": 9640,
+        "peak": 712,
+        "init": 2549
+      },
+      "3": {
+        "id": 3,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            1,
+            5
+          ],
+          "cer": [
+            1,
+            20
+          ],
+          "normalized_wer": [
+            1,
+            5
+          ],
+          "normalized_cer": [
+            2,
+            26
+          ]
+        },
+        "ms": 10491,
+        "peak": 712,
+        "init": 2549
+      },
+      "4": {
+        "id": 4,
+        "task": "s",
+        "actual": "open",
+        "target": "applying",
+        "correct": false,
+        "errors": {
+          "wer": [
+            3,
+            3
+          ],
+          "cer": [
+            16,
+            18
+          ],
+          "normalized_wer": [
+            2,
+            3
+          ],
+          "normalized_cer": [
+            6,
+            18
+          ]
+        },
+        "ms": 10408,
+        "peak": 712,
+        "init": 2549
+      },
+      "5": {
+        "id": 5,
+        "task": "s",
+        "actual": "not_enrolled",
+        "target": "not_enrolled",
+        "correct": true,
+        "errors": {
+          "wer": [
+            2,
+            3
+          ],
+          "cer": [
+            2,
+            16
+          ],
+          "normalized_wer": [
+            0,
+            3
+          ],
+          "normalized_cer": [
+            0,
+            16
+          ]
+        },
+        "ms": 9790,
+        "peak": 712,
+        "init": 2549
+      },
+      "6": {
+        "id": 6,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            1,
+            6
+          ],
+          "cer": [
+            2,
+            28
+          ],
+          "normalized_wer": [
+            1,
+            6
+          ],
+          "normalized_cer": [
+            3,
+            32
+          ]
+        },
+        "ms": 11939,
+        "peak": 712,
+        "init": 2549
+      },
+      "7": {
+        "id": 7,
+        "task": "s",
+        "actual": "open",
+        "target": "pending",
+        "correct": false,
+        "errors": {
+          "wer": [
+            3,
+            3
+          ],
+          "cer": [
+            19,
+            21
+          ],
+          "normalized_wer": [
+            2,
+            3
+          ],
+          "normalized_cer": [
+            8,
+            21
+          ]
+        },
+        "ms": 9393,
+        "peak": 712,
+        "init": 2549
+      },
+      "8": {
+        "id": 8,
+        "task": "s",
+        "actual": "enrolled",
+        "target": "enrolled",
+        "correct": true,
+        "errors": {
+          "wer": [
+            1,
+            5
+          ],
+          "cer": [
+            1,
+            32
+          ],
+          "normalized_wer": [
+            0,
+            5
+          ],
+          "normalized_cer": [
+            0,
+            32
+          ]
+        },
+        "ms": 3200,
+        "peak": 712,
+        "init": 2549
+      },
+      "9": {
+        "id": 9,
+        "task": "d",
+        "actual": "open",
+        "target": "missing",
+        "correct": false,
+        "errors": {
+          "wer": [
+            2,
+            7
+          ],
+          "cer": [
+            4,
+            31
+          ],
+          "normalized_wer": [
+            1,
+            7
+          ],
+          "normalized_cer": [
+            2,
+            36
+          ]
+        },
+        "ms": 3098,
+        "peak": 712,
+        "init": 2549
+      },
+      "10": {
+        "id": 10,
+        "task": "d",
+        "actual": "open",
+        "target": "missing",
+        "correct": false,
+        "errors": {
+          "wer": [
+            4,
+            4
+          ],
+          "cer": [
+            24,
+            27
+          ],
+          "normalized_wer": [
+            2,
+            4
+          ],
+          "normalized_cer": [
+            10,
+            27
+          ]
+        },
+        "ms": 3148,
+        "peak": 712,
+        "init": 2549
+      },
+      "11": {
+        "id": 11,
+        "task": "i",
+        "actual": "yes",
+        "target": "yes",
+        "correct": true,
+        "errors": {
+          "wer": [
+            2,
+            2
+          ],
+          "cer": [
+            2,
+            11
+          ],
+          "normalized_wer": [
+            0,
+            2
+          ],
+          "normalized_cer": [
+            0,
+            11
+          ]
+        },
+        "ms": 3043,
+        "peak": 712,
+        "init": 2549
+      },
+      "12": {
+        "id": 12,
+        "task": "i",
+        "actual": "open",
+        "target": "yes",
+        "correct": false,
+        "errors": {
+          "wer": [
+            2,
+            2
+          ],
+          "cer": [
+            7,
+            6
+          ],
+          "normalized_wer": [
+            2,
+            2
+          ],
+          "normalized_cer": [
+            4,
+            7
+          ]
+        },
+        "ms": 4003,
+        "peak": 982,
+        "init": 2549
+      },
+      "13": {
+        "id": 13,
+        "task": "s",
+        "actual": "applying",
+        "target": "applying",
+        "correct": true,
+        "errors": {
+          "wer": [
+            0,
+            3
+          ],
+          "cer": [
+            0,
+            22
+          ],
+          "normalized_wer": [
+            0,
+            3
+          ],
+          "normalized_cer": [
+            0,
+            22
+          ]
+        },
+        "ms": 2772,
+        "peak": 982,
+        "init": 2549
+      },
+      "14": {
+        "id": 14,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            4,
+            4
+          ],
+          "cer": [
+            19,
+            21
+          ],
+          "normalized_wer": [
+            3,
+            4
+          ],
+          "normalized_cer": [
+            5,
+            21
+          ]
+        },
+        "ms": 2979,
+        "peak": 982,
+        "init": 2549
+      },
+      "15": {
+        "id": 15,
+        "task": "s",
+        "actual": "open",
+        "target": "not_enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            4,
+            5
+          ],
+          "cer": [
+            6,
+            22
+          ],
+          "normalized_wer": [
+            4,
+            5
+          ],
+          "normalized_cer": [
+            5,
+            28
+          ]
+        },
+        "ms": 3770,
+        "peak": 992,
+        "init": 2549
+      },
+      "16": {
+        "id": 16,
+        "task": "s",
+        "actual": "open",
+        "target": "unknown",
+        "correct": false,
+        "errors": {
+          "wer": [
+            3,
+            3
+          ],
+          "cer": [
+            13,
+            15
+          ],
+          "normalized_wer": [
+            1,
+            3
+          ],
+          "normalized_cer": [
+            1,
+            15
+          ]
+        },
+        "ms": 3423,
+        "peak": 992,
+        "init": 2549
+      },
+      "17": {
+        "id": 17,
+        "task": "d",
+        "actual": "available",
+        "target": "available",
+        "correct": true,
+        "errors": {
+          "wer": [
+            1,
+            3
+          ],
+          "cer": [
+            1,
+            9
+          ],
+          "normalized_wer": [
+            0,
+            3
+          ],
+          "normalized_cer": [
+            0,
+            9
+          ]
+        },
+        "ms": 3253,
+        "peak": 992,
+        "init": 2549
+      },
+      "18": {
+        "id": 18,
+        "task": "i",
+        "actual": "open",
+        "target": "420000",
+        "correct": false,
+        "errors": {
+          "wer": [
+            6,
+            11
+          ],
+          "cer": [
+            20,
+            69
+          ],
+          "normalized_wer": [
+            3,
+            8
+          ],
+          "normalized_cer": [
+            11,
+            50
+          ]
+        },
+        "ms": 3325,
+        "peak": 992,
+        "init": 2549
+      },
+      "19": {
+        "id": 19,
+        "task": "s",
+        "actual": "previous",
+        "target": "previous",
+        "correct": true,
+        "errors": {
+          "wer": [
+            1,
+            5
+          ],
+          "cer": [
+            1,
+            24
+          ],
+          "normalized_wer": [
+            0,
+            5
+          ],
+          "normalized_cer": [
+            0,
+            24
+          ]
+        },
+        "ms": 3234,
+        "peak": 992,
+        "init": 2549
+      },
+      "20": {
+        "id": 20,
+        "task": "i",
+        "actual": "no",
+        "target": "no",
+        "correct": true,
+        "errors": {
+          "wer": [
+            0,
+            1
+          ],
+          "cer": [
+            0,
+            4
+          ],
+          "normalized_wer": [
+            0,
+            1
+          ],
+          "normalized_cer": [
+            0,
+            4
+          ]
+        },
+        "ms": 3256,
+        "peak": 992,
+        "init": 2549
+      }
+    },
+    "small/hi/clean": {
+      "1": {
+        "id": 1,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            4,
+            4
+          ],
+          "cer": [
+            26,
+            28
+          ],
+          "normalized_wer": [
+            3,
+            4
+          ],
+          "normalized_cer": [
+            10,
+            28
+          ]
+        },
+        "ms": 12533,
+        "peak": 712,
+        "init": 6087
+      },
+      "2": {
+        "id": 2,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            2,
+            2
+          ],
+          "cer": [
+            16,
+            16
+          ],
+          "normalized_wer": [
+            2,
+            2
+          ],
+          "normalized_cer": [
+            6,
+            16
+          ]
+        },
+        "ms": 112746,
+        "peak": 1051,
+        "init": 6087
+      },
+      "3": {
+        "id": 3,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            1,
+            5
+          ],
+          "cer": [
+            1,
+            20
+          ],
+          "normalized_wer": [
+            1,
+            5
+          ],
+          "normalized_cer": [
+            2,
+            26
+          ]
+        },
+        "ms": 4884,
+        "peak": 1051,
+        "init": 6087
+      },
+      "4": {
+        "id": 4,
+        "task": "s",
+        "actual": "open",
+        "target": "applying",
+        "correct": false,
+        "errors": {
+          "wer": [
+            3,
+            3
+          ],
+          "cer": [
+            16,
+            18
+          ],
+          "normalized_wer": [
+            2,
+            3
+          ],
+          "normalized_cer": [
+            6,
+            18
+          ]
+        },
+        "ms": 4986,
+        "peak": 1051,
+        "init": 6087
+      },
+      "5": {
+        "id": 5,
+        "task": "s",
+        "actual": "open",
+        "target": "not_enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            33,
+            3
+          ],
+          "cer": [
+            169,
+            16
+          ],
+          "normalized_wer": [
+            32,
+            3
+          ],
+          "normalized_cer": [
+            191,
+            16
+          ]
+        },
+        "ms": 136478,
+        "peak": 1051,
+        "init": 6087
+      },
+      "6": {
+        "id": 6,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            1,
+            6
+          ],
+          "cer": [
+            2,
+            28
+          ],
+          "normalized_wer": [
+            1,
+            6
+          ],
+          "normalized_cer": [
+            3,
+            32
+          ]
+        },
+        "ms": 12660,
+        "peak": 1051,
+        "init": 6087
+      },
+      "7": {
+        "id": 7,
+        "task": "s",
+        "actual": "open",
+        "target": "pending",
+        "correct": false,
+        "errors": {
+          "wer": [
+            3,
+            3
+          ],
+          "cer": [
+            19,
+            21
+          ],
+          "normalized_wer": [
+            2,
+            3
+          ],
+          "normalized_cer": [
+            6,
+            21
+          ]
+        },
+        "ms": 10138,
+        "peak": 1051,
+        "init": 6087
+      }
+    },
+    "vosk_hi/hi/clean": {
+      "1": {
+        "id": 1,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            5,
+            4
+          ],
+          "cer": [
+            26,
+            28
+          ],
+          "normalized_wer": [
+            4,
+            4
+          ],
+          "normalized_cer": [
+            11,
+            28
+          ]
+        },
+        "ms": 2202,
+        "peak": 239,
+        "init": 2833
+      },
+      "2": {
+        "id": 2,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            2,
+            2
+          ],
+          "cer": [
+            15,
+            16
+          ],
+          "normalized_wer": [
+            2,
+            2
+          ],
+          "normalized_cer": [
+            12,
+            16
+          ]
+        },
+        "ms": 2532,
+        "peak": 263,
+        "init": 2833
+      },
+      "3": {
+        "id": 3,
+        "task": "s",
+        "actual": "enrolled",
+        "target": "enrolled",
+        "correct": true,
+        "errors": {
+          "wer": [
+            0,
+            5
+          ],
+          "cer": [
+            0,
+            20
+          ],
+          "normalized_wer": [
+            0,
+            5
+          ],
+          "normalized_cer": [
+            0,
+            26
+          ]
+        },
+        "ms": 1644,
+        "peak": 263,
+        "init": 2833
+      },
+      "4": {
+        "id": 4,
+        "task": "s",
+        "actual": "applying",
+        "target": "applying",
+        "correct": true,
+        "errors": {
+          "wer": [
+            3,
+            3
+          ],
+          "cer": [
+            16,
+            18
+          ],
+          "normalized_wer": [
+            2,
+            3
+          ],
+          "normalized_cer": [
+            6,
+            18
+          ]
+        },
+        "ms": 1796,
+        "peak": 263,
+        "init": 2833
+      },
+      "5": {
+        "id": 5,
+        "task": "s",
+        "actual": "open",
+        "target": "not_enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            3,
+            3
+          ],
+          "cer": [
+            15,
+            16
+          ],
+          "normalized_wer": [
+            3,
+            3
+          ],
+          "normalized_cer": [
+            13,
+            16
+          ]
+        },
+        "ms": 2608,
+        "peak": 280,
+        "init": 2833
+      },
+      "6": {
+        "id": 6,
+        "task": "s",
+        "actual": "enrolled",
+        "target": "enrolled",
+        "correct": true,
+        "errors": {
+          "wer": [
+            0,
+            6
+          ],
+          "cer": [
+            0,
+            28
+          ],
+          "normalized_wer": [
+            0,
+            6
+          ],
+          "normalized_cer": [
+            0,
+            32
+          ]
+        },
+        "ms": 1337,
+        "peak": 280,
+        "init": 2833
+      },
+      "7": {
+        "id": 7,
+        "task": "s",
+        "actual": "pending",
+        "target": "pending",
+        "correct": true,
+        "errors": {
+          "wer": [
+            3,
+            3
+          ],
+          "cer": [
+            19,
+            21
+          ],
+          "normalized_wer": [
+            1,
+            3
+          ],
+          "normalized_cer": [
+            5,
+            21
+          ]
+        },
+        "ms": 1793,
+        "peak": 280,
+        "init": 2833
+      },
+      "8": {
+        "id": 8,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            5,
+            5
+          ],
+          "cer": [
+            30,
+            32
+          ],
+          "normalized_wer": [
+            5,
+            5
+          ],
+          "normalized_cer": [
+            22,
+            32
+          ]
+        },
+        "ms": 3141,
+        "peak": 281,
+        "init": 2833
+      },
+      "9": {
+        "id": 9,
+        "task": "d",
+        "actual": "open",
+        "target": "missing",
+        "correct": false,
+        "errors": {
+          "wer": [
+            2,
+            7
+          ],
+          "cer": [
+            1,
+            31
+          ],
+          "normalized_wer": [
+            2,
+            7
+          ],
+          "normalized_cer": [
+            2,
+            36
+          ]
+        },
+        "ms": 1614,
+        "peak": 281,
+        "init": 2833
+      },
+      "10": {
+        "id": 10,
+        "task": "d",
+        "actual": "missing",
+        "target": "missing",
+        "correct": true,
+        "errors": {
+          "wer": [
+            4,
+            4
+          ],
+          "cer": [
+            24,
+            27
+          ],
+          "normalized_wer": [
+            0,
+            4
+          ],
+          "normalized_cer": [
+            0,
+            27
+          ]
+        },
+        "ms": 1617,
+        "peak": 281,
+        "init": 2833
+      },
+      "11": {
+        "id": 11,
+        "task": "i",
+        "actual": "open",
+        "target": "yes",
+        "correct": false,
+        "errors": {
+          "wer": [
+            2,
+            2
+          ],
+          "cer": [
+            11,
+            11
+          ],
+          "normalized_wer": [
+            2,
+            2
+          ],
+          "normalized_cer": [
+            9,
+            11
+          ]
+        },
+        "ms": 2014,
+        "peak": 281,
+        "init": 2833
+      },
+      "12": {
+        "id": 12,
+        "task": "i",
+        "actual": "yes",
+        "target": "yes",
+        "correct": true,
+        "errors": {
+          "wer": [
+            1,
+            2
+          ],
+          "cer": [
+            1,
+            6
+          ],
+          "normalized_wer": [
+            0,
+            2
+          ],
+          "normalized_cer": [
+            0,
+            7
+          ]
+        },
+        "ms": 864,
+        "peak": 281,
+        "init": 2833
+      },
+      "13": {
+        "id": 13,
+        "task": "s",
+        "actual": "open",
+        "target": "applying",
+        "correct": false,
+        "errors": {
+          "wer": [
+            3,
+            3
+          ],
+          "cer": [
+            21,
+            22
+          ],
+          "normalized_wer": [
+            3,
+            3
+          ],
+          "normalized_cer": [
+            17,
+            22
+          ]
+        },
+        "ms": 2103,
+        "peak": 281,
+        "init": 2833
+      },
+      "14": {
+        "id": 14,
+        "task": "s",
+        "actual": "open",
+        "target": "enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            4,
+            4
+          ],
+          "cer": [
+            18,
+            21
+          ],
+          "normalized_wer": [
+            2,
+            4
+          ],
+          "normalized_cer": [
+            6,
+            21
+          ]
+        },
+        "ms": 1610,
+        "peak": 281,
+        "init": 2833
+      },
+      "15": {
+        "id": 15,
+        "task": "s",
+        "actual": "open",
+        "target": "not_enrolled",
+        "correct": false,
+        "errors": {
+          "wer": [
+            0,
+            5
+          ],
+          "cer": [
+            0,
+            22
+          ],
+          "normalized_wer": [
+            0,
+            5
+          ],
+          "normalized_cer": [
+            0,
+            28
+          ]
+        },
+        "ms": 1415,
+        "peak": 281,
+        "init": 2833
+      },
+      "16": {
+        "id": 16,
+        "task": "s",
+        "actual": "open",
+        "target": "unknown",
+        "correct": false,
+        "errors": {
+          "wer": [
+            3,
+            3
+          ],
+          "cer": [
+            13,
+            15
+          ],
+          "normalized_wer": [
+            1,
+            3
+          ],
+          "normalized_cer": [
+            1,
+            15
+          ]
+        },
+        "ms": 982,
+        "peak": 281,
+        "init": 2833
+      },
+      "17": {
+        "id": 17,
+        "task": "d",
+        "actual": "open",
+        "target": "available",
+        "correct": false,
+        "errors": {
+          "wer": [
+            3,
+            3
+          ],
+          "cer": [
+            9,
+            9
+          ],
+          "normalized_wer": [
+            3,
+            3
+          ],
+          "normalized_cer": [
+            8,
+            9
+          ]
+        },
+        "ms": 1324,
+        "peak": 281,
+        "init": 2833
+      },
+      "18": {
+        "id": 18,
+        "task": "i",
+        "actual": "open",
+        "target": "420000",
+        "correct": false,
+        "errors": {
+          "wer": [
+            11,
+            11
+          ],
+          "cer": [
+            65,
+            69
+          ],
+          "normalized_wer": [
+            8,
+            8
+          ],
+          "normalized_cer": [
+            41,
+            50
+          ]
+        },
+        "ms": 5568,
+        "peak": 326,
+        "init": 2833
+      },
+      "19": {
+        "id": 19,
+        "task": "s",
+        "actual": "open",
+        "target": "previous",
+        "correct": false,
+        "errors": {
+          "wer": [
+            5,
+            5
+          ],
+          "cer": [
+            22,
+            24
+          ],
+          "normalized_wer": [
+            5,
+            5
+          ],
+          "normalized_cer": [
+            21,
+            24
+          ]
+        },
+        "ms": 3150,
+        "peak": 326,
+        "init": 2833
+      },
+      "20": {
+        "id": 20,
+        "task": "i",
+        "actual": "no",
+        "target": "no",
+        "correct": true,
+        "errors": {
+          "wer": [
+            0,
+            1
+          ],
+          "cer": [
+            0,
+            4
+          ],
+          "normalized_wer": [
+            0,
+            1
+          ],
+          "normalized_cer": [
+            0,
+            4
+          ]
+        },
+        "ms": 759,
+        "peak": 326,
+        "init": 2833
+      }
+    }
+  },
+  "assisted": [
+    1,
+    2,
+    5,
+    8,
+    11,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "median_ms": {
+    "initialize": 0.0925,
+    "finalize": 0.0183,
+    "merge": 0.0148,
+    "knowledge": 1.503,
+    "assess": 1.6114,
+    "question": 0.3755,
+    "extract": 0.3569,
+    "status_classifier": 0.0077
+  }
+}

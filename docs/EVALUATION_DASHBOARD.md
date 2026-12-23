@@ -144,3 +144,7 @@ For an optional Windows browser check with Playwright and Chrome already install
 ## Step 19.7C
 
 Open Benchmarks and choose a replay set under Conversation context. The protected context endpoint returns fixed aggregate counts and failure IDs. The trace view compares stage outputs with the previous recorded turn. See [method, measurements and limitations](CONTEXTUAL_INTELLIGENCE.md).
+
+## Step 19.7D · Short-answer recovery
+
+The protected recovery endpoint serves recorded summary data. The benchmark tab separates word errors, contextual state matches, simulated retry gains, button recovery and scripted journey outcomes. See [methods, results and limitations](CONVERSATION_RECOVERY.md).

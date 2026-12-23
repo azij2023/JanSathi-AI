@@ -188,3 +188,7 @@ readiness scoring, PDF generation or official decisions.
 ## Step 19.7C
 
 A confirmed income can select a candidate only after direct evidence checks. The assessment from that comparison can be reused for that turn. It never enters the session snapshot. On correction, the report is rebuilt from the new state. See [method, measurements and limitations](CONTEXTUAL_INTELLIGENCE.md).
+
+## Step 19.7D · Short-answer recovery
+
+The workflow validates structured selections against the latest turn before parsing canonical text. A temporary transaction or stored revision check protects against replay. Clarifications retain the pending question, and unresolved enrollment can be deferred. See [methods, results and limitations](CONVERSATION_RECOVERY.md).

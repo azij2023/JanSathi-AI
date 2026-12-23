@@ -62,7 +62,7 @@ export function ChatProvider({ children, onLanguageChange, demo = null }) {
     }
   }, [demo])
 
-  const runRequest = useCallback(async ({ message, language, citizenMessageId }) => {
+  const runRequest = useCallback(async ({ message, language, citizenMessageId, selection }) => {
     const generation = generationRef.current
     const controller = new AbortController()
     controllerRef.current = controller
@@ -71,12 +71,13 @@ export function ChatProvider({ children, onLanguageChange, demo = null }) {
     setErrorCode(null)
 
     try {
-      if (demo) setJourney(null)
+      if (demo && !selection) setJourney(null)
       const response = await (demo?.send ?? sendChatMessage)({
         message,
         language,
         session_id: sessionId,
         revision: saved?.revision,
+        selection,
       }, { signal: controller.signal })
 
       if (generation !== generationRef.current) return
@@ -92,6 +93,7 @@ export function ChatProvider({ children, onLanguageChange, demo = null }) {
           id: newMessageId(),
           role: 'assistant',
           text: response.response,
+          expected: response.expected_answer,
           isMock: response.is_mock,
           route: response.journey?.processing_route,
           language: response.language,
@@ -103,8 +105,11 @@ export function ChatProvider({ children, onLanguageChange, demo = null }) {
       setMessages((current) => current.map((item) => (
         item.id === citizenMessageId ? { ...item, delivery: 'failed' } : item
       )))
-      setRetryDraft({ id: citizenMessageId, message, language })
-      if ((demo || saved) && [404, 409].includes(error.status)) {
+      setRetryDraft({ id: citizenMessageId, message, language, selection })
+      if (selection && error.status === 409) {
+        setRetryDraft(null)
+        setErrorCode('stale')
+      } else if ((demo || saved) && [404, 409].includes(error.status)) {
         demo?.clear()
         clearActive(error.status === 404 ? 'expired' : 'stale')
       } else setErrorCode(error.kind || 'unknown')
@@ -117,7 +122,7 @@ export function ChatProvider({ children, onLanguageChange, demo = null }) {
     }
   }, [sessionId, saved, clearActive, demo])
 
-  const sendMessage = useCallback((message, language) => {
+  const sendMessage = useCallback((message, language, selection) => {
     if (processingRef.current) return false
     if (typeof message !== 'string' || !message.trim()) {
       setErrorCode('empty')
@@ -135,8 +140,8 @@ export function ChatProvider({ children, onLanguageChange, demo = null }) {
       text: message,
       delivery: 'pending',
     }])
-    setRetryDraft({ id: citizenMessageId, message, language })
-    void runRequest({ message, language, citizenMessageId })
+    setRetryDraft({ id: citizenMessageId, message, language, selection })
+    void runRequest({ message, language, citizenMessageId, selection })
     return true
   }, [runRequest])
 
@@ -144,6 +149,7 @@ export function ChatProvider({ children, onLanguageChange, demo = null }) {
     if (!retryDraft || processingRef.current) return false
     void runRequest({
       message: retryDraft.message,
+      selection: retryDraft.selection,
       language: retryDraft.language,
       citizenMessageId: retryDraft.id,
     })
@@ -180,6 +186,7 @@ export function ChatProvider({ children, onLanguageChange, demo = null }) {
         setSessionId(result?.session_id ?? null)
         setMessages(action === 'resume' ? [{
           id: newMessageId(), role: 'assistant', language: result.preferred_language,
+          expected: result.expected_answer,
           text: [result.summary, result.question].filter(Boolean).join(' '), isMock: true, restored: true,
         }] : [])
         if (action === 'resume') onLanguageChange(result.preferred_language)

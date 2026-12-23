@@ -10,6 +10,7 @@ from backend.policy.evaluator import evaluate_service_requirements
 from backend.policy.schemas import Status
 from backend.retrieval.hybrid import retrieve_evidence
 from .confirmation import confirm
+from .recovery import STATUS, clarify_status
 from .documents import observe
 from .questions import ask, local
 
@@ -106,7 +107,7 @@ def ask_income(t, records):
             "परिवार की कुल सालाना आय रुपये में कितनी है?", "Family ki total annual income rupees mein kitni hai?"))
     elif not facts.get("income_period"):
         ask(t, "income_period", local(t, "Is that family income monthly or annual?",
-                                      "परिवार की यह आय मासिक है या सालाना?", "Family income monthly hai ya annual?"))
+                                      "परिवार की यह आय मासिक है या सालाना?", "Yeh income mahine ki hai ya poore saal ki?"))
     elif facts["income_period"] == "monthly" and not facts.get("conversion_confirmed"):
         ask(t, "income_amount", local(t, "May I multiply the monthly family income by twelve for a year?",
                                       "सालाना आय के लिए मासिक पारिवारिक आय को बारह से गुणा करूँ?",
@@ -279,10 +280,23 @@ def finish(t):
         if t.pending_question:
             t.assistant_response += " " + t.pending_question
         return
+    if t.pending_field in STATUS and t.previous_question_field in STATUS and not t.changed:
+        if t.operation != "status_review":
+            clarify_status(t)
+        t.question_attempts = min(20, t.question_attempts + 1)
+        t.current_stage = t.response_type
+        return
     if t.pending_field and t.pending_field == t.previous_question_field and not t.changed:
         t.question_attempts += 1
     else:
         t.question_attempts = 0
+    if t.question_attempts >= 2 and (t.pending_field.startswith("document:") or t.confirmation_fields):
+        t.question_attempts = min(t.question_attempts, 20)
+        t.assistant_response = local(t, "Choose an answer below or review the partial report.",
+            "नीचे उत्तर चुनें या अभी तक की रिपोर्ट देखें।",
+            "Neeche jawab chunein ya ab tak ki report dekhein.")
+        t.current_stage = "clarification"
+        return
     if t.question_attempts >= 2 and not (t.operation == "repeat" and not t.clarification_required):
         t.deferred_fields.add(t.pending_field)
         unresolved(t)
@@ -293,9 +307,7 @@ def finish(t):
     if t.selected_service_id and t.requirement_assessments:
         service = graph.get_node_summary("service", t.selected_service_id)["service_name"]
         name = service["hi" if t.preferred_language == "hi" else "en"]
-        if t.pending_question:
-            t.assistant_response = name + " · " + t.assistant_response
-        elif t.document_checklist and t.response_type == "information_summary":
+        if not t.pending_question and t.document_checklist and t.response_type == "information_summary":
             checklist = t.document_checklist
             score = checklist.readiness.document_readiness
             count = f"{score.numerator}/{score.denominator}" if score.denominator else local(

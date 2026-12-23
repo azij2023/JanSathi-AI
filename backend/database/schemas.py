@@ -6,6 +6,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, AwareDatetime
 
+from backend.workflow.suggestions import Expected
 from backend.workflow.state import Language, Session
 
 WORKFLOW_VERSION = 1
@@ -36,6 +37,7 @@ class SessionInfo(BaseModel):
 
 
 class ResumeInfo(SessionInfo):
+    expected_answer: Expected | None = None
     summary: str
     question: str
     reassessed: bool
@@ -53,6 +55,7 @@ class Record(BaseModel):
 
 
 class Context(Record):
+    question_attempts: int = Field(default=0, ge=0)
     turn_id: int = Field(ge=0)
     current_intent: str
     previous_intent: str
@@ -73,6 +76,8 @@ class Facts(Record):
     cgpa: float | None = Field(default=None, ge=0, le=10)
     previous_class: str | None = Field(default=None, max_length=20)
     intended_education_level: str | None = Field(default=None, max_length=20)
+    guardian_care: bool | None = None
+    admission_context: Literal["previous","pending"] | None = None
     previous_exam_level: str | None = Field(default=None, max_length=80)
     marks_context: Literal["achieved", "previous", "reported", "unattributed"] | None = None
     completed_education_level: str | None = Field(default=None, max_length=80)

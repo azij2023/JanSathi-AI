@@ -9,13 +9,13 @@ export function demoClient(api) {
       || !Array.isArray(report.checklist) || !Array.isArray(report.evidence)) throw invalid()
   }
   return {
-    async send({ message, language }, { signal }) {
+    async send({ message, language, selection }, { signal }) {
       if (!session) {
         const fresh = await post('start', {}, signal)
         if (!fresh?.session_id || signal.aborted) throw invalid()
         session = fresh.session_id
       }
-      const reply = await post('chat', { session_id: session, message, language }, signal)
+      const reply = await post('chat', { session_id: session, message, language, ...(selection && { selection }) }, signal)
       if (reply?.session_id !== session || reply.language !== language || !reply.response
         || reply.journey?.knowledge_mode !== 'demo') throw invalid()
       validate(reply.journey.report, language)
