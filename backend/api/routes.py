@@ -298,8 +298,8 @@ def _transcription_http_error(kind: str, language: str) -> tuple[int, str]:
     tags=["Speech"],
     summary="Transcribe a short audio recording locally",
     description=(
-        "Accepts a decoded audio upload up to 5 MB and 30 seconds, then runs the multilingual Faster-Whisper model "
-        "locally on CPU INT8. This endpoint transcribes speech without translating it and does not call Groq. "
+        "Accepts a decoded audio upload up to 5 MB and 30 seconds, then runs local speech recognition "
+        "on CPU. This endpoint transcribes speech without translating it and does not call Groq. "
         "The model is loaded lazily on the first request."
     ),
     responses={
@@ -313,7 +313,7 @@ def _transcription_http_error(kind: str, language: str) -> tuple[int, str]:
 )
 async def transcribe(
     audio: UploadFile = File(..., description="Browser-recorded audio; decoder verifies the actual contents."),
-    language: TranscriptionLanguage = Form("auto", description="Force hi or en. Auto and legacy hinglish detect the language."),
+    language: TranscriptionLanguage = Form("auto", description="Force hi or en. Hinglish uses the enabled local Hindi route or automatic detection."),
     retry_hindi: Annotated[bool, Form()] = False,
 ) -> TranscriptionResponse:
     try:

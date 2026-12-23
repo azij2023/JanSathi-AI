@@ -4,6 +4,12 @@ import { Resource } from './shared'
 import { useResource } from './data'
 import './speech.css'
 
+const series = {
+  base: ['Base', '#173d60'], small: ['Small', '#098578'], vosk_hi: ['Vosk', '#a35b14'],
+  indic_hi: ['Hindi CTC', '#7355ae'], indic_hi_rnnt: ['Hindi RNN-T', '#ae4462'],
+  indic_multi: ['600M CTC', '#267db2'], indic_multi_rnnt: ['600M RNN-T', '#677b21'],
+}
+
 const names = { hi: 'Hindi', hinglish: 'Hinglish', en: 'English' }
 const conditions = { clean: 'Clean', paired_clean: 'Stress reference', noisy: 'Added noise · 10 & 20 dB',
   quiet: 'Quiet', fast: 'Faster', slow: 'Slower', leading: 'Initial silence', trailing: 'Trailing silence' }
@@ -29,20 +35,19 @@ function Comparison({ summary, indian }) {
   const human = source === 'human'
   const available = summary.groups.filter(g => g.source === source && g.language === language && g.condition === condition)
   const selected = available.filter(g => g.mode === mode)
-  const base = selected.find(g => g.model === 'base')
-  const small = selected.find(g => g.model === 'small')
-  const vosk = selected.find(g => g.model === 'vosk_hi')
   const graph = (human ? ['wer', 'normalized_wer', 'cer', 'normalized_cer'] :
     ['f1', 'numeric', 'normalized_wer', 'unexpected_script']).map(key => ({
-    label: rates[key], Base: rate(base, key), Small: rate(small, key), Vosk: rate(vosk, key),
-  })).filter(row => [row.Base, row.Small].some(Number.isFinite))
+    label: rates[key], ...Object.fromEntries(selected.map(row => [row.model, rate(row, key)])),
+  })).filter(row => selected.some(g => Number.isFinite(row[g.model])))
+  const archived = indian && (language === 'en' || mode === 'auto' || !['clean', 'development', 'held'].includes(condition))
   const stats = [
     ...Object.entries(indian ? indianRates : rates).map(([key, title]) => [title, row => format(rate(row, key), '%')]),
+    ['Warm runs', row => row.warm],
     ['Warm median', row => format(row.median_ms, ' ms')],
     ['Warm p95', row => format(row.p95_ms, ' ms')],
     ['Real-time factor', row => format(row.rtf, '×')],
-    ['Cold first call¹', row => format(summary.startup[row.model].first_ms, ' ms')],
-    ['Peak process¹', row => format(summary.startup[row.model].peak_mib, ' MiB')],
+    ...(archived ? [] : [['Cold first call¹', row => format(summary.startup[row.model].first_ms, ' ms')],
+    ['Peak process¹', row => format(summary.startup[row.model].peak_mib, ' MiB')]]),
   ]
   function change(lang, type) {
     setLanguage(lang)
@@ -70,8 +75,8 @@ function Comparison({ summary, indian }) {
     </div>
     <p>{human ? 'Google FLEURS · read speech · CC BY 4.0 · no task labels' :
       language === 'en' ? 'Microsoft David · US voice reading Indian expressions' :
-      'Piper Pratham · synthetic Hindi voice'} · {base?.count} runs per model · {base?.warm} warm</p>
-    <div className="ev-grid">
+      'Piper Pratham · synthetic Hindi voice'} · {selected[0]?.count} runs per model{archived && ' · earlier 19.7B measurements'}</p>
+    <div className={selected.length > 3 ? "ev-many" : "ev-grid"}>
       <div>
         <h3>{names[language]} · {(indian ? newConditions : conditions)[condition]}</h3>
         <div className="ev-chart">
@@ -81,20 +86,23 @@ function Comparison({ summary, indian }) {
               <XAxis type="number" unit="%" domain={[0, max => Math.max(100, max)]}/>
               <YAxis type="category" dataKey="label" width={118} tick={{ fill: '#344f68' }}/>
               <Tooltip formatter={v => format(v, '%')}/><Legend/>
-              <Bar dataKey="Base" fill="#173d60" isAnimationActive={false} radius={[0,4,4,0]}/>
-              {vosk && <Bar dataKey="Vosk" fill="#a35b14" isAnimationActive={false} radius={[0,4,4,0]}/>}
-              <Bar dataKey="Small" fill="#098578" isAnimationActive={false} radius={[0,4,4,0]}/>
+              {selected.map(({ model }) => <Bar key={model} dataKey={model} name={series[model][0]}
+                fill={series[model][1]} isAnimationActive={false} radius={[0,4,4,0]}/> )}
             </BarChart>
           </ResponsiveContainer>
         </div>
         <p>Lower word and character error rates (WER, CER) are better. Higher F1 and number accuracy are better. Errors can exceed 100% with extra words.</p>
         <p>Stress variants reuse two recordings per language. Synthetic voices cannot measure microphone accuracy. A dash means unavailable.</p>
       </div>
-      <div style={{ overflowX: "auto" }}><table><thead><tr><th>Measurement</th><th>Base</th><th>Small</th>{vosk && <th>Vosk</th>}</tr></thead>
-        <tbody>{stats.map(([title, value]) => <tr key={title}><th>{title}</th>
-          <td>{base ? value(base) : '—'}</td><td>{small ? value(small) : '—'}</td>{vosk && <td>{value(vosk)}</td>}</tr>)}</tbody></table></div>
+      <div className="ev-scores" tabIndex={0} role="region" aria-label="Speech measurements">
+        <table><thead><tr><th>Measurement</th>
+          {selected.map(g => <th key={g.model}>{series[g.model][0]}</th>)}</tr></thead>
+          <tbody>{stats.map(([title, value]) => <tr key={title}><th>{title}</th>
+            {selected.map(g => <td key={g.model}>{value(g)}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
     </div>
-    <p>¹ Whole benchmark run · {summary.hardware}. Recommended default <b>{summary.recommendation}</b>.</p>
+    {!archived && <p>¹ Whole benchmark run · {summary.hardware}. General default <b>{summary.recommendation}</b>.</p>}
   </>
 }
 
@@ -107,10 +115,9 @@ export default function SpeechAnalytics() {
       <button className="ev-link" aria-pressed={!indian} onClick={() => setIndian(false)}>Historical · 19.6</button>
       <button className="ev-link" aria-pressed={indian} onClick={() => setIndian(true)}>Indian speech · 19.7B</button>
     </div>
-    {indian && <p>Paired Whisper recordings · fresh trials and rescored earlier runs.
-      Both IndicConformer models require authorized access and have no results.
-      Choose forced Hindi for Vosk results. Vosk recovered more Hindi numbers but missed negative document statements. Base remains the default. Review amounts and negative statements even after a Small retry.
-      Mixed speech uses one synthetic voice. Normalized scores use approximate Roman transcription.</p>}
+    {indian && <p>Choose forced Hindi to compare Whisper, Vosk and both IndicConformer models.
+      Hindi and 600M each have a CTC and an RNN-T decoder. For Hinglish, also compare forced English.
+      600M RNN-T led critical F1 for mixed speech on one synthetic voice. Normalized scores use approximate Roman transcription.</p>}
     <Resource state={state}>{summary => <Comparison key={String(indian)} indian={indian} summary={summary}/>}</Resource>
   </section>
 }

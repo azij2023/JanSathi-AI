@@ -1,94 +1,115 @@
 # Indian speech comparison · Step 19.7B
 
-**Partial benchmark.** Whisper Base, Small and the optional Vosk Hindi model ran locally. Neither official IndicConformer checkpoint was accessible. No ranking includes an untested model. No production routing change.
+**Decision.** Use the multilingual IndicConformer 600M RNN-T Hindi head for explicitly selected Hindi and Hinglish on this development machine. It recovered all 16 Hindi numeric targets and 15 of 17 Hinglish targets. Keep English and Automatic on Whisper Base. The optional manual Hindi retry still uses Whisper. The 600M model is expensive in memory and startup time, and the sample is small. Production defaults stay unchanged.
 
-## Try one recording
+## Try the local interface
 
-Open [Speech test](http://127.0.0.1:5173/speech-test). Choose Hindi as the test set and recognition language. Choose **Base, Small & Vosk Hindi**. Advance to test 2, press **Start recording**, allow microphone access if desired and read **Mere parivaar ki saalana aay dedh lakh rupaye hai.** Stop, play back, then run the comparison. Look for 150000, family and annual. Try test 5 to check missing income proof. The checkbox opens 20 additional prompts. **Delete clip** releases the current recording. Only explicitly submitted audio goes to the loopback backend. No lab recording is saved or posted to chat.
+In the [speech lab](http://127.0.0.1:5173/speech-test), select the Hindi test set, Hindi recognition and **All 7 Hindi decoders**. Advance to test 2 and record “Mere parivaar ki saalana aay dedh lakh rupaye hai.” Stop, replay, then compare. Check for family, annual and 150000. For mixed speech also run Small with English recognition on the same clip. Delete the clip after review. Only submitted audio goes to the loopback backend. The comparison uses one decoded buffer and never sends text to chat or silently replaces an unavailable decoder.
 
-[Three models](step19-7b/trio.png) · [Mobile comparison](step19-7b/trio-mobile.png) · [Chrome analytics](step19-7b/dashboard.png) · [Mobile analytics](step19-7b/mobile.png) · [Reviewed draft](step19-7b/review.png)
+In [Benchmark Analytics](http://127.0.0.1:5173/evaluation), choose **Indian speech · 19.7B**. Select forced Hindi for all seven columns. The synthetic Hindi view contains 25 clips. The separate human view contains five. Hinglish has no human recordings. Earlier English, automatic and stress measurements remain labeled separately. Scroll the table horizontally on mobile.
 
-In [Benchmark Analytics](http://127.0.0.1:5173/evaluation), select **Indian speech · 19.7B**. Choose Hindi decoding for Vosk. The earlier tab still shows the original measurements.
+[Speech lab](step19-7b/indic.png) · [Mobile lab](step19-7b/indic-mobile.png) · [Dashboard](step19-7b/dashboard.png) · [Mobile dashboard](step19-7b/mobile.png) · [Reviewed draft](step19-7b/review.png)
 
-## Model access and local dependencies
+## Paired measurements
 
-| Provider | Published files and access | Compatibility |
+[Aggregate results](../evaluation/step19_7b_paired.json) come from **487 fresh offline CPU runs**. Seven decoders each processed 30 Hindi and 30 Hinglish clips plus a joined Hindi paragraph. Base and Small each also decoded the 30 mixed clips with an English hint. All trials completed. The runner checks decoded PCM against the [original fingerprints](../evaluation/step19_7b_results.json). It provides no labels or reference text to the recognizers. English-only controls remain in the earlier report. The earlier [Vosk artifact](../evaluation/step19_7b_vosk.json) predates the new extraction rules.
+
+Hindi WER and CER include 25 synthetic and five human recordings. Critical facts are labeled on synthetic prompts only. All score columns except counts and times are percentages. Lower word and character error rates are better. Higher F1 and numeric accuracy are better.
+
+| Hindi decoder | Raw WER / CER | Normalized WER / CER | Critical F1 | Numbers | Warm median / p95 ms |
+| --- | --- | --- | ---: | ---: | ---: |
+| Whisper Base | 108.01 / 87.40 | 107.19 / 73.73 | 0.00 | 0/16 | 1048 / 9430 |
+| Whisper Small | 59.58 / 21.87 | 51.08 / 24.75 | 19.61 | 0/16 | 2670 / 9712 |
+| Vosk Hindi | 22.65 / 6.95 | 9.71 / 5.03 | 93.18 | 15/16 | 673 / 2427 |
+| Indic Hindi CTC | 19.86 / 4.70 | 4.32 / 1.21 | 86.75 | 14/16 | 191 / 908 |
+| Indic Hindi RNN-T | 19.51 / 4.43 | 4.68 / 1.21 | 83.95 | 13/16 | 334 / 1432 |
+| Indic 600M CTC | 18.82 / 4.29 | 3.24 / 1.21 | 96.63 | 16/16 | 505 / 1758 |
+| Indic 600M RNN-T | 18.47 / 4.22 | 3.24 / 1.08 | 96.63 | 16/16 | 497 / 2004 |
+
+| Hinglish decoder and hint | Raw WER / CER | Normalized WER / CER | Critical F1 | Numbers | Warm median / p95 ms |
+| --- | --- | --- | ---: | ---: | ---: |
+| Whisper Base hi | 99.48 / 78.61 | 92.31 / 71.66 | 21.82 | 3/17 | 957 / 2401 |
+| Whisper Small hi | 100 / 87.04 | 52.75 / 32.59 | 15.09 | 3/17 | 3009.5 / 4869 |
+| Whisper Base en | 95.36 / 61.48 | 87.36 / 55.26 | 62.16 | 8/17 | 876.5 / 2562 |
+| Whisper Small en | 90.72 / 57.57 | 81.32 / 51.32 | 80.46 | 11/17 | 2376 / 3234 |
+| Vosk Hindi | 101.55 / 87.48 | 22.53 / 13.36 | 79.52 | 9/17 | 687 / 1047 |
+| Indic Hindi CTC | 100 / 88.00 | 19.78 / 15.18 | 81.40 | 11/17 | 167.5 / 425 |
+| Indic Hindi RNN-T | 100 / 88.09 | 17.58 / 12.45 | 84.09 | 12/17 | 333.5 / 545 |
+| Indic 600M CTC | 100 / 87.83 | 15.38 / 10.12 | 86.36 | 14/17 | 429 / 607 |
+| Indic 600M RNN-T | 100 / 87.91 | 14.84 / 10.02 | 88.89 | 15/17 | 485 / 666 |
+
+### What changed and what still fails
+
+- On five FLEURS Hindi recordings, raw WER was 109.76 Base, 54.47 Small, 20.33 Vosk, 14.63 Hindi CTC, **13.82 Hindi RNN-T**, 17.07 multilingual CTC and 16.26 multilingual RNN-T. The best human read-speech score came from the Hindi-only checkpoint. The assistant prioritizes critical facts and numbers across both language settings.
+- The 600M RNN-T decoder recovered 43 of 46 Hindi field-value pairs with 43 predictions, including all five amounts. Exact matches were 22/25. It missed one of three document negations. On mixed speech it recovered 40/49 pairs with 41 predictions and matched 25/30 complete prompts. It recovered 5/5 negative documents, 4/6 incomes, **0/3 income periods** and 2/3 corrections. No decoder produced a false zero income. The joined paragraph still lost school and marks fields. Small with English decoding recovered 3/3 mixed periods but produced false facts on 3/30 clips, compared with 1/30 for 600M RNN-T. Check the original and explicitly confirm amounts, periods, documents and corrections.
+- We compared the same RNN-T 600M outputs with the extraction code at `43c6759`. Hindi F1 rose from 93.18 to 96.63. Hinglish F1 rose from 50.00 to 88.89, with numeric hits increasing from 5 to 15 of 17. These are extraction gains. No model was fine-tuned. Changes include Devanagari spellings of English words, explicit percent units, scoped document possession, negative documents and approval intent. Reference text never supplies missing facts.
+- Seven held Hindi prompts scored 96.30 F1 with 600M RNN-T and 100 with Vosk. On nine held mixed prompts, 600M RNN-T initially scored **78.57** versus 85.71 for Small English. Reviewing a missed approval request revealed that “अप्रूव” needed the approval boundary. The regression fix increased the mixed subset to **85.71** and overall mixed F1 from 86.67 to 88.89. The dashboard includes the fix. Treat these mixed scores as post-review measurements. A new blind test is needed.
+- Raw WER compares whitespace tokens and CER compares Unicode characters. Devanagari output compared with Roman Hinglish can yield 100% raw WER even with correct facts. Insertions can exceed 100%. Normalization uses punctuation, spoken quantities, currency handling and approximate Roman rendering. It can mask spelling errors. F1 is twice the exact matched field-value count divided by predictions plus labeled fields. Empty results count as misses. Review flags cannot establish accuracy.
+
+### Corpus and limits
+
+The [original material and license notes](SPEECH_BENCHMARK.md) and [additional prompts](../evaluation/step19_7b_references.json) apply. Pratham reads synthetic Hindi and phonetic Hinglish. Google FLEURS Hindi test audio is CC BY 4.0. Pratham's source dataset specifies CC BY-NC-SA 4.0. Synthetic audio stays local for noncommercial evaluation. The paragraph reuses four clips. The same synthetic voice spans the splits. No representative human Hinglish, physical microphone, spontaneous speech, accent or background-noise estimate is available. Measurements reflect local CPU load and can vary across runs.
+
+## Runtime and access
+
+The installer uses the existing Hugging Face login and checks downloaded bytes against pinned repository metadata, SHA-256 for LFS and Git blob IDs for other files. Both restricted snapshots required authenticated access and were verified. They stay under `%USERPROFILE%\.cache\jansathi-speech`. Do not commit credentials, checkpoints, recordings or local decode caches.
+
+| Model | Revision and verified bytes | Runtime |
 | --- | --- | --- |
-| [AI4Bharat Hindi](https://huggingface.co/ai4bharat/indicconformer_stt_hi_hybrid_ctc_rnnt_large) | MIT, revision `deada84ce880997c56ee933aa21571d768264700`, 523,192,320-byte NeMo checkpoint | Card describes CPU, CTC and RNNT using AI4Bharat NeMo and mono 16 kHz WAV. No native ONNX file in this snapshot. Their Bash installer was not run. Windows Python 3.11 and memory requirements remain unverified. |
-| [AI4Bharat multilingual](https://huggingface.co/ai4bharat/indic-conformer-600m-multilingual) | MIT, revision `2a77d305038dfc502fd9464e7d028b90381976cb`, 2,556,502,929 bytes across repository files | ONNX assets, CTC and RNNT with Hindi language code. The card uses custom Python, TorchAudio and ONNX Runtime 1.20.1. CPU provider, quantization, Windows compatibility and peak RAM remain untested. |
-| [Vosk small Hindi 0.22](https://alphacephei.com/vosk/models) | Apache 2.0, 44,458,845-byte archive, 82,084,166 bytes unpacked | Windows x64 CPU, Vosk 0.3.45 in a separate local directory. Hindi only. |
-| Whisper Base / Small | Cached snapshots 147,882,941 / 486,212,372 bytes, no downloads this step | Faster-Whisper 1.2.1, CTranslate2 4.9.4, PyAV 18.1.1. CPU INT8. |
+| [AI4Bharat Hindi](https://huggingface.co/ai4bharat/indicconformer_stt_hi_hybrid_ctc_rnnt_large) | MIT · `deada84ce880997c56ee933aa21571d768264700` · 523,195,898 | NeMo archive with a separate local tensor cache, read with PyTorch weights-only memory mapping. The frozen 17-layer implementation is specific to this snapshot. |
+| [AI4Bharat multilingual](https://huggingface.co/ai4bharat/indic-conformer-600m-multilingual) | MIT · `2a77d305038dfc502fd9464e7d028b90381976cb` · 2,556,502,929 | ONNX Runtime CPU. Local preprocessing reads the checked window and mel matrix from the TorchScript archive. Only the Hindi mask and joint head were evaluated. |
+| [Vosk small Hindi 0.22](https://alphacephei.com/vosk/models) | Apache 2.0 · 82,084,166 unpacked | Optional isolated Windows Vosk 0.3.45 |
+| Whisper Base / Small | Previously cached | Faster-Whisper 1.2.1 CPU INT8, four threads, beam 5 |
 
-Both Hugging Face repositories returned HTTP 401 for anonymous asset probes. Both require a signed-in user to authorize sharing account information. Review and accept the respective conditions only if you agree. Cache the approved snapshots locally. Do not send tokens. The model cards' MIT labels do not grant account access. Retain applicable licenses and notices when redistributing permitted files. No weights are included. No remote model code was executed. Access would still require code review, isolated dependency checks and actual inference before enabling either provider. This machine lacks NeMo and TorchAudio. Its ONNX Runtime 1.32.0, Torch 2.16.0+cpu and Transformers 5.27.1 were left unchanged.
+Windows, i5-13420H, 16 GB, Python 3.11, CPU Torch and ONNX Runtime. The two local adapters use greedy decoding. They do not execute downloaded Python or install NeMo. Numerical equivalence with the upstream training runtime has not been independently tested.
 
-## Architecture and safeguards
+| Decoder | Load / first call ms | Peak process MiB | Median Hindi RTF |
+| --- | ---: | ---: | ---: |
+| Base | 950 / 2033 | 496.84 | 0.400 |
+| Small | 1538 / 4270 | 979.99 | 1.035 |
+| Vosk | 1030 / 1552 | 304.46 | 0.245 |
+| Hindi CTC | 1942 / 3168 | 928.08 | 0.074 |
+| Hindi RNN-T | 3670 / 4093 | 923.71 | 0.113 |
+| 600M CTC | 3284 / 4705 | 2733.18 | 0.174 |
+| 600M RNN-T | 3824 / 5064 | 2735.39 | 0.181 |
 
-The lab uses a fixed registry in `backend/voice/providers.py`. The shared interface consumes validated 16 kHz mono samples and returns a transcription result. Whisper adapters use the existing bounded singleton. Gated entries always report unavailable. For Vosk, the lab releases Whisper and starts a short-lived Python worker with the fixed model path. It sends float32 PCM over stdin. Vosk converts to signed 16-bit PCM. Private recordings never become evaluation fixtures. The worker has a 40-second timeout. The lab refuses concurrent comparisons, checks available memory and bounds HTTP waits at 175 seconds. Native Whisper work can continue holding the lock until it returns. A benchmark watchdog records timed-out Whisper attempts before stopping that process. Resume the same command to continue.
+Warm measurements reuse the loaded engine. Real-time factor is decoder time divided by clip duration. Each cold figure is one observation, including engine setup in the first call. Local UI calls start isolated workers for Vosk and IndicConformer, incurring startup and import time on each request. The assistant tries the lightweight Hindi CTC path on missing weights or insufficient available memory, with a reported Whisper fallback if needed. Worker timeouts return an error. Empty speech does not trigger an automatic second guess. The comparison and assistant share inference limits. The lab retains its 175-second HTTP deadline.
 
-The lab never substitutes models. Assistant retry and fallback retain requested and effective model names with initialization and fallback diagnostics. Forced language and transcript confidence are distinct. Vosk provides no detection probability here. Model disagreement triggers a clarification warning without merging guesses. The lab checks differences against synthetic expected fields. A missing field on one model also counts as disagreement. In chat the original reviewed draft, independent language controls and explicit Send remain authoritative. Vosk is confined to the optional development lab.
+## Reproduce
 
-## Material and scoring
-
-The [original dataset, license attribution and preparation](SPEECH_BENCHMARK.md) apply. We used 20 more [fixed prompts](../evaluation/step19_7b_references.json), synthesized locally with the same voices. The 90 source WAVs comprise 25 synthetic Hindi, 30 synthetic Hinglish, 25 synthetic English, five Google FLEURS Hindi and five FLEURS US English test clips. Duration totals are 115.47, 74.61 and 117.04 seconds respectively. A separate joined Hindi passage reuses four clips. No new speaker is counted for a transformation. Pratham reads Hindi and phonetic Hinglish, Microsoft David reads English. FLEURS is CC BY 4.0. Pratham's source dataset specifies CC BY-NC-SA 4.0. Synthetic audio remains local for noncommercial evaluation. [Svarah](https://huggingface.co/datasets/ai4bharat/Svarah) and [IndicVoices](https://huggingface.co/datasets/ai4bharat/IndicVoices) were gated. No human Hinglish, Indian-accented English, physical microphone or spontaneous conversation accuracy estimate is available.
-
-The predeclared held-out subsets contain seven Hindi, nine mixed and seven English synthetic utterances. The two single voices necessarily occur across splits. Human voices are separate from development and their distinct count is unknown. These small samples cannot establish population accuracy.
-
-Each primary Whisper comparison uses identical decoded sample hashes. Of 90 clips, 26 per model were freshly decoded in the primary mode and 64 used retained real decodes with matching audio fingerprints. The fresh runs include A–H. Additional runs cover the paragraph, English and auto routes on the ten new mixed clips, noise comparisons and two-thread probes. The remaining mixed routes use matching retained decodes. There were 56 fresh trials per Whisper size and 61 fresh Vosk trials including the paragraph. No previous transcript was used as Vosk input. No reference facts entered a decoder. The historical speed, gain, padding, VAD, beam, vocabulary and temperature experiments are preserved. Stress variants are separate from clean results.
-
-[Whisper metrics](../evaluation/step19_7b_results.json) and [Vosk metrics](../evaluation/step19_7b_vosk.json) include numerator, denominator and percentage. Raw WER and CER count whitespace-word and Unicode-character edit distance. Insertions can exceed 100%. Normalized scores use the same [currency and spoken-number handling](CURRENCY_NORMALIZATION.md), punctuation rules, narrow word aliases and approximate Devanagari-to-Roman rendering. They can conceal differences in wording. Unsupported scripts are not translated. Critical precision and recall use exact predicted and labeled field-value pairs on synthetic cases. F1 combines them. Human recordings have no case labels. Numeric accuracy includes grade, marks, amounts and numeric answers. Currency is the share of income targets parsed as INR, including implicit rupees. False fact counts clips with at least one wrong or extra prediction. Review counts script, signal, decoder or income interpretation flags without consulting the answers. It is not a count of actual user clarifications. Lab feedback additionally uses expected fields. Empty results count as misses. Failure is a runtime error or timeout.
-
-## Results
-
-| Source language and route | Raw WER / CER % | Normalized WER / CER % | Critical F1 % | Numeric | Warm median / p95 ms | Median RTF |
-| --- | --- | --- | --- | --- | --- | --- |
-| Hindi · Base hi | 105.23 / 87.33 | 103.60 / 70.29 | 4.26 | 0/16 | 783 / 5852 | 0.314 |
-| Hindi · Small hi | 59.58 / 20.91 | 51.80 / 24.17 | 19.61 | 0/16 | 2729 / 18361 | 1.198 |
-| Hindi · Vosk hi | 22.65 / 6.95 | 9.71 / 5.03 | 87.06 | 15/16 | 467 / 2198 | 0.184 |
-| Mixed · Base hi | 97.42 / 75.65 | 88.46 / 67.91 | 27.59 | 5/17 | 803 / 2552 | 0.375 |
-| Mixed · Small hi | 99.48 / 85.39 | 52.20 / 30.47 | 15.09 | 2/17 | 3224.5 / 9159 | 1.117 |
-| Mixed · Base en | 95.36 / 60.52 | 88.46 / 55.06 | 60.27 | 7/17 | 757.5 / 3441 | 0.357 |
-| Mixed · Small en | 89.69 / 57.57 | 84.62 / 52.43 | 83.15 | 12/17 | 2699 / 6907 | 1.004 |
-| Mixed · Vosk hi | 101.55 / 87.48 | 27.47 / 17.51 | 45.45 | 3/17 | 501 / 825 | 0.219 |
-| English · Base en | 21.51 / 16.02 | 8.70 / 3.40 | 88.61 | 13/16 | 788.5 / 1886 | 0.275 |
-| English · Small en | 21.13 / 15.23 | 8.70 / 2.72 | 92.68 | 14/16 | 6009 / 7242 | 1.627 |
-
-Automatic mixed decoding scored 27.59% F1 on Base and 18.52% on Small. Small English recovered 5/6 income amounts and 5/5 negative documents on mixed clips but produced extra or wrong facts on 3/30. Held-out F1 was 85.71% for Small English on nine mixed clips and 96.30% for Vosk on seven Hindi clips. On five human Hindi clips, raw WER was 102.44% Base, 56.91% Small and 20.33% Vosk. Human US English WER was 17.48% and 16.50% respectively. The Hindi Vosk results included one empty clip, two false-fact clips, 4/5 incomes, 6/6 classes and 4/4 marks. It recovered just 1/6 document states and 0/3 negations. All three had zero incorrect Hindi zero-income extractions.
-
-### Failure review and routing
-
-Vosk matched all labeled facts in A–F separately, including the available Hindi and missing mixed-language certificates. It missed the correction in G and lost class and score details on the combined paragraph. Both Whisper models missed at least one expected fact in every A–H case under forced Hindi for A–G and English for H. Base returned Arabic script in A–G. Small recovered the beneficiary in D and E. H had no safe income extraction. Vosk is Hindi only and was excluded from H. The [Edge journey](../evaluation/step19_7b_browser.json) checked the existing assistant, independent of the lab. Edits to turns 1 and 5 corrected the student narrative and document list. All eight reviewed turns matched typed state. The corrected income moved the fictional report from Pathway A at 4/5 to B at 3/5, refreshed the PDF, preserved human review and refused guaranteed approval. No raw recognition credit is given for edits. Save, resume and deletion are separate SQLite tests with isolated data.
-
-Keep Base as default for responsiveness. For Hindi numbers compare with Vosk in development. Verify negative statements manually. For mixed speech compare Small English when extracting facts, especially when Hindi decoding loses numbers. Preserve the original wording. Keep English on Base unless a deliberate retry is needed. No automatic routing rule is justified by this sample.
-
-### Performance
-
-Windows, Python 3.11.9, Core i5-13420H, 12 logical CPUs, 16 GB installed, 2,761 MiB initially available, 5.8% initial CPU sample and 26 GiB free. All 173 fresh benchmark calls completed without runtime failure. Initialization and first call include one cold observation per model, measured with a monotonic clock. CPU is median process utilization divided by logical CPU count. Memory is peak working set including Python. Preprocessing includes local I/O and decode. Mixed historical and fresh latency measurements depend on laptop load and utterance duration.
-
-| Provider | Load / first call ms | Peak MiB | CPU % | Median prep ms |
-| --- | --- | --- | --- | --- |
-| Base | 1292 / 3530 | 456.26 | 29.58 | 27.30 |
-| Small | 2946 / 11438 | 713.31 | 33.16 | 13.49 |
-| Vosk | 584 / 1071 | 339.91 | 8.33 | 9.88 |
-
-The in-browser switch from Base to Small is recorded separately in the browser artifact. Worker launch and model reload add to Vosk lab time. The warm benchmark reused one model. A three-clip probe compared four threads to two. Warm medians were 553 vs 2835 ms Base and 2133 vs 2601 ms Small. On the same noisy clips the three-tap smoothing filter left Base normalized WER at 80% and increased Small from 55% to 60%. Do not adopt the filter. No new noise or thread probe establishes general robustness. No historical benchmark has been overwritten.
-
-## Reproduction on this laptop
-
-Start with the [Step 19.6 cache and setup](SPEECH_BENCHMARK.md#local-reproduction). Use the same retained Base and Small JSONL files. Run from the repository root. The optional preparation script downloads SHA-256 pinned Windows wheels, the isolated SRT module and model archive to `%USERPROFILE%\.cache\jansathi-speech\vosk-b`. It installs nothing into the app environment. Vosk uses the project's existing requests and tqdm libraries.
+Use the [original cached audio and Whisper setup](SPEECH_BENCHMARK.md#local-reproduction), including the public manifests. For the first installation, run the authorized download with Hub access enabled. The backend environment already contains Torch, PyYAML and ONNX Runtime.
 
 ```powershell
 $py = '.\backend\.venv\Scripts\python.exe'
 $env:GROQ_API_KEY = ' '
-$env:HF_HUB_OFFLINE = '1'
+$env:HF_HUB_OFFLINE = '0'
+& $py evaluation/prepare_step19_7b_indic.py
 & $py evaluation/prepare_step19_7b_vosk.py
+$env:HF_HUB_OFFLINE = '1'
 & $py -c "from evaluation.prepare_step19_6 import synthetic; synthetic('step19_7b_references.json')"
-foreach ($model in 'base','small') {
-    foreach ($threads in 4,2) {
-        & $py evaluation/run_step19_7b_audio.py $model $threads
-    }
+foreach ($model in 'base','small','vosk_hi','indic_hi','indic_hi_rnnt','indic_multi','indic_multi_rnnt') {
+    & $py evaluation/run_step19_7b_paired.py $model
 }
-& $py evaluation/score_step19_7b.py
-& $py evaluation/run_step19_7b_vosk.py
+& $py evaluation/run_step19_7b_paired.py publish
 ```
 
-The Whisper runner resumes local records and checks audio hashes. Use a fresh evaluation cache with the original material for independent reruns. Set `VOSK_HINDI_LAB=true` alongside the [development lab flags](SPEECH_BENCHMARK.md#local-reproduction) before backend startup. Restart after updating artifacts. With local Edge, Chrome, Playwright and pypdf, run `python evaluation/verify_step19_7b.py`. It uses a fake audio device, a local synthetic file and isolated sessions.
+The runner resumes matching `paired_*.jsonl` files in the private cache. Keep those files separate when changing decoder code or running independent trials. The published file excludes audio and transcripts. Restart the backend after updating measurements. Add these settings to the [demo startup](INTERACTIVE_DEMO.md#local-startup) before launching FastAPI.
+
+```powershell
+$env:SPEECH_TEST_ENABLED = 'true'
+$env:WHISPER_SMALL_HINDI_RETRY = 'true'
+$env:VOSK_HINDI_LAB = 'true'
+$env:INDIC_SPEECH_ENABLED = 'true'
+$env:INDIAN_SPEECH_ROUTING = 'true'
+```
+
+Run `python evaluation/verify_step19_7b.py` with local Chrome, Edge, Playwright and pypdf. It uses simulated microphones and synthetic files. The [browser measurements](../evaluation/step19_7b_browser.json) distinguish reviewed edits from raw recognition.
+
+
+## Workflow verification
+
+Chrome checked the dashboard on desktop and mobile, the synthetic and human filters and the mixed held subset. Edge recorded and replayed synthetic audio, tested the model comparisons, checked disagreements and removed the clip. A Hinglish microphone request used the Hindi head and preserved the negative statement about the missing income certificate.
+
+The final Edge comparison on the 2.95-second income clip took 22.60 seconds in summed model wall times. The 600M RNN-T worker took 5.292 seconds including startup. An earlier repeated comparison timed out during a system clock jump. The final check used separate browser sessions for the assistant and lab.
+
+All eight reviewed demo turns matched typed controls. Turns 1 and 5 required edits. The fictional student moved from Pathway A (4/5) to B (3/5) after the income correction. The PDF contained 420000, excluded the superseded 150000 and retained evidence and human review. The final turn enforced the approval boundary. These workflow checks give no raw speech credit for edits. Nine additional Chrome PDF examples passed page count, A4 dimensions, text, source, internal link, outline and privacy checks.

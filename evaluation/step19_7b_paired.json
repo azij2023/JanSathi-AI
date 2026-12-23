@@ -1,0 +1,9885 @@
+{
+  "groups": [
+    {
+      "model": "base",
+      "source": "all",
+      "language": "hi",
+      "mode": "hi",
+      "condition": "clean",
+      "count": 30,
+      "warm": 29,
+      "median_ms": 1048,
+      "p95_ms": 9430,
+      "rtf": 0.4,
+      "rates": {
+        "unexpected_script": [
+          30,
+          30,
+          100.0
+        ],
+        "repetition": [
+          0,
+          30,
+          0.0
+        ],
+        "empty": [
+          0,
+          30,
+          0.0
+        ],
+        "wer": [
+          310,
+          287,
+          108.01
+        ],
+        "cer": [
+          1283,
+          1468,
+          87.4
+        ],
+        "normalized_wer": [
+          298,
+          278,
+          107.19
+        ],
+        "normalized_cer": [
+          1159,
+          1572,
+          73.73
+        ],
+        "exact": [
+          1,
+          25,
+          4.0
+        ],
+        "beneficiary": [
+          0,
+          7,
+          0.0
+        ],
+        "numeric": [
+          0,
+          16,
+          0.0
+        ],
+        "education": [
+          0,
+          6,
+          0.0
+        ],
+        "income": [
+          0,
+          5,
+          0.0
+        ],
+        "period": [
+          0,
+          4,
+          0.0
+        ],
+        "marks": [
+          0,
+          4,
+          0.0
+        ],
+        "documents": [
+          0,
+          6,
+          0.0
+        ],
+        "negation": [
+          0,
+          3,
+          0.0
+        ],
+        "correction": [
+          0,
+          2,
+          0.0
+        ],
+        "precision": [
+          0,
+          0,
+          null
+        ],
+        "recall": [
+          0,
+          46,
+          0.0
+        ],
+        "f1": [
+          0,
+          46,
+          0.0
+        ],
+        "false_fact": [
+          0,
+          25,
+          0.0
+        ],
+        "false_zero": [
+          0,
+          25,
+          0.0
+        ],
+        "review": [
+          25,
+          25,
+          100.0
+        ],
+        "failure": [
+          0,
+          30,
+          0.0
+        ],
+        "owner": [
+          0,
+          5,
+          0.0
+        ],
+        "currency": [
+          0,
+          5,
+          0.0
+        ]
+      },
+      "seconds": 115.47
+    },
+    {
+      "model": "base",
+      "source": "human",
+      "language": "hi",
+      "mode": "hi",
+      "condition": "clean",
+      "count": 5,
+      "warm": 5,
+      "median_ms": 1385,
+      "p95_ms": 10968,
+      "rtf": 0.21,
+      "rates": {
+        "unexpected_script": [
+          5,
+          5,
+          100.0
+        ],
+        "repetition": [
+          0,
+          5,
+          0.0
+        ],
+        "empty": [
+          0,
+          5,
+          0.0
+        ],
+        "wer": [
+          135,
+          123,
+          109.76
+        ],
+        "cer": [
+          586,
+          646,
+          90.71
+        ],
+        "normalized_wer": [
+          126,
+          123,
+          102.44
+        ],
+        "normalized_cer": [
+          429,
+          764,
+          56.15
+        ],
+        "precision": [
+          0,
+          0,
+          null
+        ],
+        "recall": [
+          0,
+          0,
+          null
+        ],
+        "f1": [
+          0,
+          0,
+          null
+        ],
+        "failure": [
+          0,
+          5,
+          0.0
+        ]
+      },
+      "seconds": 56.22
+    },
+    {
+      "model": "base",
+      "source": "synthetic",
+      "language": "hi",
+      "mode": "hi",
+      "condition": "clean",
+      "count": 25,
+      "warm": 24,
+      "median_ms": 1023.0,
+      "p95_ms": 1275,
+      "rtf": 0.417,
+      "rates": {
+        "unexpected_script": [
+          25,
+          25,
+          100.0
+        ],
+        "repetition": [
+          0,
+          25,
+          0.0
+        ],
+        "empty": [
+          0,
+          25,
+          0.0
+        ],
+        "wer": [
+          175,
+          164,
+          106.71
+        ],
+        "cer": [
+          697,
+          822,
+          84.79
+        ],
+        "normalized_wer": [
+          172,
+          155,
+          110.97
+        ],
+        "normalized_cer": [
+          730,
+          808,
+          90.35
+        ],
+        "exact": [
+          1,
+          25,
+          4.0
+        ],
+        "beneficiary": [
+          0,
+          7,
+          0.0
+        ],
+        "numeric": [
+          0,
+          16,
+          0.0
+        ],
+        "education": [
+          0,
+          6,
+          0.0
+        ],
+        "income": [
+          0,
+          5,
+          0.0
+        ],
+        "period": [
+          0,
+          4,
+          0.0
+        ],
+        "marks": [
+          0,
+          4,
+          0.0
+        ],
+        "documents": [
+          0,
+          6,
+          0.0
+        ],
+        "negation": [
+          0,
+          3,
+          0.0
+        ],
+        "correction": [
+          0,
+          2,
+          0.0
+        ],
+        "precision": [
+          0,
+          0,
+          null
+        ],
+        "recall": [
+          0,
+          46,
+          0.0
+        ],
+        "f1": [
+          0,
+          46,
+          0.0
+        ],
+        "false_fact": [
+          0,
+          25,
+          0.0
+        ],
+        "false_zero": [
+          0,
+          25,
+          0.0
+        ],
+        "review": [
+          25,
+          25,
+          100.0
+        ],
+        "failure": [
+          0,
+          25,
+          0.0
+        ],
+        "owner": [
+          0,
+          5,
+          0.0
+        ],
+        "currency": [
+          0,
+          5,
+          0.0
+        ]
+      },
+      "seconds": 59.25
+    },
+    {
+      "model": "base",
+      "source": "synthetic",
+      "language": "hi",
+      "mode": "hi",
+      "condition": "development",
+      "count": 18,
+      "warm": 17,
+      "median_ms": 1008,
+      "p95_ms": 2024,
+      "rtf": 0.4,
+      "rates": {
+        "unexpected_script": [
+          18,
+          18,
+          100.0
+        ],
+        "repetition": [
+          0,
+          18,
+          0.0
+        ],
+        "empty": [
+          0,
+          18,
+          0.0
+        ],
+        "wer": [
+          122,
+          114,
+          107.02
+        ],
+        "cer": [
+          485,
+          571,
+          84.94
+        ],
+        "normalized_wer": [
+          120,
+          106,
+          113.21
+        ],
+        "normalized_cer": [
+          516,
+          570,
+          90.53
+        ],
+        "exact": [
+          1,
+          18,
+          5.56
+        ],
+        "beneficiary": [
+          0,
+          4,
+          0.0
+        ],
+        "numeric": [
+          0,
+          10,
+          0.0
+        ],
+        "education": [
+          0,
+          3,
+          0.0
+        ],
+        "income": [
+          0,
+          4,
+          0.0
+        ],
+        "period": [
+          0,
+          3,
+          0.0
+        ],
+        "marks": [
+          0,
+          2,
+          0.0
+        ],
+        "documents": [
+          0,
+          4,
+          0.0
+        ],
+        "negation": [
+          0,
+          2,
+          0.0
+        ],
+        "correction": [
+          0,
+          2,
+          0.0
+        ],
+        "precision": [
+          0,
+          0,
+          null
+        ],
+        "recall": [
+          0,
+          32,
+          0.0
+        ],
+        "f1": [
+          0,
+          32,
+          0.0
+        ],
+        "false_fact": [
+          0,
+          18,
+          0.0
+        ],
+        "false_zero": [
+          0,
+          18,
+          0.0
+        ],
+        "review": [
+          18,
+          18,
+          100.0
+        ],
+        "failure": [
+          0,
+          18,
+          0.0
+        ],
+        "owner": [
+          0,
+          4,
+          0.0
+        ],
+        "currency": [
+          0,
+          4,
+          0.0
+        ]
+      },
+      "seconds": 42.03
+    },
+    {
+      "model": "base",
+      "source": "synthetic",
+      "language": "hi",
+      "mode": "hi",
+      "condition": "held",
+      "count": 7,
+      "warm": 7,
+      "median_ms": 1026,
+      "p95_ms": 1213,
+      "rtf": 0.447,
+      "rates": {
+        "unexpected_script": [
+          7,
+          7,
+          100.0
+        ],
+        "repetition": [
+          0,
+          7,
+          0.0
+        ],
+        "empty": [
+          0,
+          7,
+          0.0
+        ],
+        "wer": [
+          53,
+          50,
+          106.0
+        ],
+        "cer": [
+          212,
+          251,
+          84.46
+        ],
+        "normalized_wer": [
+          52,
+          49,
+          106.12
+        ],
+        "normalized_cer": [
+          214,
+          238,
+          89.92
+        ],
+        "exact": [
+          0,
+          7,
+          0.0
+        ],
+        "period": [
+          0,
+          1,
+          0.0
+        ],
+        "numeric": [
+          0,
+          6,
+          0.0
+        ],
+        "income": [
+          0,
+          1,
+          0.0
+        ],
+        "beneficiary": [
+          0,
+          3,
+          0.0
+        ],
+        "education": [
+          0,
+          3,
+          0.0
+        ],
+        "marks": [
+          0,
+          2,
+          0.0
+        ],
+        "documents": [
+          0,
+          2,
+          0.0
+        ],
+        "negation": [
+          0,
+          1,
+          0.0
+        ],
+        "precision": [
+          0,
+          0,
+          null
+        ],
+        "recall": [
+          0,
+          14,
+          0.0
+        ],
+        "f1": [
+          0,
+          14,
+          0.0
+        ],
+        "false_fact": [
+          0,
+          7,
+          0.0
+        ],
+        "false_zero": [
+          0,
+          7,
+          0.0
+        ],
+        "review": [
+          7,
+          7,
+          100.0
+        ],
+        "failure": [
+          0,
+          7,
+          0.0
+        ],
+        "owner": [
+          0,
+          1,
+          0.0
+        ],
+        "currency": [
+          0,
+          1,
+          0.0
+        ]
+      },
+      "seconds": 17.22
+    },
+    {
+      "model": "base",
+      "source": "all",
+      "language": "hinglish",
+      "mode": "hi",
+      "condition": "clean",
+      "count": 30,
+      "warm": 30,
+      "median_ms": 957.0,
+      "p95_ms": 2401,
+      "rtf": 0.462,
+      "rates": {
+        "unexpected_script": [
+          29,
+          30,
+          96.67
+        ],
+        "repetition": [
+          0,
+          30,
+          0.0
+        ],
+        "empty": [
+          0,
+          30,
+          0.0
+        ],
+        "wer": [
+          193,
+          194,
+          99.48
+        ],
+        "cer": [
+          904,
+          1150,
+          78.61
+        ],
+        "normalized_wer": [
+          168,
+          182,
+          92.31
+        ],
+        "normalized_cer": [
+          708,
+          988,
+          71.66
+        ],
+        "exact": [
+          4,
+          30,
+          13.33
+        ],
+        "beneficiary": [
+          0,
+          5,
+          0.0
+        ],
+        "numeric": [
+          3,
+          17,
+          17.65
+        ],
+        "education": [
+          1,
+          8,
+          12.5
+        ],
+        "income": [
+          2,
+          6,
+          33.33
+        ],
+        "marks": [
+          0,
+          3,
+          0.0
+        ],
+        "documents": [
+          0,
+          9,
+          0.0
+        ],
+        "negation": [
+          0,
+          5,
+          0.0
+        ],
+        "correction": [
+          0,
+          3,
+          0.0
+        ],
+        "period": [
+          1,
+          3,
+          33.33
+        ],
+        "precision": [
+          6,
+          6,
+          100.0
+        ],
+        "recall": [
+          6,
+          49,
+          12.24
+        ],
+        "f1": [
+          12,
+          55,
+          21.82
+        ],
+        "false_fact": [
+          0,
+          30,
+          0.0
+        ],
+        "false_zero": [
+          0,
+          30,
+          0.0
+        ],
+        "review": [
+          29,
+          30,
+          96.67
+        ],
+        "owner": [
+          2,
+          6,
+          33.33
+        ],
+        "currency": [
+          2,
+          6,
+          33.33
+        ],
+        "failure": [
+          0,
+          30,
+          0.0
+        ]
+      },
+      "seconds": 74.61
+    },
+    {
+      "model": "base",
+      "source": "synthetic",
+      "language": "hinglish",
+      "mode": "hi",
+      "condition": "clean",
+      "count": 30,
+      "warm": 30,
+      "median_ms": 957.0,
+      "p95_ms": 2401,
+      "rtf": 0.462,
+      "rates": {
+        "unexpected_script": [
+          29,
+          30,
+          96.67
+        ],
+        "repetition": [
+          0,
+          30,
+          0.0
+        ],
+        "empty": [
+          0,
+          30,
+          0.0
+        ],
+        "wer": [
+          193,
+          194,
+          99.48
+        ],
+        "cer": [
+          904,
+          1150,
+          78.61
+        ],
+        "normalized_wer": [
+          168,
+          182,
+          92.31
+        ],
+        "normalized_cer": [
+          708,
+          988,
+          71.66
+        ],
+        "exact": [
+          4,
+          30,
+          13.33
+        ],
+        "beneficiary": [
+          0,
+          5,
+          0.0
+        ],
+        "numeric": [
+          3,
+          17,
+          17.65
+        ],
+        "education": [
+          1,
+          8,
+          12.5
+        ],
+        "income": [
+          2,
+          6,
+          33.33
+        ],
+        "marks": [
+          0,
+          3,
+          0.0
+        ],
+        "documents": [
+          0,
+          9,
+          0.0
+        ],
+        "negation": [
+          0,
+          5,
+          0.0
+        ],
+        "correction": [
+          0,
+          3,
+          0.0
+        ],
+        "period": [
+          1,
+          3,
+          33.33
+        ],
+        "precision": [
+          6,
+          6,
+          100.0
+        ],
+        "recall": [
+          6,
+          49,
+          12.24
+        ],
+        "f1": [
+          12,
+          55,
+          21.82
+        ],
+        "false_fact": [
+          0,
+          30,
+          0.0
+        ],
+        "false_zero": [
+          0,
+          30,
+          0.0
+        ],
+        "review": [
+          29,
+          30,
+          96.67
+        ],
+        "owner": [
+          2,
+          6,
+          33.33
+        ],
+        "currency": [
+          2,
+          6,
+          33.33
+        ],
+        "failure": [
+          0,
+          30,
+          0.0
+        ]
+      },
+      "seconds": 74.61
+    },
+    {
+      "model": "base",
+      "source": "synthetic",
+      "language": "hinglish",
+      "mode": "hi",
+      "condition": "development",
+      "count": 21,
+      "warm": 21,
+      "median_ms": 1006,
+      "p95_ms": 2401,
+      "rtf": 0.48,
+      "rates": {
+        "unexpected_script": [
+          21,
+          21,
+          100.0
+        ],
+        "repetition": [
+          0,
+          21,
+          0.0
+        ],
+        "empty": [
+          0,
+          21,
+          0.0
+        ],
+        "wer": [
+          138,
+          138,
+          100.0
+        ],
+        "cer": [
+          666,
+          822,
+          81.02
+        ],
+        "normalized_wer": [
+          123,
+          128,
+          96.09
+        ],
+        "normalized_cer": [
+          519,
+          684,
+          75.88
+        ],
+        "exact": [
+          3,
+          21,
+          14.29
+        ],
+        "beneficiary": [
+          0,
+          3,
+          0.0
+        ],
+        "numeric": [
+          2,
+          13,
+          15.38
+        ],
+        "education": [
+          1,
+          6,
+          16.67
+        ],
+        "income": [
+          1,
+          4,
+          25.0
+        ],
+        "marks": [
+          0,
+          3,
+          0.0
+        ],
+        "documents": [
+          0,
+          5,
+          0.0
+        ],
+        "negation": [
+          0,
+          3,
+          0.0
+        ],
+        "correction": [
+          0,
+          3,
+          0.0
+        ],
+        "period": [
+          0,
+          1,
+          0.0
+        ],
+        "precision": [
+          3,
+          3,
+          100.0
+        ],
+        "recall": [
+          3,
+          34,
+          8.82
+        ],
+        "f1": [
+          6,
+          37,
+          16.22
+        ],
+        "false_fact": [
+          0,
+          21,
+          0.0
+        ],
+        "false_zero": [
+          0,
+          21,
+          0.0
+        ],
+        "review": [
+          21,
+          21,
+          100.0
+        ],
+        "owner": [
+          1,
+          4,
+          25.0
+        ],
+        "currency": [
+          1,
+          4,
+          25.0
+        ],
+        "failure": [
+          0,
+          21,
+          0.0
+        ]
+      },
+      "seconds": 52.95
+    },
+    {
+      "model": "base",
+      "source": "synthetic",
+      "language": "hinglish",
+      "mode": "hi",
+      "condition": "held",
+      "count": 9,
+      "warm": 9,
+      "median_ms": 907,
+      "p95_ms": 1043,
+      "rtf": 0.411,
+      "rates": {
+        "unexpected_script": [
+          8,
+          9,
+          88.89
+        ],
+        "repetition": [
+          0,
+          9,
+          0.0
+        ],
+        "empty": [
+          0,
+          9,
+          0.0
+        ],
+        "wer": [
+          55,
+          56,
+          98.21
+        ],
+        "cer": [
+          238,
+          328,
+          72.56
+        ],
+        "normalized_wer": [
+          45,
+          54,
+          83.33
+        ],
+        "normalized_cer": [
+          189,
+          304,
+          62.17
+        ],
+        "exact": [
+          1,
+          9,
+          11.11
+        ],
+        "numeric": [
+          1,
+          4,
+          25.0
+        ],
+        "income": [
+          1,
+          2,
+          50.0
+        ],
+        "period": [
+          1,
+          2,
+          50.0
+        ],
+        "beneficiary": [
+          0,
+          2,
+          0.0
+        ],
+        "education": [
+          0,
+          2,
+          0.0
+        ],
+        "documents": [
+          0,
+          4,
+          0.0
+        ],
+        "negation": [
+          0,
+          2,
+          0.0
+        ],
+        "precision": [
+          3,
+          3,
+          100.0
+        ],
+        "recall": [
+          3,
+          15,
+          20.0
+        ],
+        "f1": [
+          6,
+          18,
+          33.33
+        ],
+        "false_fact": [
+          0,
+          9,
+          0.0
+        ],
+        "false_zero": [
+          0,
+          9,
+          0.0
+        ],
+        "review": [
+          8,
+          9,
+          88.89
+        ],
+        "failure": [
+          0,
+          9,
+          0.0
+        ],
+        "owner": [
+          1,
+          2,
+          50.0
+        ],
+        "currency": [
+          1,
+          2,
+          50.0
+        ]
+      },
+      "seconds": 21.65
+    },
+    {
+      "model": "base",
+      "source": "all",
+      "language": "hinglish",
+      "mode": "en",
+      "condition": "clean",
+      "count": 30,
+      "warm": 30,
+      "median_ms": 876.5,
+      "p95_ms": 2562,
+      "rtf": 0.415,
+      "rates": {
+        "unexpected_script": [
+          0,
+          30,
+          0.0
+        ],
+        "repetition": [
+          0,
+          30,
+          0.0
+        ],
+        "empty": [
+          0,
+          30,
+          0.0
+        ],
+        "wer": [
+          185,
+          194,
+          95.36
+        ],
+        "cer": [
+          707,
+          1150,
+          61.48
+        ],
+        "normalized_wer": [
+          159,
+          182,
+          87.36
+        ],
+        "normalized_cer": [
+          546,
+          988,
+          55.26
+        ],
+        "exact": [
+          13,
+          30,
+          43.33
+        ],
+        "beneficiary": [
+          3,
+          5,
+          60.0
+        ],
+        "numeric": [
+          8,
+          17,
+          47.06
+        ],
+        "education": [
+          4,
+          8,
+          50.0
+        ],
+        "income": [
+          2,
+          6,
+          33.33
+        ],
+        "marks": [
+          2,
+          3,
+          66.67
+        ],
+        "documents": [
+          6,
+          9,
+          66.67
+        ],
+        "negation": [
+          2,
+          5,
+          40.0
+        ],
+        "correction": [
+          0,
+          3,
+          0.0
+        ],
+        "period": [
+          1,
+          3,
+          33.33
+        ],
+        "precision": [
+          23,
+          25,
+          92.0
+        ],
+        "recall": [
+          23,
+          49,
+          46.94
+        ],
+        "f1": [
+          46,
+          74,
+          62.16
+        ],
+        "false_fact": [
+          2,
+          30,
+          6.67
+        ],
+        "false_zero": [
+          0,
+          30,
+          0.0
+        ],
+        "review": [
+          5,
+          30,
+          16.67
+        ],
+        "owner": [
+          2,
+          6,
+          33.33
+        ],
+        "currency": [
+          2,
+          6,
+          33.33
+        ],
+        "failure": [
+          0,
+          30,
+          0.0
+        ]
+      },
+      "seconds": 74.61
+    },
+    {
+      "model": "base",
+      "source": "synthetic",
+      "language": "hinglish",
+      "mode": "en",
+      "condition": "clean",
+      "count": 30,
+      "warm": 30,
+      "median_ms": 876.5,
+      "p95_ms": 2562,
+      "rtf": 0.415,
+      "rates": {
+        "unexpected_script": [
+          0,
+          30,
+          0.0
+        ],
+        "repetition": [
+          0,
+          30,
+          0.0
+        ],
+        "empty": [
+          0,
+          30,
+          0.0
+        ],
+        "wer": [
+          185,
+          194,
+          95.36
+        ],
+        "cer": [
+          707,
+          1150,
+          61.48
+        ],
+        "normalized_wer": [
+          159,
+          182,
+          87.36
+        ],
+        "normalized_cer": [
+          546,
+          988,
+          55.26
+        ],
+        "exact": [
+          13,
+          30,
+          43.33
+        ],
+        "beneficiary": [
+          3,
+          5,
+          60.0
+        ],
+        "numeric": [
+          8,
+          17,
+          47.06
+        ],
+        "education": [
+          4,
+          8,
+          50.0
+        ],
+        "income": [
+          2,
+          6,
+          33.33
+        ],
+        "marks": [
+          2,
+          3,
+          66.67
+        ],
+        "documents": [
+          6,
+          9,
+          66.67
+        ],
+        "negation": [
+          2,
+          5,
+          40.0
+        ],
+        "correction": [
+          0,
+          3,
+          0.0
+        ],
+        "period": [
+          1,
+          3,
+          33.33
+        ],
+        "precision": [
+          23,
+          25,
+          92.0
+        ],
+        "recall": [
+          23,
+          49,
+          46.94
+        ],
+        "f1": [
+          46,
+          74,
+          62.16
+        ],
+        "false_fact": [
+          2,
+          30,
+          6.67
+        ],
+        "false_zero": [
+          0,
+          30,
+          0.0
+        ],
+        "review": [
+          5,
+          30,
+          16.67
+        ],
+        "owner": [
+          2,
+          6,
+          33.33
+        ],
+        "currency": [
+          2,
+          6,
+          33.33
+        ],
+        "failure": [
+          0,
+          30,
+          0.0
+        ]
+      },
+      "seconds": 74.61
+    },
+    {
+      "model": "base",
+      "source": "synthetic",
+      "language": "hinglish",
+      "mode": "en",
+      "condition": "development",
+      "count": 21,
+      "warm": 21,
+      "median_ms": 885,
+      "p95_ms": 1979,
+      "rtf": 0.434,
+      "rates": {
+        "unexpected_script": [
+          0,
+          21,
+          0.0
+        ],
+        "repetition": [
+          0,
+          21,
+          0.0
+        ],
+        "empty": [
+          0,
+          21,
+          0.0
+        ],
+        "wer": [
+          131,
+          138,
+          94.93
+        ],
+        "cer": [
+          523,
+          822,
+          63.63
+        ],
+        "normalized_wer": [
+          108,
+          128,
+          84.38
+        ],
+        "normalized_cer": [
+          380,
+          684,
+          55.56
+        ],
+        "exact": [
+          9,
+          21,
+          42.86
+        ],
+        "beneficiary": [
+          3,
+          3,
+          100.0
+        ],
+        "numeric": [
+          6,
+          13,
+          46.15
+        ],
+        "education": [
+          3,
+          6,
+          50.0
+        ],
+        "income": [
+          1,
+          4,
+          25.0
+        ],
+        "marks": [
+          2,
+          3,
+          66.67
+        ],
+        "documents": [
+          3,
+          5,
+          60.0
+        ],
+        "negation": [
+          1,
+          3,
+          33.33
+        ],
+        "correction": [
+          0,
+          3,
+          0.0
+        ],
+        "period": [
+          0,
+          1,
+          0.0
+        ],
+        "precision": [
+          16,
+          18,
+          88.89
+        ],
+        "recall": [
+          16,
+          34,
+          47.06
+        ],
+        "f1": [
+          32,
+          52,
+          61.54
+        ],
+        "false_fact": [
+          2,
+          21,
+          9.52
+        ],
+        "false_zero": [
+          0,
+          21,
+          0.0
+        ],
+        "review": [
+          4,
+          21,
+          19.05
+        ],
+        "owner": [
+          1,
+          4,
+          25.0
+        ],
+        "currency": [
+          1,
+          4,
+          25.0
+        ],
+        "failure": [
+          0,
+          21,
+          0.0
+        ]
+      },
+      "seconds": 52.95
+    },
+    {
+      "model": "base",
+      "source": "synthetic",
+      "language": "hinglish",
+      "mode": "en",
+      "condition": "held",
+      "count": 9,
+      "warm": 9,
+      "median_ms": 856,
+      "p95_ms": 2779,
+      "rtf": 0.399,
+      "rates": {
+        "unexpected_script": [
+          0,
+          9,
+          0.0
+        ],
+        "repetition": [
+          0,
+          9,
+          0.0
+        ],
+        "empty": [
+          0,
+          9,
+          0.0
+        ],
+        "wer": [
+          54,
+          56,
+          96.43
+        ],
+        "cer": [
+          184,
+          328,
+          56.1
+        ],
+        "normalized_wer": [
+          51,
+          54,
+          94.44
+        ],
+        "normalized_cer": [
+          166,
+          304,
+          54.61
+        ],
+        "exact": [
+          4,
+          9,
+          44.44
+        ],
+        "numeric": [
+          2,
+          4,
+          50.0
+        ],
+        "income": [
+          1,
+          2,
+          50.0
+        ],
+        "period": [
+          1,
+          2,
+          50.0
+        ],
+        "beneficiary": [
+          0,
+          2,
+          0.0
+        ],
+        "education": [
+          1,
+          2,
+          50.0
+        ],
+        "documents": [
+          3,
+          4,
+          75.0
+        ],
+        "negation": [
+          1,
+          2,
+          50.0
+        ],
+        "precision": [
+          7,
+          7,
+          100.0
+        ],
+        "recall": [
+          7,
+          15,
+          46.67
+        ],
+        "f1": [
+          14,
+          22,
+          63.64
+        ],
+        "false_fact": [
+          0,
+          9,
+          0.0
+        ],
+        "false_zero": [
+          0,
+          9,
+          0.0
+        ],
+        "review": [
+          1,
+          9,
+          11.11
+        ],
+        "failure": [
+          0,
+          9,
+          0.0
+        ],
+        "owner": [
+          1,
+          2,
+          50.0
+        ],
+        "currency": [
+          1,
+          2,
+          50.0
+        ]
+      },
+      "seconds": 21.65
+    },
+    {
+      "model": "small",
+      "source": "all",
+      "language": "hi",
+      "mode": "hi",
+      "condition": "clean",
+      "count": 30,
+      "warm": 29,
+      "median_ms": 2670,
+      "p95_ms": 9712,
+      "rtf": 1.035,
+      "rates": {
+        "unexpected_script": [
+          0,
+          30,
+          0.0
+        ],
+        "repetition": [
+          0,
+          30,
+          0.0
+        ],
+        "empty": [
+          0,
+          30,
+          0.0
+        ],
+        "wer": [
+          171,
+          287,
+          59.58
+        ],
+        "cer": [
+          321,
+          1468,
+          21.87
+        ],
+        "normalized_wer": [
+          142,
+          278,
+          51.08
+        ],
+        "normalized_cer": [
+          389,
+          1572,
+          24.75
+        ],
+        "exact": [
+          2,
+          25,
+          8.0
+        ],
+        "beneficiary": [
+          3,
+          7,
+          42.86
+        ],
+        "numeric": [
+          0,
+          16,
+          0.0
+        ],
+        "education": [
+          0,
+          6,
+          0.0
+        ],
+        "income": [
+          0,
+          5,
+          0.0
+        ],
+        "period": [
+          0,
+          4,
+          0.0
+        ],
+        "marks": [
+          0,
+          4,
+          0.0
+        ],
+        "documents": [
+          0,
+          6,
+          0.0
+        ],
+        "negation": [
+          0,
+          3,
+          0.0
+        ],
+        "correction": [
+          0,
+          2,
+          0.0
+        ],
+        "precision": [
+          5,
+          5,
+          100.0
+        ],
+        "recall": [
+          5,
+          46,
+          10.87
+        ],
+        "f1": [
+          10,
+          51,
+          19.61
+        ],
+        "false_fact": [
+          0,
+          25,
+          0.0
+        ],
+        "false_zero": [
+          0,
+          25,
+          0.0
+        ],
+        "review": [
+          0,
+          25,
+          0.0
+        ],
+        "failure": [
+          0,
+          30,
+          0.0
+        ],
+        "owner": [
+          0,
+          5,
+          0.0
+        ],
+        "currency": [
+          0,
+          5,
+          0.0
+        ]
+      },
+      "seconds": 115.47
+    },
+    {
+      "model": "small",
+      "source": "human",
+      "language": "hi",
+      "mode": "hi",
+      "condition": "clean",
+      "count": 5,
+      "warm": 5,
+      "median_ms": 5886,
+      "p95_ms": 9712,
+      "rtf": 0.645,
+      "rates": {
+        "unexpected_script": [
+          0,
+          5,
+          0.0
+        ],
+        "repetition": [
+          0,
+          5,
+          0.0
+        ],
+        "empty": [
+          0,
+          5,
+          0.0
+        ],
+        "wer": [
+          67,
+          123,
+          54.47
+        ],
+        "cer": [
+          118,
+          646,
+          18.27
+        ],
+        "normalized_wer": [
+          64,
+          123,
+          52.03
+        ],
+        "normalized_cer": [
+          116,
+          764,
+          15.18
+        ],
+        "precision": [
+          0,
+          0,
+          null
+        ],
+        "recall": [
+          0,
+          0,
+          null
+        ],
+        "f1": [
+          0,
+          0,
+          null
+        ],
+        "failure": [
+          0,
+          5,
+          0.0
+        ]
+      },
+      "seconds": 56.22
+    },
+    {
+      "model": "small",
+      "source": "synthetic",
+      "language": "hi",
+      "mode": "hi",
+      "condition": "clean",
+      "count": 25,
+      "warm": 24,
+      "median_ms": 2626.0,
+      "p95_ms": 3677,
+      "rtf": 1.086,
+      "rates": {
+        "unexpected_script": [
+          0,
+          25,
+          0.0
+        ],
+        "repetition": [
+          0,
+          25,
+          0.0
+        ],
+        "empty": [
+          0,
+          25,
+          0.0
+        ],
+        "wer": [
+          104,
+          164,
+          63.41
+        ],
+        "cer": [
+          203,
+          822,
+          24.7
+        ],
+        "normalized_wer": [
+          78,
+          155,
+          50.32
+        ],
+        "normalized_cer": [
+          273,
+          808,
+          33.79
+        ],
+        "exact": [
+          2,
+          25,
+          8.0
+        ],
+        "beneficiary": [
+          3,
+          7,
+          42.86
+        ],
+        "numeric": [
+          0,
+          16,
+          0.0
+        ],
+        "education": [
+          0,
+          6,
+          0.0
+        ],
+        "income": [
+          0,
+          5,
+          0.0
+        ],
+        "period": [
+          0,
+          4,
+          0.0
+        ],
+        "marks": [
+          0,
+          4,
+          0.0
+        ],
+        "documents": [
+          0,
+          6,
+          0.0
+        ],
+        "negation": [
+          0,
+          3,
+          0.0
+        ],
+        "correction": [
+          0,
+          2,
+          0.0
+        ],
+        "precision": [
+          5,
+          5,
+          100.0
+        ],
+        "recall": [
+          5,
+          46,
+          10.87
+        ],
+        "f1": [
+          10,
+          51,
+          19.61
+        ],
+        "false_fact": [
+          0,
+          25,
+          0.0
+        ],
+        "false_zero": [
+          0,
+          25,
+          0.0
+        ],
+        "review": [
+          0,
+          25,
+          0.0
+        ],
+        "failure": [
+          0,
+          25,
+          0.0
+        ],
+        "owner": [
+          0,
+          5,
+          0.0
+        ],
+        "currency": [
+          0,
+          5,
+          0.0
+        ]
+      },
+      "seconds": 59.25
+    },
+    {
+      "model": "small",
+      "source": "synthetic",
+      "language": "hi",
+      "mode": "hi",
+      "condition": "development",
+      "count": 18,
+      "warm": 17,
+      "median_ms": 2646,
+      "p95_ms": 10415,
+      "rtf": 1.077,
+      "rates": {
+        "unexpected_script": [
+          0,
+          18,
+          0.0
+        ],
+        "repetition": [
+          0,
+          18,
+          0.0
+        ],
+        "empty": [
+          0,
+          18,
+          0.0
+        ],
+        "wer": [
+          75,
+          114,
+          65.79
+        ],
+        "cer": [
+          139,
+          571,
+          24.34
+        ],
+        "normalized_wer": [
+          57,
+          106,
+          53.77
+        ],
+        "normalized_cer": [
+          203,
+          570,
+          35.61
+        ],
+        "exact": [
+          2,
+          18,
+          11.11
+        ],
+        "beneficiary": [
+          2,
+          4,
+          50.0
+        ],
+        "numeric": [
+          0,
+          10,
+          0.0
+        ],
+        "education": [
+          0,
+          3,
+          0.0
+        ],
+        "income": [
+          0,
+          4,
+          0.0
+        ],
+        "period": [
+          0,
+          3,
+          0.0
+        ],
+        "marks": [
+          0,
+          2,
+          0.0
+        ],
+        "documents": [
+          0,
+          4,
+          0.0
+        ],
+        "negation": [
+          0,
+          2,
+          0.0
+        ],
+        "correction": [
+          0,
+          2,
+          0.0
+        ],
+        "precision": [
+          4,
+          4,
+          100.0
+        ],
+        "recall": [
+          4,
+          32,
+          12.5
+        ],
+        "f1": [
+          8,
+          36,
+          22.22
+        ],
+        "false_fact": [
+          0,
+          18,
+          0.0
+        ],
+        "false_zero": [
+          0,
+          18,
+          0.0
+        ],
+        "review": [
+          0,
+          18,
+          0.0
+        ],
+        "failure": [
+          0,
+          18,
+          0.0
+        ],
+        "owner": [
+          0,
+          4,
+          0.0
+        ],
+        "currency": [
+          0,
+          4,
+          0.0
+        ]
+      },
+      "seconds": 42.03
+    },
+    {
+      "model": "small",
+      "source": "synthetic",
+      "language": "hi",
+      "mode": "hi",
+      "condition": "held",
+      "count": 7,
+      "warm": 7,
+      "median_ms": 2624,
+      "p95_ms": 3195,
+      "rtf": 1.095,
+      "rates": {
+        "unexpected_script": [
+          0,
+          7,
+          0.0
+        ],
+        "repetition": [
+          0,
+          7,
+          0.0
+        ],
+        "empty": [
+          0,
+          7,
+          0.0
+        ],
+        "wer": [
+          29,
+          50,
+          58.0
+        ],
+        "cer": [
+          64,
+          251,
+          25.5
+        ],
+        "normalized_wer": [
+          21,
+          49,
+          42.86
+        ],
+        "normalized_cer": [
+          70,
+          238,
+          29.41
+        ],
+        "exact": [
+          0,
+          7,
+          0.0
+        ],
+        "period": [
+          0,
+          1,
+          0.0
+        ],
+        "numeric": [
+          0,
+          6,
+          0.0
+        ],
+        "income": [
+          0,
+          1,
+          0.0
+        ],
+        "beneficiary": [
+          1,
+          3,
+          33.33
+        ],
+        "education": [
+          0,
+          3,
+          0.0
+        ],
+        "marks": [
+          0,
+          2,
+          0.0
+        ],
+        "documents": [
+          0,
+          2,
+          0.0
+        ],
+        "negation": [
+          0,
+          1,
+          0.0
+        ],
+        "precision": [
+          1,
+          1,
+          100.0
+        ],
+        "recall": [
+          1,
+          14,
+          7.14
+        ],
+        "f1": [
+          2,
+          15,
+          13.33
+        ],
+        "false_fact": [
+          0,
+          7,
+          0.0
+        ],
+        "false_zero": [
+          0,
+          7,
+          0.0
+        ],
+        "review": [
+          0,
+          7,
+          0.0
+        ],
+        "failure": [
+          0,
+          7,
+          0.0
+        ],
+        "owner": [
+          0,
+          1,
+          0.0
+        ],
+        "currency": [
+          0,
+          1,
+          0.0
+        ]
+      },
+      "seconds": 17.22
+    },
+    {
+      "model": "small",
+      "source": "all",
+      "language": "hinglish",
+      "mode": "hi",
+      "condition": "clean",
+      "count": 30,
+      "warm": 30,
+      "median_ms": 3009.5,
+      "p95_ms": 4869,
+      "rtf": 1.3,
+      "rates": {
+        "unexpected_script": [
+          0,
+          30,
+          0.0
+        ],
+        "repetition": [
+          0,
+          30,
+          0.0
+        ],
+        "empty": [
+          0,
+          30,
+          0.0
+        ],
+        "wer": [
+          194,
+          194,
+          100.0
+        ],
+        "cer": [
+          1001,
+          1150,
+          87.04
+        ],
+        "normalized_wer": [
+          96,
+          182,
+          52.75
+        ],
+        "normalized_cer": [
+          322,
+          988,
+          32.59
+        ],
+        "exact": [
+          3,
+          30,
+          10.0
+        ],
+        "beneficiary": [
+          0,
+          5,
+          0.0
+        ],
+        "numeric": [
+          3,
+          17,
+          17.65
+        ],
+        "education": [
+          1,
+          8,
+          12.5
+        ],
+        "income": [
+          0,
+          6,
+          0.0
+        ],
+        "marks": [
+          2,
+          3,
+          66.67
+        ],
+        "documents": [
+          0,
+          9,
+          0.0
+        ],
+        "negation": [
+          0,
+          5,
+          0.0
+        ],
+        "correction": [
+          1,
+          3,
+          33.33
+        ],
+        "period": [
+          0,
+          3,
+          0.0
+        ],
+        "precision": [
+          4,
+          4,
+          100.0
+        ],
+        "recall": [
+          4,
+          49,
+          8.16
+        ],
+        "f1": [
+          8,
+          53,
+          15.09
+        ],
+        "false_fact": [
+          0,
+          30,
+          0.0
+        ],
+        "false_zero": [
+          0,
+          30,
+          0.0
+        ],
+        "review": [
+          1,
+          30,
+          3.33
+        ],
+        "owner": [
+          0,
+          6,
+          0.0
+        ],
+        "currency": [
+          0,
+          6,
+          0.0
+        ],
+        "failure": [
+          0,
+          30,
+          0.0
+        ]
+      },
+      "seconds": 74.61
+    },
+    {
+      "model": "small",
+      "source": "synthetic",
+      "language": "hinglish",
+      "mode": "hi",
+      "condition": "clean",
+      "count": 30,
+      "warm": 30,
+      "median_ms": 3009.5,
+      "p95_ms": 4869,
+      "rtf": 1.3,
+      "rates": {
+        "unexpected_script": [
+          0,
+          30,
+          0.0
+        ],
+        "repetition": [
+          0,
+          30,
+          0.0
+        ],
+        "empty": [
+          0,
+          30,
+          0.0
+        ],
+        "wer": [
+          194,
+          194,
+          100.0
+        ],
+        "cer": [
+          1001,
+          1150,
+          87.04
+        ],
+        "normalized_wer": [
+          96,
+          182,
+          52.75
+        ],
+        "normalized_cer": [
+          322,
+          988,
+          32.59
+        ],
+        "exact": [
+          3,
+          30,
+          10.0
+        ],
+        "beneficiary": [
+          0,
+          5,
+          0.0
+        ],
+        "numeric": [
+          3,
+          17,
+          17.65
+        ],
+        "education": [
+          1,
+          8,
+          12.5
+        ],
+        "income": [
+          0,
+          6,
+          0.0
+        ],
+        "marks": [
+          2,
+          3,
+          66.67
+        ],
+        "documents": [
+          0,
+          9,
+          0.0
+        ],
+        "negation": [
+          0,
+          5,
+          0.0
+        ],
+        "correction": [
+          1,
+          3,
+          33.33
+        ],
+        "period": [
+          0,
+          3,
+          0.0
+        ],
+        "precision": [
+          4,
+          4,
+          100.0
+        ],
+        "recall": [
+          4,
+          49,
+          8.16
+        ],
+        "f1": [
+          8,
+          53,
+          15.09
+        ],
+        "false_fact": [
+          0,
+          30,
+          0.0
+        ],
+        "false_zero": [
+          0,
+          30,
+          0.0
+        ],
+        "review": [
+          1,
+          30,
+          3.33
+        ],
+        "owner": [
+          0,
+          6,
+          0.0
+        ],
+        "currency": [
+          0,
+          6,
+          0.0
+        ],
+        "failure": [
+          0,
+          30,
+          0.0
+        ]
+      },
+      "seconds": 74.61
+    },
+    {
+      "model": "small",
+      "source": "synthetic",
+      "language": "hinglish",
+      "mode": "hi",
+      "condition": "development",
+      "count": 21,
+      "warm": 21,
+      "median_ms": 3011,
+      "p95_ms": 3696,
+      "rtf": 1.308,
+      "rates": {
+        "unexpected_script": [
+          0,
+          21,
+          0.0
+        ],
+        "repetition": [
+          0,
+          21,
+          0.0
+        ],
+        "empty": [
+          0,
+          21,
+          0.0
+        ],
+        "wer": [
+          138,
+          138,
+          100.0
+        ],
+        "cer": [
+          718,
+          822,
+          87.35
+        ],
+        "normalized_wer": [
+          69,
+          128,
+          53.91
+        ],
+        "normalized_cer": [
+          225,
+          684,
+          32.89
+        ],
+        "exact": [
+          3,
+          21,
+          14.29
+        ],
+        "beneficiary": [
+          0,
+          3,
+          0.0
+        ],
+        "numeric": [
+          3,
+          13,
+          23.08
+        ],
+        "education": [
+          1,
+          6,
+          16.67
+        ],
+        "income": [
+          0,
+          4,
+          0.0
+        ],
+        "marks": [
+          2,
+          3,
+          66.67
+        ],
+        "documents": [
+          0,
+          5,
+          0.0
+        ],
+        "negation": [
+          0,
+          3,
+          0.0
+        ],
+        "correction": [
+          1,
+          3,
+          33.33
+        ],
+        "period": [
+          0,
+          1,
+          0.0
+        ],
+        "precision": [
+          4,
+          4,
+          100.0
+        ],
+        "recall": [
+          4,
+          34,
+          11.76
+        ],
+        "f1": [
+          8,
+          38,
+          21.05
+        ],
+        "false_fact": [
+          0,
+          21,
+          0.0
+        ],
+        "false_zero": [
+          0,
+          21,
+          0.0
+        ],
+        "review": [
+          1,
+          21,
+          4.76
+        ],
+        "owner": [
+          0,
+          4,
+          0.0
+        ],
+        "currency": [
+          0,
+          4,
+          0.0
+        ],
+        "failure": [
+          0,
+          21,
+          0.0
+        ]
+      },
+      "seconds": 52.95
+    },
+    {
+      "model": "small",
+      "source": "synthetic",
+      "language": "hinglish",
+      "mode": "hi",
+      "condition": "held",
+      "count": 9,
+      "warm": 9,
+      "median_ms": 2976,
+      "p95_ms": 4869,
+      "rtf": 1.216,
+      "rates": {
+        "unexpected_script": [
+          0,
+          9,
+          0.0
+        ],
+        "repetition": [
+          0,
+          9,
+          0.0
+        ],
+        "empty": [
+          0,
+          9,
+          0.0
+        ],
+        "wer": [
+          56,
+          56,
+          100.0
+        ],
+        "cer": [
+          283,
+          328,
+          86.28
+        ],
+        "normalized_wer": [
+          27,
+          54,
+          50.0
+        ],
+        "normalized_cer": [
+          97,
+          304,
+          31.91
+        ],
+        "exact": [
+          0,
+          9,
+          0.0
+        ],
+        "numeric": [
+          0,
+          4,
+          0.0
+        ],
+        "income": [
+          0,
+          2,
+          0.0
+        ],
+        "period": [
+          0,
+          2,
+          0.0
+        ],
+        "beneficiary": [
+          0,
+          2,
+          0.0
+        ],
+        "education": [
+          0,
+          2,
+          0.0
+        ],
+        "documents": [
+          0,
+          4,
+          0.0
+        ],
+        "negation": [
+          0,
+          2,
+          0.0
+        ],
+        "precision": [
+          0,
+          0,
+          null
+        ],
+        "recall": [
+          0,
+          15,
+          0.0
+        ],
+        "f1": [
+          0,
+          15,
+          0.0
+        ],
+        "false_fact": [
+          0,
+          9,
+          0.0
+        ],
+        "false_zero": [
+          0,
+          9,
+          0.0
+        ],
+        "review": [
+          0,
+          9,
+          0.0
+        ],
+        "failure": [
+          0,
+          9,
+          0.0
+        ],
+        "owner": [
+          0,
+          2,
+          0.0
+        ],
+        "currency": [
+          0,
+          2,
+          0.0
+        ]
+      },
+      "seconds": 21.65
+    },
+    {
+      "model": "small",
+      "source": "all",
+      "language": "hinglish",
+      "mode": "en",
+      "condition": "clean",
+      "count": 30,
+      "warm": 30,
+      "median_ms": 2376.0,
+      "p95_ms": 3234,
+      "rtf": 1.021,
+      "rates": {
+        "unexpected_script": [
+          0,
+          30,
+          0.0
+        ],
+        "repetition": [
+          0,
+          30,
+          0.0
+        ],
+        "empty": [
+          0,
+          30,
+          0.0
+        ],
+        "wer": [
+          176,
+          194,
+          90.72
+        ],
+        "cer": [
+          662,
+          1150,
+          57.57
+        ],
+        "normalized_wer": [
+          148,
+          182,
+          81.32
+        ],
+        "normalized_cer": [
+          507,
+          988,
+          51.32
+        ],
+        "exact": [
+          22,
+          30,
+          73.33
+        ],
+        "beneficiary": [
+          4,
+          5,
+          80.0
+        ],
+        "numeric": [
+          11,
+          17,
+          64.71
+        ],
+        "education": [
+          6,
+          8,
+          75.0
+        ],
+        "income": [
+          4,
+          6,
+          66.67
+        ],
+        "marks": [
+          1,
+          3,
+          33.33
+        ],
+        "documents": [
+          9,
+          9,
+          100.0
+        ],
+        "negation": [
+          5,
+          5,
+          100.0
+        ],
+        "correction": [
+          1,
+          3,
+          33.33
+        ],
+        "period": [
+          3,
+          3,
+          100.0
+        ],
+        "precision": [
+          35,
+          38,
+          92.11
+        ],
+        "recall": [
+          35,
+          49,
+          71.43
+        ],
+        "f1": [
+          70,
+          87,
+          80.46
+        ],
+        "false_fact": [
+          3,
+          30,
+          10.0
+        ],
+        "false_zero": [
+          0,
+          30,
+          0.0
+        ],
+        "review": [
+          1,
+          30,
+          3.33
+        ],
+        "owner": [
+          4,
+          6,
+          66.67
+        ],
+        "currency": [
+          4,
+          6,
+          66.67
+        ],
+        "failure": [
+          0,
+          30,
+          0.0
+        ]
+      },
+      "seconds": 74.61
+    },
+    {
+      "model": "small",
+      "source": "synthetic",
+      "language": "hinglish",
+      "mode": "en",
+      "condition": "clean",
+      "count": 30,
+      "warm": 30,
+      "median_ms": 2376.0,
+      "p95_ms": 3234,
+      "rtf": 1.021,
+      "rates": {
+        "unexpected_script": [
+          0,
+          30,
+          0.0
+        ],
+        "repetition": [
+          0,
+          30,
+          0.0
+        ],
+        "empty": [
+          0,
+          30,
+          0.0
+        ],
+        "wer": [
+          176,
+          194,
+          90.72
+        ],
+        "cer": [
+          662,
+          1150,
+          57.57
+        ],
+        "normalized_wer": [
+          148,
+          182,
+          81.32
+        ],
+        "normalized_cer": [
+          507,
+          988,
+          51.32
+        ],
+        "exact": [
+          22,
+          30,
+          73.33
+        ],
+        "beneficiary": [
+          4,
+          5,
+          80.0
+        ],
+        "numeric": [
+          11,
+          17,
+          64.71
+        ],
+        "education": [
+          6,
+          8,
+          75.0
+        ],
+        "income": [
+          4,
+          6,
+          66.67
+        ],
+        "marks": [
+          1,
+          3,
+          33.33
+        ],
+        "documents": [
+          9,
+          9,
+          100.0
+        ],
+        "negation": [
+          5,
+          5,
+          100.0
+        ],
+        "correction": [
+          1,
+          3,
+          33.33
+        ],
+        "period": [
+          3,
+          3,
+          100.0
+        ],
+        "precision": [
+          35,
+          38,
+          92.11
+        ],
+        "recall": [
+          35,
+          49,
+          71.43
+        ],
+        "f1": [
+          70,
+          87,
+          80.46
+        ],
+        "false_fact": [
+          3,
+          30,
+          10.0
+        ],
+        "false_zero": [
+          0,
+          30,
+          0.0
+        ],
+        "review": [
+          1,
+          30,
+          3.33
+        ],
+        "owner": [
+          4,
+          6,
+          66.67
+        ],
+        "currency": [
+          4,
+          6,
+          66.67
+        ],
+        "failure": [
+          0,
+          30,
+          0.0
+        ]
+      },
+      "seconds": 74.61
+    },
+    {
+      "model": "small",
+      "source": "synthetic",
+      "language": "hinglish",
+      "mode": "en",
+      "condition": "development",
+      "count": 21,
+      "warm": 21,
+      "median_ms": 2378,
+      "p95_ms": 3234,
+      "rtf": 1.149,
+      "rates": {
+        "unexpected_script": [
+          0,
+          21,
+          0.0
+        ],
+        "repetition": [
+          0,
+          21,
+          0.0
+        ],
+        "empty": [
+          0,
+          21,
+          0.0
+        ],
+        "wer": [
+          124,
+          138,
+          89.86
+        ],
+        "cer": [
+          482,
+          822,
+          58.64
+        ],
+        "normalized_wer": [
+          100,
+          128,
+          78.12
+        ],
+        "normalized_cer": [
+          345,
+          684,
+          50.44
+        ],
+        "exact": [
+          15,
+          21,
+          71.43
+        ],
+        "beneficiary": [
+          3,
+          3,
+          100.0
+        ],
+        "numeric": [
+          8,
+          13,
+          61.54
+        ],
+        "education": [
+          5,
+          6,
+          83.33
+        ],
+        "income": [
+          2,
+          4,
+          50.0
+        ],
+        "marks": [
+          1,
+          3,
+          33.33
+        ],
+        "documents": [
+          5,
+          5,
+          100.0
+        ],
+        "negation": [
+          3,
+          3,
+          100.0
+        ],
+        "correction": [
+          1,
+          3,
+          33.33
+        ],
+        "period": [
+          1,
+          1,
+          100.0
+        ],
+        "precision": [
+          23,
+          25,
+          92.0
+        ],
+        "recall": [
+          23,
+          34,
+          67.65
+        ],
+        "f1": [
+          46,
+          59,
+          77.97
+        ],
+        "false_fact": [
+          2,
+          21,
+          9.52
+        ],
+        "false_zero": [
+          0,
+          21,
+          0.0
+        ],
+        "review": [
+          1,
+          21,
+          4.76
+        ],
+        "owner": [
+          2,
+          4,
+          50.0
+        ],
+        "currency": [
+          2,
+          4,
+          50.0
+        ],
+        "failure": [
+          0,
+          21,
+          0.0
+        ]
+      },
+      "seconds": 52.95
+    },
+    {
+      "model": "small",
+      "source": "synthetic",
+      "language": "hinglish",
+      "mode": "en",
+      "condition": "held",
+      "count": 9,
+      "warm": 9,
+      "median_ms": 2374,
+      "p95_ms": 2567,
+      "rtf": 0.984,
+      "rates": {
+        "unexpected_script": [
+          0,
+          9,
+          0.0
+        ],
+        "repetition": [
+          0,
+          9,
+          0.0
+        ],
+        "empty": [
+          0,
+          9,
+          0.0
+        ],
+        "wer": [
+          52,
+          56,
+          92.86
+        ],
+        "cer": [
+          180,
+          328,
+          54.88
+        ],
+        "normalized_wer": [
+          48,
+          54,
+          88.89
+        ],
+        "normalized_cer": [
+          162,
+          304,
+          53.29
+        ],
+        "exact": [
+          7,
+          9,
+          77.78
+        ],
+        "numeric": [
+          3,
+          4,
+          75.0
+        ],
+        "income": [
+          2,
+          2,
+          100.0
+        ],
+        "period": [
+          2,
+          2,
+          100.0
+        ],
+        "beneficiary": [
+          1,
+          2,
+          50.0
+        ],
+        "education": [
+          1,
+          2,
+          50.0
+        ],
+        "documents": [
+          4,
+          4,
+          100.0
+        ],
+        "negation": [
+          2,
+          2,
+          100.0
+        ],
+        "precision": [
+          12,
+          13,
+          92.31
+        ],
+        "recall": [
+          12,
+          15,
+          80.0
+        ],
+        "f1": [
+          24,
+          28,
+          85.71
+        ],
+        "false_fact": [
+          1,
+          9,
+          11.11
+        ],
+        "false_zero": [
+          0,
+          9,
+          0.0
+        ],
+        "review": [
+          0,
+          9,
+          0.0
+        ],
+        "failure": [
+          0,
+          9,
+          0.0
+        ],
+        "owner": [
+          2,
+          2,
+          100.0
+        ],
+        "currency": [
+          2,
+          2,
+          100.0
+        ]
+      },
+      "seconds": 21.65
+    },
+    {
+      "model": "vosk_hi",
+      "source": "all",
+      "language": "hi",
+      "mode": "hi",
+      "condition": "clean",
+      "count": 30,
+      "warm": 29,
+      "median_ms": 673,
+      "p95_ms": 2427,
+      "rtf": 0.245,
+      "rates": {
+        "unexpected_script": [
+          0,
+          30,
+          0.0
+        ],
+        "repetition": [
+          0,
+          30,
+          0.0
+        ],
+        "empty": [
+          1,
+          30,
+          3.33
+        ],
+        "wer": [
+          65,
+          287,
+          22.65
+        ],
+        "cer": [
+          102,
+          1468,
+          6.95
+        ],
+        "normalized_wer": [
+          27,
+          278,
+          9.71
+        ],
+        "normalized_cer": [
+          79,
+          1572,
+          5.03
+        ],
+        "exact": [
+          22,
+          25,
+          88.0
+        ],
+        "beneficiary": [
+          7,
+          7,
+          100.0
+        ],
+        "numeric": [
+          15,
+          16,
+          93.75
+        ],
+        "education": [
+          6,
+          6,
+          100.0
+        ],
+        "income": [
+          4,
+          5,
+          80.0
+        ],
+        "period": [
+          4,
+          4,
+          100.0
+        ],
+        "marks": [
+          4,
+          4,
+          100.0
+        ],
+        "documents": [
+          5,
+          6,
+          83.33
+        ],
+        "negation": [
+          2,
+          3,
+          66.67
+        ],
+        "correction": [
+          1,
+          2,
+          50.0
+        ],
+        "precision": [
+          41,
+          42,
+          97.62
+        ],
+        "recall": [
+          41,
+          46,
+          89.13
+        ],
+        "f1": [
+          82,
+          88,
+          93.18
+        ],
+        "false_fact": [
+          1,
+          25,
+          4.0
+        ],
+        "false_zero": [
+          0,
+          25,
+          0.0
+        ],
+        "review": [
+          1,
+          25,
+          4.0
+        ],
+        "failure": [
+          0,
+          30,
+          0.0
+        ],
+        "owner": [
+          4,
+          5,
+          80.0
+        ],
+        "currency": [
+          4,
+          5,
+          80.0
+        ]
+      },
+      "seconds": 115.47
+    },
+    {
+      "model": "vosk_hi",
+      "source": "human",
+      "language": "hi",
+      "mode": "hi",
+      "condition": "clean",
+      "count": 5,
+      "warm": 5,
+      "median_ms": 1804,
+      "p95_ms": 3547,
+      "rtf": 0.198,
+      "rates": {
+        "unexpected_script": [
+          0,
+          5,
+          0.0
+        ],
+        "repetition": [
+          0,
+          5,
+          0.0
+        ],
+        "empty": [
+          0,
+          5,
+          0.0
+        ],
+        "wer": [
+          25,
+          123,
+          20.33
+        ],
+        "cer": [
+          53,
+          646,
+          8.2
+        ],
+        "normalized_wer": [
+          13,
+          123,
+          10.57
+        ],
+        "normalized_cer": [
+          45,
+          764,
+          5.89
+        ],
+        "precision": [
+          0,
+          0,
+          null
+        ],
+        "recall": [
+          0,
+          0,
+          null
+        ],
+        "f1": [
+          0,
+          0,
+          null
+        ],
+        "failure": [
+          0,
+          5,
+          0.0
+        ]
+      },
+      "seconds": 56.22
+    },
+    {
+      "model": "vosk_hi",
+      "source": "synthetic",
+      "language": "hi",
+      "mode": "hi",
+      "condition": "clean",
+      "count": 25,
+      "warm": 24,
+      "median_ms": 597.0,
+      "p95_ms": 900,
+      "rtf": 0.252,
+      "rates": {
+        "unexpected_script": [
+          0,
+          25,
+          0.0
+        ],
+        "repetition": [
+          0,
+          25,
+          0.0
+        ],
+        "empty": [
+          1,
+          25,
+          4.0
+        ],
+        "wer": [
+          40,
+          164,
+          24.39
+        ],
+        "cer": [
+          49,
+          822,
+          5.96
+        ],
+        "normalized_wer": [
+          14,
+          155,
+          9.03
+        ],
+        "normalized_cer": [
+          34,
+          808,
+          4.21
+        ],
+        "exact": [
+          22,
+          25,
+          88.0
+        ],
+        "beneficiary": [
+          7,
+          7,
+          100.0
+        ],
+        "numeric": [
+          15,
+          16,
+          93.75
+        ],
+        "education": [
+          6,
+          6,
+          100.0
+        ],
+        "income": [
+          4,
+          5,
+          80.0
+        ],
+        "period": [
+          4,
+          4,
+          100.0
+        ],
+        "marks": [
+          4,
+          4,
+          100.0
+        ],
+        "documents": [
+          5,
+          6,
+          83.33
+        ],
+        "negation": [
+          2,
+          3,
+          66.67
+        ],
+        "correction": [
+          1,
+          2,
+          50.0
+        ],
+        "precision": [
+          41,
+          42,
+          97.62
+        ],
+        "recall": [
+          41,
+          46,
+          89.13
+        ],
+        "f1": [
+          82,
+          88,
+          93.18
+        ],
+        "false_fact": [
+          1,
+          25,
+          4.0
+        ],
+        "false_zero": [
+          0,
+          25,
+          0.0
+        ],
+        "review": [
+          1,
+          25,
+          4.0
+        ],
+        "failure": [
+          0,
+          25,
+          0.0
+        ],
+        "owner": [
+          4,
+          5,
+          80.0
+        ],
+        "currency": [
+          4,
+          5,
+          80.0
+        ]
+      },
+      "seconds": 59.25
+    },
+    {
+      "model": "vosk_hi",
+      "source": "synthetic",
+      "language": "hi",
+      "mode": "hi",
+      "condition": "development",
+      "count": 18,
+      "warm": 17,
+      "median_ms": 649,
+      "p95_ms": 997,
+      "rtf": 0.266,
+      "rates": {
+        "unexpected_script": [
+          0,
+          18,
+          0.0
+        ],
+        "repetition": [
+          0,
+          18,
+          0.0
+        ],
+        "empty": [
+          1,
+          18,
+          5.56
+        ],
+        "wer": [
+          29,
+          114,
+          25.44
+        ],
+        "cer": [
+          40,
+          571,
+          7.01
+        ],
+        "normalized_wer": [
+          10,
+          106,
+          9.43
+        ],
+        "normalized_cer": [
+          28,
+          570,
+          4.91
+        ],
+        "exact": [
+          15,
+          18,
+          83.33
+        ],
+        "beneficiary": [
+          4,
+          4,
+          100.0
+        ],
+        "numeric": [
+          9,
+          10,
+          90.0
+        ],
+        "education": [
+          3,
+          3,
+          100.0
+        ],
+        "income": [
+          3,
+          4,
+          75.0
+        ],
+        "period": [
+          3,
+          3,
+          100.0
+        ],
+        "marks": [
+          2,
+          2,
+          100.0
+        ],
+        "documents": [
+          3,
+          4,
+          75.0
+        ],
+        "negation": [
+          1,
+          2,
+          50.0
+        ],
+        "correction": [
+          1,
+          2,
+          50.0
+        ],
+        "precision": [
+          27,
+          28,
+          96.43
+        ],
+        "recall": [
+          27,
+          32,
+          84.38
+        ],
+        "f1": [
+          54,
+          60,
+          90.0
+        ],
+        "false_fact": [
+          1,
+          18,
+          5.56
+        ],
+        "false_zero": [
+          0,
+          18,
+          0.0
+        ],
+        "review": [
+          1,
+          18,
+          5.56
+        ],
+        "failure": [
+          0,
+          18,
+          0.0
+        ],
+        "owner": [
+          3,
+          4,
+          75.0
+        ],
+        "currency": [
+          3,
+          4,
+          75.0
+        ]
+      },
+      "seconds": 42.03
+    },
+    {
+      "model": "vosk_hi",
+      "source": "synthetic",
+      "language": "hi",
+      "mode": "hi",
+      "condition": "held",
+      "count": 7,
+      "warm": 7,
+      "median_ms": 596,
+      "p95_ms": 779,
+      "rtf": 0.234,
+      "rates": {
+        "unexpected_script": [
+          0,
+          7,
+          0.0
+        ],
+        "repetition": [
+          0,
+          7,
+          0.0
+        ],
+        "empty": [
+          0,
+          7,
+          0.0
+        ],
+        "wer": [
+          11,
+          50,
+          22.0
+        ],
+        "cer": [
+          9,
+          251,
+          3.59
+        ],
+        "normalized_wer": [
+          4,
+          49,
+          8.16
+        ],
+        "normalized_cer": [
+          6,
+          238,
+          2.52
+        ],
+        "exact": [
+          7,
+          7,
+          100.0
+        ],
+        "period": [
+          1,
+          1,
+          100.0
+        ],
+        "numeric": [
+          6,
+          6,
+          100.0
+        ],
+        "income": [
+          1,
+          1,
+          100.0
+        ],
+        "beneficiary": [
+          3,
+          3,
+          100.0
+        ],
+        "education": [
+          3,
+          3,
+          100.0
+        ],
+        "marks": [
+          2,
+          2,
+          100.0
+        ],
+        "documents": [
+          2,
+          2,
+          100.0
+        ],
+        "negation": [
+          1,
+          1,
+          100.0
+        ],
+        "precision": [
+          14,
+          14,
+          100.0
+        ],
+        "recall": [
+          14,
+          14,
+          100.0
+        ],
+        "f1": [
+          28,
+          28,
+          100.0
+        ],
+        "false_fact": [
+          0,
+          7,
+          0.0
+        ],
+        "false_zero": [
+          0,
+          7,
+          0.0
+        ],
+        "review": [
+          0,
+          7,
+          0.0
+        ],
+        "failure": [
+          0,
+          7,
+          0.0
+        ],
+        "owner": [
+          1,
+          1,
+          100.0
+        ],
+        "currency": [
+          1,
+          1,
+          100.0
+        ]
+      },
+      "seconds": 17.22
+    },
+    {
+      "model": "vosk_hi",
+      "source": "all",
+      "language": "hinglish",
+      "mode": "hi",
+      "condition": "clean",
+      "count": 30,
+      "warm": 30,
+      "median_ms": 687.0,
+      "p95_ms": 1047,
+      "rtf": 0.264,
+      "rates": {
+        "unexpected_script": [
+          0,
+          30,
+          0.0
+        ],
+        "repetition": [
+          0,
+          30,
+          0.0
+        ],
+        "empty": [
+          0,
+          30,
+          0.0
+        ],
+        "wer": [
+          197,
+          194,
+          101.55
+        ],
+        "cer": [
+          1006,
+          1150,
+          87.48
+        ],
+        "normalized_wer": [
+          41,
+          182,
+          22.53
+        ],
+        "normalized_cer": [
+          132,
+          988,
+          13.36
+        ],
+        "exact": [
+          19,
+          30,
+          63.33
+        ],
+        "beneficiary": [
+          5,
+          5,
+          100.0
+        ],
+        "numeric": [
+          9,
+          17,
+          52.94
+        ],
+        "education": [
+          3,
+          8,
+          37.5
+        ],
+        "income": [
+          4,
+          6,
+          66.67
+        ],
+        "marks": [
+          2,
+          3,
+          66.67
+        ],
+        "documents": [
+          8,
+          9,
+          88.89
+        ],
+        "negation": [
+          5,
+          5,
+          100.0
+        ],
+        "correction": [
+          2,
+          3,
+          66.67
+        ],
+        "period": [
+          0,
+          3,
+          0.0
+        ],
+        "precision": [
+          33,
+          34,
+          97.06
+        ],
+        "recall": [
+          33,
+          49,
+          67.35
+        ],
+        "f1": [
+          66,
+          83,
+          79.52
+        ],
+        "false_fact": [
+          1,
+          30,
+          3.33
+        ],
+        "false_zero": [
+          0,
+          30,
+          0.0
+        ],
+        "review": [
+          2,
+          30,
+          6.67
+        ],
+        "owner": [
+          4,
+          6,
+          66.67
+        ],
+        "currency": [
+          4,
+          6,
+          66.67
+        ],
+        "failure": [
+          0,
+          30,
+          0.0
+        ]
+      },
+      "seconds": 74.61
+    },
+    {
+      "model": "vosk_hi",
+      "source": "synthetic",
+      "language": "hinglish",
+      "mode": "hi",
+      "condition": "clean",
+      "count": 30,
+      "warm": 30,
+      "median_ms": 687.0,
+      "p95_ms": 1047,
+      "rtf": 0.264,
+      "rates": {
+        "unexpected_script": [
+          0,
+          30,
+          0.0
+        ],
+        "repetition": [
+          0,
+          30,
+          0.0
+        ],
+        "empty": [
+          0,
+          30,
+          0.0
+        ],
+        "wer": [
+          197,
+          194,
+          101.55
+        ],
+        "cer": [
+          1006,
+          1150,
+          87.48
+        ],
+        "normalized_wer": [
+          41,
+          182,
+          22.53
+        ],
+        "normalized_cer": [
+          132,
+          988,
+          13.36
+        ],
+        "exact": [
+          19,
+          30,
+          63.33
+        ],
+        "beneficiary": [
+          5,
+          5,
+          100.0
+        ],
+        "numeric": [
+          9,
+          17,
+          52.94
+        ],
+        "education": [
+          3,
+          8,
+          37.5
+        ],
+        "income": [
+          4,
+          6,
+          66.67
+        ],
+        "marks": [
+          2,
+          3,
+          66.67
+        ],
+        "documents": [
+          8,
+          9,
+          88.89
+        ],
+        "negation": [
+          5,
+          5,
+          100.0
+        ],
+        "correction": [
+          2,
+          3,
+          66.67
+        ],
+        "period": [
+          0,
+          3,
+          0.0
+        ],
+        "precision": [
+          33,
+          34,
+          97.06
+        ],
+        "recall": [
+          33,
+          49,
+          67.35
+        ],
+        "f1": [
+          66,
+          83,
+          79.52
+        ],
+        "false_fact": [
+          1,
+          30,
+          3.33
+        ],
+        "false_zero": [
+          0,
+          30,
+          0.0
+        ],
+        "review": [
+          2,
+          30,
+          6.67
+        ],
+        "owner": [
+          4,
+          6,
+          66.67
+        ],
+        "currency": [
+          4,
+          6,
+          66.67
+        ],
+        "failure": [
+          0,
+          30,
+          0.0
+        ]
+      },
+      "seconds": 74.61
+    },
+    {
+      "model": "vosk_hi",
+      "source": "synthetic",
+      "language": "hinglish",
+      "mode": "hi",
+      "condition": "development",
+      "count": 21,
+      "warm": 21,
+      "median_ms": 695,
+      "p95_ms": 1047,
+      "rtf": 0.267,
+      "rates": {
+        "unexpected_script": [
+          0,
+          21,
+          0.0
+        ],
+        "repetition": [
+          0,
+          21,
+          0.0
+        ],
+        "empty": [
+          0,
+          21,
+          0.0
+        ],
+        "wer": [
+          139,
+          138,
+          100.72
+        ],
+        "cer": [
+          720,
+          822,
+          87.59
+        ],
+        "normalized_wer": [
+          29,
+          128,
+          22.66
+        ],
+        "normalized_cer": [
+          104,
+          684,
+          15.2
+        ],
+        "exact": [
+          14,
+          21,
+          66.67
+        ],
+        "beneficiary": [
+          3,
+          3,
+          100.0
+        ],
+        "numeric": [
+          6,
+          13,
+          46.15
+        ],
+        "education": [
+          2,
+          6,
+          33.33
+        ],
+        "income": [
+          2,
+          4,
+          50.0
+        ],
+        "marks": [
+          2,
+          3,
+          66.67
+        ],
+        "documents": [
+          5,
+          5,
+          100.0
+        ],
+        "negation": [
+          3,
+          3,
+          100.0
+        ],
+        "correction": [
+          2,
+          3,
+          66.67
+        ],
+        "period": [
+          0,
+          1,
+          0.0
+        ],
+        "precision": [
+          22,
+          22,
+          100.0
+        ],
+        "recall": [
+          22,
+          34,
+          64.71
+        ],
+        "f1": [
+          44,
+          56,
+          78.57
+        ],
+        "false_fact": [
+          0,
+          21,
+          0.0
+        ],
+        "false_zero": [
+          0,
+          21,
+          0.0
+        ],
+        "review": [
+          2,
+          21,
+          9.52
+        ],
+        "owner": [
+          2,
+          4,
+          50.0
+        ],
+        "currency": [
+          2,
+          4,
+          50.0
+        ],
+        "failure": [
+          0,
+          21,
+          0.0
+        ]
+      },
+      "seconds": 52.95
+    },
+    {
+      "model": "vosk_hi",
+      "source": "synthetic",
+      "language": "hinglish",
+      "mode": "hi",
+      "condition": "held",
+      "count": 9,
+      "warm": 9,
+      "median_ms": 679,
+      "p95_ms": 909,
+      "rtf": 0.261,
+      "rates": {
+        "unexpected_script": [
+          0,
+          9,
+          0.0
+        ],
+        "repetition": [
+          0,
+          9,
+          0.0
+        ],
+        "empty": [
+          0,
+          9,
+          0.0
+        ],
+        "wer": [
+          58,
+          56,
+          103.57
+        ],
+        "cer": [
+          286,
+          328,
+          87.2
+        ],
+        "normalized_wer": [
+          12,
+          54,
+          22.22
+        ],
+        "normalized_cer": [
+          28,
+          304,
+          9.21
+        ],
+        "exact": [
+          5,
+          9,
+          55.56
+        ],
+        "numeric": [
+          3,
+          4,
+          75.0
+        ],
+        "income": [
+          2,
+          2,
+          100.0
+        ],
+        "period": [
+          0,
+          2,
+          0.0
+        ],
+        "beneficiary": [
+          2,
+          2,
+          100.0
+        ],
+        "education": [
+          1,
+          2,
+          50.0
+        ],
+        "documents": [
+          3,
+          4,
+          75.0
+        ],
+        "negation": [
+          2,
+          2,
+          100.0
+        ],
+        "precision": [
+          11,
+          12,
+          91.67
+        ],
+        "recall": [
+          11,
+          15,
+          73.33
+        ],
+        "f1": [
+          22,
+          27,
+          81.48
+        ],
+        "false_fact": [
+          1,
+          9,
+          11.11
+        ],
+        "false_zero": [
+          0,
+          9,
+          0.0
+        ],
+        "review": [
+          0,
+          9,
+          0.0
+        ],
+        "failure": [
+          0,
+          9,
+          0.0
+        ],
+        "owner": [
+          2,
+          2,
+          100.0
+        ],
+        "currency": [
+          2,
+          2,
+          100.0
+        ]
+      },
+      "seconds": 21.65
+    },
+    {
+      "model": "indic_hi",
+      "source": "all",
+      "language": "hi",
+      "mode": "hi",
+      "condition": "clean",
+      "count": 30,
+      "warm": 29,
+      "median_ms": 191,
+      "p95_ms": 908,
+      "rtf": 0.074,
+      "rates": {
+        "unexpected_script": [
+          0,
+          30,
+          0.0
+        ],
+        "repetition": [
+          0,
+          30,
+          0.0
+        ],
+        "empty": [
+          0,
+          30,
+          0.0
+        ],
+        "wer": [
+          57,
+          287,
+          19.86
+        ],
+        "cer": [
+          69,
+          1468,
+          4.7
+        ],
+        "normalized_wer": [
+          12,
+          278,
+          4.32
+        ],
+        "normalized_cer": [
+          19,
+          1572,
+          1.21
+        ],
+        "exact": [
+          19,
+          25,
+          76.0
+        ],
+        "beneficiary": [
+          7,
+          7,
+          100.0
+        ],
+        "numeric": [
+          14,
+          16,
+          87.5
+        ],
+        "education": [
+          6,
+          6,
+          100.0
+        ],
+        "income": [
+          3,
+          5,
+          60.0
+        ],
+        "period": [
+          2,
+          4,
+          50.0
+        ],
+        "marks": [
+          4,
+          4,
+          100.0
+        ],
+        "documents": [
+          3,
+          6,
+          50.0
+        ],
+        "negation": [
+          2,
+          3,
+          66.67
+        ],
+        "correction": [
+          2,
+          2,
+          100.0
+        ],
+        "precision": [
+          36,
+          37,
+          97.3
+        ],
+        "recall": [
+          36,
+          46,
+          78.26
+        ],
+        "f1": [
+          72,
+          83,
+          86.75
+        ],
+        "false_fact": [
+          1,
+          25,
+          4.0
+        ],
+        "false_zero": [
+          0,
+          25,
+          0.0
+        ],
+        "review": [
+          0,
+          25,
+          0.0
+        ],
+        "failure": [
+          0,
+          30,
+          0.0
+        ],
+        "owner": [
+          3,
+          5,
+          60.0
+        ],
+        "currency": [
+          3,
+          5,
+          60.0
+        ]
+      },
+      "seconds": 115.47
+    },
+    {
+      "model": "indic_hi",
+      "source": "human",
+      "language": "hi",
+      "mode": "hi",
+      "condition": "clean",
+      "count": 5,
+      "warm": 5,
+      "median_ms": 854,
+      "p95_ms": 1027,
+      "rtf": 0.06,
+      "rates": {
+        "unexpected_script": [
+          0,
+          5,
+          0.0
+        ],
+        "repetition": [
+          0,
+          5,
+          0.0
+        ],
+        "empty": [
+          0,
+          5,
+          0.0
+        ],
+        "wer": [
+          18,
+          123,
+          14.63
+        ],
+        "cer": [
+          23,
+          646,
+          3.56
+        ],
+        "normalized_wer": [
+          2,
+          123,
+          1.63
+        ],
+        "normalized_cer": [
+          5,
+          764,
+          0.65
+        ],
+        "precision": [
+          0,
+          0,
+          null
+        ],
+        "recall": [
+          0,
+          0,
+          null
+        ],
+        "f1": [
+          0,
+          0,
+          null
+        ],
+        "failure": [
+          0,
+          5,
+          0.0
+        ]
+      },
+      "seconds": 56.22
+    },
+    {
+      "model": "indic_hi",
+      "source": "synthetic",
+      "language": "hi",
+      "mode": "hi",
+      "condition": "clean",
+      "count": 25,
+      "warm": 24,
+      "median_ms": 181.5,
+      "p95_ms": 266,
+      "rtf": 0.077,
+      "rates": {
+        "unexpected_script": [
+          0,
+          25,
+          0.0
+        ],
+        "repetition": [
+          0,
+          25,
+          0.0
+        ],
+        "empty": [
+          0,
+          25,
+          0.0
+        ],
+        "wer": [
+          39,
+          164,
+          23.78
+        ],
+        "cer": [
+          46,
+          822,
+          5.6
+        ],
+        "normalized_wer": [
+          10,
+          155,
+          6.45
+        ],
+        "normalized_cer": [
+          14,
+          808,
+          1.73
+        ],
+        "exact": [
+          19,
+          25,
+          76.0
+        ],
+        "beneficiary": [
+          7,
+          7,
+          100.0
+        ],
+        "numeric": [
+          14,
+          16,
+          87.5
+        ],
+        "education": [
+          6,
+          6,
+          100.0
+        ],
+        "income": [
+          3,
+          5,
+          60.0
+        ],
+        "period": [
+          2,
+          4,
+          50.0
+        ],
+        "marks": [
+          4,
+          4,
+          100.0
+        ],
+        "documents": [
+          3,
+          6,
+          50.0
+        ],
+        "negation": [
+          2,
+          3,
+          66.67
+        ],
+        "correction": [
+          2,
+          2,
+          100.0
+        ],
+        "precision": [
+          36,
+          37,
+          97.3
+        ],
+        "recall": [
+          36,
+          46,
+          78.26
+        ],
+        "f1": [
+          72,
+          83,
+          86.75
+        ],
+        "false_fact": [
+          1,
+          25,
+          4.0
+        ],
+        "false_zero": [
+          0,
+          25,
+          0.0
+        ],
+        "review": [
+          0,
+          25,
+          0.0
+        ],
+        "failure": [
+          0,
+          25,
+          0.0
+        ],
+        "owner": [
+          3,
+          5,
+          60.0
+        ],
+        "currency": [
+          3,
+          5,
+          60.0
+        ]
+      },
+      "seconds": 59.25
+    },
+    {
+      "model": "indic_hi",
+      "source": "synthetic",
+      "language": "hi",
+      "mode": "hi",
+      "condition": "development",
+      "count": 18,
+      "warm": 17,
+      "median_ms": 169,
+      "p95_ms": 279,
+      "rtf": 0.078,
+      "rates": {
+        "unexpected_script": [
+          0,
+          18,
+          0.0
+        ],
+        "repetition": [
+          0,
+          18,
+          0.0
+        ],
+        "empty": [
+          0,
+          18,
+          0.0
+        ],
+        "wer": [
+          30,
+          114,
+          26.32
+        ],
+        "cer": [
+          36,
+          571,
+          6.3
+        ],
+        "normalized_wer": [
+          9,
+          106,
+          8.49
+        ],
+        "normalized_cer": [
+          13,
+          570,
+          2.28
+        ],
+        "exact": [
+          13,
+          18,
+          72.22
+        ],
+        "beneficiary": [
+          4,
+          4,
+          100.0
+        ],
+        "numeric": [
+          8,
+          10,
+          80.0
+        ],
+        "education": [
+          3,
+          3,
+          100.0
+        ],
+        "income": [
+          2,
+          4,
+          50.0
+        ],
+        "period": [
+          1,
+          3,
+          33.33
+        ],
+        "marks": [
+          2,
+          2,
+          100.0
+        ],
+        "documents": [
+          2,
+          4,
+          50.0
+        ],
+        "negation": [
+          1,
+          2,
+          50.0
+        ],
+        "correction": [
+          2,
+          2,
+          100.0
+        ],
+        "precision": [
+          23,
+          24,
+          95.83
+        ],
+        "recall": [
+          23,
+          32,
+          71.88
+        ],
+        "f1": [
+          46,
+          56,
+          82.14
+        ],
+        "false_fact": [
+          1,
+          18,
+          5.56
+        ],
+        "false_zero": [
+          0,
+          18,
+          0.0
+        ],
+        "review": [
+          0,
+          18,
+          0.0
+        ],
+        "failure": [
+          0,
+          18,
+          0.0
+        ],
+        "owner": [
+          2,
+          4,
+          50.0
+        ],
+        "currency": [
+          2,
+          4,
+          50.0
+        ]
+      },
+      "seconds": 42.03
+    },
+    {
+      "model": "indic_hi",
+      "source": "synthetic",
+      "language": "hi",
+      "mode": "hi",
+      "condition": "held",
+      "count": 7,
+      "warm": 7,
+      "median_ms": 191,
+      "p95_ms": 264,
+      "rtf": 0.074,
+      "rates": {
+        "unexpected_script": [
+          0,
+          7,
+          0.0
+        ],
+        "repetition": [
+          0,
+          7,
+          0.0
+        ],
+        "empty": [
+          0,
+          7,
+          0.0
+        ],
+        "wer": [
+          9,
+          50,
+          18.0
+        ],
+        "cer": [
+          10,
+          251,
+          3.98
+        ],
+        "normalized_wer": [
+          1,
+          49,
+          2.04
+        ],
+        "normalized_cer": [
+          1,
+          238,
+          0.42
+        ],
+        "exact": [
+          6,
+          7,
+          85.71
+        ],
+        "period": [
+          1,
+          1,
+          100.0
+        ],
+        "numeric": [
+          6,
+          6,
+          100.0
+        ],
+        "income": [
+          1,
+          1,
+          100.0
+        ],
+        "beneficiary": [
+          3,
+          3,
+          100.0
+        ],
+        "education": [
+          3,
+          3,
+          100.0
+        ],
+        "marks": [
+          2,
+          2,
+          100.0
+        ],
+        "documents": [
+          1,
+          2,
+          50.0
+        ],
+        "negation": [
+          1,
+          1,
+          100.0
+        ],
+        "precision": [
+          13,
+          13,
+          100.0
+        ],
+        "recall": [
+          13,
+          14,
+          92.86
+        ],
+        "f1": [
+          26,
+          27,
+          96.3
+        ],
+        "false_fact": [
+          0,
+          7,
+          0.0
+        ],
+        "false_zero": [
+          0,
+          7,
+          0.0
+        ],
+        "review": [
+          0,
+          7,
+          0.0
+        ],
+        "failure": [
+          0,
+          7,
+          0.0
+        ],
+        "owner": [
+          1,
+          1,
+          100.0
+        ],
+        "currency": [
+          1,
+          1,
+          100.0
+        ]
+      },
+      "seconds": 17.22
+    },
+    {
+      "model": "indic_hi",
+      "source": "all",
+      "language": "hinglish",
+      "mode": "hi",
+      "condition": "clean",
+      "count": 30,
+      "warm": 30,
+      "median_ms": 167.5,
+      "p95_ms": 425,
+      "rtf": 0.078,
+      "rates": {
+        "unexpected_script": [
+          0,
+          30,
+          0.0
+        ],
+        "repetition": [
+          0,
+          30,
+          0.0
+        ],
+        "empty": [
+          0,
+          30,
+          0.0
+        ],
+        "wer": [
+          194,
+          194,
+          100.0
+        ],
+        "cer": [
+          1012,
+          1150,
+          88.0
+        ],
+        "normalized_wer": [
+          36,
+          182,
+          19.78
+        ],
+        "normalized_cer": [
+          150,
+          988,
+          15.18
+        ],
+        "exact": [
+          21,
+          30,
+          70.0
+        ],
+        "beneficiary": [
+          5,
+          5,
+          100.0
+        ],
+        "numeric": [
+          11,
+          17,
+          64.71
+        ],
+        "education": [
+          6,
+          8,
+          75.0
+        ],
+        "income": [
+          4,
+          6,
+          66.67
+        ],
+        "marks": [
+          1,
+          3,
+          33.33
+        ],
+        "documents": [
+          7,
+          9,
+          77.78
+        ],
+        "negation": [
+          4,
+          5,
+          80.0
+        ],
+        "correction": [
+          1,
+          3,
+          33.33
+        ],
+        "period": [
+          0,
+          3,
+          0.0
+        ],
+        "precision": [
+          35,
+          37,
+          94.59
+        ],
+        "recall": [
+          35,
+          49,
+          71.43
+        ],
+        "f1": [
+          70,
+          86,
+          81.4
+        ],
+        "false_fact": [
+          2,
+          30,
+          6.67
+        ],
+        "false_zero": [
+          0,
+          30,
+          0.0
+        ],
+        "review": [
+          2,
+          30,
+          6.67
+        ],
+        "owner": [
+          4,
+          6,
+          66.67
+        ],
+        "currency": [
+          4,
+          6,
+          66.67
+        ],
+        "failure": [
+          0,
+          30,
+          0.0
+        ]
+      },
+      "seconds": 74.61
+    },
+    {
+      "model": "indic_hi",
+      "source": "synthetic",
+      "language": "hinglish",
+      "mode": "hi",
+      "condition": "clean",
+      "count": 30,
+      "warm": 30,
+      "median_ms": 167.5,
+      "p95_ms": 425,
+      "rtf": 0.078,
+      "rates": {
+        "unexpected_script": [
+          0,
+          30,
+          0.0
+        ],
+        "repetition": [
+          0,
+          30,
+          0.0
+        ],
+        "empty": [
+          0,
+          30,
+          0.0
+        ],
+        "wer": [
+          194,
+          194,
+          100.0
+        ],
+        "cer": [
+          1012,
+          1150,
+          88.0
+        ],
+        "normalized_wer": [
+          36,
+          182,
+          19.78
+        ],
+        "normalized_cer": [
+          150,
+          988,
+          15.18
+        ],
+        "exact": [
+          21,
+          30,
+          70.0
+        ],
+        "beneficiary": [
+          5,
+          5,
+          100.0
+        ],
+        "numeric": [
+          11,
+          17,
+          64.71
+        ],
+        "education": [
+          6,
+          8,
+          75.0
+        ],
+        "income": [
+          4,
+          6,
+          66.67
+        ],
+        "marks": [
+          1,
+          3,
+          33.33
+        ],
+        "documents": [
+          7,
+          9,
+          77.78
+        ],
+        "negation": [
+          4,
+          5,
+          80.0
+        ],
+        "correction": [
+          1,
+          3,
+          33.33
+        ],
+        "period": [
+          0,
+          3,
+          0.0
+        ],
+        "precision": [
+          35,
+          37,
+          94.59
+        ],
+        "recall": [
+          35,
+          49,
+          71.43
+        ],
+        "f1": [
+          70,
+          86,
+          81.4
+        ],
+        "false_fact": [
+          2,
+          30,
+          6.67
+        ],
+        "false_zero": [
+          0,
+          30,
+          0.0
+        ],
+        "review": [
+          2,
+          30,
+          6.67
+        ],
+        "owner": [
+          4,
+          6,
+          66.67
+        ],
+        "currency": [
+          4,
+          6,
+          66.67
+        ],
+        "failure": [
+          0,
+          30,
+          0.0
+        ]
+      },
+      "seconds": 74.61
+    },
+    {
+      "model": "indic_hi",
+      "source": "synthetic",
+      "language": "hinglish",
+      "mode": "hi",
+      "condition": "development",
+      "count": 21,
+      "warm": 21,
+      "median_ms": 202,
+      "p95_ms": 425,
+      "rtf": 0.08,
+      "rates": {
+        "unexpected_script": [
+          0,
+          21,
+          0.0
+        ],
+        "repetition": [
+          0,
+          21,
+          0.0
+        ],
+        "empty": [
+          0,
+          21,
+          0.0
+        ],
+        "wer": [
+          138,
+          138,
+          100.0
+        ],
+        "cer": [
+          725,
+          822,
+          88.2
+        ],
+        "normalized_wer": [
+          28,
+          128,
+          21.88
+        ],
+        "normalized_cer": [
+          127,
+          684,
+          18.57
+        ],
+        "exact": [
+          16,
+          21,
+          76.19
+        ],
+        "beneficiary": [
+          3,
+          3,
+          100.0
+        ],
+        "numeric": [
+          8,
+          13,
+          61.54
+        ],
+        "education": [
+          5,
+          6,
+          83.33
+        ],
+        "income": [
+          2,
+          4,
+          50.0
+        ],
+        "marks": [
+          1,
+          3,
+          33.33
+        ],
+        "documents": [
+          4,
+          5,
+          80.0
+        ],
+        "negation": [
+          2,
+          3,
+          66.67
+        ],
+        "correction": [
+          1,
+          3,
+          33.33
+        ],
+        "period": [
+          0,
+          1,
+          0.0
+        ],
+        "precision": [
+          24,
+          25,
+          96.0
+        ],
+        "recall": [
+          24,
+          34,
+          70.59
+        ],
+        "f1": [
+          48,
+          59,
+          81.36
+        ],
+        "false_fact": [
+          1,
+          21,
+          4.76
+        ],
+        "false_zero": [
+          0,
+          21,
+          0.0
+        ],
+        "review": [
+          2,
+          21,
+          9.52
+        ],
+        "owner": [
+          2,
+          4,
+          50.0
+        ],
+        "currency": [
+          2,
+          4,
+          50.0
+        ],
+        "failure": [
+          0,
+          21,
+          0.0
+        ]
+      },
+      "seconds": 52.95
+    },
+    {
+      "model": "indic_hi",
+      "source": "synthetic",
+      "language": "hinglish",
+      "mode": "hi",
+      "condition": "held",
+      "count": 9,
+      "warm": 9,
+      "median_ms": 166,
+      "p95_ms": 222,
+      "rtf": 0.067,
+      "rates": {
+        "unexpected_script": [
+          0,
+          9,
+          0.0
+        ],
+        "repetition": [
+          0,
+          9,
+          0.0
+        ],
+        "empty": [
+          0,
+          9,
+          0.0
+        ],
+        "wer": [
+          56,
+          56,
+          100.0
+        ],
+        "cer": [
+          287,
+          328,
+          87.5
+        ],
+        "normalized_wer": [
+          8,
+          54,
+          14.81
+        ],
+        "normalized_cer": [
+          23,
+          304,
+          7.57
+        ],
+        "exact": [
+          5,
+          9,
+          55.56
+        ],
+        "numeric": [
+          3,
+          4,
+          75.0
+        ],
+        "income": [
+          2,
+          2,
+          100.0
+        ],
+        "period": [
+          0,
+          2,
+          0.0
+        ],
+        "beneficiary": [
+          2,
+          2,
+          100.0
+        ],
+        "education": [
+          1,
+          2,
+          50.0
+        ],
+        "documents": [
+          3,
+          4,
+          75.0
+        ],
+        "negation": [
+          2,
+          2,
+          100.0
+        ],
+        "precision": [
+          11,
+          12,
+          91.67
+        ],
+        "recall": [
+          11,
+          15,
+          73.33
+        ],
+        "f1": [
+          22,
+          27,
+          81.48
+        ],
+        "false_fact": [
+          1,
+          9,
+          11.11
+        ],
+        "false_zero": [
+          0,
+          9,
+          0.0
+        ],
+        "review": [
+          0,
+          9,
+          0.0
+        ],
+        "failure": [
+          0,
+          9,
+          0.0
+        ],
+        "owner": [
+          2,
+          2,
+          100.0
+        ],
+        "currency": [
+          2,
+          2,
+          100.0
+        ]
+      },
+      "seconds": 21.65
+    },
+    {
+      "model": "indic_hi_rnnt",
+      "source": "all",
+      "language": "hi",
+      "mode": "hi",
+      "condition": "clean",
+      "count": 30,
+      "warm": 29,
+      "median_ms": 334,
+      "p95_ms": 1432,
+      "rtf": 0.113,
+      "rates": {
+        "unexpected_script": [
+          0,
+          30,
+          0.0
+        ],
+        "repetition": [
+          0,
+          30,
+          0.0
+        ],
+        "empty": [
+          0,
+          30,
+          0.0
+        ],
+        "wer": [
+          56,
+          287,
+          19.51
+        ],
+        "cer": [
+          65,
+          1468,
+          4.43
+        ],
+        "normalized_wer": [
+          13,
+          278,
+          4.68
+        ],
+        "normalized_cer": [
+          19,
+          1572,
+          1.21
+        ],
+        "exact": [
+          19,
+          25,
+          76.0
+        ],
+        "beneficiary": [
+          7,
+          7,
+          100.0
+        ],
+        "numeric": [
+          13,
+          16,
+          81.25
+        ],
+        "education": [
+          6,
+          6,
+          100.0
+        ],
+        "income": [
+          2,
+          5,
+          40.0
+        ],
+        "period": [
+          1,
+          4,
+          25.0
+        ],
+        "marks": [
+          4,
+          4,
+          100.0
+        ],
+        "documents": [
+          3,
+          6,
+          50.0
+        ],
+        "negation": [
+          2,
+          3,
+          66.67
+        ],
+        "correction": [
+          2,
+          2,
+          100.0
+        ],
+        "precision": [
+          34,
+          35,
+          97.14
+        ],
+        "recall": [
+          34,
+          46,
+          73.91
+        ],
+        "f1": [
+          68,
+          81,
+          83.95
+        ],
+        "false_fact": [
+          1,
+          25,
+          4.0
+        ],
+        "false_zero": [
+          0,
+          25,
+          0.0
+        ],
+        "review": [
+          0,
+          25,
+          0.0
+        ],
+        "failure": [
+          0,
+          30,
+          0.0
+        ],
+        "owner": [
+          2,
+          5,
+          40.0
+        ],
+        "currency": [
+          2,
+          5,
+          40.0
+        ]
+      },
+      "seconds": 115.47
+    },
+    {
+      "model": "indic_hi_rnnt",
+      "source": "human",
+      "language": "hi",
+      "mode": "hi",
+      "condition": "clean",
+      "count": 5,
+      "warm": 5,
+      "median_ms": 1220,
+      "p95_ms": 1566,
+      "rtf": 0.107,
+      "rates": {
+        "unexpected_script": [
+          0,
+          5,
+          0.0
+        ],
+        "repetition": [
+          0,
+          5,
+          0.0
+        ],
+        "empty": [
+          0,
+          5,
+          0.0
+        ],
+        "wer": [
+          17,
+          123,
+          13.82
+        ],
+        "cer": [
+          22,
+          646,
+          3.41
+        ],
+        "normalized_wer": [
+          3,
+          123,
+          2.44
+        ],
+        "normalized_cer": [
+          7,
+          764,
+          0.92
+        ],
+        "precision": [
+          0,
+          0,
+          null
+        ],
+        "recall": [
+          0,
+          0,
+          null
+        ],
+        "f1": [
+          0,
+          0,
+          null
+        ],
+        "failure": [
+          0,
+          5,
+          0.0
+        ]
+      },
+      "seconds": 56.22
+    },
+    {
+      "model": "indic_hi_rnnt",
+      "source": "synthetic",
+      "language": "hi",
+      "mode": "hi",
+      "condition": "clean",
+      "count": 25,
+      "warm": 24,
+      "median_ms": 293.5,
+      "p95_ms": 470,
+      "rtf": 0.119,
+      "rates": {
+        "unexpected_script": [
+          0,
+          25,
+          0.0
+        ],
+        "repetition": [
+          0,
+          25,
+          0.0
+        ],
+        "empty": [
+          0,
+          25,
+          0.0
+        ],
+        "wer": [
+          39,
+          164,
+          23.78
+        ],
+        "cer": [
+          43,
+          822,
+          5.23
+        ],
+        "normalized_wer": [
+          10,
+          155,
+          6.45
+        ],
+        "normalized_cer": [
+          12,
+          808,
+          1.49
+        ],
+        "exact": [
+          19,
+          25,
+          76.0
+        ],
+        "beneficiary": [
+          7,
+          7,
+          100.0
+        ],
+        "numeric": [
+          13,
+          16,
+          81.25
+        ],
+        "education": [
+          6,
+          6,
+          100.0
+        ],
+        "income": [
+          2,
+          5,
+          40.0
+        ],
+        "period": [
+          1,
+          4,
+          25.0
+        ],
+        "marks": [
+          4,
+          4,
+          100.0
+        ],
+        "documents": [
+          3,
+          6,
+          50.0
+        ],
+        "negation": [
+          2,
+          3,
+          66.67
+        ],
+        "correction": [
+          2,
+          2,
+          100.0
+        ],
+        "precision": [
+          34,
+          35,
+          97.14
+        ],
+        "recall": [
+          34,
+          46,
+          73.91
+        ],
+        "f1": [
+          68,
+          81,
+          83.95
+        ],
+        "false_fact": [
+          1,
+          25,
+          4.0
+        ],
+        "false_zero": [
+          0,
+          25,
+          0.0
+        ],
+        "review": [
+          0,
+          25,
+          0.0
+        ],
+        "failure": [
+          0,
+          25,
+          0.0
+        ],
+        "owner": [
+          2,
+          5,
+          40.0
+        ],
+        "currency": [
+          2,
+          5,
+          40.0
+        ]
+      },
+      "seconds": 59.25
+    },
+    {
+      "model": "indic_hi_rnnt",
+      "source": "synthetic",
+      "language": "hi",
+      "mode": "hi",
+      "condition": "development",
+      "count": 18,
+      "warm": 17,
+      "median_ms": 298,
+      "p95_ms": 502,
+      "rtf": 0.121,
+      "rates": {
+        "unexpected_script": [
+          0,
+          18,
+          0.0
+        ],
+        "repetition": [
+          0,
+          18,
+          0.0
+        ],
+        "empty": [
+          0,
+          18,
+          0.0
+        ],
+        "wer": [
+          30,
+          114,
+          26.32
+        ],
+        "cer": [
+          33,
+          571,
+          5.78
+        ],
+        "normalized_wer": [
+          9,
+          106,
+          8.49
+        ],
+        "normalized_cer": [
+          11,
+          570,
+          1.93
+        ],
+        "exact": [
+          13,
+          18,
+          72.22
+        ],
+        "beneficiary": [
+          4,
+          4,
+          100.0
+        ],
+        "numeric": [
+          7,
+          10,
+          70.0
+        ],
+        "education": [
+          3,
+          3,
+          100.0
+        ],
+        "income": [
+          1,
+          4,
+          25.0
+        ],
+        "period": [
+          0,
+          3,
+          0.0
+        ],
+        "marks": [
+          2,
+          2,
+          100.0
+        ],
+        "documents": [
+          2,
+          4,
+          50.0
+        ],
+        "negation": [
+          1,
+          2,
+          50.0
+        ],
+        "correction": [
+          2,
+          2,
+          100.0
+        ],
+        "precision": [
+          21,
+          22,
+          95.45
+        ],
+        "recall": [
+          21,
+          32,
+          65.62
+        ],
+        "f1": [
+          42,
+          54,
+          77.78
+        ],
+        "false_fact": [
+          1,
+          18,
+          5.56
+        ],
+        "false_zero": [
+          0,
+          18,
+          0.0
+        ],
+        "review": [
+          0,
+          18,
+          0.0
+        ],
+        "failure": [
+          0,
+          18,
+          0.0
+        ],
+        "owner": [
+          1,
+          4,
+          25.0
+        ],
+        "currency": [
+          1,
+          4,
+          25.0
+        ]
+      },
+      "seconds": 42.03
+    },
+    {
+      "model": "indic_hi_rnnt",
+      "source": "synthetic",
+      "language": "hi",
+      "mode": "hi",
+      "condition": "held",
+      "count": 7,
+      "warm": 7,
+      "median_ms": 288,
+      "p95_ms": 465,
+      "rtf": 0.11,
+      "rates": {
+        "unexpected_script": [
+          0,
+          7,
+          0.0
+        ],
+        "repetition": [
+          0,
+          7,
+          0.0
+        ],
+        "empty": [
+          0,
+          7,
+          0.0
+        ],
+        "wer": [
+          9,
+          50,
+          18.0
+        ],
+        "cer": [
+          10,
+          251,
+          3.98
+        ],
+        "normalized_wer": [
+          1,
+          49,
+          2.04
+        ],
+        "normalized_cer": [
+          1,
+          238,
+          0.42
+        ],
+        "exact": [
+          6,
+          7,
+          85.71
+        ],
+        "period": [
+          1,
+          1,
+          100.0
+        ],
+        "numeric": [
+          6,
+          6,
+          100.0
+        ],
+        "income": [
+          1,
+          1,
+          100.0
+        ],
+        "beneficiary": [
+          3,
+          3,
+          100.0
+        ],
+        "education": [
+          3,
+          3,
+          100.0
+        ],
+        "marks": [
+          2,
+          2,
+          100.0
+        ],
+        "documents": [
+          1,
+          2,
+          50.0
+        ],
+        "negation": [
+          1,
+          1,
+          100.0
+        ],
+        "precision": [
+          13,
+          13,
+          100.0
+        ],
+        "recall": [
+          13,
+          14,
+          92.86
+        ],
+        "f1": [
+          26,
+          27,
+          96.3
+        ],
+        "false_fact": [
+          0,
+          7,
+          0.0
+        ],
+        "false_zero": [
+          0,
+          7,
+          0.0
+        ],
+        "review": [
+          0,
+          7,
+          0.0
+        ],
+        "failure": [
+          0,
+          7,
+          0.0
+        ],
+        "owner": [
+          1,
+          1,
+          100.0
+        ],
+        "currency": [
+          1,
+          1,
+          100.0
+        ]
+      },
+      "seconds": 17.22
+    },
+    {
+      "model": "indic_hi_rnnt",
+      "source": "all",
+      "language": "hinglish",
+      "mode": "hi",
+      "condition": "clean",
+      "count": 30,
+      "warm": 30,
+      "median_ms": 333.5,
+      "p95_ms": 545,
+      "rtf": 0.126,
+      "rates": {
+        "unexpected_script": [
+          0,
+          30,
+          0.0
+        ],
+        "repetition": [
+          0,
+          30,
+          0.0
+        ],
+        "empty": [
+          0,
+          30,
+          0.0
+        ],
+        "wer": [
+          194,
+          194,
+          100.0
+        ],
+        "cer": [
+          1013,
+          1150,
+          88.09
+        ],
+        "normalized_wer": [
+          32,
+          182,
+          17.58
+        ],
+        "normalized_cer": [
+          123,
+          988,
+          12.45
+        ],
+        "exact": [
+          23,
+          30,
+          76.67
+        ],
+        "beneficiary": [
+          5,
+          5,
+          100.0
+        ],
+        "numeric": [
+          12,
+          17,
+          70.59
+        ],
+        "education": [
+          6,
+          8,
+          75.0
+        ],
+        "income": [
+          4,
+          6,
+          66.67
+        ],
+        "marks": [
+          2,
+          3,
+          66.67
+        ],
+        "documents": [
+          8,
+          9,
+          88.89
+        ],
+        "negation": [
+          5,
+          5,
+          100.0
+        ],
+        "correction": [
+          2,
+          3,
+          66.67
+        ],
+        "period": [
+          0,
+          3,
+          0.0
+        ],
+        "precision": [
+          37,
+          39,
+          94.87
+        ],
+        "recall": [
+          37,
+          49,
+          75.51
+        ],
+        "f1": [
+          74,
+          88,
+          84.09
+        ],
+        "false_fact": [
+          2,
+          30,
+          6.67
+        ],
+        "false_zero": [
+          0,
+          30,
+          0.0
+        ],
+        "review": [
+          2,
+          30,
+          6.67
+        ],
+        "owner": [
+          4,
+          6,
+          66.67
+        ],
+        "currency": [
+          4,
+          6,
+          66.67
+        ],
+        "failure": [
+          0,
+          30,
+          0.0
+        ]
+      },
+      "seconds": 74.61
+    },
+    {
+      "model": "indic_hi_rnnt",
+      "source": "synthetic",
+      "language": "hinglish",
+      "mode": "hi",
+      "condition": "clean",
+      "count": 30,
+      "warm": 30,
+      "median_ms": 333.5,
+      "p95_ms": 545,
+      "rtf": 0.126,
+      "rates": {
+        "unexpected_script": [
+          0,
+          30,
+          0.0
+        ],
+        "repetition": [
+          0,
+          30,
+          0.0
+        ],
+        "empty": [
+          0,
+          30,
+          0.0
+        ],
+        "wer": [
+          194,
+          194,
+          100.0
+        ],
+        "cer": [
+          1013,
+          1150,
+          88.09
+        ],
+        "normalized_wer": [
+          32,
+          182,
+          17.58
+        ],
+        "normalized_cer": [
+          123,
+          988,
+          12.45
+        ],
+        "exact": [
+          23,
+          30,
+          76.67
+        ],
+        "beneficiary": [
+          5,
+          5,
+          100.0
+        ],
+        "numeric": [
+          12,
+          17,
+          70.59
+        ],
+        "education": [
+          6,
+          8,
+          75.0
+        ],
+        "income": [
+          4,
+          6,
+          66.67
+        ],
+        "marks": [
+          2,
+          3,
+          66.67
+        ],
+        "documents": [
+          8,
+          9,
+          88.89
+        ],
+        "negation": [
+          5,
+          5,
+          100.0
+        ],
+        "correction": [
+          2,
+          3,
+          66.67
+        ],
+        "period": [
+          0,
+          3,
+          0.0
+        ],
+        "precision": [
+          37,
+          39,
+          94.87
+        ],
+        "recall": [
+          37,
+          49,
+          75.51
+        ],
+        "f1": [
+          74,
+          88,
+          84.09
+        ],
+        "false_fact": [
+          2,
+          30,
+          6.67
+        ],
+        "false_zero": [
+          0,
+          30,
+          0.0
+        ],
+        "review": [
+          2,
+          30,
+          6.67
+        ],
+        "owner": [
+          4,
+          6,
+          66.67
+        ],
+        "currency": [
+          4,
+          6,
+          66.67
+        ],
+        "failure": [
+          0,
+          30,
+          0.0
+        ]
+      },
+      "seconds": 74.61
+    },
+    {
+      "model": "indic_hi_rnnt",
+      "source": "synthetic",
+      "language": "hinglish",
+      "mode": "hi",
+      "condition": "development",
+      "count": 21,
+      "warm": 21,
+      "median_ms": 347,
+      "p95_ms": 545,
+      "rtf": 0.131,
+      "rates": {
+        "unexpected_script": [
+          0,
+          21,
+          0.0
+        ],
+        "repetition": [
+          0,
+          21,
+          0.0
+        ],
+        "empty": [
+          0,
+          21,
+          0.0
+        ],
+        "wer": [
+          138,
+          138,
+          100.0
+        ],
+        "cer": [
+          726,
+          822,
+          88.32
+        ],
+        "normalized_wer": [
+          24,
+          128,
+          18.75
+        ],
+        "normalized_cer": [
+          100,
+          684,
+          14.62
+        ],
+        "exact": [
+          18,
+          21,
+          85.71
+        ],
+        "beneficiary": [
+          3,
+          3,
+          100.0
+        ],
+        "numeric": [
+          9,
+          13,
+          69.23
+        ],
+        "education": [
+          5,
+          6,
+          83.33
+        ],
+        "income": [
+          2,
+          4,
+          50.0
+        ],
+        "marks": [
+          2,
+          3,
+          66.67
+        ],
+        "documents": [
+          5,
+          5,
+          100.0
+        ],
+        "negation": [
+          3,
+          3,
+          100.0
+        ],
+        "correction": [
+          2,
+          3,
+          66.67
+        ],
+        "period": [
+          0,
+          1,
+          0.0
+        ],
+        "precision": [
+          26,
+          27,
+          96.3
+        ],
+        "recall": [
+          26,
+          34,
+          76.47
+        ],
+        "f1": [
+          52,
+          61,
+          85.25
+        ],
+        "false_fact": [
+          1,
+          21,
+          4.76
+        ],
+        "false_zero": [
+          0,
+          21,
+          0.0
+        ],
+        "review": [
+          2,
+          21,
+          9.52
+        ],
+        "owner": [
+          2,
+          4,
+          50.0
+        ],
+        "currency": [
+          2,
+          4,
+          50.0
+        ],
+        "failure": [
+          0,
+          21,
+          0.0
+        ]
+      },
+      "seconds": 52.95
+    },
+    {
+      "model": "indic_hi_rnnt",
+      "source": "synthetic",
+      "language": "hinglish",
+      "mode": "hi",
+      "condition": "held",
+      "count": 9,
+      "warm": 9,
+      "median_ms": 313,
+      "p95_ms": 366,
+      "rtf": 0.118,
+      "rates": {
+        "unexpected_script": [
+          0,
+          9,
+          0.0
+        ],
+        "repetition": [
+          0,
+          9,
+          0.0
+        ],
+        "empty": [
+          0,
+          9,
+          0.0
+        ],
+        "wer": [
+          56,
+          56,
+          100.0
+        ],
+        "cer": [
+          287,
+          328,
+          87.5
+        ],
+        "normalized_wer": [
+          8,
+          54,
+          14.81
+        ],
+        "normalized_cer": [
+          23,
+          304,
+          7.57
+        ],
+        "exact": [
+          5,
+          9,
+          55.56
+        ],
+        "numeric": [
+          3,
+          4,
+          75.0
+        ],
+        "income": [
+          2,
+          2,
+          100.0
+        ],
+        "period": [
+          0,
+          2,
+          0.0
+        ],
+        "beneficiary": [
+          2,
+          2,
+          100.0
+        ],
+        "education": [
+          1,
+          2,
+          50.0
+        ],
+        "documents": [
+          3,
+          4,
+          75.0
+        ],
+        "negation": [
+          2,
+          2,
+          100.0
+        ],
+        "precision": [
+          11,
+          12,
+          91.67
+        ],
+        "recall": [
+          11,
+          15,
+          73.33
+        ],
+        "f1": [
+          22,
+          27,
+          81.48
+        ],
+        "false_fact": [
+          1,
+          9,
+          11.11
+        ],
+        "false_zero": [
+          0,
+          9,
+          0.0
+        ],
+        "review": [
+          0,
+          9,
+          0.0
+        ],
+        "failure": [
+          0,
+          9,
+          0.0
+        ],
+        "owner": [
+          2,
+          2,
+          100.0
+        ],
+        "currency": [
+          2,
+          2,
+          100.0
+        ]
+      },
+      "seconds": 21.65
+    },
+    {
+      "model": "indic_multi",
+      "source": "all",
+      "language": "hi",
+      "mode": "hi",
+      "condition": "clean",
+      "count": 30,
+      "warm": 29,
+      "median_ms": 505,
+      "p95_ms": 1758,
+      "rtf": 0.174,
+      "rates": {
+        "unexpected_script": [
+          0,
+          30,
+          0.0
+        ],
+        "repetition": [
+          0,
+          30,
+          0.0
+        ],
+        "empty": [
+          0,
+          30,
+          0.0
+        ],
+        "wer": [
+          54,
+          287,
+          18.82
+        ],
+        "cer": [
+          63,
+          1468,
+          4.29
+        ],
+        "normalized_wer": [
+          9,
+          278,
+          3.24
+        ],
+        "normalized_cer": [
+          19,
+          1572,
+          1.21
+        ],
+        "exact": [
+          22,
+          25,
+          88.0
+        ],
+        "beneficiary": [
+          7,
+          7,
+          100.0
+        ],
+        "numeric": [
+          16,
+          16,
+          100.0
+        ],
+        "education": [
+          6,
+          6,
+          100.0
+        ],
+        "income": [
+          5,
+          5,
+          100.0
+        ],
+        "period": [
+          4,
+          4,
+          100.0
+        ],
+        "marks": [
+          4,
+          4,
+          100.0
+        ],
+        "documents": [
+          4,
+          6,
+          66.67
+        ],
+        "negation": [
+          2,
+          3,
+          66.67
+        ],
+        "correction": [
+          2,
+          2,
+          100.0
+        ],
+        "precision": [
+          43,
+          43,
+          100.0
+        ],
+        "recall": [
+          43,
+          46,
+          93.48
+        ],
+        "f1": [
+          86,
+          89,
+          96.63
+        ],
+        "false_fact": [
+          0,
+          25,
+          0.0
+        ],
+        "false_zero": [
+          0,
+          25,
+          0.0
+        ],
+        "review": [
+          0,
+          25,
+          0.0
+        ],
+        "failure": [
+          0,
+          30,
+          0.0
+        ],
+        "owner": [
+          5,
+          5,
+          100.0
+        ],
+        "currency": [
+          5,
+          5,
+          100.0
+        ]
+      },
+      "seconds": 115.47
+    },
+    {
+      "model": "indic_multi",
+      "source": "human",
+      "language": "hi",
+      "mode": "hi",
+      "condition": "clean",
+      "count": 5,
+      "warm": 5,
+      "median_ms": 1646,
+      "p95_ms": 1942,
+      "rtf": 0.129,
+      "rates": {
+        "unexpected_script": [
+          0,
+          5,
+          0.0
+        ],
+        "repetition": [
+          0,
+          5,
+          0.0
+        ],
+        "empty": [
+          0,
+          5,
+          0.0
+        ],
+        "wer": [
+          21,
+          123,
+          17.07
+        ],
+        "cer": [
+          25,
+          646,
+          3.87
+        ],
+        "normalized_wer": [
+          4,
+          123,
+          3.25
+        ],
+        "normalized_cer": [
+          10,
+          764,
+          1.31
+        ],
+        "precision": [
+          0,
+          0,
+          null
+        ],
+        "recall": [
+          0,
+          0,
+          null
+        ],
+        "f1": [
+          0,
+          0,
+          null
+        ],
+        "failure": [
+          0,
+          5,
+          0.0
+        ]
+      },
+      "seconds": 56.22
+    },
+    {
+      "model": "indic_multi",
+      "source": "synthetic",
+      "language": "hi",
+      "mode": "hi",
+      "condition": "clean",
+      "count": 25,
+      "warm": 24,
+      "median_ms": 460.0,
+      "p95_ms": 615,
+      "rtf": 0.179,
+      "rates": {
+        "unexpected_script": [
+          0,
+          25,
+          0.0
+        ],
+        "repetition": [
+          0,
+          25,
+          0.0
+        ],
+        "empty": [
+          0,
+          25,
+          0.0
+        ],
+        "wer": [
+          33,
+          164,
+          20.12
+        ],
+        "cer": [
+          38,
+          822,
+          4.62
+        ],
+        "normalized_wer": [
+          5,
+          155,
+          3.23
+        ],
+        "normalized_cer": [
+          9,
+          808,
+          1.11
+        ],
+        "exact": [
+          22,
+          25,
+          88.0
+        ],
+        "beneficiary": [
+          7,
+          7,
+          100.0
+        ],
+        "numeric": [
+          16,
+          16,
+          100.0
+        ],
+        "education": [
+          6,
+          6,
+          100.0
+        ],
+        "income": [
+          5,
+          5,
+          100.0
+        ],
+        "period": [
+          4,
+          4,
+          100.0
+        ],
+        "marks": [
+          4,
+          4,
+          100.0
+        ],
+        "documents": [
+          4,
+          6,
+          66.67
+        ],
+        "negation": [
+          2,
+          3,
+          66.67
+        ],
+        "correction": [
+          2,
+          2,
+          100.0
+        ],
+        "precision": [
+          43,
+          43,
+          100.0
+        ],
+        "recall": [
+          43,
+          46,
+          93.48
+        ],
+        "f1": [
+          86,
+          89,
+          96.63
+        ],
+        "false_fact": [
+          0,
+          25,
+          0.0
+        ],
+        "false_zero": [
+          0,
+          25,
+          0.0
+        ],
+        "review": [
+          0,
+          25,
+          0.0
+        ],
+        "failure": [
+          0,
+          25,
+          0.0
+        ],
+        "owner": [
+          5,
+          5,
+          100.0
+        ],
+        "currency": [
+          5,
+          5,
+          100.0
+        ]
+      },
+      "seconds": 59.25
+    },
+    {
+      "model": "indic_multi",
+      "source": "synthetic",
+      "language": "hi",
+      "mode": "hi",
+      "condition": "development",
+      "count": 18,
+      "warm": 17,
+      "median_ms": 460,
+      "p95_ms": 621,
+      "rtf": 0.182,
+      "rates": {
+        "unexpected_script": [
+          0,
+          18,
+          0.0
+        ],
+        "repetition": [
+          0,
+          18,
+          0.0
+        ],
+        "empty": [
+          0,
+          18,
+          0.0
+        ],
+        "wer": [
+          24,
+          114,
+          21.05
+        ],
+        "cer": [
+          28,
+          571,
+          4.9
+        ],
+        "normalized_wer": [
+          4,
+          106,
+          3.77
+        ],
+        "normalized_cer": [
+          8,
+          570,
+          1.4
+        ],
+        "exact": [
+          16,
+          18,
+          88.89
+        ],
+        "beneficiary": [
+          4,
+          4,
+          100.0
+        ],
+        "numeric": [
+          10,
+          10,
+          100.0
+        ],
+        "education": [
+          3,
+          3,
+          100.0
+        ],
+        "income": [
+          4,
+          4,
+          100.0
+        ],
+        "period": [
+          3,
+          3,
+          100.0
+        ],
+        "marks": [
+          2,
+          2,
+          100.0
+        ],
+        "documents": [
+          3,
+          4,
+          75.0
+        ],
+        "negation": [
+          1,
+          2,
+          50.0
+        ],
+        "correction": [
+          2,
+          2,
+          100.0
+        ],
+        "precision": [
+          30,
+          30,
+          100.0
+        ],
+        "recall": [
+          30,
+          32,
+          93.75
+        ],
+        "f1": [
+          60,
+          62,
+          96.77
+        ],
+        "false_fact": [
+          0,
+          18,
+          0.0
+        ],
+        "false_zero": [
+          0,
+          18,
+          0.0
+        ],
+        "review": [
+          0,
+          18,
+          0.0
+        ],
+        "failure": [
+          0,
+          18,
+          0.0
+        ],
+        "owner": [
+          4,
+          4,
+          100.0
+        ],
+        "currency": [
+          4,
+          4,
+          100.0
+        ]
+      },
+      "seconds": 42.03
+    },
+    {
+      "model": "indic_multi",
+      "source": "synthetic",
+      "language": "hi",
+      "mode": "hi",
+      "condition": "held",
+      "count": 7,
+      "warm": 7,
+      "median_ms": 460,
+      "p95_ms": 543,
+      "rtf": 0.171,
+      "rates": {
+        "unexpected_script": [
+          0,
+          7,
+          0.0
+        ],
+        "repetition": [
+          0,
+          7,
+          0.0
+        ],
+        "empty": [
+          0,
+          7,
+          0.0
+        ],
+        "wer": [
+          9,
+          50,
+          18.0
+        ],
+        "cer": [
+          10,
+          251,
+          3.98
+        ],
+        "normalized_wer": [
+          1,
+          49,
+          2.04
+        ],
+        "normalized_cer": [
+          1,
+          238,
+          0.42
+        ],
+        "exact": [
+          6,
+          7,
+          85.71
+        ],
+        "period": [
+          1,
+          1,
+          100.0
+        ],
+        "numeric": [
+          6,
+          6,
+          100.0
+        ],
+        "income": [
+          1,
+          1,
+          100.0
+        ],
+        "beneficiary": [
+          3,
+          3,
+          100.0
+        ],
+        "education": [
+          3,
+          3,
+          100.0
+        ],
+        "marks": [
+          2,
+          2,
+          100.0
+        ],
+        "documents": [
+          1,
+          2,
+          50.0
+        ],
+        "negation": [
+          1,
+          1,
+          100.0
+        ],
+        "precision": [
+          13,
+          13,
+          100.0
+        ],
+        "recall": [
+          13,
+          14,
+          92.86
+        ],
+        "f1": [
+          26,
+          27,
+          96.3
+        ],
+        "false_fact": [
+          0,
+          7,
+          0.0
+        ],
+        "false_zero": [
+          0,
+          7,
+          0.0
+        ],
+        "review": [
+          0,
+          7,
+          0.0
+        ],
+        "failure": [
+          0,
+          7,
+          0.0
+        ],
+        "owner": [
+          1,
+          1,
+          100.0
+        ],
+        "currency": [
+          1,
+          1,
+          100.0
+        ]
+      },
+      "seconds": 17.22
+    },
+    {
+      "model": "indic_multi",
+      "source": "all",
+      "language": "hinglish",
+      "mode": "hi",
+      "condition": "clean",
+      "count": 30,
+      "warm": 30,
+      "median_ms": 429.0,
+      "p95_ms": 607,
+      "rtf": 0.175,
+      "rates": {
+        "unexpected_script": [
+          0,
+          30,
+          0.0
+        ],
+        "repetition": [
+          0,
+          30,
+          0.0
+        ],
+        "empty": [
+          0,
+          30,
+          0.0
+        ],
+        "wer": [
+          194,
+          194,
+          100.0
+        ],
+        "cer": [
+          1010,
+          1150,
+          87.83
+        ],
+        "normalized_wer": [
+          28,
+          182,
+          15.38
+        ],
+        "normalized_cer": [
+          100,
+          988,
+          10.12
+        ],
+        "exact": [
+          23,
+          30,
+          76.67
+        ],
+        "beneficiary": [
+          5,
+          5,
+          100.0
+        ],
+        "numeric": [
+          14,
+          17,
+          82.35
+        ],
+        "education": [
+          7,
+          8,
+          87.5
+        ],
+        "income": [
+          4,
+          6,
+          66.67
+        ],
+        "marks": [
+          3,
+          3,
+          100.0
+        ],
+        "documents": [
+          8,
+          9,
+          88.89
+        ],
+        "negation": [
+          5,
+          5,
+          100.0
+        ],
+        "correction": [
+          2,
+          3,
+          66.67
+        ],
+        "period": [
+          0,
+          3,
+          0.0
+        ],
+        "precision": [
+          38,
+          39,
+          97.44
+        ],
+        "recall": [
+          38,
+          49,
+          77.55
+        ],
+        "f1": [
+          76,
+          88,
+          86.36
+        ],
+        "false_fact": [
+          1,
+          30,
+          3.33
+        ],
+        "false_zero": [
+          0,
+          30,
+          0.0
+        ],
+        "review": [
+          2,
+          30,
+          6.67
+        ],
+        "owner": [
+          4,
+          6,
+          66.67
+        ],
+        "currency": [
+          4,
+          6,
+          66.67
+        ],
+        "failure": [
+          0,
+          30,
+          0.0
+        ]
+      },
+      "seconds": 74.61
+    },
+    {
+      "model": "indic_multi",
+      "source": "synthetic",
+      "language": "hinglish",
+      "mode": "hi",
+      "condition": "clean",
+      "count": 30,
+      "warm": 30,
+      "median_ms": 429.0,
+      "p95_ms": 607,
+      "rtf": 0.175,
+      "rates": {
+        "unexpected_script": [
+          0,
+          30,
+          0.0
+        ],
+        "repetition": [
+          0,
+          30,
+          0.0
+        ],
+        "empty": [
+          0,
+          30,
+          0.0
+        ],
+        "wer": [
+          194,
+          194,
+          100.0
+        ],
+        "cer": [
+          1010,
+          1150,
+          87.83
+        ],
+        "normalized_wer": [
+          28,
+          182,
+          15.38
+        ],
+        "normalized_cer": [
+          100,
+          988,
+          10.12
+        ],
+        "exact": [
+          23,
+          30,
+          76.67
+        ],
+        "beneficiary": [
+          5,
+          5,
+          100.0
+        ],
+        "numeric": [
+          14,
+          17,
+          82.35
+        ],
+        "education": [
+          7,
+          8,
+          87.5
+        ],
+        "income": [
+          4,
+          6,
+          66.67
+        ],
+        "marks": [
+          3,
+          3,
+          100.0
+        ],
+        "documents": [
+          8,
+          9,
+          88.89
+        ],
+        "negation": [
+          5,
+          5,
+          100.0
+        ],
+        "correction": [
+          2,
+          3,
+          66.67
+        ],
+        "period": [
+          0,
+          3,
+          0.0
+        ],
+        "precision": [
+          38,
+          39,
+          97.44
+        ],
+        "recall": [
+          38,
+          49,
+          77.55
+        ],
+        "f1": [
+          76,
+          88,
+          86.36
+        ],
+        "false_fact": [
+          1,
+          30,
+          3.33
+        ],
+        "false_zero": [
+          0,
+          30,
+          0.0
+        ],
+        "review": [
+          2,
+          30,
+          6.67
+        ],
+        "owner": [
+          4,
+          6,
+          66.67
+        ],
+        "currency": [
+          4,
+          6,
+          66.67
+        ],
+        "failure": [
+          0,
+          30,
+          0.0
+        ]
+      },
+      "seconds": 74.61
+    },
+    {
+      "model": "indic_multi",
+      "source": "synthetic",
+      "language": "hinglish",
+      "mode": "hi",
+      "condition": "development",
+      "count": 21,
+      "warm": 21,
+      "median_ms": 416,
+      "p95_ms": 607,
+      "rtf": 0.175,
+      "rates": {
+        "unexpected_script": [
+          0,
+          21,
+          0.0
+        ],
+        "repetition": [
+          0,
+          21,
+          0.0
+        ],
+        "empty": [
+          0,
+          21,
+          0.0
+        ],
+        "wer": [
+          138,
+          138,
+          100.0
+        ],
+        "cer": [
+          723,
+          822,
+          87.96
+        ],
+        "normalized_wer": [
+          20,
+          128,
+          15.62
+        ],
+        "normalized_cer": [
+          78,
+          684,
+          11.4
+        ],
+        "exact": [
+          18,
+          21,
+          85.71
+        ],
+        "beneficiary": [
+          3,
+          3,
+          100.0
+        ],
+        "numeric": [
+          11,
+          13,
+          84.62
+        ],
+        "education": [
+          6,
+          6,
+          100.0
+        ],
+        "income": [
+          2,
+          4,
+          50.0
+        ],
+        "marks": [
+          3,
+          3,
+          100.0
+        ],
+        "documents": [
+          5,
+          5,
+          100.0
+        ],
+        "negation": [
+          3,
+          3,
+          100.0
+        ],
+        "correction": [
+          2,
+          3,
+          66.67
+        ],
+        "period": [
+          0,
+          1,
+          0.0
+        ],
+        "precision": [
+          27,
+          27,
+          100.0
+        ],
+        "recall": [
+          27,
+          34,
+          79.41
+        ],
+        "f1": [
+          54,
+          61,
+          88.52
+        ],
+        "false_fact": [
+          0,
+          21,
+          0.0
+        ],
+        "false_zero": [
+          0,
+          21,
+          0.0
+        ],
+        "review": [
+          2,
+          21,
+          9.52
+        ],
+        "owner": [
+          2,
+          4,
+          50.0
+        ],
+        "currency": [
+          2,
+          4,
+          50.0
+        ],
+        "failure": [
+          0,
+          21,
+          0.0
+        ]
+      },
+      "seconds": 52.95
+    },
+    {
+      "model": "indic_multi",
+      "source": "synthetic",
+      "language": "hinglish",
+      "mode": "hi",
+      "condition": "held",
+      "count": 9,
+      "warm": 9,
+      "median_ms": 445,
+      "p95_ms": 470,
+      "rtf": 0.172,
+      "rates": {
+        "unexpected_script": [
+          0,
+          9,
+          0.0
+        ],
+        "repetition": [
+          0,
+          9,
+          0.0
+        ],
+        "empty": [
+          0,
+          9,
+          0.0
+        ],
+        "wer": [
+          56,
+          56,
+          100.0
+        ],
+        "cer": [
+          287,
+          328,
+          87.5
+        ],
+        "normalized_wer": [
+          8,
+          54,
+          14.81
+        ],
+        "normalized_cer": [
+          22,
+          304,
+          7.24
+        ],
+        "exact": [
+          5,
+          9,
+          55.56
+        ],
+        "numeric": [
+          3,
+          4,
+          75.0
+        ],
+        "income": [
+          2,
+          2,
+          100.0
+        ],
+        "period": [
+          0,
+          2,
+          0.0
+        ],
+        "beneficiary": [
+          2,
+          2,
+          100.0
+        ],
+        "education": [
+          1,
+          2,
+          50.0
+        ],
+        "documents": [
+          3,
+          4,
+          75.0
+        ],
+        "negation": [
+          2,
+          2,
+          100.0
+        ],
+        "precision": [
+          11,
+          12,
+          91.67
+        ],
+        "recall": [
+          11,
+          15,
+          73.33
+        ],
+        "f1": [
+          22,
+          27,
+          81.48
+        ],
+        "false_fact": [
+          1,
+          9,
+          11.11
+        ],
+        "false_zero": [
+          0,
+          9,
+          0.0
+        ],
+        "review": [
+          0,
+          9,
+          0.0
+        ],
+        "failure": [
+          0,
+          9,
+          0.0
+        ],
+        "owner": [
+          2,
+          2,
+          100.0
+        ],
+        "currency": [
+          2,
+          2,
+          100.0
+        ]
+      },
+      "seconds": 21.65
+    },
+    {
+      "model": "indic_multi_rnnt",
+      "source": "all",
+      "language": "hi",
+      "mode": "hi",
+      "condition": "clean",
+      "count": 30,
+      "warm": 29,
+      "median_ms": 497,
+      "p95_ms": 2004,
+      "rtf": 0.181,
+      "rates": {
+        "unexpected_script": [
+          0,
+          30,
+          0.0
+        ],
+        "repetition": [
+          0,
+          30,
+          0.0
+        ],
+        "empty": [
+          0,
+          30,
+          0.0
+        ],
+        "wer": [
+          53,
+          287,
+          18.47
+        ],
+        "cer": [
+          62,
+          1468,
+          4.22
+        ],
+        "normalized_wer": [
+          9,
+          278,
+          3.24
+        ],
+        "normalized_cer": [
+          17,
+          1572,
+          1.08
+        ],
+        "exact": [
+          22,
+          25,
+          88.0
+        ],
+        "beneficiary": [
+          7,
+          7,
+          100.0
+        ],
+        "numeric": [
+          16,
+          16,
+          100.0
+        ],
+        "education": [
+          6,
+          6,
+          100.0
+        ],
+        "income": [
+          5,
+          5,
+          100.0
+        ],
+        "period": [
+          4,
+          4,
+          100.0
+        ],
+        "marks": [
+          4,
+          4,
+          100.0
+        ],
+        "documents": [
+          4,
+          6,
+          66.67
+        ],
+        "negation": [
+          2,
+          3,
+          66.67
+        ],
+        "correction": [
+          2,
+          2,
+          100.0
+        ],
+        "precision": [
+          43,
+          43,
+          100.0
+        ],
+        "recall": [
+          43,
+          46,
+          93.48
+        ],
+        "f1": [
+          86,
+          89,
+          96.63
+        ],
+        "false_fact": [
+          0,
+          25,
+          0.0
+        ],
+        "false_zero": [
+          0,
+          25,
+          0.0
+        ],
+        "review": [
+          0,
+          25,
+          0.0
+        ],
+        "failure": [
+          0,
+          30,
+          0.0
+        ],
+        "owner": [
+          5,
+          5,
+          100.0
+        ],
+        "currency": [
+          5,
+          5,
+          100.0
+        ]
+      },
+      "seconds": 115.47
+    },
+    {
+      "model": "indic_multi_rnnt",
+      "source": "human",
+      "language": "hi",
+      "mode": "hi",
+      "condition": "clean",
+      "count": 5,
+      "warm": 5,
+      "median_ms": 1951,
+      "p95_ms": 2167,
+      "rtf": 0.154,
+      "rates": {
+        "unexpected_script": [
+          0,
+          5,
+          0.0
+        ],
+        "repetition": [
+          0,
+          5,
+          0.0
+        ],
+        "empty": [
+          0,
+          5,
+          0.0
+        ],
+        "wer": [
+          20,
+          123,
+          16.26
+        ],
+        "cer": [
+          24,
+          646,
+          3.72
+        ],
+        "normalized_wer": [
+          3,
+          123,
+          2.44
+        ],
+        "normalized_cer": [
+          8,
+          764,
+          1.05
+        ],
+        "precision": [
+          0,
+          0,
+          null
+        ],
+        "recall": [
+          0,
+          0,
+          null
+        ],
+        "f1": [
+          0,
+          0,
+          null
+        ],
+        "failure": [
+          0,
+          5,
+          0.0
+        ]
+      },
+      "seconds": 56.22
+    },
+    {
+      "model": "indic_multi_rnnt",
+      "source": "synthetic",
+      "language": "hi",
+      "mode": "hi",
+      "condition": "clean",
+      "count": 25,
+      "warm": 24,
+      "median_ms": 461.5,
+      "p95_ms": 561,
+      "rtf": 0.188,
+      "rates": {
+        "unexpected_script": [
+          0,
+          25,
+          0.0
+        ],
+        "repetition": [
+          0,
+          25,
+          0.0
+        ],
+        "empty": [
+          0,
+          25,
+          0.0
+        ],
+        "wer": [
+          33,
+          164,
+          20.12
+        ],
+        "cer": [
+          38,
+          822,
+          4.62
+        ],
+        "normalized_wer": [
+          6,
+          155,
+          3.87
+        ],
+        "normalized_cer": [
+          9,
+          808,
+          1.11
+        ],
+        "exact": [
+          22,
+          25,
+          88.0
+        ],
+        "beneficiary": [
+          7,
+          7,
+          100.0
+        ],
+        "numeric": [
+          16,
+          16,
+          100.0
+        ],
+        "education": [
+          6,
+          6,
+          100.0
+        ],
+        "income": [
+          5,
+          5,
+          100.0
+        ],
+        "period": [
+          4,
+          4,
+          100.0
+        ],
+        "marks": [
+          4,
+          4,
+          100.0
+        ],
+        "documents": [
+          4,
+          6,
+          66.67
+        ],
+        "negation": [
+          2,
+          3,
+          66.67
+        ],
+        "correction": [
+          2,
+          2,
+          100.0
+        ],
+        "precision": [
+          43,
+          43,
+          100.0
+        ],
+        "recall": [
+          43,
+          46,
+          93.48
+        ],
+        "f1": [
+          86,
+          89,
+          96.63
+        ],
+        "false_fact": [
+          0,
+          25,
+          0.0
+        ],
+        "false_zero": [
+          0,
+          25,
+          0.0
+        ],
+        "review": [
+          0,
+          25,
+          0.0
+        ],
+        "failure": [
+          0,
+          25,
+          0.0
+        ],
+        "owner": [
+          5,
+          5,
+          100.0
+        ],
+        "currency": [
+          5,
+          5,
+          100.0
+        ]
+      },
+      "seconds": 59.25
+    },
+    {
+      "model": "indic_multi_rnnt",
+      "source": "synthetic",
+      "language": "hi",
+      "mode": "hi",
+      "condition": "development",
+      "count": 18,
+      "warm": 17,
+      "median_ms": 448,
+      "p95_ms": 561,
+      "rtf": 0.187,
+      "rates": {
+        "unexpected_script": [
+          0,
+          18,
+          0.0
+        ],
+        "repetition": [
+          0,
+          18,
+          0.0
+        ],
+        "empty": [
+          0,
+          18,
+          0.0
+        ],
+        "wer": [
+          24,
+          114,
+          21.05
+        ],
+        "cer": [
+          28,
+          571,
+          4.9
+        ],
+        "normalized_wer": [
+          5,
+          106,
+          4.72
+        ],
+        "normalized_cer": [
+          8,
+          570,
+          1.4
+        ],
+        "exact": [
+          16,
+          18,
+          88.89
+        ],
+        "beneficiary": [
+          4,
+          4,
+          100.0
+        ],
+        "numeric": [
+          10,
+          10,
+          100.0
+        ],
+        "education": [
+          3,
+          3,
+          100.0
+        ],
+        "income": [
+          4,
+          4,
+          100.0
+        ],
+        "period": [
+          3,
+          3,
+          100.0
+        ],
+        "marks": [
+          2,
+          2,
+          100.0
+        ],
+        "documents": [
+          3,
+          4,
+          75.0
+        ],
+        "negation": [
+          1,
+          2,
+          50.0
+        ],
+        "correction": [
+          2,
+          2,
+          100.0
+        ],
+        "precision": [
+          30,
+          30,
+          100.0
+        ],
+        "recall": [
+          30,
+          32,
+          93.75
+        ],
+        "f1": [
+          60,
+          62,
+          96.77
+        ],
+        "false_fact": [
+          0,
+          18,
+          0.0
+        ],
+        "false_zero": [
+          0,
+          18,
+          0.0
+        ],
+        "review": [
+          0,
+          18,
+          0.0
+        ],
+        "failure": [
+          0,
+          18,
+          0.0
+        ],
+        "owner": [
+          4,
+          4,
+          100.0
+        ],
+        "currency": [
+          4,
+          4,
+          100.0
+        ]
+      },
+      "seconds": 42.03
+    },
+    {
+      "model": "indic_multi_rnnt",
+      "source": "synthetic",
+      "language": "hi",
+      "mode": "hi",
+      "condition": "held",
+      "count": 7,
+      "warm": 7,
+      "median_ms": 464,
+      "p95_ms": 572,
+      "rtf": 0.19,
+      "rates": {
+        "unexpected_script": [
+          0,
+          7,
+          0.0
+        ],
+        "repetition": [
+          0,
+          7,
+          0.0
+        ],
+        "empty": [
+          0,
+          7,
+          0.0
+        ],
+        "wer": [
+          9,
+          50,
+          18.0
+        ],
+        "cer": [
+          10,
+          251,
+          3.98
+        ],
+        "normalized_wer": [
+          1,
+          49,
+          2.04
+        ],
+        "normalized_cer": [
+          1,
+          238,
+          0.42
+        ],
+        "exact": [
+          6,
+          7,
+          85.71
+        ],
+        "period": [
+          1,
+          1,
+          100.0
+        ],
+        "numeric": [
+          6,
+          6,
+          100.0
+        ],
+        "income": [
+          1,
+          1,
+          100.0
+        ],
+        "beneficiary": [
+          3,
+          3,
+          100.0
+        ],
+        "education": [
+          3,
+          3,
+          100.0
+        ],
+        "marks": [
+          2,
+          2,
+          100.0
+        ],
+        "documents": [
+          1,
+          2,
+          50.0
+        ],
+        "negation": [
+          1,
+          1,
+          100.0
+        ],
+        "precision": [
+          13,
+          13,
+          100.0
+        ],
+        "recall": [
+          13,
+          14,
+          92.86
+        ],
+        "f1": [
+          26,
+          27,
+          96.3
+        ],
+        "false_fact": [
+          0,
+          7,
+          0.0
+        ],
+        "false_zero": [
+          0,
+          7,
+          0.0
+        ],
+        "review": [
+          0,
+          7,
+          0.0
+        ],
+        "failure": [
+          0,
+          7,
+          0.0
+        ],
+        "owner": [
+          1,
+          1,
+          100.0
+        ],
+        "currency": [
+          1,
+          1,
+          100.0
+        ]
+      },
+      "seconds": 17.22
+    },
+    {
+      "model": "indic_multi_rnnt",
+      "source": "all",
+      "language": "hinglish",
+      "mode": "hi",
+      "condition": "clean",
+      "count": 30,
+      "warm": 30,
+      "median_ms": 485.0,
+      "p95_ms": 666,
+      "rtf": 0.209,
+      "rates": {
+        "unexpected_script": [
+          0,
+          30,
+          0.0
+        ],
+        "repetition": [
+          0,
+          30,
+          0.0
+        ],
+        "empty": [
+          0,
+          30,
+          0.0
+        ],
+        "wer": [
+          194,
+          194,
+          100.0
+        ],
+        "cer": [
+          1011,
+          1150,
+          87.91
+        ],
+        "normalized_wer": [
+          27,
+          182,
+          14.84
+        ],
+        "normalized_cer": [
+          99,
+          988,
+          10.02
+        ],
+        "exact": [
+          25,
+          30,
+          83.33
+        ],
+        "beneficiary": [
+          5,
+          5,
+          100.0
+        ],
+        "numeric": [
+          15,
+          17,
+          88.24
+        ],
+        "education": [
+          8,
+          8,
+          100.0
+        ],
+        "income": [
+          4,
+          6,
+          66.67
+        ],
+        "marks": [
+          3,
+          3,
+          100.0
+        ],
+        "documents": [
+          8,
+          9,
+          88.89
+        ],
+        "negation": [
+          5,
+          5,
+          100.0
+        ],
+        "correction": [
+          2,
+          3,
+          66.67
+        ],
+        "period": [
+          0,
+          3,
+          0.0
+        ],
+        "precision": [
+          40,
+          41,
+          97.56
+        ],
+        "recall": [
+          40,
+          49,
+          81.63
+        ],
+        "f1": [
+          80,
+          90,
+          88.89
+        ],
+        "false_fact": [
+          1,
+          30,
+          3.33
+        ],
+        "false_zero": [
+          0,
+          30,
+          0.0
+        ],
+        "review": [
+          2,
+          30,
+          6.67
+        ],
+        "owner": [
+          4,
+          6,
+          66.67
+        ],
+        "currency": [
+          4,
+          6,
+          66.67
+        ],
+        "failure": [
+          0,
+          30,
+          0.0
+        ]
+      },
+      "seconds": 74.61
+    },
+    {
+      "model": "indic_multi_rnnt",
+      "source": "synthetic",
+      "language": "hinglish",
+      "mode": "hi",
+      "condition": "clean",
+      "count": 30,
+      "warm": 30,
+      "median_ms": 485.0,
+      "p95_ms": 666,
+      "rtf": 0.209,
+      "rates": {
+        "unexpected_script": [
+          0,
+          30,
+          0.0
+        ],
+        "repetition": [
+          0,
+          30,
+          0.0
+        ],
+        "empty": [
+          0,
+          30,
+          0.0
+        ],
+        "wer": [
+          194,
+          194,
+          100.0
+        ],
+        "cer": [
+          1011,
+          1150,
+          87.91
+        ],
+        "normalized_wer": [
+          27,
+          182,
+          14.84
+        ],
+        "normalized_cer": [
+          99,
+          988,
+          10.02
+        ],
+        "exact": [
+          25,
+          30,
+          83.33
+        ],
+        "beneficiary": [
+          5,
+          5,
+          100.0
+        ],
+        "numeric": [
+          15,
+          17,
+          88.24
+        ],
+        "education": [
+          8,
+          8,
+          100.0
+        ],
+        "income": [
+          4,
+          6,
+          66.67
+        ],
+        "marks": [
+          3,
+          3,
+          100.0
+        ],
+        "documents": [
+          8,
+          9,
+          88.89
+        ],
+        "negation": [
+          5,
+          5,
+          100.0
+        ],
+        "correction": [
+          2,
+          3,
+          66.67
+        ],
+        "period": [
+          0,
+          3,
+          0.0
+        ],
+        "precision": [
+          40,
+          41,
+          97.56
+        ],
+        "recall": [
+          40,
+          49,
+          81.63
+        ],
+        "f1": [
+          80,
+          90,
+          88.89
+        ],
+        "false_fact": [
+          1,
+          30,
+          3.33
+        ],
+        "false_zero": [
+          0,
+          30,
+          0.0
+        ],
+        "review": [
+          2,
+          30,
+          6.67
+        ],
+        "owner": [
+          4,
+          6,
+          66.67
+        ],
+        "currency": [
+          4,
+          6,
+          66.67
+        ],
+        "failure": [
+          0,
+          30,
+          0.0
+        ]
+      },
+      "seconds": 74.61
+    },
+    {
+      "model": "indic_multi_rnnt",
+      "source": "synthetic",
+      "language": "hinglish",
+      "mode": "hi",
+      "condition": "development",
+      "count": 21,
+      "warm": 21,
+      "median_ms": 441,
+      "p95_ms": 666,
+      "rtf": 0.183,
+      "rates": {
+        "unexpected_script": [
+          0,
+          21,
+          0.0
+        ],
+        "repetition": [
+          0,
+          21,
+          0.0
+        ],
+        "empty": [
+          0,
+          21,
+          0.0
+        ],
+        "wer": [
+          138,
+          138,
+          100.0
+        ],
+        "cer": [
+          723,
+          822,
+          87.96
+        ],
+        "normalized_wer": [
+          20,
+          128,
+          15.62
+        ],
+        "normalized_cer": [
+          82,
+          684,
+          11.99
+        ],
+        "exact": [
+          19,
+          21,
+          90.48
+        ],
+        "beneficiary": [
+          3,
+          3,
+          100.0
+        ],
+        "numeric": [
+          11,
+          13,
+          84.62
+        ],
+        "education": [
+          6,
+          6,
+          100.0
+        ],
+        "income": [
+          2,
+          4,
+          50.0
+        ],
+        "marks": [
+          3,
+          3,
+          100.0
+        ],
+        "documents": [
+          5,
+          5,
+          100.0
+        ],
+        "negation": [
+          3,
+          3,
+          100.0
+        ],
+        "correction": [
+          2,
+          3,
+          66.67
+        ],
+        "period": [
+          0,
+          1,
+          0.0
+        ],
+        "precision": [
+          28,
+          28,
+          100.0
+        ],
+        "recall": [
+          28,
+          34,
+          82.35
+        ],
+        "f1": [
+          56,
+          62,
+          90.32
+        ],
+        "false_fact": [
+          0,
+          21,
+          0.0
+        ],
+        "false_zero": [
+          0,
+          21,
+          0.0
+        ],
+        "review": [
+          2,
+          21,
+          9.52
+        ],
+        "owner": [
+          2,
+          4,
+          50.0
+        ],
+        "currency": [
+          2,
+          4,
+          50.0
+        ],
+        "failure": [
+          0,
+          21,
+          0.0
+        ]
+      },
+      "seconds": 52.95
+    },
+    {
+      "model": "indic_multi_rnnt",
+      "source": "synthetic",
+      "language": "hinglish",
+      "mode": "hi",
+      "condition": "held",
+      "count": 9,
+      "warm": 9,
+      "median_ms": 513,
+      "p95_ms": 606,
+      "rtf": 0.214,
+      "rates": {
+        "unexpected_script": [
+          0,
+          9,
+          0.0
+        ],
+        "repetition": [
+          0,
+          9,
+          0.0
+        ],
+        "empty": [
+          0,
+          9,
+          0.0
+        ],
+        "wer": [
+          56,
+          56,
+          100.0
+        ],
+        "cer": [
+          288,
+          328,
+          87.8
+        ],
+        "normalized_wer": [
+          7,
+          54,
+          12.96
+        ],
+        "normalized_cer": [
+          17,
+          304,
+          5.59
+        ],
+        "exact": [
+          6,
+          9,
+          66.67
+        ],
+        "numeric": [
+          4,
+          4,
+          100.0
+        ],
+        "income": [
+          2,
+          2,
+          100.0
+        ],
+        "period": [
+          0,
+          2,
+          0.0
+        ],
+        "beneficiary": [
+          2,
+          2,
+          100.0
+        ],
+        "education": [
+          2,
+          2,
+          100.0
+        ],
+        "documents": [
+          3,
+          4,
+          75.0
+        ],
+        "negation": [
+          2,
+          2,
+          100.0
+        ],
+        "precision": [
+          12,
+          13,
+          92.31
+        ],
+        "recall": [
+          12,
+          15,
+          80.0
+        ],
+        "f1": [
+          24,
+          28,
+          85.71
+        ],
+        "false_fact": [
+          1,
+          9,
+          11.11
+        ],
+        "false_zero": [
+          0,
+          9,
+          0.0
+        ],
+        "review": [
+          0,
+          9,
+          0.0
+        ],
+        "failure": [
+          0,
+          9,
+          0.0
+        ],
+        "owner": [
+          2,
+          2,
+          100.0
+        ],
+        "currency": [
+          2,
+          2,
+          100.0
+        ]
+      },
+      "seconds": 21.65
+    }
+  ],
+  "startup": {
+    "base": {
+      "first_ms": 2033,
+      "initialization_ms": 950,
+      "peak_mib": 496.84,
+      "count": 91,
+      "median_cpu": 32.52
+    },
+    "small": {
+      "first_ms": 4270,
+      "initialization_ms": 1538,
+      "peak_mib": 979.99,
+      "count": 91,
+      "median_cpu": 32.47
+    },
+    "vosk_hi": {
+      "first_ms": 1552,
+      "initialization_ms": 1030,
+      "peak_mib": 304.46,
+      "count": 61,
+      "median_cpu": 7.98
+    },
+    "indic_hi": {
+      "first_ms": 3168,
+      "initialization_ms": 1942,
+      "peak_mib": 928.08,
+      "count": 61,
+      "median_cpu": 32.55
+    },
+    "indic_hi_rnnt": {
+      "first_ms": 4093,
+      "initialization_ms": 3670,
+      "peak_mib": 923.71,
+      "count": 61,
+      "median_cpu": 32.38
+    },
+    "indic_multi": {
+      "first_ms": 4705,
+      "initialization_ms": 3284,
+      "peak_mib": 2733.18,
+      "count": 61,
+      "median_cpu": 37.65
+    },
+    "indic_multi_rnnt": {
+      "first_ms": 5064,
+      "initialization_ms": 3824,
+      "peak_mib": 2735.39,
+      "count": 61,
+      "median_cpu": 35.07
+    }
+  },
+  "cases": {
+    "base": {
+      "A_hi": [
+        "beneficiary",
+        "education_level"
+      ],
+      "B_hi": [
+        "income_amount",
+        "income_owner",
+        "income_period"
+      ],
+      "C_hi": [
+        "doc:income certificate"
+      ],
+      "D_hi": [
+        "beneficiary",
+        "marks_percentage",
+        "previous_exam_level"
+      ],
+      "E_hi": [
+        "beneficiary",
+        "intent"
+      ],
+      "F_hi": [
+        "doc:income certificate"
+      ],
+      "F_en": [
+        "doc:income certificate"
+      ],
+      "G_hi": [
+        "correction",
+        "income_amount",
+        "income_owner"
+      ],
+      "G_en": [
+        "correction"
+      ],
+      "paragraph_hi": [
+        "beneficiary",
+        "education_level",
+        "income_amount",
+        "income_owner",
+        "income_period",
+        "intent",
+        "marks_percentage",
+        "previous_exam_level"
+      ]
+    },
+    "small": {
+      "A_hi": [
+        "beneficiary",
+        "education_level"
+      ],
+      "B_hi": [
+        "income_amount",
+        "income_owner",
+        "income_period"
+      ],
+      "C_hi": [
+        "doc:income certificate"
+      ],
+      "D_hi": [
+        "marks_percentage",
+        "previous_exam_level"
+      ],
+      "E_hi": [
+        "intent"
+      ],
+      "F_hi": [
+        "doc:income certificate"
+      ],
+      "F_en": [],
+      "G_hi": [
+        "correction",
+        "income_amount",
+        "income_owner"
+      ],
+      "G_en": [
+        "correction",
+        "income_amount",
+        "income_owner"
+      ],
+      "paragraph_hi": [
+        "income_amount",
+        "income_owner",
+        "income_period",
+        "intent",
+        "marks_percentage",
+        "previous_exam_level"
+      ]
+    },
+    "vosk_hi": {
+      "A_hi": [],
+      "B_hi": [],
+      "C_hi": [],
+      "D_hi": [],
+      "E_hi": [],
+      "F_hi": [],
+      "G_hi": [],
+      "paragraph_hi": [
+        "education_level",
+        "marks_percentage",
+        "previous_exam_level"
+      ]
+    },
+    "indic_hi": {
+      "A_hi": [],
+      "B_hi": [
+        "income_amount",
+        "income_owner",
+        "income_period"
+      ],
+      "C_hi": [
+        "doc:income certificate"
+      ],
+      "D_hi": [],
+      "E_hi": [],
+      "F_hi": [],
+      "G_hi": [],
+      "paragraph_hi": [
+        "education_level",
+        "intent",
+        "marks_percentage",
+        "previous_exam_level"
+      ]
+    },
+    "indic_hi_rnnt": {
+      "A_hi": [],
+      "B_hi": [
+        "income_amount",
+        "income_owner",
+        "income_period"
+      ],
+      "C_hi": [
+        "doc:income certificate"
+      ],
+      "D_hi": [],
+      "E_hi": [],
+      "F_hi": [],
+      "G_hi": [],
+      "paragraph_hi": [
+        "education_level",
+        "income_amount",
+        "income_owner",
+        "income_period",
+        "intent",
+        "marks_percentage",
+        "previous_exam_level"
+      ]
+    },
+    "indic_multi": {
+      "A_hi": [],
+      "B_hi": [],
+      "C_hi": [
+        "doc:income certificate"
+      ],
+      "D_hi": [],
+      "E_hi": [],
+      "F_hi": [],
+      "G_hi": [],
+      "paragraph_hi": [
+        "education_level",
+        "marks_percentage",
+        "previous_exam_level"
+      ]
+    },
+    "indic_multi_rnnt": {
+      "A_hi": [],
+      "B_hi": [],
+      "C_hi": [
+        "doc:income certificate"
+      ],
+      "D_hi": [],
+      "E_hi": [],
+      "F_hi": [],
+      "G_hi": [],
+      "paragraph_hi": [
+        "education_level",
+        "marks_percentage",
+        "previous_exam_level"
+      ]
+    }
+  },
+  "hardware": "Core i5-13420H · 16 GB · CPU · Whisper INT8 · Indic FP32",
+  "recommendation": "base"
+}

@@ -23,7 +23,7 @@ The [offline evaluator](evaluation/run_step19_2_evaluation.py) reproduced six kn
 - **Frontend:** React, Vite, Tailwind CSS, Lucide React, Recharts, React Flow (development dashboard)
 - **Backend:** Python 3.11, FastAPI, Uvicorn, Pydantic, SQLite
 - **AI and knowledge:** Groq API, LangGraph, NetworkX, BM25 retrieval, deterministic Python rules
-- **Voice:** Faster-Whisper for speech-to-text; browser Speech Synthesis for text-to-speech
+- **Voice:** local Faster-Whisper and optional IndicConformer for speech-to-text, browser Speech Synthesis for text-to-speech
 - **Testing:** Pytest and an automated evaluation framework
 
 ## Backend environment setup
@@ -46,7 +46,7 @@ To enable Groq locally, copy `backend/.env.example` to `backend/.env`, then set 
 
 ## Development progress
 
-**Step 19.7B · partial** — [Indian speech comparison](docs/INDIAN_SPEECH_BENCHMARK.md) adds an optional local Vosk Hindi worker and three-model [speech lab](http://127.0.0.1:5173/speech-test). Select Hindi recognition to compare the same recording. Both AI4Bharat checkpoints still require user-authorized access. Whisper Base remains the assistant default.
+**Step 19.7B** compares [seven local decoders](docs/INDIAN_SPEECH_BENCHMARK.md) on matched Hindi and Hinglish recordings. Multilingual IndicConformer 600M RNN-T reached 96.63% Hindi and 88.89% Hinglish critical-field F1 on labeled synthetic prompts. In the [speech lab](http://127.0.0.1:5173/speech-test), select Hindi recognition and **All 7 Hindi decoders**. With approved snapshots installed and both development flags enabled, Hindi and Hinglish microphone choices use the 600M Hindi head. English and automatic recognition retain Whisper. Check income periods, documents and corrections before sending.
 
 **Step 19.7A** adds [Indian currency normalization](docs/CURRENCY_NORMALIZATION.md). Income accepts grouped rupee figures and spoken amounts. Conflicting currency markers need confirmation. The local speech test shows the original and normalized transcript alongside the income interpretation.
 
@@ -109,7 +109,7 @@ Illustrative deterministic response when no Groq key is configured (the session 
 ## Current limitations
 
 - Groq is used only to classify ambiguous intent when a backend key is configured. It does not extract citizen facts or generate responses in the current design. Step 7.5 rechecked previous schema failures with a larger completion budget, but that remains a small preliminary benchmark.
-- Speech transcription is local on CPU INT8 with configurable multilingual Base or Small. Real-world Hindi/Hinglish accuracy, real microphones, background noise, accents, and browser/codec combinations need further testing. Text-to-speech uses browser/device voices, whose language coverage, pronunciation, availability, and local-versus-remote behavior vary by platform.
+- Local speech uses Whisper Base or Small on CPU INT8 and optional development IndicConformer on CPU FP32. Real-world Hindi/Hinglish accuracy, real microphones, background noise, accents, and browser/codec combinations need further testing. Text-to-speech uses browser/device voices, whose language coverage, pronunciation, availability, and local-versus-remote behavior vary by platform.
 - Temporary conversations expire after inactivity (default 30 minutes). Explicitly saved progress uses SQLite with a fixed seven-day default lifetime.
 - No official eligibility decision or live government integration is provided. Live inference has not been validated against a real Groq request in this development step.
 
@@ -207,9 +207,11 @@ The interface, microphone, transcript display and assistant reply settings are i
 | Hindi | `hi` | `hi` | Off |
 | English | `en` | `en` | Off |
 | Automatic | `auto` | `None` | On |
-| Legacy API client sending Hinglish | `hinglish` | `None` | On |
+| Hinglish (development selector or API) | `hinglish` | `None` | On for Whisper |
 
-All routes use `task="transcribe"`, beam size 5, voice activity filtering and no previous-window text conditioning. The local service uses multilingual Base on CPU INT8, four threads by default and one concurrent inference slot. The browser requests echo cancellation, noise suppression, automatic gain and mono capture as preferences, with a 96 kbps target for supported formats. PyAV decodes and resamples to 16 kHz mono. The upload limits remain 5 MB and 30 decoded seconds.
+With `APP_ENV=development`, `INDIC_SPEECH_ENABLED=true` and `INDIAN_SPEECH_ROUTING=true`, the first Hindi and Hinglish requests use the [installed IndicConformer Hindi head](docs/INDIAN_SPEECH_BENCHMARK.md). Both report effective language `hi` and no detection probability. An explicit retry uses the configured Whisper Hindi path. An unavailable snapshot or memory guard can trigger a reported fallback. Review the text before sending.
+
+Whisper routes use `task="transcribe"`, beam size 5, voice activity filtering and no previous-window text conditioning. The local service uses multilingual Base on CPU INT8, four threads by default and one concurrent inference slot. The browser requests echo cancellation, noise suppression, automatic gain and mono capture as preferences, with a 96 kbps target for supported formats. PyAV decodes and resamples to 16 kHz mono. The upload limits remain 5 MB and 30 decoded seconds.
 
 Choose `WHISPER_MODEL=base` or `WHISPER_MODEL=small` before server startup. The existing single-worker default and four CPU threads limit concurrent work. `WHISPER_FALLBACK_BASE=true` allows a cached Base fallback on Small initialization failure. Diagnostics identify the effective model. The lab compares only the requested cached sizes. For Hindi, review the script and figures and use the manual retry if necessary.
 

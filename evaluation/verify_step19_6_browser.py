@@ -98,7 +98,7 @@ def dashboard(page):
     print("Dashboard passed", flush=True)
 
 
-def record(page, audio, language):
+def record(page, audio, language, effective=None):
     count = page.locator(".citizen-message").count()
     page.evaluate(DEVICE, b64encode(audio).decode())
     page.select_option("#microphone-language", language)
@@ -110,7 +110,7 @@ def record(page, audio, language):
         mic.click()
     assert reply.value.ok
     data = reply.value.json()
-    assert data["effective_language"] == language and data["task"] == "transcribe"
+    assert data["effective_language"] == (effective or language) and data["task"] == "transcribe"
     box = page.locator("#citizen-message")
     expect(box).to_have_value(data["roman_transcript"] or data["transcript"])
     assert page.locator(".citizen-message").count() == count

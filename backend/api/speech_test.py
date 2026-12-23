@@ -10,7 +10,7 @@ import asyncio
 from starlette.concurrency import run_in_threadpool
 
 from backend import config
-from backend.voice.providers import GATED, differences, inspect_clip, vosk_available
+from backend.voice.providers import INDIC_NAMES, indic_available, differences, inspect_clip, vosk_available
 from backend.voice.audio_validation import AudioValidationError, decode_audio
 
 _BUSY = Lock()
@@ -53,7 +53,8 @@ def extra_prompts():
 @router.get("/references")
 def prompts():
     return dict(vosk=vosk_available(), additional=list(extra_prompts().values()),
-                unavailable={key:asdict(value) for key,value in GATED.items()}, cases=list(references().values()), seconds=config.WHISPER_MAX_AUDIO_SECONDS,
+                indic={key: dict(name=name, available=indic_available(key)) for key,name in INDIC_NAMES.items()},
+                cases=list(references().values()), seconds=config.WHISPER_MAX_AUDIO_SECONDS,
                 bytes=config.WHISPER_MAX_FILE_BYTES, default=config.WHISPER_MODEL)
 
 
@@ -76,6 +77,8 @@ def evaluate(payload, case, language, model):
         sizes = ("base", "small") if model == "both" else (model,)
         if model == "hindi_trio":
             sizes = ("base", "small", "vosk_hi")
+        if model == "hindi_all":
+            sizes = ("base", "small", "vosk_hi", *INDIC_NAMES)
         results = [inspect_clip(audio, language, size, case) for size in sizes]
         return dict(results=results, disagreements=differences(results), signal=asdict(audio.signal))
     finally:
@@ -84,7 +87,8 @@ def evaluate(payload, case, language, model):
 
 @router.post("/{case_id}")
 async def run_test(request: Request, case_id: str, language: Literal["en", "hi", "auto"],
-                   model: Literal["base", "small", "both", "vosk_hi", "hindi_trio"]):
+                   model: Literal["base", "small", "both", "vosk_hi", "hindi_trio", "hindi_all",
+                                  "indic_hi", "indic_hi_rnnt", "indic_multi", "indic_multi_rnnt"]):
     case = references().get(case_id) or extra_prompts().get(case_id)
     if not case:
         raise HTTPException(404, "Unknown reference")

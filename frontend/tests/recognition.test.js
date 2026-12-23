@@ -81,3 +81,18 @@ test('load timing and fallback identify the actual provider without inventing co
   assert.equal(details.requestedModel, 'small')
   assert.equal(details.confidence, undefined)
 })
+
+test('Hinglish accepts the explicit Hindi head without claiming language detection', () => {
+  const draft = { ...result, requested_language: 'hinglish', model: 'indic_multi_rnnt' }
+  assert.ok(matchesRecording(draft, 'hinglish', false))
+  assert.ok(matchesRecording({ ...draft, model: 'indic_hi' }, 'hinglish', false))
+  assert.equal(matchesRecording({ ...draft, effective_language: 'en' }, 'hinglish', false), false)
+  assert.equal(matchesRecording({ ...draft, detected_language: 'hi' }, 'hinglish', false), false)
+  assert.equal(matchesRecording(draft, 'hi', false), false)
+})
+
+test('Hinglish still accepts the automatic Whisper route with real detection', () => {
+  const draft = { ...result, requested_language: 'hinglish', detected_language: 'en', effective_language: 'en' }
+  assert.ok(matchesRecording(draft, 'hinglish', false))
+  assert.equal(matchesRecording({ ...draft, detected_language: null }, 'hinglish', false), false)
+})

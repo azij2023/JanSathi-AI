@@ -75,10 +75,16 @@ _SCALAR = (rf"(?:one and a half|{_HUNDREDS}|{choices(TENS)}[- ]{_SMALL}|"
            rf"(?:{choices(w for w, v in VALUES.items() if isinstance(v, int))}|\d{{1,6}})\s+(?:point|दशमलव|dashamlav)\s+(?:{_DECIMAL}|\d)(?:\s+(?:{_DECIMAL}|\d))?|"
            rf"{_DIGITS}|{_WORD})")
 _SCALE = r"hundred|crores?|करोड़|करोड|karod|laakhs?|lakhs?|lacs?|लाख|thousand|हज़ार|हजार|hazaar|hazar|k"
-_PERCENT = r"%|percentage|percent|per\s+cent|प्रतिशत|परसेंट|pratishat|pratishath|फीसदी|फ़ीसदी|fisadi"
+_PERCENT = r"%|percentage|percent|per\s+cent|प्रतिशत|परसेंट|पर्सेंट|पर्सेन्ट|pratishat|pratishath|फीसदी|फ़ीसदी|fisadi"
+# English number words written in Devanagari only count here with an explicit
+# percentage unit. Keep these out of standalone answers and income parsing.
+_LOAN_TENS = {w: i*10 for i, w in enumerate("ट्वेंटी थर्टी फोर्टी फिफ्टी सिक्सटी सेवेंटी एटी नाइंटी".split(), 2)}
+_LOAN_TENS.update({"सेवेन्टी": 70, "ट्वेन्टी": 20})
+_LOAN_ONES = vocabulary("वन टू थ्री फोर फाइव सिक्स सेवन एट नाइन".split(), 1)
+_LOAN_PERCENT = rf"{choices(_LOAN_TENS)}(?:\s+{choices(_LOAN_ONES)})?(?=\s*(?:{_PERCENT}))"
 # Only expressions carrying a unit are scanned in prose. Standalone cardinals
 # are handled separately for short answers to a numeric question.
-QUANTITY = re.compile(rf"(?<!\d,)(?<![\w.\u0900-\u0963])(?P<scalar>{_SCALAR})\s*(?P<unit>{_SCALE}|{_PERCENT}|rupees?|रुपये|रुपए|rupaye)(?![\w\u0900-\u0963])", re.I)
+QUANTITY = re.compile(rf"(?<!\d,)(?<![\w.\u0900-\u0963])(?P<scalar>{_LOAN_PERCENT}|{_SCALAR})\s*(?P<unit>{_SCALE}|{_PERCENT}|rupees?|रुपये|रुपए|rupaye)(?![\w\u0900-\u0963])", re.I)
 SCALAR = re.compile(_SCALAR, re.I)
 
 
@@ -113,7 +119,14 @@ def quantities(source):
                  100000 if re.fullmatch("laakhs?|lakhs?|lacs?|लाख", unit) else
                  1000 if re.fullmatch("thousand|हज़ार|हजार|hazaar|hazar|k", unit) else 100 if unit == "hundred" else 1)
         kind = "percent" if re.fullmatch(_PERCENT, unit) else "rupees"
-        value = Decimal(str(scalar(word))) * power
+        words = word.split()
+        if kind == "percent" and words[0] in _LOAN_TENS:
+            value = Decimal(_LOAN_TENS[words[0]] + (_LOAN_ONES[words[1]] if len(words) == 2 else 0))
+        elif kind == "percent" and source[max(0, match.start()-20):match.start()].strip().rsplit(" ", 1)[-1] in _LOAN_TENS:
+            # An unresolved mixed compound must not turn into its last digit.
+            continue
+        else:
+            value = Decimal(str(scalar(word))) * power
         start, end = match.span()
         if pending:
             prev, old_kind, left, right, scale = pending

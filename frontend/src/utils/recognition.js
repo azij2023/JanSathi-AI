@@ -7,10 +7,11 @@ export const microphoneConstraints = {
 
 // Match the response to the recording that started this request.
 export function matchesRecording(data, language, retry) {
-  const forced = language === 'hi' || language === 'en'
+  const mixedHindi = language === 'hinglish' && ['indic_multi_rnnt', 'indic_hi'].includes(data?.model)
+  const forced = language === 'hi' || language === 'en' || mixedHindi
   return data?.requested_language === language && data.task === 'transcribe'
     && data.hindi_retry === retry && (!retry || language === 'hi')
-    && (!forced || (data.effective_language === language && data.detected_language === null))
+    && (!forced || (data.effective_language === (mixedHindi ? 'hi' : language) && data.detected_language === null))
     && (forced || data.detected_language === data.effective_language)
     && typeof data.output_script === 'string' && Array.isArray(data.review_reasons)
 }

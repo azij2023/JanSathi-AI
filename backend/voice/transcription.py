@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from contextlib import nullcontext
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import gc
 import logging
 from threading import BoundedSemaphore, Lock, RLock
@@ -111,7 +111,7 @@ def _transcribe_sync(audio: DecodedAudio, requested_language: str, hindi_retry: 
         raise TranscriptionServiceError("invalid")
     use_small = small_retry_enabled()
     alternate = hindi_retry and use_small and size is None
-    lock = _COMPARISON_LOCK if config.SPEECH_TEST_ENABLED or use_small or size else nullcontext()
+    lock = _COMPARISON_LOCK if config.SPEECH_TEST_ENABLED or config.INDIAN_SPEECH_ROUTING or use_small or size else nullcontext()
     with lock, _INFERENCE_SLOTS:
         previous = _LOAD_COUNT
         if alternate:
@@ -175,7 +175,31 @@ def _transcribe_sync(audio: DecodedAudio, requested_language: str, hindi_retry: 
         )
 
 
+def _indian_draft(audio: DecodedAudio, language: str) -> TranscriptionResult:
+    """Prefer the measured Hindi head. Fall back only on service failures, never on content."""
+    from .providers import PROVIDERS
+
+    preferred = "indic_multi_rnnt"
+    reason = None
+    for name in (preferred, "indic_hi"):
+        try:
+            result = PROVIDERS[name].recognize(audio, "hi")
+            return replace(result, requested_language=language, requested_model=preferred,
+                           fallback_reason=reason, hindi_retry_model="small" if small_retry_enabled() else None)
+        except TimeoutError:
+            raise TranscriptionServiceError("timeout") from None
+        except (MemoryError, TranscriptionServiceError) as exc:
+            reason = reason or getattr(exc, "kind", "low_memory")
+            if reason == "worker_unavailable":
+                break
+    fallback = _transcribe_sync(audio, language)
+    return replace(fallback, requested_model=preferred, fallback_reason=reason)
+
+
 async def transcribe_audio(audio: DecodedAudio, requested_language: str, hindi_retry: bool = False) -> TranscriptionResult:
     """Run CPU-bound local decoding/transcription away from the event loop."""
 
+    if (not hindi_retry and requested_language in {"hi", "hinglish"} and config.APP_ENV == "development"
+            and config.INDIAN_SPEECH_ROUTING and config.INDIC_SPEECH_ENABLED):
+        return await run_in_threadpool(_indian_draft, audio, requested_language)
     return await run_in_threadpool(_transcribe_sync, audio, requested_language, hindi_retry)

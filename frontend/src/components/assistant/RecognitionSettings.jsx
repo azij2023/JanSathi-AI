@@ -44,6 +44,7 @@ export function RecognitionSettings({ language, settings, busy }) {
       <select id="microphone-language" value={settings.mic} disabled={busy}
         onChange={event => settings.setMic(event.target.value)}>
         <option value="auto">{t.auto}</option>
+        {import.meta.env.DEV && <option value="hinglish">Hinglish</option>}
         <option value="en">English</option>
         <option value="hi">Hindi · हिन्दी</option>
       </select>
@@ -91,7 +92,7 @@ export function RecognitionReview({ language, voice, pending, display }) {
         <dl lang="en">
           {Object.entries({
             'Selected at start': data.selected, 'API request': data.requested,
-            'Whisper language': data.effective, 'Auto-detected': data.detected,
+            'Decoder language': data.effective, 'Auto-detected': data.detected,
             'Task': data.task, 'Model': data.model, 'Decoder time': data.ms + ' ms',
             'Load time': data.initializationMs == null ? undefined : data.initializationMs + ' ms',
             'Fallback': data.fallbackReason,

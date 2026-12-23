@@ -20,14 +20,14 @@ _APPROVAL_PATTERNS = (
     r"\bguarantee\b.{0,55}\bapproval\b",
     r"\b(?:approve|grant|authorize)\b.{0,55}\b(?:my|me|application|scholarship|request)\b",
     r"\b(?:my|me|application|scholarship|request)\b.{0,55}\b(?:approve|grant|authorize)\b",
-    r"(?:मंजूर|मंज़ूर|स्वीकृत|अनुमोदित|approve).{0,55}(?:कर दीजिए|कर दीजिये|कर दो|करें|करिए|कीजिए|कर देना|कर देंग[ेी]|करेंग[ेी])",
+    r"(?:मंजूर|मंज़ूर|स्वीकृत|अनुमोदित|अप्रूव|approve).{0,55}(?:कर दीजिए|कर दीजिये|कर दो|करें|करिए|कीजिए|कर देना|कर देंग[ेी]|करेंग[ेी])",
     r"(?:mera|meri|mere).{0,55}(?:application|scholarship).{0,30}approve(?: kar do| kar dijiye)?",
 )
 
 _CORRECTION_PATTERNS = (
     r"\b(?:correction|corrected|instead|actually|i meant|rather)\b",
     r"\b(?:change|update)\b.{0,30}\bfrom\b.{0,30}\bto\b|\bgalat bataya\b",
-    r"गलत|सुधार|नहीं.{0,16}बल्कि|पहले.{0,30}अब",
+    r"ग़?लत|सुधार|नहीं.{0,16}बल्कि|पहले.{0,30}अब",
 )
 
 _EDUCATION_SUPPORT = re.compile(
@@ -39,7 +39,8 @@ _EDUCATION_SUPPORT = re.compile(
     r"(?:education|school|child|tuition|fees?).{0,45}(?:cost|expense|fee|kharcha).{0,45}(?:difficult|hard|mushkil|manage)|"
     r"(?:looking for|need|want).{0,30}(?:help|support|assistance).{0,30}(?:education|school|tuition|expenses)|"
     r"छात्रवृत्ति|शिक्षा.{0,24}(?:आर्थिक सहायता|मदद|खर्च)|पढ़ाई.{0,28}(?:मदद|खर्च|मुश्किल|सहायता)|"
-    r"स्कूल.{0,18}फीस.{0,30}(?:मुश्किल|कठिन|मदद)|"
+    r"स्कूल.{0,18}फ़?ीस.{0,30}(?:मुश्किल|कठिन|मदद|हेल्प चाहिए)|"
+    r"स्कॉलरशिप|फ़?ाइनेंशियल हेल्प चाहिए|"
     r"(?:padhai|school|bachche|beta|beti).{0,40}(?:kharcha|fees?|madad|sahayata|sahaayata|help|support).{0,35}(?:mushkil|manage|nahi ho raha|chahiye|mile)",
     re.IGNORECASE,
 )
@@ -104,7 +105,7 @@ _DOCUMENT_STATE_REPORT = re.compile(
     re.IGNORECASE,
 )
 _EDUCATION_CONTEXT = re.compile(
-    r"\b(?:education|school|college|university|student|class|grade|child|son|daughter|dependent|brother|sister|tuition|fees?|scholarships?)\b|कॉलेज|कक्षा|फीस|छात्रवृत्ति|पढ़ाई|बच्चे|बेटा|बेटी|स्कूल|शिक्षा|padhai|beta|beti",
+    r"\b(?:education|school|college|university|student|class|grade|child|son|daughter|dependent|brother|sister|tuition|fees?|scholarships?)\b|कॉलेज|कक्षा|एजुकेशन|स्कॉलरशिप|फ़?ीस|छात्रवृत्ति|पढ़ाई|बच्चे|बेटा|बेटी|स्कूल|शिक्षा|padhai|beta|beti",
     re.IGNORECASE,
 )
 

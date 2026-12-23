@@ -1,6 +1,6 @@
 # Evaluation dashboard · Step 18
 
-Under Benchmark Analytics, switch between Historical 19.6 and [Indian speech 19.7B](INDIAN_SPEECH_BENCHMARK.md). The gated local endpoint /api/v1/evaluation/indian-speech projects aggregate metrics only. Vosk is available for Hindi decoding on the clean and held-out sets. IndicConformer remains unavailable.
+Under Benchmark Analytics, switch between Historical 19.6 and [Indian speech 19.7B](INDIAN_SPEECH_BENCHMARK.md). The gated local endpoint /api/v1/evaluation/indian-speech projects aggregate metrics only. Choose forced Hindi to compare Base, Small, Vosk, Hindi IndicConformer and multilingual 600M. Both IndicConformer checkpoints have separate CTC and RNN-T rows in the data and columns in the table. Scroll horizontally on small screens. Clean, development and held subsets use fresh paired runs. English source, automatic mode and stress controls retain the earlier 19.7B measurements. The held Hinglish score includes a later approval-intent fix. See the [report](INDIAN_SPEECH_BENCHMARK.md) for the earlier score.
 
 The dashboard shows how the assistant handles **fictional, synthetic examples**. It explains recorded software behavior, including failures. Citizen reports, eligibility decisions and authenticity verification are outside this view.
 

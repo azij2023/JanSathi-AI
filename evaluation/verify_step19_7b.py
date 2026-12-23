@@ -34,12 +34,19 @@ def main():
         panel = page.locator(".ev-speech")
         panel.locator("table").wait_for()
         panel.get_by_text("Indian speech · 19.7B").click()
+        page.mouse.move(1, 1)
         expect(panel).to_contain_text("25 runs per model")
+        expect(panel.locator("thead th")).to_have_count(8)
+        expect(panel).to_contain_text("600M RNN-T")
+        page.wait_for_timeout(500)
+        panel.screenshot(path=SHOTS/"dashboard.png")
         panel.locator("select").nth(1).select_option("hinglish")
+        panel.locator("select").nth(2).select_option("held")
+        expect(panel).to_contain_text("9 runs per model")
+        panel.locator("select").nth(2).select_option("clean")
         panel.locator("select").nth(3).select_option("en")
         expect(panel).to_contain_text("30 runs per model")
         page.wait_for_timeout(500)
-        panel.screenshot(path=SHOTS/"dashboard.png")
         page.set_viewport_size(dict(width=390,height=844))
         panel.locator("select").first.select_option("human")
         expect(panel).to_contain_text("5 runs per model")
@@ -48,6 +55,21 @@ def main():
         panel.screenshot(path=SHOTS/"mobile.png")
         chrome.close()
         print("Chrome passed", flush=True)
+        edge = launch("msedge")
+        page = page_for(edge, errors)
+        page.goto(prior.URL+"/demo", wait_until="networkidle")
+        page.select_option("#transcript-display", "roman")
+        mixed = prior.record(page, prior.fixture("hinglish05"), "hinglish", "hi")
+        assert mixed["model"] == "indic_multi_rnnt" and mixed["detected_language"] is None
+        assert "नहीं" in mixed["transcript"]
+        page.close()
+        print("Mixed speech passed", flush=True)
+        with TemporaryDirectory() as tmp:
+            prior.ROOT = Path(tmp)
+            prior.journey(edge,page_for(edge,errors))
+            turns = json.loads((prior.ROOT/"step19_6_journey.json").read_text())
+        assert turns[0]["original_model"] == "indic_multi_rnnt"
+        edge.close()
         edge = launch("msedge")
         page = page_for(edge,errors)
         comparisons = []
@@ -71,15 +93,46 @@ def main():
         page.get_by_text("Delete clip").click()
         page.get_by_text("Use additional Step 19.7B prompts").click()
         expect(page.get_by_text("Test 1 of 5")).to_be_visible()
+        page.set_viewport_size(dict(width=1360, height=960))
+        page.get_by_text("Use additional Step 19.7B prompts").click()
+        page.get_by_text("Next", exact=True).click()
+        page.locator(".st-controls select").last.select_option("hindi_all")
+        page.locator("input[type=file]").set_input_files(str(prior.CACHE/"hi02.wav"))
+        # Collect only timings in the browser. DevTools can evict response bodies
+        # while the seven native workers load sequentially on a low-memory laptop.
+        page.evaluate("""() => {
+            const open = XMLHttpRequest.prototype.open
+            XMLHttpRequest.prototype.open = function(method, url, ...args) {
+                if (String(url).includes('/speech-test/hi02?')) {
+                    this.addEventListener('load', () => {
+                        if (this.status === 200) window.paired = JSON.parse(this.responseText).results.map(
+                            ({model, initialization_ms, wall_ms, processing_time_ms, error}) =>
+                            ({model, initialization_ms, wall_ms, processing_time_ms, error}))
+                    })
+                }
+                return open.call(this, method, url, ...args)
+            }
+        }""")
+        page.get_by_role("button",name="Run comparison").click()
+        page.locator(".st-results article, .st-card [role=alert]").first.wait_for(timeout=195000)
+        assert not page.locator(".st-card [role=alert]").count(), errors
+        expect(page.locator(".st-results article")).to_have_count(7)
+        rows = page.evaluate("window.paired")
+        assert rows and len(rows) == 7 and all(not row.get("error") for row in rows), rows
+        assert rows[-1]["model"] == "indic_multi_rnnt"
+        expect(page.locator(".st-results article").last).to_contain_text("150000")
+        expect(page.locator(".st-results dl")).to_have_count(7)
+        prior.capture(page, "indic")
+        page.set_viewport_size(dict(width=390, height=844))
+        prior.capture(page, "indic-mobile")
+        page.get_by_text("Delete clip").click()
         page.close()
-        with TemporaryDirectory() as tmp:
-            prior.ROOT = Path(tmp)
-            prior.journey(edge,page_for(edge,errors))
-            turns = json.loads((prior.ROOT/"step19_6_journey.json").read_text())
+        print("Seven decoders passed", flush=True)
         edge.close()
     assert not errors,errors
     (ROOT/"step19_7b_browser.json").write_text(json.dumps(dict(comparison=comparisons,
-        journey=turns),indent=2)+"\n",encoding="utf8")
+        paired=[{k:r[k] for k in ("model","initialization_ms","wall_ms","processing_time_ms")} for r in rows],
+        mixed_model=mixed["model"], journey=turns),indent=2)+"\n",encoding="utf8")
 
 
 if __name__=="__main__":

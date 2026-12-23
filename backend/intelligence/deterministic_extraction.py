@@ -38,7 +38,8 @@ _LEVEL_WORDS = {
     "four": 4, "fourth": 4, "five": 5, "fifth": 5, "six": 6, "sixth": 6, "seventh": 7,
     "seven": 7, "eighth": 8, "eight": 8, "ninth": 9, "nine": 9, "tenth": 10,
     "ten": 10, "eleventh": 11, "eleven": 11, "twelfth": 12, "twelve": 12,
-    "टेन": 10, "इलेवन": 11, "ट्वेल्व": 12,
+    "वन": 1, "टू": 2, "थ्री": 3, "फोर": 4, "फाइव": 5, "सिक्स": 6,
+    "सेवन": 7, "एट": 8, "नाइन": 9, "टेन": 10, "इलेवन": 11, "ट्वेल्व": 12,
     "दसवीं": 10, "दसवां": 10, "ग्यारहवीं": 11, "ग्यारहवां": 11,
     "बारहवीं": 12, "बारहवां": 12, "नौवीं": 9, "आठवीं": 8, "सातवीं": 7,
 }
@@ -59,11 +60,11 @@ _COMPLETION_CUE = re.compile(
 
 
 _DOCUMENTS = (
-    ("identity proof", re.compile(r"\bidentity proof\b|पहचान प्रमाण|आइडेंटिटी प्रूफ", re.I)),
+    ("identity proof", re.compile(r"\bidentity proof\b|पहचान प्रमाण|आइडेंटिटी प्रूफ़?", re.I)),
     ("Aadhaar card", re.compile(r"aadhaar(?:\s+card)?|आधार(?:\s+कार्ड)?", re.IGNORECASE)),
-    ("marksheet", re.compile(r"mark\s*sheet|marksheet|अंकतालिका|मार्कशीट", re.IGNORECASE)),
+    ("marksheet", re.compile(r"mark\s*sheet|marksheet|अंकतालिका|मार्क\s*शीट", re.IGNORECASE)),
     ("admission certificate", re.compile(r"admission certificate|प्रवेश प्रमाण\s*पत्र", re.IGNORECASE)),
-    ("income certificate", re.compile(r"income certificate|आय प्रमाण\s*पत्र|इनकम सर्टिफिकेट", re.IGNORECASE)),
+    ("income certificate", re.compile(r"income certificate|आय प्रमाण\s*पत्र|इनकम\s+सर्टिफ़?िकेट", re.IGNORECASE)),
     ("birth certificate", re.compile(r"birth certificate|जन्म प्रमाणपत्र", re.IGNORECASE)),
     ("bank passbook", re.compile(r"bank passbook|बैंक पासबुक", re.IGNORECASE)),
     ("school ID", re.compile(r"school\s*(?:id|identity)(?:\s+card)?|विद्यालय पहचान पत्र", re.IGNORECASE)),
@@ -376,6 +377,10 @@ def extract_document_states(message: str, matches=None):
                 or cue_distance(nearest_negative) <= cue_distance(nearest_positive)
             ):
                 state = "missing"
+            elif (document_states and re.search(r"(?:मेरे|हमारे) पास [^।.!?]{1,60}नहीं है लेकिन\s*$", preceding)
+                  and not clause[:local_document_start].strip()
+                  and re.fullmatch(r"\s*है\s*", message[match.end():clause_end])):
+                state = "available"
             elif nearest_positive is not None:
                 state = "available"
             elif (re.search(r"\b(?:and|aur)\s*$|और\s*$", message[:clause_start], re.IGNORECASE)

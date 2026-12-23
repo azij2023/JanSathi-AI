@@ -153,6 +153,7 @@ def normalize_indian_number(expression: str) -> NormalizedNumber | None:
 
 _INCOME_ANCHOR = re.compile(
     r"\b(?:income|salary|earnings|earns?|aamdani|aamdanee|kamai|kamaai|aay)\b(?!\s+certificate)"
+    r"|(?<![\wा-ौ])इनकम(?![\wा-ौ]|\s*(?:सर्टि|प्रमाण|certificate|टैक्स|tax))"
     r"|(?<![\wा-ौ])आय(?![\wा-ौ]|\s+प्रमाण)|आमदनी|कमाई|वेतन|कमाता|कमाती", re.I,
 )
 # Consume a whole token before deciding whether it is money. A suffix check
@@ -160,9 +161,9 @@ _INCOME_ANCHOR = re.compile(
 _NOT_MONEY = re.compile(
     r"\b(?:scholarship|scholarships|stipend|छात्रवृत्ति|expenses?|cost|fees?|marks?|scor(?:e|ed)|class|grade|age|years? old|semester|sem|roll|id|"
     r"phone|contact|mobile|number|account|certificate|aadha+r|date|exam|registration|students?|attendance|"
-    r"loan|rent|price|pin|code|discount|rank|tax|application)\b|खर्च|अंक|कक्षा|उम्र|फीस|नंबर|फोन|प्रमाण|सेमेस्टर", re.I)
+    r"loan|rent|price|pin|code|discount|rank|tax|application)\b|खर्च|अंक|कक्षा|क्लास|मार्क्स|सर्टिफ़?िकेट|उम्र|फ़?ीस|नंबर|फोन|प्रमाण|सेमेस्टर", re.I)
 _NON_AMOUNT_SUFFIX = re.compile(
-    r"\s*(?:%|percent|per cent|प्रतिशत|pratishat|fees?\b|फीस|marks?\b|out of|/|[-:]\d|years? old|साल का|अंक|students?|people|months?\b|days?\b)", re.I)
+    r"\s*(?:%|percent|per cent|प्रतिशत|परसेंट|पर्सेंट|पर्सेन्ट|मार्क्स|pratishat|fees?\b|फीस|marks?\b|out of|/|[-:]\d|years? old|साल का|अंक|students?|people|months?\b|days?\b)", re.I)
 
 
 def income_amount_mentions(text: str) -> list[NumericMention]:
@@ -305,7 +306,7 @@ def _candidate(text: str, *, mentions: list[NumericMention] | None = None) -> No
         source = text
 
     monthly = bool(re.search(
-        r"monthly|per month|each month|a month|मासिक|प्रतिमाह|हर महीने|महीने की|mahine ka|mahine ki|prati mahina",
+        r"monthly|per month|each month|a month|मासिक|मंथली|प्रतिमाह|हर महीने|महीने की|mahine ka|mahine ki|prati mahina",
         source,
         flags=re.IGNORECASE,
     ))
@@ -321,7 +322,7 @@ def _candidate(text: str, *, mentions: list[NumericMention] | None = None) -> No
             period = label if not period else None
 
     family = bool(re.search(
-        r"\bour (?:(?:annual|monthly) )?income|family|household|परिवार|पारिवारिक|घर की|pari[vw]aar?|pari[vw]ar|ghar ki|hamaari? (?:saalana |salana )?(?:income|aay)|hamari (?:saalana |salana )?(?:income|aay)",
+        r"\bour (?:(?:annual|monthly) )?income|family|household|फ़?ैमिली|परिवार|पारिवारिक|घर की|pari[vw]aar?|pari[vw]ar|ghar ki|hamaari? (?:saalana |salana )?(?:income|aay)|hamari (?:saalana |salana )?(?:income|aay)",
         source,
         flags=re.IGNORECASE,
     ))

@@ -43,7 +43,7 @@ def benchmarks() -> list[Metric]:
 
 
 class SpeechSeries(BaseModel):
-    model: Literal["base", "small", "vosk_hi"]
+    model: Literal["base", "small", "vosk_hi", "indic_hi", "indic_hi_rnnt", "indic_multi", "indic_multi_rnnt"]
     source: Literal["synthetic", "human", "control", "all"]
     language: Literal["hi", "en", "hinglish", "none"]
     mode: Literal["hi", "en", "auto"]
@@ -74,17 +74,11 @@ def speech() -> SpeechSummary:
 @router.get("/indian-speech")
 def indian_speech() -> SpeechSummary:
     try:
-        summary = SpeechSummary.model_validate(artifact("step19_7b_results"))
-        local = artifact("step19_7b_vosk")
-        if local:
-            summary.startup["vosk_hi"] = {k:float(local[k]) for k in ("first_ms","peak_mib")}
-            for lang in ("hi","hinglish"):
-                for source in ("human","synthetic"):
-                    for condition in (["clean","held"] if source=="synthetic" else ["clean"]):
-                        group = local.get(lang+"_"+(source if condition=="clean" else condition))
-                        if group:
-                            summary.groups.append(SpeechSeries(model="vosk_hi",source=source,language=lang,
-                                mode="hi",condition=condition,**group))
+        summary = SpeechSummary.model_validate(artifact("step19_7b_paired"))
+        earlier = SpeechSummary.model_validate(artifact("step19_7b_results"))
+        # English, automatic detection and stress controls remain the earlier paired trials.
+        summary.groups.extend(g for g in earlier.groups if g.language == "en" or g.mode == "auto"
+                              or g.condition not in {"clean", "held", "development"})
         return summary
     except ValueError:
         raise HTTPException(503, "Indian speech measurements unavailable") from None

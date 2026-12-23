@@ -20,11 +20,12 @@ function Facts({ values }) {
   </div>
 }
 
-function Result({ row }) {
-  if (row.error) return <article><h3>{row.model}</h3><p role="alert">Could not run this model ({row.error.replaceAll('_', ' ')}). Try Base or a shorter clip.</p></article>
+function Result({ row, indic }) {
+  const title = indic[row.model]?.name || (row.model.startsWith('vosk') ? 'Vosk Hindi' : row.model)
+  if (row.error) return <article><h3>{title}</h3><p role="alert">Could not run this model ({row.error.replaceAll('_', ' ')}). Try Base or a shorter clip.</p></article>
   const flags = [...row.review_reasons, ...row.signal_warnings]
   return <article>
-    <h3>{row.model.startsWith('vosk-') ? 'Vosk Hindi' : row.model} <small>{row.effective_language || '—'} · {row.processing_time_ms} ms</small></h3>
+    <h3>{title} <small>{row.effective_language || '—'} · {row.processing_time_ms} ms</small></h3>
     <p dir="auto">{row.transcript || 'No transcript'}</p>
     {row.roman && <p><b>Roman Hindi</b> {row.roman}</p>}
     {flags.length > 0 && <p className="st-warning">{flags.map(code => warnings[code] || code).join(' · ')}</p>}
@@ -67,6 +68,9 @@ function Lab({ config }) {
   const [extended, setExtended] = useState(false)
   const cases = (extended ? config.additional : config.cases).filter(c => c.language === language)
   const item = cases[index]
+  const hindiOnly = !['base', 'small', 'both'].includes(model)
+  const indic = Object.entries(config.indic)
+  const missing = indic.filter(([, provider]) => !provider.available)
   const busy = !!phase
   const recording = phase === 'recording'
 
@@ -93,7 +97,7 @@ function Lab({ config }) {
 
   function select(nextLanguage, nextIndex) {
     clear()
-    if (nextLanguage === 'en' && ['vosk_hi','hindi_trio'].includes(model)) setModel('both')
+    if (nextLanguage === 'en' && hindiOnly) setModel('both')
     if (language !== nextLanguage) setMode(nextLanguage === 'en' ? 'en' : 'hi')
     setLanguage(nextLanguage)
     setIndex(nextIndex)
@@ -172,23 +176,26 @@ function Lab({ config }) {
         <label>Test set<select value={language} disabled={busy} onChange={e => select(e.target.value, 0)}>
           {Object.entries(languages).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label>
         <label>Recognition language<select value={mode} disabled={busy} onChange={e => {
-            if (e.target.value !== 'hi' && ['vosk_hi','hindi_trio'].includes(model)) setModel('both')
+            if (e.target.value !== 'hi' && hindiOnly) setModel('both')
             setMode(e.target.value); setResults(null)
           }}>
           <option value="hi">Hindi</option><option value="en">English</option><option value="auto">Automatic</option>
         </select></label>
         <label>Speech model<select value={model} disabled={busy} onChange={e => { setModel(e.target.value); setResults(null) }}>
-          {Object.entries(config.unavailable).map(([id, provider]) =>
-            <option key={id} value={id} disabled>{provider.name} · unavailable</option>)}
+          <option value="hindi_all" disabled={missing.length > 0 || !config.vosk || mode !== 'hi'}>All 7 Hindi decoders</option>
+          {indic.map(([id, provider]) =>
+            <option key={id} value={id} disabled={!provider.available || mode !== 'hi'}>
+              {provider.name}{!provider.available && ' · unavailable'}</option>)}
           <option value="hindi_trio" disabled={!config.vosk || mode !== 'hi'}>Base, Small &amp; Vosk Hindi</option>
           <option value="vosk_hi" disabled={!config.vosk || mode !== 'hi'}>Vosk Hindi</option>
           <option value="both">Base then Small</option><option value="base">Base</option><option value="small">Small</option>
         </select></label>
       </div>
-      <p>{config.vosk ? 'Select Hindi recognition to compare Vosk. Check missing documents carefully.' : 'Vosk Hindi requires the optional local worker and development flag.'}</p>
-      <details><summary>Why are IndicConformer models unavailable?</summary>
-        {Object.values(config.unavailable).map(p => <p key={p.name}>{p.name} · {p.reason}</p>)}
-      </details>
+      <p>Choose Hindi recognition for IndicConformer and Vosk. Compare the same clip in English with Small for mixed speech. Check amounts and missing documents.</p>
+      {(missing.length > 0 || !config.vosk) && <details><summary>Local model setup</summary>
+        {missing.length > 0 && <p>Install the approved AI4Bharat snapshots and enable INDIC_SPEECH_ENABLED. Unavailable models stay disabled.</p>}
+        {!config.vosk && <p>Vosk Hindi requires the local worker and VOSK_HINDI_LAB.</p>}
+      </details>}
       <div className="st-progress">Test {index+1} of {cases.length}<progress value={index+1} max={cases.length}/></div>
       <div className="st-body"><div><h4>Read aloud</h4><h2>{item.roman}</h2>
         {language === 'hi' && <details><summary>Original Hindi</summary><p lang="hi">{item.reference}</p></details>}
@@ -222,8 +229,8 @@ function Lab({ config }) {
     {results && <section aria-live="polite" className="st-results">
       <h2>Recognition results</h2><p>Reference · {item.reference}</p>
       {results.disagreements.length > 0 && <p role="alert" className="st-warning">Models disagree. Please clarify {results.disagreements.join(', ').replaceAll('_',' ')} before using these details. No answer has been selected.</p>}
-      <div className={results.results.length === 3 ? "st-trio" : ""}>{results.results.map(row => <Result key={row.model} row={row}/>)}</div>
-      <p>WER counts word edits and CER counts character edits. Lower is better. Memory covers the backend for Whisper and the isolated process for Vosk. Changing tests clears the clip.</p>
+      <div className={results.results.length === 3 ? "st-trio" : ""}>{results.results.map(row => <Result key={row.model} row={row} indic={config.indic}/>)}</div>
+      <p>WER counts word edits and CER counts character edits. Lower is better. Memory covers the backend for Whisper and the isolated worker for Vosk and IndicConformer. Changing tests clears the clip.</p>
     </section>}
   </>
 }
