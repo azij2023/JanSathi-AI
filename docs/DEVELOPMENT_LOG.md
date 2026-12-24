@@ -660,3 +660,9 @@ The frozen 40-case matrix moved from 16 to 40 complete conversations and from 41
 Started from d6944fa. Reproduced substring matches and stale route choices on the original citizen site in Chrome and Edge. Added token boundaries, a minimal saved clarification stage, explicit missing-proof confirmation and separate status selection after identity-only confirmation. The editable transcript and historical speech runner are unchanged.
 
 The same-author typed matrix improved from 28/66 to 66/66 complete. Eight unintended first-turn assignments fell to zero. The sequential synthetic voice attempt remained 0/1 complete. A separate typed setup followed by unedited hi05 and one confirmation reached the specific missing-certificate referral. No independent reviewer took part. Keep supervised testing. See the [report](step19-9/README.md), [ledger](step19-9/ledger.md), [reproduction guide](step19-9/reproduce.md) and [review tasks](step19-9/review.md).
+
+## Step 19.9.1 · Spoken income and interrupted answers
+
+Started from c9a47ff on main. Reproduced a repeated request for digits on the citizen site and through the public workflow. Scoped a possible income homophone to a separate, consent-resumable draft. Added explicit confirmation, component questions, revision-bound options and a return path from proof clarification. The original recognition models, public catalog, competition pack rules and frontend input remain unchanged.
+
+The [paired evidence](step19-9-1/README.md) records 18/36 → 35/36 same-author cases, 1,037 backend tests and 64 frontend tests. The five-clip stream remains incomplete. The [ledger](step19-9-1/ledger.md) retains disagreement on the scholarship-amount card and earlier journey failures. No independent review or deployment. Supervised testing only.

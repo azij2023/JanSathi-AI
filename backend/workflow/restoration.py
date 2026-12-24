@@ -4,7 +4,7 @@ from backend.database.schemas import InvalidProgress
 from backend.knowledge.graph_builder import _shared
 from backend.knowledge.graph_queries import get_node_summary, get_service_documents
 from backend.knowledge.loader import KnowledgeUnavailableError
-from . import nodes, preparation, recovery, scholarships
+from . import nodes, preparation, recovery, scholarships, spoken
 from .confirmation import ask_percentage, confirm
 from .documents import ask_document, canonical
 from .questions import clarify, describe, local
@@ -64,6 +64,10 @@ def restore_workflow_state(state, development):
             t.confirmation_fields.clear()
             t.workflow_status = "knowledge_unavailable"
             t.current_stage = "knowledge_unavailable"
+    elif not development and t.income_draft and pending in spoken.FIELDS:
+        spoken.prompt(t)
+    elif not development and not t.public_discovery and t.certificate_stage:
+        t.pending_field, t.pending_question = scholarships.question(t)
     elif t.conflicting_facts:
         clarify(t)
     elif (not development and t.public_discovery and pending.startswith("public_")

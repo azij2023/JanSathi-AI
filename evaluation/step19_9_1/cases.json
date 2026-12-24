@@ -1,0 +1,329 @@
+[
+ {
+  "turns": [
+   "Mera beta gyarahvin kaksha mein padhta hai",
+   "Mere parivaar ki saalana aae dedh lakh rupaye hain",
+   "Mere bete ko dasvin mein athattar pratishat ank mile hain",
+   "Mujhe uski padhai ke liye aarthik sahayata chahiye",
+   "Mere paas haaee pramaan patra nahi hai",
+   "150000",
+   "yes"
+  ],
+  "expected": [
+   150000,
+   "annual",
+   "family"
+  ],
+  "lang": "hinglish"
+ },
+ {
+  "turns": [
+   "Mere parivaar ki saalana aae dedh lakh rupaye hain",
+   "haan"
+  ],
+  "expected": [
+   150000,
+   "annual",
+   "family"
+  ],
+  "lang": "hinglish"
+ },
+ {
+  "turns": [
+   "Mera beta gyarahvin kaksha mein padhta hai",
+   "Mere parivaar ki saalana aae dedh lakh rupaye hain",
+   "haan"
+  ],
+  "expected": [
+   150000,
+   "annual",
+   "family"
+  ],
+  "lang": "hinglish"
+ },
+ {
+  "turns": [
+   "Mera beta gyarahvin kaksha mein padhta hai",
+   "yes",
+   "Mere parivaar ki saalana aae dedh lakh rupaye hain",
+   "haan"
+  ],
+  "expected": [
+   150000,
+   "annual",
+   "family"
+  ],
+  "lang": "hinglish"
+ },
+ {
+  "turns": [
+   "Mere parivaar ki saalana aae 150000 rupaye hain",
+   "हाँ"
+  ],
+  "expected": [
+   150000,
+   "annual",
+   "family"
+  ],
+  "lang": "hinglish"
+ },
+ {
+  "turns": [
+   "मेरे परिवार की सालाना आए डेढ़ लाख रुपये हैं",
+   "हाँ"
+  ],
+  "expected": [
+   150000,
+   "annual",
+   "family"
+  ],
+  "lang": "hinglish"
+ },
+ {
+  "turns": [
+   "My monthly personal income is INR 18000",
+   "yes"
+  ],
+  "expected": [
+   18000,
+   "monthly",
+   "personal"
+  ],
+  "lang": "en"
+ },
+ {
+  "turns": [
+   "परिवार की मासिक आए १९००० रुपये है",
+   "हाँ"
+  ],
+  "expected": [
+   19000,
+   "monthly",
+   "family"
+  ],
+  "lang": "hi"
+ },
+ {
+  "turns": [
+   "Meri saalana aae do lakh rupaye hai",
+   "yes"
+  ],
+  "expected": [
+   200000,
+   "annual",
+   "personal"
+  ],
+  "lang": "hinglish"
+ },
+ {
+  "turns": [
+   "Hamare parivar ki aae 210000 rupaye hai",
+   "annual",
+   "yes"
+  ],
+  "expected": [
+   210000,
+   "annual",
+   "family"
+  ],
+  "lang": "hinglish"
+ },
+ {
+  "turns": [
+   "Saalana aae 235000 rupaye hai",
+   "family",
+   "yes"
+  ],
+  "expected": [
+   235000,
+   "annual",
+   "family"
+  ],
+  "lang": "hinglish"
+ },
+ {
+  "turns": [
+   "Mere parivaar ki saalana aae dedh lakh rupaye hain",
+   "yes",
+   "Mere parivaar ki saalana aae 240000 rupaye hain",
+   "yes"
+  ],
+  "expected": [
+   240000,
+   "annual",
+   "family"
+  ],
+  "lang": "hinglish"
+ },
+ {
+  "turns": [
+   "Mere parivaar ki saalana aae dedh lakh rupaye hain",
+   "cancel"
+  ],
+  "expected": null,
+  "lang": "hinglish"
+ },
+ {
+  "turns": [
+   "Mere parivaar ki saalana aae dedh lakh rupaye hain",
+   "no"
+  ],
+  "expected": null,
+  "lang": "hinglish"
+ },
+ {
+  "turns": [
+   "Mere parivaar ki saalana aae dedh lakh rupaye hain",
+   "not sure"
+  ],
+  "expected": null,
+  "lang": "hinglish"
+ },
+ {
+  "turns": [
+   "My family annual fees 170000"
+  ],
+  "expected": null,
+  "lang": "hinglish"
+ },
+ {
+  "turns": [
+   "My family annual loan 170000"
+  ],
+  "expected": null,
+  "lang": "hinglish"
+ },
+ {
+  "turns": [
+   "My family annual savings 170000"
+  ],
+  "expected": null,
+  "lang": "hinglish"
+ },
+ {
+  "turns": [
+   "My family annual expenses 170000"
+  ],
+  "expected": null,
+  "lang": "hinglish"
+ },
+ {
+  "turns": [
+   "My family annual scholarship amount 170000"
+  ],
+  "expected": null,
+  "lang": "hinglish"
+ },
+ {
+  "turns": [
+   "My family annual income certificate 170000"
+  ],
+  "expected": null,
+  "lang": "hinglish"
+ },
+ {
+  "turns": [
+   "My family annual marks 170000"
+  ],
+  "expected": null,
+  "lang": "hinglish"
+ },
+ {
+  "turns": [
+   "My family annual income USD 170000"
+  ],
+  "expected": null,
+  "lang": "hinglish"
+ },
+ {
+  "turns": [
+   "My family annual income maybe 170000"
+  ],
+  "expected": null,
+  "lang": "hinglish"
+ },
+ {
+  "turns": [
+   "My family annual income XYZ 170000"
+  ],
+  "expected": null,
+  "lang": "hinglish"
+ },
+ {
+  "turns": [
+   "My family annual income about 170000"
+  ],
+  "expected": null,
+  "lang": "hinglish"
+ },
+ {
+  "turns": [
+   "My family annual income if 170000"
+  ],
+  "expected": null,
+  "lang": "hinglish"
+ },
+ {
+  "turns": [
+   "My family annual income of my friend 170000"
+  ],
+  "expected": null,
+  "lang": "hinglish"
+ },
+ {
+  "turns": [
+   "My family income is 150000 or 200000"
+  ],
+  "expected": null,
+  "lang": "hinglish"
+ },
+ {
+  "turns": [
+   "Mere dost kal ghar aae 150000 rupaye lekar"
+  ],
+  "expected": null,
+  "lang": "hinglish"
+ },
+ {
+  "turns": [
+   "Parivaar ke log aaye 20000 rupaye lekar"
+  ],
+  "expected": null,
+  "lang": "hinglish"
+ },
+ {
+  "turns": [
+   "For 2031-32 if family income is 150000 can I apply?"
+  ],
+  "expected": null,
+  "lang": "hinglish"
+ },
+ {
+  "turns": [
+   "Agar Mere parivaar ki saalana aae dedh lakh rupaye hain to?"
+  ],
+  "expected": null,
+  "lang": "hinglish"
+ },
+ {
+  "turns": [
+   "Mere parivaar ki saalana aae dedh lakh dollars hain"
+  ],
+  "expected": null,
+  "lang": "hinglish"
+ },
+ {
+  "turns": [
+   "Mere parivaar ki saalana aae dedh lakh XYZ hain"
+  ],
+  "expected": null,
+  "lang": "hinglish"
+ },
+ {
+  "turns": [
+   "Mere parivaar ki saalana aae 120000 ya 180000 rupaye hain"
+  ],
+  "expected": null,
+  "lang": "hinglish"
+ }
+]

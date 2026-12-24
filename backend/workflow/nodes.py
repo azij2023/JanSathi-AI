@@ -18,6 +18,7 @@ from backend.knowledge.graph_queries import get_service_requirements
 from .documents import assess_documents, ask_document, canonical, observe, prepare_document_summary
 from backend.intelligence.semantics import RESULTS, SPEAKER_RESULT
 from . import interactive, recovery, preparation, scholarships
+from . import spoken
 from .confirmation import acknowledge_percentage, ask_percentage, confirm
 from .context import answer, merge
 from .questions import FIELD, LABELS, ask, clarify, describe, local, select
@@ -231,11 +232,20 @@ async def extract(t, generator):
 
 def merge_turn(t):
     merge(t)
+    if t.operation == "spoken_confirm":
+        t.confirmed_facts.update(t.incoming)
+        t.invalidate_assessments()
+        if not t.public_discovery:
+            return spoken.resume(t)
     if (t.previous_question_field == "status_candidate" and t.operation == "status"
             and "student_status" in t.incoming and not t.conflicting_facts):
         t.confirmed_facts.add("student_status")
     if (t.interactive or not t.development) and t.current_intent == "education_financial_assistance" and not t.conflicting_facts:
         t.support_requested = True
+    if (t.income_draft and t.changed and not t.conflicting_facts and not t.public_discovery
+            and not t.certificate_stage and not t.public_switch):
+        t.invalidate_assessments()
+        return spoken.prompt(t, acknowledged=True)
     if t.changed or t.conflicting_facts or t.operation:
         t.invalidate_assessments()
     if t.correction and t.changed and t.selected_service_id and t.knowledge_pack_id:

@@ -2,6 +2,10 @@
 
 **EY Techathon 7.0 — Problem Statement 1: AI for Every Citizen**
 
+## Step 19.9.1 · Spoken family income
+
+When the public site hears an unclear income word, it can ask the citizen to confirm an amount, owner and period together. An interrupted profile can retain school results, education support and a separate proof question. The five synthetic utterances still need follow-up answers. **Supervised testing only.** [Evidence, remaining failures and reproduction](docs/step19-9-1/README.md).
+
 ## Step 19.9 · Unclear certificate names
 
 [Evidence, failure ledger and reproduction](docs/step19-9/README.md). The public site asks before recording a possible missing income certificate. An identity-only answer still requires an explicit status. The same-author paired text matrix passed 66/66. A synthetic voice journey remained incomplete, while one keyboard confirmation resolved unclear hi05 after typed setup. Continue supervised testing.

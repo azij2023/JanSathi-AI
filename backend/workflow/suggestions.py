@@ -31,6 +31,8 @@ class StaleChoice(Exception):
 
 # Canonical input is server-owned. UI labels never flow into extraction.
 CHOICES = {
+    "edit_income": ("edit income", "Edit income", "आय बदलें", "Income badlein"),
+    "cancel_income": ("cancel income", "Cancel", "रद्द करें", "Cancel karein"),
     "current_applicant": ("current applicant", "This student", "इसी विद्यार्थी के", "Isi student ke"),
     "other_applicant": ("another applicant", "Another person", "किसी और के", "Kisi aur ke"),
     "cancel_marks": ("cancel correction", "Cancel correction", "बदलाव रद्द करें", "Badlav cancel karein"),
@@ -93,6 +95,13 @@ CHOICES = {
 def choices(state):
     key = state.pending_field
     proposal = state.conflicting_facts.get(key)
+    if key == "spoken_income":
+        return "confirmation", ["yes", "no", "edit_income", "unknown", "cancel_income"]
+    if key == "spoken_edit":
+        return key, ["cancel_income"]
+    if state.income_draft and key in {"income_period", "income_owner"}:
+        options = ["annual", "monthly"] if key == "income_period" else ["family", "personal"]
+        return key, options + ["unknown", "cancel_income"]
     if key == "details":
         return "confirmation", ["confirm_details","edit","summary","continue"]
     if key == "actions":

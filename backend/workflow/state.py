@@ -13,6 +13,12 @@ Value = str | float | int | bool | Decimal
 Language = Literal["en", "hi", "hinglish"]
 
 
+class IncomeDraft(BaseModel):
+    amount: float | None = Field(default=None, ge=0)
+    owner: Literal["personal", "family"] | None = None
+    period: Literal["annual", "monthly"] | None = None
+
+
 class Session(BaseModel):
     session_id: UUID
     turn_id: int = Field(default=0, ge=0)
@@ -58,6 +64,7 @@ class Session(BaseModel):
     public_inquiry: str = Field(default="", pattern=r"^(?:20\d{2}-\d{2}|ambiguous)?$")
     public_ends: dict[str, str] = {}
     public_validity: dict[str, Literal["future", "today", "expired", "valid", "not_expired"]] = {}
+    income_draft: IncomeDraft | None = None
     certificate_stage: Literal["", "name", "income", "missing_income", "status"] = ""
     public_document: str = Field(default="", max_length=50)
     public_exception: bool = False

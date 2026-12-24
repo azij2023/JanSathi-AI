@@ -7,7 +7,7 @@ from backend.knowledge import public_scholarships as catalog
 from backend.intelligence.normalization import has_correction_cue
 from backend.policy.schemas import Truth
 from .questions import ask, local
-from . import certificate, marks_revision, preparation, public_context as context
+from . import spoken, certificate, marks_revision, preparation, public_context as context
 
 INTENTS = {
     "help": r"helpdesk|human (help|support)|सहायता केंद्र|speak with a person|insaan se baat|इंसान से बात|मानव सहायता",
@@ -389,6 +389,11 @@ def document_reply(t, text, pack):
         recorded[key] = status
         t.changed.add("document_statuses")
     t.public_document = next(iter(uncertain or t.document_conflicts), "")
+    if not t.public_discovery:
+        if t.public_document:
+            ask(t, *question(t))
+            return "finalize"
+        return spoken.resume(t)
     if t.marks_stage:
         ask(t, *question(t))
         updates = []
@@ -481,13 +486,27 @@ def handle(t):
     if t.marks_stage and not catalog.available():
         return stop(t, pause_message(t))
     if catalog.enabled() and not t.public_switch and (pack := catalog.available()):
-        if (t.public_discovery and intent not in {"document_alternative", "alternatives"}
+        # A new amount can interrupt certificate clarification. A short
+        # confirmation belongs only to the question currently on screen.
+        returning_to_income = t.income_draft and (t.pending_field in spoken.FIELDS or text.isdecimal())
+        if not (t.public_inquiry or t.marks_stage or t.public_document) and (
+                not t.certificate_stage or returning_to_income):
+            if result := spoken.handle(t, text):
+                return result
+        profile_proof = not t.public_discovery and (t.certificate_stage or (
+            (t.income_draft or t.support_requested or t.collected_facts.get("education_level"))
+            and certificate.POSSIBLE.search(text)))
+        if ((t.public_discovery or profile_proof) and intent not in {"document_alternative", "alternatives"}
                 and not context.excluded_reference(text, t.collected_facts.get("beneficiary"))
                 and not context.incidental(text, t.collected_facts.get("beneficiary"))):
             decision = certificate.transition(t, text, DOCUMENTS)
             if decision == "ask":
                 ask(t, *question(t))
                 return stop(t, t.pending_question)
+            if profile_proof and decision == "restore":
+                return spoken.resume(t)
+            if profile_proof and not decision and context.clauses(text, DOCUMENTS):
+                return document_reply(t, text, pack)
             if decision == "restore":
                 if t.marks_stage:
                     ask(t, *question(t))
