@@ -21,7 +21,7 @@ export default function ScholarshipCard({ data, language }) {
     <p>{data.authority} · {data.year} · {data.version}</p>
     <p>{data.status}</p>
     <h4>{action}</h4>
-    <p>{data.next_action}</p>
+    <p tabIndex={0} aria-label={action}>{data.next_action}</p>
     {sections.map(([title, rows, source]) => rows.length > 0 && <div key={title}>
       <h4>{source ? <a href={data.links[source]} target="_blank" rel="noreferrer">{title}</a> : title}</h4>
       <ul>{rows.map(row => <li key={row.display}>{row.display}</li>)}</ul>

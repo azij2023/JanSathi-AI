@@ -49,6 +49,7 @@ function ConversationHeading({ messages, t, responseModeLabel }) {
 
 function ConversationHistory({ onSeparate, separateLabel, messages, onAnswer, disabled, revision, isProcessing, t, onReplay, activeMessageId, isSpeaking, isPaused, speechT }) {
   const bottomRef = useRef(null)
+  const currentCard = useRef(null)
   const follow = useRef(true)
   const latestAssistantMessage = [...messages].reverse().find((message) => message.role === 'assistant')
   const label = message => responseSource(message, t)
@@ -61,8 +62,15 @@ function ConversationHistory({ onSeparate, separateLabel, messages, onAnswer, di
     if (list && follow.current) list.scrollTop = list.scrollHeight
   }, [messages, isProcessing])
 
+  useEffect(() => {
+    if (messages.at(-1)?.scholarship && window.matchMedia('(max-width: 600px)').matches &&
+        document.activeElement?.id === 'citizen-message') {
+      currentCard.current?.querySelector('h4 + p')?.scrollIntoView({ block: 'nearest' })
+    }
+  }, [messages])
+
   return (
-    <section className="conversation-section" aria-labelledby="conversation-heading">
+    <section ref={currentCard} className="conversation-section" aria-labelledby="conversation-heading">
       <ConversationHeading key={messages.at(-1)?.id} messages={messages} t={t} responseModeLabel={responseModeLabel} />
       <div className="conversation-history" onScroll={({ currentTarget: list }) => {
         follow.current = list.scrollHeight - list.scrollTop - list.clientHeight < 50

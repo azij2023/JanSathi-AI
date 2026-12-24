@@ -3,6 +3,46 @@ from datetime import date, datetime, timedelta, timezone
 import re
 
 
+CYCLE = re.compile(r"(?<![\d/-])(20\d{2})\s*[-/‐‑‒–—−]\s*(20\d{2}|\d{2})(?!\d|\s*[-/]\d)")
+
+
+def academic_years(text):
+    years = set()
+    for match in CYCLE.finditer(text):
+        start, finish = match.groups()
+        following = str(int(start) + 1)
+        years.add(start + "-" + following[-2:] if following.endswith(finish) else "ambiguous")
+    return years
+
+
+def applicant_clause(text, role):
+    """Exclude examples, denied recipients and helpers, preserving later independent requests."""
+    text = re.sub(r'"[^"]*"|“[^”]*”', "", text)
+    text = re.sub(r"\bnot (?:for )?my [\w-]+\b", "", text)
+    if role in ("son", "daughter"):
+        text = re.sub(r"\bmy [\w-]+ (?:is )?(?:helping|helped|assisting|advising|advised|taught) my "
+                      + role + r"\b", "my " + role, text)
+        text = re.sub(r"(?:मेरे बेटे|मेरी बेटी|mere bete|meri beti).*?(?:मदद कर रही|help kar rahi)", "", text)
+    return text
+
+
+def additional_applicant(text, role):
+    person = re.search(r"\b(?:my|our) ([\w-]+) (?:also )?(?:apply|qualify|register|enrol|be eligible)\b", text)
+    if person and person[1] not in (role, "child", "student", "kid"):
+        return True
+    if re.search(r"(?:मेरी|मेरे|मेरा)\s+\S+(?: भी)?\s+.*(?:पात्र|आवेदन)|"
+                 r"\bmer[iae] [\w-]+ (?:bhi )?(?:eligible|apply|qualify)", text):
+        if not re.search(r"बेट[ाे]|bet[ae]" if role == "son" else r"बेटी|beti", text):
+            return True
+    if re.search(r"\b(?:my|our) [\w-]+'s (?:child|son|daughter|ward)|"
+                 r"(?:mere|meri|मेरे|मेरी) (?:\S+ ){1,3}(?:ke|ki|के|की) (?:bet|bach|बेट|बच्च)", text):
+        return True
+    return bool(re.search(
+        r"\b(?:two|three|four|five|both|several|pair of|multiple|[2-9]|do|teen|chaar|dono|kai|paanch) "
+        r"(?:pupils|learners|kids|students|classmates|applicants|girls|boys|sons|daughters|beton|ladkon|ladkiyon|cousins|children)\b|"
+        r"(?:दो|तीन|चार|कई|पाँच|दोनों) (?:विद्यार्थ|छात्र|बच्च|सहपाठ|आवेदक|लड़क|बेट|चचेरे)", text))
+
+
 def excluded_reference(text, role):
     if role not in ("son", "daughter"):
         return False
@@ -12,13 +52,16 @@ def excluded_reference(text, role):
 def incidental(text, role):
     if role not in {"son", "daughter"}:
         return False
+    if re.search(r"\bmy [\w-]+ (?:is )?(?:helping|assisting|advising) my " + role + r"\b", text):
+        return True
     return bool(re.search(r"\b(?:brother|sister|teacher|father|mother|cousin|niece|nephew|aunt|uncle) (?:helped|taught|advised) my "
                           + role + r"\b", text))
 
 
 def beneficiary_change(text, role):
-    if not role:
-        return False
+    text = applicant_clause(text, role)
+    if additional_applicant(text, role):
+        return True
     text = re.sub(r"\bnot (?:for )?my (?:daughter|son|niece|nephew|cousin)\b", "", text)
     if re.search(r"\b(?:my|our) (?!son\b|daughter\b|child\b|kid\b|student\b)[\w-]+ (?:also )?"
                  r"(?:needs?|wants?|seeks?|would like) (?:a |the |this |some )?(?:same |financial )?"

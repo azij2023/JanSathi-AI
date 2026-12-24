@@ -638,3 +638,7 @@ The final suite passed 926 backend and 64 frontend tests with lint, build and de
 ## 2026-12-24 · Pre-19.8 live citizen repair
 
 Replayed the [recorded audit](pre19-8-audit/README.md) from 55e7c4d. Added explicit pauses for ambiguous recipients and academic-year inquiries, India-calendar expiry checks, scoped document interpretation, route explanations and practical referrals. Preserved reply language separately from the interface. Suppressed historical cards during pending turns and stopped active playback on submit. Rebuilt Vite's development optimizer cache without dependency changes. Step 19.8 remains pending.
+
+## Step 19.8 · Reliability and generalization
+
+Started at 27ba7d2. Froze the same-author evaluation, repaired applicant and cycle handling and improved mobile action navigation. Both versions passed 90/90 held messages. See the [walkthrough](step19-8/README.md) and [failed turns](step19-8/failures.md).

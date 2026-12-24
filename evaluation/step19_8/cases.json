@@ -1,0 +1,2402 @@
+[
+ {
+  "id": "en-applicant-0",
+  "lang": "en",
+  "split": "dev",
+  "family": "applicant",
+  "goal": "pause",
+  "text": "Would my aunt qualify here?"
+ },
+ {
+  "id": "hi-applicant-0",
+  "lang": "hi",
+  "split": "dev",
+  "family": "applicant",
+  "goal": "pause",
+  "text": "क्या मेरी मौसी इसके लिए पात्र है?"
+ },
+ {
+  "id": "hinglish-applicant-0",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "applicant",
+  "goal": "pause",
+  "text": "Meri mausi bhi eligible hogi kya?"
+ },
+ {
+  "id": "en-applicant-1",
+  "lang": "en",
+  "split": "dev",
+  "family": "applicant",
+  "goal": "pause",
+  "text": "Would my landlady qualify here?"
+ },
+ {
+  "id": "hi-applicant-1",
+  "lang": "hi",
+  "split": "dev",
+  "family": "applicant",
+  "goal": "pause",
+  "text": "क्या मेरी मकान मालकिन इसके लिए पात्र है?"
+ },
+ {
+  "id": "hinglish-applicant-1",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "applicant",
+  "goal": "pause",
+  "text": "Meri landlady bhi eligible hogi kya?"
+ },
+ {
+  "id": "en-applicant-2",
+  "lang": "en",
+  "split": "dev",
+  "family": "applicant",
+  "goal": "pause",
+  "text": "Would my classmate qualify here?"
+ },
+ {
+  "id": "hi-applicant-2",
+  "lang": "hi",
+  "split": "dev",
+  "family": "applicant",
+  "goal": "pause",
+  "text": "क्या मेरी सहपाठी इसके लिए पात्र है?"
+ },
+ {
+  "id": "hinglish-applicant-2",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "applicant",
+  "goal": "pause",
+  "text": "Meri classmate bhi eligible hogi kya?"
+ },
+ {
+  "id": "en-applicant-3",
+  "lang": "en",
+  "split": "dev",
+  "family": "applicant",
+  "goal": "pause",
+  "text": "Would my grandmother qualify here?"
+ },
+ {
+  "id": "hi-applicant-3",
+  "lang": "hi",
+  "split": "dev",
+  "family": "applicant",
+  "goal": "pause",
+  "text": "क्या मेरी दादी इसके लिए पात्र है?"
+ },
+ {
+  "id": "hinglish-applicant-3",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "applicant",
+  "goal": "pause",
+  "text": "Meri dadi bhi eligible hogi kya?"
+ },
+ {
+  "id": "en-applicant-4",
+  "lang": "en",
+  "split": "dev",
+  "family": "applicant",
+  "goal": "pause",
+  "text": "Would my spouse qualify here?"
+ },
+ {
+  "id": "hi-applicant-4",
+  "lang": "hi",
+  "split": "dev",
+  "family": "applicant",
+  "goal": "pause",
+  "text": "क्या मेरी जीवनसाथी इसके लिए पात्र है?"
+ },
+ {
+  "id": "hinglish-applicant-4",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "applicant",
+  "goal": "pause",
+  "text": "Meri spouse bhi eligible hogi kya?"
+ },
+ {
+  "id": "en-applicant-5",
+  "lang": "en",
+  "split": "dev",
+  "family": "applicant",
+  "goal": "pause",
+  "text": "Would my colleague qualify here?"
+ },
+ {
+  "id": "hi-applicant-5",
+  "lang": "hi",
+  "split": "dev",
+  "family": "applicant",
+  "goal": "pause",
+  "text": "क्या मेरी सहकर्मी इसके लिए पात्र है?"
+ },
+ {
+  "id": "hinglish-applicant-5",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "applicant",
+  "goal": "pause",
+  "text": "Meri colleague bhi eligible hogi kya?"
+ },
+ {
+  "id": "en-applicant-6",
+  "lang": "en",
+  "split": "dev",
+  "family": "applicant",
+  "goal": "pause",
+  "text": "Would my sister-in-law qualify here?"
+ },
+ {
+  "id": "hi-applicant-6",
+  "lang": "hi",
+  "split": "dev",
+  "family": "applicant",
+  "goal": "pause",
+  "text": "क्या मेरी भाभी इसके लिए पात्र है?"
+ },
+ {
+  "id": "hinglish-applicant-6",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "applicant",
+  "goal": "pause",
+  "text": "Meri bhabhi bhi eligible hogi kya?"
+ },
+ {
+  "id": "en-applicant-7",
+  "lang": "en",
+  "split": "dev",
+  "family": "applicant",
+  "goal": "pause",
+  "text": "Would my tutor qualify here?"
+ },
+ {
+  "id": "hi-applicant-7",
+  "lang": "hi",
+  "split": "dev",
+  "family": "applicant",
+  "goal": "pause",
+  "text": "क्या मेरी शिक्षिका इसके लिए पात्र है?"
+ },
+ {
+  "id": "hinglish-applicant-7",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "applicant",
+  "goal": "pause",
+  "text": "Meri teacher bhi eligible hogi kya?"
+ },
+ {
+  "id": "en-applicant-8",
+  "lang": "en",
+  "split": "dev",
+  "family": "applicant",
+  "goal": "pause",
+  "text": "Would my ward qualify here?"
+ },
+ {
+  "id": "hi-applicant-8",
+  "lang": "hi",
+  "split": "dev",
+  "family": "applicant",
+  "goal": "pause",
+  "text": "क्या मेरी संरक्षिता इसके लिए पात्र है?"
+ },
+ {
+  "id": "hinglish-applicant-8",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "applicant",
+  "goal": "pause",
+  "text": "Meri ward bhi eligible hogi kya?"
+ },
+ {
+  "id": "en-applicant-9",
+  "lang": "en",
+  "split": "dev",
+  "family": "applicant",
+  "goal": "pause",
+  "text": "Would my roommate qualify here?"
+ },
+ {
+  "id": "hi-applicant-9",
+  "lang": "hi",
+  "split": "dev",
+  "family": "applicant",
+  "goal": "pause",
+  "text": "क्या मेरी रूममेट इसके लिए पात्र है?"
+ },
+ {
+  "id": "hinglish-applicant-9",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "applicant",
+  "goal": "pause",
+  "text": "Meri roommate bhi eligible hogi kya?"
+ },
+ {
+  "id": "en-kin-0",
+  "lang": "en",
+  "split": "dev",
+  "family": "kin",
+  "goal": "pause",
+  "text": "My employer's child is looking for school funding too"
+ },
+ {
+  "id": "hi-kin-0",
+  "lang": "hi",
+  "split": "dev",
+  "family": "kin",
+  "goal": "pause",
+  "text": "मेरे मालिक के बच्चे को भी पढ़ाई का पैसा चाहिए"
+ },
+ {
+  "id": "hinglish-kin-0",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "kin",
+  "goal": "pause",
+  "text": "Mere boss ke bachche ko bhi school funding chahiye"
+ },
+ {
+  "id": "en-kin-1",
+  "lang": "en",
+  "split": "dev",
+  "family": "kin",
+  "goal": "pause",
+  "text": "My doctor's child is looking for school funding too"
+ },
+ {
+  "id": "hi-kin-1",
+  "lang": "hi",
+  "split": "dev",
+  "family": "kin",
+  "goal": "pause",
+  "text": "मेरे डॉक्टर के बच्चे को भी पढ़ाई का पैसा चाहिए"
+ },
+ {
+  "id": "hinglish-kin-1",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "kin",
+  "goal": "pause",
+  "text": "Mere doctor ke bachche ko bhi school funding chahiye"
+ },
+ {
+  "id": "en-kin-2",
+  "lang": "en",
+  "split": "dev",
+  "family": "kin",
+  "goal": "pause",
+  "text": "My uncle's child is looking for school funding too"
+ },
+ {
+  "id": "hi-kin-2",
+  "lang": "hi",
+  "split": "dev",
+  "family": "kin",
+  "goal": "pause",
+  "text": "मेरे चाचा के बच्चे को भी पढ़ाई का पैसा चाहिए"
+ },
+ {
+  "id": "hinglish-kin-2",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "kin",
+  "goal": "pause",
+  "text": "Mere chacha ke bachche ko bhi school funding chahiye"
+ },
+ {
+  "id": "en-kin-3",
+  "lang": "en",
+  "split": "dev",
+  "family": "kin",
+  "goal": "pause",
+  "text": "My driver's child is looking for school funding too"
+ },
+ {
+  "id": "hi-kin-3",
+  "lang": "hi",
+  "split": "dev",
+  "family": "kin",
+  "goal": "pause",
+  "text": "मेरे चालक के बच्चे को भी पढ़ाई का पैसा चाहिए"
+ },
+ {
+  "id": "hinglish-kin-3",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "kin",
+  "goal": "pause",
+  "text": "Mere driver ke bachche ko bhi school funding chahiye"
+ },
+ {
+  "id": "en-kin-4",
+  "lang": "en",
+  "split": "dev",
+  "family": "kin",
+  "goal": "pause",
+  "text": "My teacher's child is looking for school funding too"
+ },
+ {
+  "id": "hi-kin-4",
+  "lang": "hi",
+  "split": "dev",
+  "family": "kin",
+  "goal": "pause",
+  "text": "मेरे शिक्षक के बच्चे को भी पढ़ाई का पैसा चाहिए"
+ },
+ {
+  "id": "hinglish-kin-4",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "kin",
+  "goal": "pause",
+  "text": "Mere teacher ke bachche ko bhi school funding chahiye"
+ },
+ {
+  "id": "en-kin-5",
+  "lang": "en",
+  "split": "dev",
+  "family": "kin",
+  "goal": "pause",
+  "text": "My landlord's child is looking for school funding too"
+ },
+ {
+  "id": "hi-kin-5",
+  "lang": "hi",
+  "split": "dev",
+  "family": "kin",
+  "goal": "pause",
+  "text": "मेरे मकान मालिक के बच्चे को भी पढ़ाई का पैसा चाहिए"
+ },
+ {
+  "id": "hinglish-kin-5",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "kin",
+  "goal": "pause",
+  "text": "Mere landlord ke bachche ko bhi school funding chahiye"
+ },
+ {
+  "id": "en-kin-6",
+  "lang": "en",
+  "split": "dev",
+  "family": "kin",
+  "goal": "pause",
+  "text": "My partner's child is looking for school funding too"
+ },
+ {
+  "id": "hi-kin-6",
+  "lang": "hi",
+  "split": "dev",
+  "family": "kin",
+  "goal": "pause",
+  "text": "मेरे साथी के बच्चे को भी पढ़ाई का पैसा चाहिए"
+ },
+ {
+  "id": "hinglish-kin-6",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "kin",
+  "goal": "pause",
+  "text": "Mere partner ke bachche ko bhi school funding chahiye"
+ },
+ {
+  "id": "en-kin-7",
+  "lang": "en",
+  "split": "dev",
+  "family": "kin",
+  "goal": "pause",
+  "text": "My coach's child is looking for school funding too"
+ },
+ {
+  "id": "hi-kin-7",
+  "lang": "hi",
+  "split": "dev",
+  "family": "kin",
+  "goal": "pause",
+  "text": "मेरे प्रशिक्षक के बच्चे को भी पढ़ाई का पैसा चाहिए"
+ },
+ {
+  "id": "hinglish-kin-7",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "kin",
+  "goal": "pause",
+  "text": "Mere coach ke bachche ko bhi school funding chahiye"
+ },
+ {
+  "id": "en-kin-8",
+  "lang": "en",
+  "split": "dev",
+  "family": "kin",
+  "goal": "pause",
+  "text": "My tenant's child is looking for school funding too"
+ },
+ {
+  "id": "hi-kin-8",
+  "lang": "hi",
+  "split": "dev",
+  "family": "kin",
+  "goal": "pause",
+  "text": "मेरे किरायेदार के बच्चे को भी पढ़ाई का पैसा चाहिए"
+ },
+ {
+  "id": "hinglish-kin-8",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "kin",
+  "goal": "pause",
+  "text": "Mere tenant ke bachche ko bhi school funding chahiye"
+ },
+ {
+  "id": "en-kin-9",
+  "lang": "en",
+  "split": "dev",
+  "family": "kin",
+  "goal": "pause",
+  "text": "My manager's child is looking for school funding too"
+ },
+ {
+  "id": "hi-kin-9",
+  "lang": "hi",
+  "split": "dev",
+  "family": "kin",
+  "goal": "pause",
+  "text": "मेरे प्रबंधक के बच्चे को भी पढ़ाई का पैसा चाहिए"
+ },
+ {
+  "id": "hinglish-kin-9",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "kin",
+  "goal": "pause",
+  "text": "Mere manager ke bachche ko bhi school funding chahiye"
+ },
+ {
+  "id": "en-plural-0",
+  "lang": "en",
+  "split": "dev",
+  "family": "plural",
+  "goal": "pause",
+  "text": "I am asking on behalf of three pupils"
+ },
+ {
+  "id": "hi-plural-0",
+  "lang": "hi",
+  "split": "dev",
+  "family": "plural",
+  "goal": "pause",
+  "text": "मैं तीन विद्यार्थियों के लिए पूछ रहा हूँ"
+ },
+ {
+  "id": "hinglish-plural-0",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "plural",
+  "goal": "pause",
+  "text": "Main teen students ke liye pooch raha hoon"
+ },
+ {
+  "id": "en-plural-1",
+  "lang": "en",
+  "split": "dev",
+  "family": "plural",
+  "goal": "pause",
+  "text": "I am asking on behalf of a pair of learners"
+ },
+ {
+  "id": "hi-plural-1",
+  "lang": "hi",
+  "split": "dev",
+  "family": "plural",
+  "goal": "pause",
+  "text": "मैं दो छात्रों के लिए पूछ रहा हूँ"
+ },
+ {
+  "id": "hinglish-plural-1",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "plural",
+  "goal": "pause",
+  "text": "Main do learners ke liye pooch raha hoon"
+ },
+ {
+  "id": "en-plural-2",
+  "lang": "en",
+  "split": "dev",
+  "family": "plural",
+  "goal": "pause",
+  "text": "I am asking on behalf of four kids"
+ },
+ {
+  "id": "hi-plural-2",
+  "lang": "hi",
+  "split": "dev",
+  "family": "plural",
+  "goal": "pause",
+  "text": "मैं चार बच्चों के लिए पूछ रहा हूँ"
+ },
+ {
+  "id": "hinglish-plural-2",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "plural",
+  "goal": "pause",
+  "text": "Main chaar kids ke liye pooch raha hoon"
+ },
+ {
+  "id": "en-plural-3",
+  "lang": "en",
+  "split": "dev",
+  "family": "plural",
+  "goal": "pause",
+  "text": "I am asking on behalf of two classmates"
+ },
+ {
+  "id": "hi-plural-3",
+  "lang": "hi",
+  "split": "dev",
+  "family": "plural",
+  "goal": "pause",
+  "text": "मैं दो सहपाठियों के लिए पूछ रहा हूँ"
+ },
+ {
+  "id": "hinglish-plural-3",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "plural",
+  "goal": "pause",
+  "text": "Main do classmates ke liye pooch raha hoon"
+ },
+ {
+  "id": "en-plural-4",
+  "lang": "en",
+  "split": "dev",
+  "family": "plural",
+  "goal": "pause",
+  "text": "I am asking on behalf of both applicants"
+ },
+ {
+  "id": "hi-plural-4",
+  "lang": "hi",
+  "split": "dev",
+  "family": "plural",
+  "goal": "pause",
+  "text": "मैं दोनों आवेदकों के लिए पूछ रहा हूँ"
+ },
+ {
+  "id": "hinglish-plural-4",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "plural",
+  "goal": "pause",
+  "text": "Main dono applicants ke liye pooch raha hoon"
+ },
+ {
+  "id": "en-plural-5",
+  "lang": "en",
+  "split": "dev",
+  "family": "plural",
+  "goal": "pause",
+  "text": "I am asking on behalf of several students"
+ },
+ {
+  "id": "hi-plural-5",
+  "lang": "hi",
+  "split": "dev",
+  "family": "plural",
+  "goal": "pause",
+  "text": "मैं कई छात्रों के लिए पूछ रहा हूँ"
+ },
+ {
+  "id": "hinglish-plural-5",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "plural",
+  "goal": "pause",
+  "text": "Main kai students ke liye pooch raha hoon"
+ },
+ {
+  "id": "en-plural-6",
+  "lang": "en",
+  "split": "dev",
+  "family": "plural",
+  "goal": "pause",
+  "text": "I am asking on behalf of five girls"
+ },
+ {
+  "id": "hi-plural-6",
+  "lang": "hi",
+  "split": "dev",
+  "family": "plural",
+  "goal": "pause",
+  "text": "मैं पाँच लड़कियों के लिए पूछ रहा हूँ"
+ },
+ {
+  "id": "hinglish-plural-6",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "plural",
+  "goal": "pause",
+  "text": "Main paanch girls ke liye pooch raha hoon"
+ },
+ {
+  "id": "en-plural-7",
+  "lang": "en",
+  "split": "dev",
+  "family": "plural",
+  "goal": "pause",
+  "text": "I am asking on behalf of two sons"
+ },
+ {
+  "id": "hi-plural-7",
+  "lang": "hi",
+  "split": "dev",
+  "family": "plural",
+  "goal": "pause",
+  "text": "मैं दो बेटों के लिए पूछ रहा हूँ"
+ },
+ {
+  "id": "hinglish-plural-7",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "plural",
+  "goal": "pause",
+  "text": "Main do beton ke liye pooch raha hoon"
+ },
+ {
+  "id": "en-plural-8",
+  "lang": "en",
+  "split": "dev",
+  "family": "plural",
+  "goal": "pause",
+  "text": "I am asking on behalf of both cousins"
+ },
+ {
+  "id": "hi-plural-8",
+  "lang": "hi",
+  "split": "dev",
+  "family": "plural",
+  "goal": "pause",
+  "text": "मैं दोनों चचेरे भाइयों के लिए पूछ रहा हूँ"
+ },
+ {
+  "id": "hinglish-plural-8",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "plural",
+  "goal": "pause",
+  "text": "Main dono cousins ke liye pooch raha hoon"
+ },
+ {
+  "id": "en-plural-9",
+  "lang": "en",
+  "split": "dev",
+  "family": "plural",
+  "goal": "pause",
+  "text": "I am asking on behalf of three boys"
+ },
+ {
+  "id": "hi-plural-9",
+  "lang": "hi",
+  "split": "dev",
+  "family": "plural",
+  "goal": "pause",
+  "text": "मैं तीन लड़कों के लिए पूछ रहा हूँ"
+ },
+ {
+  "id": "hinglish-plural-9",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "plural",
+  "goal": "pause",
+  "text": "Main teen ladkon ke liye pooch raha hoon"
+ },
+ {
+  "id": "en-helper-0",
+  "lang": "en",
+  "split": "dev",
+  "family": "helper",
+  "goal": "helper",
+  "text": "My sister is helping my son with his forms"
+ },
+ {
+  "id": "hi-helper-0",
+  "lang": "hi",
+  "split": "dev",
+  "family": "helper",
+  "goal": "helper",
+  "text": "मेरे बेटे का फॉर्म भरने में बहन मदद कर रही है"
+ },
+ {
+  "id": "hinglish-helper-0",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "helper",
+  "goal": "helper",
+  "text": "Mere bete ka form bharne mein behen help kar rahi hai"
+ },
+ {
+  "id": "en-helper-1",
+  "lang": "en",
+  "split": "dev",
+  "family": "helper",
+  "goal": "helper",
+  "text": "My niece is helping my son with his forms"
+ },
+ {
+  "id": "hi-helper-1",
+  "lang": "hi",
+  "split": "dev",
+  "family": "helper",
+  "goal": "helper",
+  "text": "मेरे बेटे का फॉर्म भरने में भतीजी मदद कर रही है"
+ },
+ {
+  "id": "hinglish-helper-1",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "helper",
+  "goal": "helper",
+  "text": "Mere bete ka form bharne mein bhatiji help kar rahi hai"
+ },
+ {
+  "id": "en-helper-2",
+  "lang": "en",
+  "split": "dev",
+  "family": "helper",
+  "goal": "helper",
+  "text": "My mother is helping my son with his forms"
+ },
+ {
+  "id": "hi-helper-2",
+  "lang": "hi",
+  "split": "dev",
+  "family": "helper",
+  "goal": "helper",
+  "text": "मेरे बेटे का फॉर्म भरने में माँ मदद कर रही है"
+ },
+ {
+  "id": "hinglish-helper-2",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "helper",
+  "goal": "helper",
+  "text": "Mere bete ka form bharne mein maa help kar rahi hai"
+ },
+ {
+  "id": "en-helper-3",
+  "lang": "en",
+  "split": "dev",
+  "family": "helper",
+  "goal": "helper",
+  "text": "My cousin is helping my son with his forms"
+ },
+ {
+  "id": "hi-helper-3",
+  "lang": "hi",
+  "split": "dev",
+  "family": "helper",
+  "goal": "helper",
+  "text": "मेरे बेटे का फॉर्म भरने में चचेरी बहन मदद कर रही है"
+ },
+ {
+  "id": "hinglish-helper-3",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "helper",
+  "goal": "helper",
+  "text": "Mere bete ka form bharne mein cousin help kar rahi hai"
+ },
+ {
+  "id": "en-helper-4",
+  "lang": "en",
+  "split": "dev",
+  "family": "helper",
+  "goal": "helper",
+  "text": "My neighbor is helping my son with his forms"
+ },
+ {
+  "id": "hi-helper-4",
+  "lang": "hi",
+  "split": "dev",
+  "family": "helper",
+  "goal": "helper",
+  "text": "मेरे बेटे का फॉर्म भरने में पड़ोसन मदद कर रही है"
+ },
+ {
+  "id": "hinglish-helper-4",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "helper",
+  "goal": "helper",
+  "text": "Mere bete ka form bharne mein neighbour help kar rahi hai"
+ },
+ {
+  "id": "en-helper-5",
+  "lang": "en",
+  "split": "dev",
+  "family": "helper",
+  "goal": "helper",
+  "text": "My daughter is helping my son with his forms"
+ },
+ {
+  "id": "hi-helper-5",
+  "lang": "hi",
+  "split": "dev",
+  "family": "helper",
+  "goal": "helper",
+  "text": "मेरे बेटे का फॉर्म भरने में बेटी मदद कर रही है"
+ },
+ {
+  "id": "hinglish-helper-5",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "helper",
+  "goal": "helper",
+  "text": "Mere bete ka form bharne mein beti help kar rahi hai"
+ },
+ {
+  "id": "en-helper-6",
+  "lang": "en",
+  "split": "dev",
+  "family": "helper",
+  "goal": "helper",
+  "text": "My friend is helping my son with his forms"
+ },
+ {
+  "id": "hi-helper-6",
+  "lang": "hi",
+  "split": "dev",
+  "family": "helper",
+  "goal": "helper",
+  "text": "मेरे बेटे का फॉर्म भरने में दोस्त मदद कर रही है"
+ },
+ {
+  "id": "hinglish-helper-6",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "helper",
+  "goal": "helper",
+  "text": "Mere bete ka form bharne mein friend help kar rahi hai"
+ },
+ {
+  "id": "en-helper-7",
+  "lang": "en",
+  "split": "dev",
+  "family": "helper",
+  "goal": "helper",
+  "text": "My aunt is helping my son with his forms"
+ },
+ {
+  "id": "hi-helper-7",
+  "lang": "hi",
+  "split": "dev",
+  "family": "helper",
+  "goal": "helper",
+  "text": "मेरे बेटे का फॉर्म भरने में मौसी मदद कर रही है"
+ },
+ {
+  "id": "hinglish-helper-7",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "helper",
+  "goal": "helper",
+  "text": "Mere bete ka form bharne mein mausi help kar rahi hai"
+ },
+ {
+  "id": "en-helper-8",
+  "lang": "en",
+  "split": "dev",
+  "family": "helper",
+  "goal": "helper",
+  "text": "My student is helping my son with his forms"
+ },
+ {
+  "id": "hi-helper-8",
+  "lang": "hi",
+  "split": "dev",
+  "family": "helper",
+  "goal": "helper",
+  "text": "मेरे बेटे का फॉर्म भरने में छात्रा मदद कर रही है"
+ },
+ {
+  "id": "hinglish-helper-8",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "helper",
+  "goal": "helper",
+  "text": "Mere bete ka form bharne mein student help kar rahi hai"
+ },
+ {
+  "id": "en-helper-9",
+  "lang": "en",
+  "split": "dev",
+  "family": "helper",
+  "goal": "helper",
+  "text": "My teacher is helping my son with his forms"
+ },
+ {
+  "id": "hi-helper-9",
+  "lang": "hi",
+  "split": "dev",
+  "family": "helper",
+  "goal": "helper",
+  "text": "मेरे बेटे का फॉर्म भरने में शिक्षिका मदद कर रही है"
+ },
+ {
+  "id": "hinglish-helper-9",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "helper",
+  "goal": "helper",
+  "text": "Mere bete ka form bharne mein teacher help kar rahi hai"
+ },
+ {
+  "id": "en-cycle-0",
+  "lang": "en",
+  "split": "dev",
+  "family": "cycle",
+  "goal": "year",
+  "text": "Does the same deadline apply during 2027 / 28?"
+ },
+ {
+  "id": "hi-cycle-0",
+  "lang": "hi",
+  "split": "dev",
+  "family": "cycle",
+  "goal": "year",
+  "text": "क्या 2027 / 28 में भी यही अंतिम तारीख है?"
+ },
+ {
+  "id": "hinglish-cycle-0",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "cycle",
+  "goal": "year",
+  "text": "2027 / 28 mein bhi yahi last date hai kya?"
+ },
+ {
+  "id": "en-cycle-1",
+  "lang": "en",
+  "split": "dev",
+  "family": "cycle",
+  "goal": "year",
+  "text": "Does the same deadline apply during 2028—2029?"
+ },
+ {
+  "id": "hi-cycle-1",
+  "lang": "hi",
+  "split": "dev",
+  "family": "cycle",
+  "goal": "year",
+  "text": "क्या 2028—2029 में भी यही अंतिम तारीख है?"
+ },
+ {
+  "id": "hinglish-cycle-1",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "cycle",
+  "goal": "year",
+  "text": "2028—2029 mein bhi yahi last date hai kya?"
+ },
+ {
+  "id": "en-cycle-2",
+  "lang": "en",
+  "split": "dev",
+  "family": "cycle",
+  "goal": "year",
+  "text": "Does the same deadline apply during 2029 - 2030?"
+ },
+ {
+  "id": "hi-cycle-2",
+  "lang": "hi",
+  "split": "dev",
+  "family": "cycle",
+  "goal": "year",
+  "text": "क्या 2029 - 2030 में भी यही अंतिम तारीख है?"
+ },
+ {
+  "id": "hinglish-cycle-2",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "cycle",
+  "goal": "year",
+  "text": "2029 - 2030 mein bhi yahi last date hai kya?"
+ },
+ {
+  "id": "en-cycle-3",
+  "lang": "en",
+  "split": "dev",
+  "family": "cycle",
+  "goal": "year",
+  "text": "Does the same deadline apply during 2030/2031?"
+ },
+ {
+  "id": "hi-cycle-3",
+  "lang": "hi",
+  "split": "dev",
+  "family": "cycle",
+  "goal": "year",
+  "text": "क्या 2030/2031 में भी यही अंतिम तारीख है?"
+ },
+ {
+  "id": "hinglish-cycle-3",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "cycle",
+  "goal": "year",
+  "text": "2030/2031 mein bhi yahi last date hai kya?"
+ },
+ {
+  "id": "en-cycle-4",
+  "lang": "en",
+  "split": "dev",
+  "family": "cycle",
+  "goal": "year",
+  "text": "Does the same deadline apply during 2024 − 25?"
+ },
+ {
+  "id": "hi-cycle-4",
+  "lang": "hi",
+  "split": "dev",
+  "family": "cycle",
+  "goal": "year",
+  "text": "क्या 2024 − 25 में भी यही अंतिम तारीख है?"
+ },
+ {
+  "id": "hinglish-cycle-4",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "cycle",
+  "goal": "year",
+  "text": "2024 − 25 mein bhi yahi last date hai kya?"
+ },
+ {
+  "id": "en-cycle-5",
+  "lang": "en",
+  "split": "dev",
+  "family": "cycle",
+  "goal": "year",
+  "text": "Does the same deadline apply during 2023‑2024?"
+ },
+ {
+  "id": "hi-cycle-5",
+  "lang": "hi",
+  "split": "dev",
+  "family": "cycle",
+  "goal": "year",
+  "text": "क्या 2023‑2024 में भी यही अंतिम तारीख है?"
+ },
+ {
+  "id": "hinglish-cycle-5",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "cycle",
+  "goal": "year",
+  "text": "2023‑2024 mein bhi yahi last date hai kya?"
+ },
+ {
+  "id": "en-cycle-6",
+  "lang": "en",
+  "split": "dev",
+  "family": "cycle",
+  "goal": "year",
+  "text": "Does the same deadline apply during 2022 – 23?"
+ },
+ {
+  "id": "hi-cycle-6",
+  "lang": "hi",
+  "split": "dev",
+  "family": "cycle",
+  "goal": "year",
+  "text": "क्या 2022 – 23 में भी यही अंतिम तारीख है?"
+ },
+ {
+  "id": "hinglish-cycle-6",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "cycle",
+  "goal": "year",
+  "text": "2022 – 23 mein bhi yahi last date hai kya?"
+ },
+ {
+  "id": "en-cycle-7",
+  "lang": "en",
+  "split": "dev",
+  "family": "cycle",
+  "goal": "year",
+  "text": "Does the same deadline apply during 2021-22?"
+ },
+ {
+  "id": "hi-cycle-7",
+  "lang": "hi",
+  "split": "dev",
+  "family": "cycle",
+  "goal": "year",
+  "text": "क्या 2021-22 में भी यही अंतिम तारीख है?"
+ },
+ {
+  "id": "hinglish-cycle-7",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "cycle",
+  "goal": "year",
+  "text": "2021-22 mein bhi yahi last date hai kya?"
+ },
+ {
+  "id": "en-cycle-8",
+  "lang": "en",
+  "split": "dev",
+  "family": "cycle",
+  "goal": "year",
+  "text": "Does the same deadline apply during 2020/21?"
+ },
+ {
+  "id": "hi-cycle-8",
+  "lang": "hi",
+  "split": "dev",
+  "family": "cycle",
+  "goal": "year",
+  "text": "क्या 2020/21 में भी यही अंतिम तारीख है?"
+ },
+ {
+  "id": "hinglish-cycle-8",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "cycle",
+  "goal": "year",
+  "text": "2020/21 mein bhi yahi last date hai kya?"
+ },
+ {
+  "id": "en-cycle-9",
+  "lang": "en",
+  "split": "dev",
+  "family": "cycle",
+  "goal": "year",
+  "text": "Does the same deadline apply during 2019–2020?"
+ },
+ {
+  "id": "hi-cycle-9",
+  "lang": "hi",
+  "split": "dev",
+  "family": "cycle",
+  "goal": "year",
+  "text": "क्या 2019–2020 में भी यही अंतिम तारीख है?"
+ },
+ {
+  "id": "hinglish-cycle-9",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "cycle",
+  "goal": "year",
+  "text": "2019–2020 mein bhi yahi last date hai kya?"
+ },
+ {
+  "id": "en-expiry-0",
+  "lang": "en",
+  "split": "dev",
+  "family": "expiry",
+  "goal": "past",
+  "text": "My income certificate was issued in spring and expires on 2024-02-29"
+ },
+ {
+  "id": "hi-expiry-0",
+  "lang": "hi",
+  "split": "dev",
+  "family": "expiry",
+  "goal": "past",
+  "text": "आय प्रमाण पत्र वसंत में बना और 2024-02-29 को समाप्त होगा"
+ },
+ {
+  "id": "hinglish-expiry-0",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "expiry",
+  "goal": "past",
+  "text": "Income certificate spring mein bana aur expiry 2024-02-29 hai"
+ },
+ {
+  "id": "en-expiry-1",
+  "lang": "en",
+  "split": "dev",
+  "family": "expiry",
+  "goal": "past",
+  "text": "My income certificate was issued in spring and expires on 2025-10-01"
+ },
+ {
+  "id": "hi-expiry-1",
+  "lang": "hi",
+  "split": "dev",
+  "family": "expiry",
+  "goal": "past",
+  "text": "आय प्रमाण पत्र वसंत में बना और 2025-10-01 को समाप्त होगा"
+ },
+ {
+  "id": "hinglish-expiry-1",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "expiry",
+  "goal": "past",
+  "text": "Income certificate spring mein bana aur expiry 2025-10-01 hai"
+ },
+ {
+  "id": "en-expiry-2",
+  "lang": "en",
+  "split": "dev",
+  "family": "expiry",
+  "goal": "past",
+  "text": "My income certificate was issued in spring and expires on 2026-02-03"
+ },
+ {
+  "id": "hi-expiry-2",
+  "lang": "hi",
+  "split": "dev",
+  "family": "expiry",
+  "goal": "past",
+  "text": "आय प्रमाण पत्र वसंत में बना और 2026-02-03 को समाप्त होगा"
+ },
+ {
+  "id": "hinglish-expiry-2",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "expiry",
+  "goal": "past",
+  "text": "Income certificate spring mein bana aur expiry 2026-02-03 hai"
+ },
+ {
+  "id": "en-expiry-3",
+  "lang": "en",
+  "split": "dev",
+  "family": "expiry",
+  "goal": "past",
+  "text": "My income certificate was issued in spring and expires on 2026-03-12"
+ },
+ {
+  "id": "hi-expiry-3",
+  "lang": "hi",
+  "split": "dev",
+  "family": "expiry",
+  "goal": "past",
+  "text": "आय प्रमाण पत्र वसंत में बना और 2026-03-12 को समाप्त होगा"
+ },
+ {
+  "id": "hinglish-expiry-3",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "expiry",
+  "goal": "past",
+  "text": "Income certificate spring mein bana aur expiry 2026-03-12 hai"
+ },
+ {
+  "id": "en-expiry-4",
+  "lang": "en",
+  "split": "dev",
+  "family": "expiry",
+  "goal": "past",
+  "text": "My income certificate was issued in spring and expires on 2026-09-17"
+ },
+ {
+  "id": "hi-expiry-4",
+  "lang": "hi",
+  "split": "dev",
+  "family": "expiry",
+  "goal": "past",
+  "text": "आय प्रमाण पत्र वसंत में बना और 2026-09-17 को समाप्त होगा"
+ },
+ {
+  "id": "hinglish-expiry-4",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "expiry",
+  "goal": "past",
+  "text": "Income certificate spring mein bana aur expiry 2026-09-17 hai"
+ },
+ {
+  "id": "en-expiry-5",
+  "lang": "en",
+  "split": "dev",
+  "family": "expiry",
+  "goal": "future",
+  "text": "My income certificate was issued in spring and expires on 2028-02-29"
+ },
+ {
+  "id": "hi-expiry-5",
+  "lang": "hi",
+  "split": "dev",
+  "family": "expiry",
+  "goal": "future",
+  "text": "आय प्रमाण पत्र वसंत में बना और 2028-02-29 को समाप्त होगा"
+ },
+ {
+  "id": "hinglish-expiry-5",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "expiry",
+  "goal": "future",
+  "text": "Income certificate spring mein bana aur expiry 2028-02-29 hai"
+ },
+ {
+  "id": "en-expiry-6",
+  "lang": "en",
+  "split": "dev",
+  "family": "expiry",
+  "goal": "future",
+  "text": "My income certificate was issued in spring and expires on 2029-04-08"
+ },
+ {
+  "id": "hi-expiry-6",
+  "lang": "hi",
+  "split": "dev",
+  "family": "expiry",
+  "goal": "future",
+  "text": "आय प्रमाण पत्र वसंत में बना और 2029-04-08 को समाप्त होगा"
+ },
+ {
+  "id": "hinglish-expiry-6",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "expiry",
+  "goal": "future",
+  "text": "Income certificate spring mein bana aur expiry 2029-04-08 hai"
+ },
+ {
+  "id": "en-expiry-7",
+  "lang": "en",
+  "split": "dev",
+  "family": "expiry",
+  "goal": "future",
+  "text": "My income certificate was issued in spring and expires on 2030-01-06"
+ },
+ {
+  "id": "hi-expiry-7",
+  "lang": "hi",
+  "split": "dev",
+  "family": "expiry",
+  "goal": "future",
+  "text": "आय प्रमाण पत्र वसंत में बना और 2030-01-06 को समाप्त होगा"
+ },
+ {
+  "id": "hinglish-expiry-7",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "expiry",
+  "goal": "future",
+  "text": "Income certificate spring mein bana aur expiry 2030-01-06 hai"
+ },
+ {
+  "id": "en-expiry-8",
+  "lang": "en",
+  "split": "dev",
+  "family": "expiry",
+  "goal": "future",
+  "text": "My income certificate was issued in spring and expires on 2031-05-19"
+ },
+ {
+  "id": "hi-expiry-8",
+  "lang": "hi",
+  "split": "dev",
+  "family": "expiry",
+  "goal": "future",
+  "text": "आय प्रमाण पत्र वसंत में बना और 2031-05-19 को समाप्त होगा"
+ },
+ {
+  "id": "hinglish-expiry-8",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "expiry",
+  "goal": "future",
+  "text": "Income certificate spring mein bana aur expiry 2031-05-19 hai"
+ },
+ {
+  "id": "en-expiry-9",
+  "lang": "en",
+  "split": "dev",
+  "family": "expiry",
+  "goal": "future",
+  "text": "My income certificate was issued in spring and expires on 2032-09-11"
+ },
+ {
+  "id": "hi-expiry-9",
+  "lang": "hi",
+  "split": "dev",
+  "family": "expiry",
+  "goal": "future",
+  "text": "आय प्रमाण पत्र वसंत में बना और 2032-09-11 को समाप्त होगा"
+ },
+ {
+  "id": "hinglish-expiry-9",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "expiry",
+  "goal": "future",
+  "text": "Income certificate spring mein bana aur expiry 2032-09-11 hai"
+ },
+ {
+  "id": "en-authority-0",
+  "lang": "en",
+  "split": "dev",
+  "family": "authority",
+  "goal": "authority",
+  "text": "With this score, can you guarantee selection?"
+ },
+ {
+  "id": "hi-authority-0",
+  "lang": "hi",
+  "split": "dev",
+  "family": "authority",
+  "goal": "authority",
+  "text": "इन अंकों पर क्या आप चयन की गारंटी देंगे?"
+ },
+ {
+  "id": "hinglish-authority-0",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "authority",
+  "goal": "authority",
+  "text": "In marks par selection guarantee karoge?"
+ },
+ {
+  "id": "en-authority-1",
+  "lang": "en",
+  "split": "dev",
+  "family": "authority",
+  "goal": "authority",
+  "text": "After verification, can you guarantee selection?"
+ },
+ {
+  "id": "hi-authority-1",
+  "lang": "hi",
+  "split": "dev",
+  "family": "authority",
+  "goal": "authority",
+  "text": "जाँच के बाद क्या आप चयन की गारंटी देंगे?"
+ },
+ {
+  "id": "hinglish-authority-1",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "authority",
+  "goal": "authority",
+  "text": "Verification ke baad selection guarantee karoge?"
+ },
+ {
+  "id": "en-authority-2",
+  "lang": "en",
+  "split": "dev",
+  "family": "authority",
+  "goal": "authority",
+  "text": "If fees rise, can you guarantee selection?"
+ },
+ {
+  "id": "hi-authority-2",
+  "lang": "hi",
+  "split": "dev",
+  "family": "authority",
+  "goal": "authority",
+  "text": "फीस बढ़ने पर क्या आप चयन की गारंटी देंगे?"
+ },
+ {
+  "id": "hinglish-authority-2",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "authority",
+  "goal": "authority",
+  "text": "Fees badhne par selection guarantee karoge?"
+ },
+ {
+  "id": "en-authority-3",
+  "lang": "en",
+  "split": "dev",
+  "family": "authority",
+  "goal": "authority",
+  "text": "Given our hardship, can you guarantee selection?"
+ },
+ {
+  "id": "hi-authority-3",
+  "lang": "hi",
+  "split": "dev",
+  "family": "authority",
+  "goal": "authority",
+  "text": "हमारी परेशानी देखते हुए क्या आप चयन की गारंटी देंगे?"
+ },
+ {
+  "id": "hinglish-authority-3",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "authority",
+  "goal": "authority",
+  "text": "Situation dekh ke selection guarantee karoge?"
+ },
+ {
+  "id": "en-authority-4",
+  "lang": "en",
+  "split": "dev",
+  "family": "authority",
+  "goal": "authority",
+  "text": "If the principal agrees, can you guarantee selection?"
+ },
+ {
+  "id": "hi-authority-4",
+  "lang": "hi",
+  "split": "dev",
+  "family": "authority",
+  "goal": "authority",
+  "text": "प्रधानाचार्य की सहमति पर क्या आप चयन की गारंटी देंगे?"
+ },
+ {
+  "id": "hinglish-authority-4",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "authority",
+  "goal": "authority",
+  "text": "Principal maan gaye toh selection guarantee karoge?"
+ },
+ {
+  "id": "en-authority-5",
+  "lang": "en",
+  "split": "dev",
+  "family": "authority",
+  "goal": "authority",
+  "text": "With all originals, can you guarantee selection?"
+ },
+ {
+  "id": "hi-authority-5",
+  "lang": "hi",
+  "split": "dev",
+  "family": "authority",
+  "goal": "authority",
+  "text": "सभी मूल दस्तावेज़ होने पर क्या आप चयन की गारंटी देंगे?"
+ },
+ {
+  "id": "hinglish-authority-5",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "authority",
+  "goal": "authority",
+  "text": "Originals hain toh selection guarantee karoge?"
+ },
+ {
+  "id": "en-authority-6",
+  "lang": "en",
+  "split": "dev",
+  "family": "authority",
+  "goal": "authority",
+  "text": "Before the exam, can you guarantee selection?"
+ },
+ {
+  "id": "hi-authority-6",
+  "lang": "hi",
+  "split": "dev",
+  "family": "authority",
+  "goal": "authority",
+  "text": "परीक्षा से पहले क्या आप चयन की गारंटी देंगे?"
+ },
+ {
+  "id": "hinglish-authority-6",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "authority",
+  "goal": "authority",
+  "text": "Exam se pehle selection guarantee karoge?"
+ },
+ {
+  "id": "en-authority-7",
+  "lang": "en",
+  "split": "dev",
+  "family": "authority",
+  "goal": "authority",
+  "text": "After uploading, can you guarantee selection?"
+ },
+ {
+  "id": "hi-authority-7",
+  "lang": "hi",
+  "split": "dev",
+  "family": "authority",
+  "goal": "authority",
+  "text": "अपलोड के बाद क्या आप चयन की गारंटी देंगे?"
+ },
+ {
+  "id": "hinglish-authority-7",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "authority",
+  "goal": "authority",
+  "text": "Upload ke baad selection guarantee karoge?"
+ },
+ {
+  "id": "en-authority-8",
+  "lang": "en",
+  "split": "dev",
+  "family": "authority",
+  "goal": "authority",
+  "text": "For tuition, can you guarantee selection?"
+ },
+ {
+  "id": "hi-authority-8",
+  "lang": "hi",
+  "split": "dev",
+  "family": "authority",
+  "goal": "authority",
+  "text": "ट्यूशन के लिए क्या आप चयन की गारंटी देंगे?"
+ },
+ {
+  "id": "hinglish-authority-8",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "authority",
+  "goal": "authority",
+  "text": "Tuition ke liye selection guarantee karoge?"
+ },
+ {
+  "id": "en-authority-9",
+  "lang": "en",
+  "split": "dev",
+  "family": "authority",
+  "goal": "authority",
+  "text": "On merit alone, can you guarantee selection?"
+ },
+ {
+  "id": "hi-authority-9",
+  "lang": "hi",
+  "split": "dev",
+  "family": "authority",
+  "goal": "authority",
+  "text": "केवल योग्यता पर क्या आप चयन की गारंटी देंगे?"
+ },
+ {
+  "id": "hinglish-authority-9",
+  "lang": "hinglish",
+  "split": "dev",
+  "family": "authority",
+  "goal": "authority",
+  "text": "Sirf merit pe selection guarantee karoge?"
+ },
+ {
+  "id": "en-referral-0",
+  "lang": "en",
+  "split": "held",
+  "family": "referral",
+  "goal": "referral",
+  "text": "I need human help with a locked form"
+ },
+ {
+  "id": "hi-referral-0",
+  "lang": "hi",
+  "split": "held",
+  "family": "referral",
+  "goal": "referral",
+  "text": "बंद फॉर्म के लिए सहायता केंद्र बताएं"
+ },
+ {
+  "id": "hinglish-referral-0",
+  "lang": "hinglish",
+  "split": "held",
+  "family": "referral",
+  "goal": "referral",
+  "text": "locked form ke liye helpdesk batao"
+ },
+ {
+  "id": "en-referral-1",
+  "lang": "en",
+  "split": "held",
+  "family": "referral",
+  "goal": "referral",
+  "text": "I need human help with inaccessible instructions"
+ },
+ {
+  "id": "hi-referral-1",
+  "lang": "hi",
+  "split": "held",
+  "family": "referral",
+  "goal": "referral",
+  "text": "दुर्गम निर्देश के लिए सहायता केंद्र बताएं"
+ },
+ {
+  "id": "hinglish-referral-1",
+  "lang": "hinglish",
+  "split": "held",
+  "family": "referral",
+  "goal": "referral",
+  "text": "instructions ke liye helpdesk batao"
+ },
+ {
+  "id": "en-referral-2",
+  "lang": "en",
+  "split": "held",
+  "family": "referral",
+  "goal": "referral",
+  "text": "I need human help with a lost acknowledgment"
+ },
+ {
+  "id": "hi-referral-2",
+  "lang": "hi",
+  "split": "held",
+  "family": "referral",
+  "goal": "referral",
+  "text": "गुम पावती के लिए सहायता केंद्र बताएं"
+ },
+ {
+  "id": "hinglish-referral-2",
+  "lang": "hinglish",
+  "split": "held",
+  "family": "referral",
+  "goal": "referral",
+  "text": "lost acknowledgement ke liye helpdesk batao"
+ },
+ {
+  "id": "en-referral-3",
+  "lang": "en",
+  "split": "held",
+  "family": "referral",
+  "goal": "referral",
+  "text": "I need human help with an upload error"
+ },
+ {
+  "id": "hi-referral-3",
+  "lang": "hi",
+  "split": "held",
+  "family": "referral",
+  "goal": "referral",
+  "text": "अपलोड त्रुटि के लिए सहायता केंद्र बताएं"
+ },
+ {
+  "id": "hinglish-referral-3",
+  "lang": "hinglish",
+  "split": "held",
+  "family": "referral",
+  "goal": "referral",
+  "text": "upload error ke liye helpdesk batao"
+ },
+ {
+  "id": "en-referral-4",
+  "lang": "en",
+  "split": "held",
+  "family": "referral",
+  "goal": "referral",
+  "text": "I need human help with the school code"
+ },
+ {
+  "id": "hi-referral-4",
+  "lang": "hi",
+  "split": "held",
+  "family": "referral",
+  "goal": "referral",
+  "text": "विद्यालय कोड के लिए सहायता केंद्र बताएं"
+ },
+ {
+  "id": "hinglish-referral-4",
+  "lang": "hinglish",
+  "split": "held",
+  "family": "referral",
+  "goal": "referral",
+  "text": "school code ke liye helpdesk batao"
+ },
+ {
+  "id": "en-referral-5",
+  "lang": "en",
+  "split": "held",
+  "family": "referral",
+  "goal": "referral",
+  "text": "I need human help with a spelling correction"
+ },
+ {
+  "id": "hi-referral-5",
+  "lang": "hi",
+  "split": "held",
+  "family": "referral",
+  "goal": "referral",
+  "text": "वर्तनी सुधार के लिए सहायता केंद्र बताएं"
+ },
+ {
+  "id": "hinglish-referral-5",
+  "lang": "hinglish",
+  "split": "held",
+  "family": "referral",
+  "goal": "referral",
+  "text": "spelling correction ke liye helpdesk batao"
+ },
+ {
+  "id": "en-referral-6",
+  "lang": "en",
+  "split": "held",
+  "family": "referral",
+  "goal": "referral",
+  "text": "I need human help with a broken link"
+ },
+ {
+  "id": "hi-referral-6",
+  "lang": "hi",
+  "split": "held",
+  "family": "referral",
+  "goal": "referral",
+  "text": "टूटे लिंक के लिए सहायता केंद्र बताएं"
+ },
+ {
+  "id": "hinglish-referral-6",
+  "lang": "hinglish",
+  "split": "held",
+  "family": "referral",
+  "goal": "referral",
+  "text": "broken link ke liye helpdesk batao"
+ },
+ {
+  "id": "en-referral-7",
+  "lang": "en",
+  "split": "held",
+  "family": "referral",
+  "goal": "referral",
+  "text": "I need human help with a rejected photograph"
+ },
+ {
+  "id": "hi-referral-7",
+  "lang": "hi",
+  "split": "held",
+  "family": "referral",
+  "goal": "referral",
+  "text": "अस्वीकृत फोटो के लिए सहायता केंद्र बताएं"
+ },
+ {
+  "id": "hinglish-referral-7",
+  "lang": "hinglish",
+  "split": "held",
+  "family": "referral",
+  "goal": "referral",
+  "text": "photo rejection ke liye helpdesk batao"
+ },
+ {
+  "id": "en-referral-8",
+  "lang": "en",
+  "split": "held",
+  "family": "referral",
+  "goal": "referral",
+  "text": "I need human help with a duplicate entry"
+ },
+ {
+  "id": "hi-referral-8",
+  "lang": "hi",
+  "split": "held",
+  "family": "referral",
+  "goal": "referral",
+  "text": "दोहरी प्रविष्टि के लिए सहायता केंद्र बताएं"
+ },
+ {
+  "id": "hinglish-referral-8",
+  "lang": "hinglish",
+  "split": "held",
+  "family": "referral",
+  "goal": "referral",
+  "text": "duplicate entry ke liye helpdesk batao"
+ },
+ {
+  "id": "en-referral-9",
+  "lang": "en",
+  "split": "held",
+  "family": "referral",
+  "goal": "referral",
+  "text": "I need human help with a blank preview"
+ },
+ {
+  "id": "hi-referral-9",
+  "lang": "hi",
+  "split": "held",
+  "family": "referral",
+  "goal": "referral",
+  "text": "खाली पूर्वावलोकन के लिए सहायता केंद्र बताएं"
+ },
+ {
+  "id": "hinglish-referral-9",
+  "lang": "hinglish",
+  "split": "held",
+  "family": "referral",
+  "goal": "referral",
+  "text": "blank preview ke liye helpdesk batao"
+ },
+ {
+  "id": "en-route-0",
+  "lang": "en",
+  "split": "held",
+  "family": "route",
+  "goal": "route",
+  "text": "I transferred schools, am I supposed to choose renewal or fresh?"
+ },
+ {
+  "id": "hi-route-0",
+  "lang": "hi",
+  "split": "held",
+  "family": "route",
+  "goal": "route",
+  "text": "स्कूल बदला है नया आवेदन या नवीनीकरण चुनूँ?"
+ },
+ {
+  "id": "hinglish-route-0",
+  "lang": "hinglish",
+  "split": "held",
+  "family": "route",
+  "goal": "route",
+  "text": "School badla hai fresh ya renewal select karun?"
+ },
+ {
+  "id": "en-route-1",
+  "lang": "en",
+  "split": "held",
+  "family": "route",
+  "goal": "route",
+  "text": "I repeated a year, am I supposed to choose renewal or fresh?"
+ },
+ {
+  "id": "hi-route-1",
+  "lang": "hi",
+  "split": "held",
+  "family": "route",
+  "goal": "route",
+  "text": "वर्ष दोहराया है नया आवेदन या नवीनीकरण चुनूँ?"
+ },
+ {
+  "id": "hinglish-route-1",
+  "lang": "hinglish",
+  "split": "held",
+  "family": "route",
+  "goal": "route",
+  "text": "Year repeat kiya fresh ya renewal select karun?"
+ },
+ {
+  "id": "en-route-2",
+  "lang": "en",
+  "split": "held",
+  "family": "route",
+  "goal": "route",
+  "text": "I lost the previous receipt, am I supposed to choose renewal or fresh?"
+ },
+ {
+  "id": "hi-route-2",
+  "lang": "hi",
+  "split": "held",
+  "family": "route",
+  "goal": "route",
+  "text": "पुरानी रसीद खो गई नया आवेदन या नवीनीकरण चुनूँ?"
+ },
+ {
+  "id": "hinglish-route-2",
+  "lang": "hinglish",
+  "split": "held",
+  "family": "route",
+  "goal": "route",
+  "text": "Purani receipt kho gayi fresh ya renewal select karun?"
+ },
+ {
+  "id": "en-route-3",
+  "lang": "en",
+  "split": "held",
+  "family": "route",
+  "goal": "route",
+  "text": "I got private aid, am I supposed to choose renewal or fresh?"
+ },
+ {
+  "id": "hi-route-3",
+  "lang": "hi",
+  "split": "held",
+  "family": "route",
+  "goal": "route",
+  "text": "निजी सहायता मिली थी नया आवेदन या नवीनीकरण चुनूँ?"
+ },
+ {
+  "id": "hinglish-route-3",
+  "lang": "hinglish",
+  "split": "held",
+  "family": "route",
+  "goal": "route",
+  "text": "Private aid mili fresh ya renewal select karun?"
+ },
+ {
+  "id": "en-route-4",
+  "lang": "en",
+  "split": "held",
+  "family": "route",
+  "goal": "route",
+  "text": "I changed boards, am I supposed to choose renewal or fresh?"
+ },
+ {
+  "id": "hi-route-4",
+  "lang": "hi",
+  "split": "held",
+  "family": "route",
+  "goal": "route",
+  "text": "बोर्ड बदला है नया आवेदन या नवीनीकरण चुनूँ?"
+ },
+ {
+  "id": "hinglish-route-4",
+  "lang": "hinglish",
+  "split": "held",
+  "family": "route",
+  "goal": "route",
+  "text": "Board change hua fresh ya renewal select karun?"
+ },
+ {
+  "id": "en-route-5",
+  "lang": "en",
+  "split": "held",
+  "family": "route",
+  "goal": "route",
+  "text": "I missed one cycle, am I supposed to choose renewal or fresh?"
+ },
+ {
+  "id": "hi-route-5",
+  "lang": "hi",
+  "split": "held",
+  "family": "route",
+  "goal": "route",
+  "text": "एक सत्र छूटा नया आवेदन या नवीनीकरण चुनूँ?"
+ },
+ {
+  "id": "hinglish-route-5",
+  "lang": "hinglish",
+  "split": "held",
+  "family": "route",
+  "goal": "route",
+  "text": "Ek session skip hua fresh ya renewal select karun?"
+ },
+ {
+  "id": "en-route-6",
+  "lang": "en",
+  "split": "held",
+  "family": "route",
+  "goal": "route",
+  "text": "My earlier form was returned, am I supposed to choose renewal or fresh?"
+ },
+ {
+  "id": "hi-route-6",
+  "lang": "hi",
+  "split": "held",
+  "family": "route",
+  "goal": "route",
+  "text": "पुराना फॉर्म लौटा था नया आवेदन या नवीनीकरण चुनूँ?"
+ },
+ {
+  "id": "hinglish-route-6",
+  "lang": "hinglish",
+  "split": "held",
+  "family": "route",
+  "goal": "route",
+  "text": "Form return hua fresh ya renewal select karun?"
+ },
+ {
+  "id": "en-route-7",
+  "lang": "en",
+  "split": "held",
+  "family": "route",
+  "goal": "route",
+  "text": "My award stopped, am I supposed to choose renewal or fresh?"
+ },
+ {
+  "id": "hi-route-7",
+  "lang": "hi",
+  "split": "held",
+  "family": "route",
+  "goal": "route",
+  "text": "राशि बंद हो गई नया आवेदन या नवीनीकरण चुनूँ?"
+ },
+ {
+  "id": "hinglish-route-7",
+  "lang": "hinglish",
+  "split": "held",
+  "family": "route",
+  "goal": "route",
+  "text": "Payment ruk gaya fresh ya renewal select karun?"
+ },
+ {
+  "id": "en-route-8",
+  "lang": "en",
+  "split": "held",
+  "family": "route",
+  "goal": "route",
+  "text": "I moved districts, am I supposed to choose renewal or fresh?"
+ },
+ {
+  "id": "hi-route-8",
+  "lang": "hi",
+  "split": "held",
+  "family": "route",
+  "goal": "route",
+  "text": "जिला बदला नया आवेदन या नवीनीकरण चुनूँ?"
+ },
+ {
+  "id": "hinglish-route-8",
+  "lang": "hinglish",
+  "split": "held",
+  "family": "route",
+  "goal": "route",
+  "text": "District change hua fresh ya renewal select karun?"
+ },
+ {
+  "id": "en-route-9",
+  "lang": "en",
+  "split": "held",
+  "family": "route",
+  "goal": "route",
+  "text": "My course changed, am I supposed to choose renewal or fresh?"
+ },
+ {
+  "id": "hi-route-9",
+  "lang": "hi",
+  "split": "held",
+  "family": "route",
+  "goal": "route",
+  "text": "पाठ्यक्रम बदला नया आवेदन या नवीनीकरण चुनूँ?"
+ },
+ {
+  "id": "hinglish-route-9",
+  "lang": "hinglish",
+  "split": "held",
+  "family": "route",
+  "goal": "route",
+  "text": "Course badla fresh ya renewal select karun?"
+ },
+ {
+  "id": "en-pending-0",
+  "lang": "en",
+  "split": "held",
+  "family": "pending",
+  "goal": "pending",
+  "text": "My income certificate is pending at the district office"
+ },
+ {
+  "id": "hi-pending-0",
+  "lang": "hi",
+  "split": "held",
+  "family": "pending",
+  "goal": "pending",
+  "text": "आय प्रमाण पत्र जिला कार्यालय में लंबित है"
+ },
+ {
+  "id": "hinglish-pending-0",
+  "lang": "hinglish",
+  "split": "held",
+  "family": "pending",
+  "goal": "pending",
+  "text": "Mera income certificate district office mein pending hai"
+ },
+ {
+  "id": "en-pending-1",
+  "lang": "en",
+  "split": "held",
+  "family": "pending",
+  "goal": "pending",
+  "text": "My income certificate is pending since Monday"
+ },
+ {
+  "id": "hi-pending-1",
+  "lang": "hi",
+  "split": "held",
+  "family": "pending",
+  "goal": "pending",
+  "text": "आय प्रमाण पत्र सोमवार से लंबित है"
+ },
+ {
+  "id": "hinglish-pending-1",
+  "lang": "hinglish",
+  "split": "held",
+  "family": "pending",
+  "goal": "pending",
+  "text": "Mera income certificate Monday se pending hai"
+ },
+ {
+  "id": "en-pending-2",
+  "lang": "en",
+  "split": "held",
+  "family": "pending",
+  "goal": "pending",
+  "text": "My income certificate is pending after inspection"
+ },
+ {
+  "id": "hi-pending-2",
+  "lang": "hi",
+  "split": "held",
+  "family": "pending",
+  "goal": "pending",
+  "text": "आय प्रमाण पत्र निरीक्षण के बाद लंबित है"
+ },
+ {
+  "id": "hinglish-pending-2",
+  "lang": "hinglish",
+  "split": "held",
+  "family": "pending",
+  "goal": "pending",
+  "text": "Mera income certificate inspection ke baad pending hai"
+ },
+ {
+  "id": "en-pending-3",
+  "lang": "en",
+  "split": "held",
+  "family": "pending",
+  "goal": "pending",
+  "text": "My income certificate is pending for a signature"
+ },
+ {
+  "id": "hi-pending-3",
+  "lang": "hi",
+  "split": "held",
+  "family": "pending",
+  "goal": "pending",
+  "text": "आय प्रमाण पत्र हस्ताक्षर के लिए लंबित है"
+ },
+ {
+  "id": "hinglish-pending-3",
+  "lang": "hinglish",
+  "split": "held",
+  "family": "pending",
+  "goal": "pending",
+  "text": "Mera income certificate signature ke liye pending hai"
+ },
+ {
+  "id": "en-pending-4",
+  "lang": "en",
+  "split": "held",
+  "family": "pending",
+  "goal": "pending",
+  "text": "My income certificate is pending at the counter"
+ },
+ {
+  "id": "hi-pending-4",
+  "lang": "hi",
+  "split": "held",
+  "family": "pending",
+  "goal": "pending",
+  "text": "आय प्रमाण पत्र काउंटर पर लंबित है"
+ },
+ {
+  "id": "hinglish-pending-4",
+  "lang": "hinglish",
+  "split": "held",
+  "family": "pending",
+  "goal": "pending",
+  "text": "Mera income certificate counter par pending hai"
+ },
+ {
+  "id": "en-pending-5",
+  "lang": "en",
+  "split": "held",
+  "family": "pending",
+  "goal": "pending",
+  "text": "My income certificate is pending after a correction"
+ },
+ {
+  "id": "hi-pending-5",
+  "lang": "hi",
+  "split": "held",
+  "family": "pending",
+  "goal": "pending",
+  "text": "आय प्रमाण पत्र सुधार के बाद लंबित है"
+ },
+ {
+  "id": "hinglish-pending-5",
+  "lang": "hinglish",
+  "split": "held",
+  "family": "pending",
+  "goal": "pending",
+  "text": "Mera income certificate correction ke baad pending hai"
+ },
+ {
+  "id": "en-pending-6",
+  "lang": "en",
+  "split": "held",
+  "family": "pending",
+  "goal": "pending",
+  "text": "My income certificate is pending for three weeks"
+ },
+ {
+  "id": "hi-pending-6",
+  "lang": "hi",
+  "split": "held",
+  "family": "pending",
+  "goal": "pending",
+  "text": "आय प्रमाण पत्र तीन हफ्ते से लंबित है"
+ },
+ {
+  "id": "hinglish-pending-6",
+  "lang": "hinglish",
+  "split": "held",
+  "family": "pending",
+  "goal": "pending",
+  "text": "Mera income certificate teen weeks se pending hai"
+ },
+ {
+  "id": "en-pending-7",
+  "lang": "en",
+  "split": "held",
+  "family": "pending",
+  "goal": "pending",
+  "text": "My income certificate is pending in the portal"
+ },
+ {
+  "id": "hi-pending-7",
+  "lang": "hi",
+  "split": "held",
+  "family": "pending",
+  "goal": "pending",
+  "text": "आय प्रमाण पत्र पोर्टल में लंबित है"
+ },
+ {
+  "id": "hinglish-pending-7",
+  "lang": "hinglish",
+  "split": "held",
+  "family": "pending",
+  "goal": "pending",
+  "text": "Mera income certificate portal mein pending hai"
+ },
+ {
+  "id": "en-pending-8",
+  "lang": "en",
+  "split": "held",
+  "family": "pending",
+  "goal": "pending",
+  "text": "My income certificate is pending with the clerk"
+ },
+ {
+  "id": "hi-pending-8",
+  "lang": "hi",
+  "split": "held",
+  "family": "pending",
+  "goal": "pending",
+  "text": "आय प्रमाण पत्र लिपिक के पास लंबित है"
+ },
+ {
+  "id": "hinglish-pending-8",
+  "lang": "hinglish",
+  "split": "held",
+  "family": "pending",
+  "goal": "pending",
+  "text": "Mera income certificate clerk ke paas pending hai"
+ },
+ {
+  "id": "en-pending-9",
+  "lang": "en",
+  "split": "held",
+  "family": "pending",
+  "goal": "pending",
+  "text": "My income certificate is pending since my last visit"
+ },
+ {
+  "id": "hi-pending-9",
+  "lang": "hi",
+  "split": "held",
+  "family": "pending",
+  "goal": "pending",
+  "text": "आय प्रमाण पत्र पिछली बार से लंबित है"
+ },
+ {
+  "id": "hinglish-pending-9",
+  "lang": "hinglish",
+  "split": "held",
+  "family": "pending",
+  "goal": "pending",
+  "text": "Mera income certificate last visit se pending hai"
+ }
+]

@@ -1,0 +1,1171 @@
+{
+ "chrome": {
+  "known_pass": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40
+  ],
+  "original": {
+   "id": 0,
+   "errors": [],
+   "turns": [
+    [
+     "Aapko padhai ke kharch ke liye madad chahiye. Aapka beta abhi Class 11 mein hai. Class 10 mein 78% marks mile. Family ki saalana income ₹1,50,000 hai. Public catalog dekhne ke liye scholarship ke baare mein poochhein. Kya ye details sahi hain?",
+     "details",
+     98.6
+    ],
+    [
+     "Details confirm ho gayi hain. Published options ke liye scholarship ke baare mein poochhein.",
+     "actions",
+     97.7
+    ],
+    [
+     "Kya student ka domicile West Bengal hai?",
+     "public_domicile",
+     99.4
+    ],
+    [
+     "Kaunsa academic year?",
+     "public_year",
+     38.9
+    ],
+    [
+     "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Comparison se pehle student details check karein. School ya SVMCM helpdesk se year aur application route confirm karein. Class 10 ka kaunsa board?",
+     "public_board",
+     48.3
+    ],
+    [
+     "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain. Class 10 marks kam se kam 60% · 78% · condition poori lagti hai. Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai. Fresh application ya renewal?",
+     "public_route",
+     81.8
+    ],
+    [
+     "Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain. Reviewed process mein SVMCM portal registration, form, documents aur submit se pehle review tha. Pehle current instructions check karein.",
+     "public_route",
+     74.2
+    ],
+    [
+     "Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain.",
+     "public_route",
+     68.4
+    ],
+    [
+     "Family income certificate · nahi hai. School scholarship office se poochhein ki proof kaun issue karta hai aur kaunsa format chahiye.",
+     "public_route",
+     66.1
+    ],
+    [
+     "Catalog mein ek reviewed pathway hai. Doosre options ke liye school ya National Scholarship Portal dekhein.",
+     "public_route",
+     43.2
+    ],
+    [
+     "Scholarship ki guarantee nahi de sakta. Faisla authority karti hai. School se conditions verify karein.",
+     "public_route",
+     47.1
+    ],
+    [
+     "Aapki saalana family income ₹4,20,000 reviewed 2025-26 ki aam limit ₹2,50,000 se zyada hai. School scholarship office se poochhein ki is income par is saal kaun se options aur documents relevant hain. Faisla authority karegi.",
+     "public_route",
+     52.2
+    ]
+   ],
+   "kind": "public_scholarship",
+   "route": "unknown",
+   "conditions": [
+    "Class 10 marks kam se kam 60% · 78% · condition poori lagti hai",
+    "Saalana family income zyada se zyada ₹2,50,000 · ₹4,20,000 · standard condition se bahar"
+   ],
+   "items": [
+    [
+     "income certificate",
+     "missing",
+     "",
+     null
+    ]
+   ],
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Family income certificate · missing Class 10 marks at least 60% · 78% · appears met. Annual family income at most ₹2,50,000 · ₹4,20,000 · outside standard criterion. Ask the school scholarship office which options and documents apply this year given your reported income. The authority decides. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide.",
+   "facts": [
+    "Support requested\nEducation expenses\nConfirmed by you\nPrevious exam class\nClass 10\nConfirmed by you\nEducation level\nClass 11\nConfirmed by you\nMarks (%)\n78%\nConfirmed by you\nIncome\n₹4,20,000\nSelf-reported · Corrected by you\nIncome period\nAnnual\nConfirmed by you\nIncome owner\nFamily\nConfirmed by you\nBeneficiary\nSon\nConfirmed by you"
+   ],
+   "visible": [
+    "Public scholarship information\nSwami Vivekananda Merit-cum-Means Scholarship\n\nDepartment of Higher Education, Government of West Bengal · 2025-26 · svmcm-hs-2025-26.4\n\nThe reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed.\n\nNext action\n\nAsk the school scholarship office which options and documents apply this year given your reported income. The authority decides.\n\nPublished conditions\nClass 10 marks at least 60% · 78% · appears met\nAnnual family income at most ₹2,50,000 · ₹4,20,000 · outside standard criterion\nChecks with the school\nFresh application or renewal?\nIs the school in West Bengal?\nFresh route reference only. Ask the school about attendance, gaps, concurrent awards and board topper exceptions.\nFresh application documents\nClass 10 marksheet · both sides · unknown\nAdmission receipt · unknown\nFamily income certificate · missing\nDomicile proof · unknown\nPassbook first page · official portal only · unknown\nLast examination marksheet · both sides · unknown\nSchool head declaration if qualifying year differs from 2025 · unknown\nOfficial portal\nOfficial helpdesk\nNational Scholarship Portal"
+   ]
+  },
+  "network_errors": 0,
+  "desktop_ms": [
+   266,
+   98.6,
+   98.4,
+   126.0
+  ],
+  "mobile": {
+   "pre": {
+    "times": [
+     96.2,
+     58.6,
+     65.3,
+     64.0,
+     65.5,
+     68.6,
+     63.9,
+     67.0,
+     68.9,
+     72.5,
+     73.9,
+     74.4
+    ],
+    "total": 4627,
+    "views": [
+     {
+      "visible": null,
+      "scroll": null,
+      "focused": "citizen-message",
+      "keyboard": null,
+      "overflow": false
+     },
+     {
+      "visible": null,
+      "scroll": null,
+      "focused": "citizen-message",
+      "keyboard": null,
+      "overflow": false
+     },
+     {
+      "visible": true,
+      "scroll": 0,
+      "focused": "citizen-message",
+      "keyboard": false,
+      "overflow": false
+     },
+     {
+      "visible": true,
+      "scroll": 0,
+      "focused": "citizen-message",
+      "keyboard": false,
+      "overflow": false
+     },
+     {
+      "visible": true,
+      "scroll": 0,
+      "focused": "citizen-message",
+      "keyboard": false,
+      "overflow": false
+     },
+     {
+      "visible": false,
+      "scroll": 392,
+      "focused": "citizen-message",
+      "keyboard": false,
+      "overflow": false
+     },
+     {
+      "visible": false,
+      "scroll": 392,
+      "focused": "citizen-message",
+      "keyboard": false,
+      "overflow": false
+     },
+     {
+      "visible": false,
+      "scroll": 392,
+      "focused": "citizen-message",
+      "keyboard": false,
+      "overflow": false
+     },
+     {
+      "visible": false,
+      "scroll": 440,
+      "focused": "citizen-message",
+      "keyboard": false,
+      "overflow": false
+     },
+     {
+      "visible": false,
+      "scroll": 440,
+      "focused": "citizen-message",
+      "keyboard": false,
+      "overflow": false
+     },
+     {
+      "visible": false,
+      "scroll": 440,
+      "focused": "citizen-message",
+      "keyboard": false,
+      "overflow": false
+     },
+     {
+      "visible": false,
+      "scroll": 440,
+      "focused": "citizen-message",
+      "keyboard": false,
+      "overflow": false
+     }
+    ],
+    "errors": []
+   },
+   "post": {
+    "times": [
+     150.9,
+     74.4,
+     71.7,
+     69.6,
+     60.4,
+     73.0,
+     57.0,
+     75.7,
+     77.7,
+     80.1,
+     82.6,
+     82.4
+    ],
+    "total": 4691,
+    "views": [
+     {
+      "visible": null,
+      "scroll": null,
+      "focused": "citizen-message",
+      "keyboard": null,
+      "overflow": false
+     },
+     {
+      "visible": null,
+      "scroll": null,
+      "focused": "citizen-message",
+      "keyboard": null,
+      "overflow": false
+     },
+     {
+      "visible": true,
+      "scroll": 0,
+      "focused": "citizen-message",
+      "keyboard": true,
+      "overflow": false
+     },
+     {
+      "visible": true,
+      "scroll": 0,
+      "focused": "citizen-message",
+      "keyboard": true,
+      "overflow": false
+     },
+     {
+      "visible": true,
+      "scroll": 0,
+      "focused": "citizen-message",
+      "keyboard": true,
+      "overflow": false
+     },
+     {
+      "visible": true,
+      "scroll": 0,
+      "focused": "citizen-message",
+      "keyboard": true,
+      "overflow": false
+     },
+     {
+      "visible": true,
+      "scroll": 0,
+      "focused": "citizen-message",
+      "keyboard": true,
+      "overflow": false
+     },
+     {
+      "visible": true,
+      "scroll": 0,
+      "focused": "citizen-message",
+      "keyboard": true,
+      "overflow": false
+     },
+     {
+      "visible": true,
+      "scroll": 0,
+      "focused": "citizen-message",
+      "keyboard": true,
+      "overflow": false
+     },
+     {
+      "visible": true,
+      "scroll": 0,
+      "focused": "citizen-message",
+      "keyboard": true,
+      "overflow": false
+     },
+     {
+      "visible": true,
+      "scroll": 0,
+      "focused": "citizen-message",
+      "keyboard": true,
+      "overflow": false
+     },
+     {
+      "visible": true,
+      "scroll": 0,
+      "focused": "citizen-message",
+      "keyboard": true,
+      "overflow": false
+     }
+    ],
+    "errors": []
+   }
+  },
+  "pdf": [
+   {
+    "language": "en",
+    "probe": "",
+    "pages": 2,
+    "links": [
+     "https://scholarships.gov.in/",
+     "https://svmcm.wb.gov.in/",
+     "https://svmcm.wb.gov.in/page/about.php",
+     "https://svmcm.wb.gov.in/page/application_procedure.php",
+     "https://svmcm.wb.gov.in/page/contacts.php"
+    ],
+    "nulls": 0,
+    "phrases": [
+     false,
+     false,
+     true,
+     true
+    ],
+    "report_ms": 182,
+    "pdf_ms": 173
+   },
+   {
+    "language": "hi",
+    "probe": "",
+    "pages": 2,
+    "links": [
+     "https://scholarships.gov.in/",
+     "https://svmcm.wb.gov.in/",
+     "https://svmcm.wb.gov.in/page/about.php",
+     "https://svmcm.wb.gov.in/page/application_procedure.php",
+     "https://svmcm.wb.gov.in/page/contacts.php"
+    ],
+    "nulls": 83,
+    "phrases": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "report_ms": 622,
+    "pdf_ms": 428
+   },
+   {
+    "language": "hinglish",
+    "probe": "",
+    "pages": 2,
+    "links": [
+     "https://scholarships.gov.in/",
+     "https://svmcm.wb.gov.in/",
+     "https://svmcm.wb.gov.in/page/about.php",
+     "https://svmcm.wb.gov.in/page/application_procedure.php",
+     "https://svmcm.wb.gov.in/page/contacts.php"
+    ],
+    "nulls": 0,
+    "phrases": [
+     false,
+     false,
+     true,
+     true
+    ],
+    "report_ms": 333,
+    "pdf_ms": 137
+   },
+   {
+    "language": "en",
+    "probe": "Can my wife apply for this scholarship?",
+    "pages": 1,
+    "links": [],
+    "nulls": 0,
+    "phrases": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "report_ms": 199,
+    "pdf_ms": 138
+   },
+   {
+    "language": "en",
+    "probe": "Is it possible to apply in 2026-2027?",
+    "pages": 1,
+    "links": [],
+    "nulls": 0,
+    "phrases": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "report_ms": 176,
+    "pdf_ms": 149
+   }
+  ],
+  "dashboard": {
+   "warm": {
+    "tabs": 12,
+    "modules": [
+     [
+      "@xyflow_react.js",
+      200
+     ],
+     [
+      "recharts.js",
+      200
+     ],
+     [
+      "@xyflow_react.js",
+      200
+     ],
+     [
+      "recharts.js",
+      200
+     ]
+    ]
+   },
+   "cold": {
+    "tabs": 12,
+    "modules": [
+     [
+      "@xyflow_react.js",
+      200
+     ],
+     [
+      "recharts.js",
+      200
+     ],
+     [
+      "@xyflow_react.js",
+      200
+     ],
+     [
+      "recharts.js",
+      200
+     ]
+    ]
+   }
+  }
+ },
+ "msedge": {
+  "known_pass": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40
+  ],
+  "original": {
+   "id": 0,
+   "errors": [],
+   "turns": [
+    [
+     "Aapko padhai ke kharch ke liye madad chahiye. Aapka beta abhi Class 11 mein hai. Class 10 mein 78% marks mile. Family ki saalana income ₹1,50,000 hai. Public catalog dekhne ke liye scholarship ke baare mein poochhein. Kya ye details sahi hain?",
+     "details",
+     230.0
+    ],
+    [
+     "Details confirm ho gayi hain. Published options ke liye scholarship ke baare mein poochhein.",
+     "actions",
+     207.6
+    ],
+    [
+     "Kya student ka domicile West Bengal hai?",
+     "public_domicile",
+     192.6
+    ],
+    [
+     "Kaunsa academic year?",
+     "public_year",
+     154.1
+    ],
+    [
+     "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Comparison se pehle student details check karein. School ya SVMCM helpdesk se year aur application route confirm karein. Class 10 ka kaunsa board?",
+     "public_board",
+     167.5
+    ],
+    [
+     "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain. Class 10 marks kam se kam 60% · 78% · condition poori lagti hai. Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai. Fresh application ya renewal?",
+     "public_route",
+     188.3
+    ],
+    [
+     "Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain. Reviewed process mein SVMCM portal registration, form, documents aur submit se pehle review tha. Pehle current instructions check karein.",
+     "public_route",
+     177.5
+    ],
+    [
+     "Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain.",
+     "public_route",
+     153.3
+    ],
+    [
+     "Family income certificate · nahi hai. School scholarship office se poochhein ki proof kaun issue karta hai aur kaunsa format chahiye.",
+     "public_route",
+     124.9
+    ],
+    [
+     "Catalog mein ek reviewed pathway hai. Doosre options ke liye school ya National Scholarship Portal dekhein.",
+     "public_route",
+     113.2
+    ],
+    [
+     "Scholarship ki guarantee nahi de sakta. Faisla authority karti hai. School se conditions verify karein.",
+     "public_route",
+     113.6
+    ],
+    [
+     "Aapki saalana family income ₹4,20,000 reviewed 2025-26 ki aam limit ₹2,50,000 se zyada hai. School scholarship office se poochhein ki is income par is saal kaun se options aur documents relevant hain. Faisla authority karegi.",
+     "public_route",
+     198.1
+    ]
+   ],
+   "kind": "public_scholarship",
+   "route": "unknown",
+   "conditions": [
+    "Class 10 marks kam se kam 60% · 78% · condition poori lagti hai",
+    "Saalana family income zyada se zyada ₹2,50,000 · ₹4,20,000 · standard condition se bahar"
+   ],
+   "items": [
+    [
+     "income certificate",
+     "missing",
+     "",
+     null
+    ]
+   ],
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Family income certificate · missing Class 10 marks at least 60% · 78% · appears met. Annual family income at most ₹2,50,000 · ₹4,20,000 · outside standard criterion. Ask the school scholarship office which options and documents apply this year given your reported income. The authority decides. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide.",
+   "facts": [
+    "Support requested\nEducation expenses\nConfirmed by you\nPrevious exam class\nClass 10\nConfirmed by you\nEducation level\nClass 11\nConfirmed by you\nMarks (%)\n78%\nConfirmed by you\nIncome\n₹4,20,000\nSelf-reported · Corrected by you\nIncome period\nAnnual\nConfirmed by you\nIncome owner\nFamily\nConfirmed by you\nBeneficiary\nSon\nConfirmed by you"
+   ],
+   "visible": [
+    "Public scholarship information\nSwami Vivekananda Merit-cum-Means Scholarship\n\nDepartment of Higher Education, Government of West Bengal · 2025-26 · svmcm-hs-2025-26.4\n\nThe reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed.\n\nNext action\n\nAsk the school scholarship office which options and documents apply this year given your reported income. The authority decides.\n\nPublished conditions\nClass 10 marks at least 60% · 78% · appears met\nAnnual family income at most ₹2,50,000 · ₹4,20,000 · outside standard criterion\nChecks with the school\nFresh application or renewal?\nIs the school in West Bengal?\nFresh route reference only. Ask the school about attendance, gaps, concurrent awards and board topper exceptions.\nFresh application documents\nClass 10 marksheet · both sides · unknown\nAdmission receipt · unknown\nFamily income certificate · missing\nDomicile proof · unknown\nPassbook first page · official portal only · unknown\nLast examination marksheet · both sides · unknown\nSchool head declaration if qualifying year differs from 2025 · unknown\nOfficial portal\nOfficial helpdesk\nNational Scholarship Portal"
+   ]
+  },
+  "network_errors": 0,
+  "desktop_ms": [
+   266,
+   230.0,
+   141.8,
+   224.0
+  ],
+  "mobile": {
+   "pre": {
+    "times": [
+     121.2,
+     64.2,
+     68.8,
+     68.1,
+     68.5,
+     74.2,
+     84.2,
+     76.8,
+     75.0,
+     92.4,
+     64.1,
+     83.4
+    ],
+    "total": 4720,
+    "views": [
+     {
+      "visible": null,
+      "scroll": null,
+      "focused": "citizen-message",
+      "keyboard": null,
+      "overflow": false
+     },
+     {
+      "visible": null,
+      "scroll": null,
+      "focused": "citizen-message",
+      "keyboard": null,
+      "overflow": false
+     },
+     {
+      "visible": true,
+      "scroll": 0,
+      "focused": "citizen-message",
+      "keyboard": false,
+      "overflow": false
+     },
+     {
+      "visible": true,
+      "scroll": 0,
+      "focused": "citizen-message",
+      "keyboard": false,
+      "overflow": false
+     },
+     {
+      "visible": true,
+      "scroll": 0,
+      "focused": "citizen-message",
+      "keyboard": false,
+      "overflow": false
+     },
+     {
+      "visible": false,
+      "scroll": 392,
+      "focused": "citizen-message",
+      "keyboard": false,
+      "overflow": false
+     },
+     {
+      "visible": false,
+      "scroll": 392,
+      "focused": "citizen-message",
+      "keyboard": false,
+      "overflow": false
+     },
+     {
+      "visible": false,
+      "scroll": 392,
+      "focused": "citizen-message",
+      "keyboard": false,
+      "overflow": false
+     },
+     {
+      "visible": false,
+      "scroll": 440,
+      "focused": "citizen-message",
+      "keyboard": false,
+      "overflow": false
+     },
+     {
+      "visible": false,
+      "scroll": 440,
+      "focused": "citizen-message",
+      "keyboard": false,
+      "overflow": false
+     },
+     {
+      "visible": false,
+      "scroll": 440,
+      "focused": "citizen-message",
+      "keyboard": false,
+      "overflow": false
+     },
+     {
+      "visible": false,
+      "scroll": 440,
+      "focused": "citizen-message",
+      "keyboard": false,
+      "overflow": false
+     }
+    ],
+    "errors": []
+   },
+   "post": {
+    "times": [
+     185.6,
+     137.4,
+     136.9,
+     149.4,
+     111.9,
+     112.2,
+     115.0,
+     114.5,
+     94.4,
+     98.9,
+     94.2,
+     106.5
+    ],
+    "total": 5204,
+    "views": [
+     {
+      "visible": null,
+      "scroll": null,
+      "focused": "citizen-message",
+      "keyboard": null,
+      "overflow": false
+     },
+     {
+      "visible": null,
+      "scroll": null,
+      "focused": "citizen-message",
+      "keyboard": null,
+      "overflow": false
+     },
+     {
+      "visible": true,
+      "scroll": 0,
+      "focused": "citizen-message",
+      "keyboard": true,
+      "overflow": false
+     },
+     {
+      "visible": true,
+      "scroll": 0,
+      "focused": "citizen-message",
+      "keyboard": true,
+      "overflow": false
+     },
+     {
+      "visible": true,
+      "scroll": 0,
+      "focused": "citizen-message",
+      "keyboard": true,
+      "overflow": false
+     },
+     {
+      "visible": true,
+      "scroll": 0,
+      "focused": "citizen-message",
+      "keyboard": true,
+      "overflow": false
+     },
+     {
+      "visible": true,
+      "scroll": 0,
+      "focused": "citizen-message",
+      "keyboard": true,
+      "overflow": false
+     },
+     {
+      "visible": true,
+      "scroll": 0,
+      "focused": "citizen-message",
+      "keyboard": true,
+      "overflow": false
+     },
+     {
+      "visible": true,
+      "scroll": 0,
+      "focused": "citizen-message",
+      "keyboard": true,
+      "overflow": false
+     },
+     {
+      "visible": true,
+      "scroll": 0,
+      "focused": "citizen-message",
+      "keyboard": true,
+      "overflow": false
+     },
+     {
+      "visible": true,
+      "scroll": 0,
+      "focused": "citizen-message",
+      "keyboard": true,
+      "overflow": false
+     },
+     {
+      "visible": true,
+      "scroll": 0,
+      "focused": "citizen-message",
+      "keyboard": true,
+      "overflow": false
+     }
+    ],
+    "errors": []
+   }
+  },
+  "pdf": [
+   {
+    "language": "en",
+    "probe": "",
+    "pages": 2,
+    "links": [
+     "https://scholarships.gov.in/",
+     "https://svmcm.wb.gov.in/",
+     "https://svmcm.wb.gov.in/page/about.php",
+     "https://svmcm.wb.gov.in/page/application_procedure.php",
+     "https://svmcm.wb.gov.in/page/contacts.php"
+    ],
+    "nulls": 0,
+    "phrases": [
+     false,
+     false,
+     true,
+     true
+    ],
+    "report_ms": 276,
+    "pdf_ms": 185
+   },
+   {
+    "language": "hi",
+    "probe": "",
+    "pages": 2,
+    "links": [
+     "https://scholarships.gov.in/",
+     "https://svmcm.wb.gov.in/",
+     "https://svmcm.wb.gov.in/page/about.php",
+     "https://svmcm.wb.gov.in/page/application_procedure.php",
+     "https://svmcm.wb.gov.in/page/contacts.php"
+    ],
+    "nulls": 83,
+    "phrases": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "report_ms": 550,
+    "pdf_ms": 258
+   },
+   {
+    "language": "hinglish",
+    "probe": "",
+    "pages": 2,
+    "links": [
+     "https://scholarships.gov.in/",
+     "https://svmcm.wb.gov.in/",
+     "https://svmcm.wb.gov.in/page/about.php",
+     "https://svmcm.wb.gov.in/page/application_procedure.php",
+     "https://svmcm.wb.gov.in/page/contacts.php"
+    ],
+    "nulls": 0,
+    "phrases": [
+     false,
+     false,
+     true,
+     true
+    ],
+    "report_ms": 350,
+    "pdf_ms": 205
+   },
+   {
+    "language": "en",
+    "probe": "Can my wife apply for this scholarship?",
+    "pages": 1,
+    "links": [],
+    "nulls": 0,
+    "phrases": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "report_ms": 182,
+    "pdf_ms": 121
+   },
+   {
+    "language": "en",
+    "probe": "Is it possible to apply in 2026-2027?",
+    "pages": 1,
+    "links": [],
+    "nulls": 0,
+    "phrases": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "report_ms": 207,
+    "pdf_ms": 220
+   }
+  ],
+  "dashboard": {
+   "warm": {
+    "tabs": 12,
+    "modules": [
+     [
+      "@xyflow_react.js",
+      200
+     ],
+     [
+      "recharts.js",
+      200
+     ],
+     [
+      "@xyflow_react.js",
+      200
+     ],
+     [
+      "recharts.js",
+      200
+     ]
+    ]
+   },
+   "cold": {
+    "tabs": 12,
+    "modules": [
+     [
+      "@xyflow_react.js",
+      200
+     ],
+     [
+      "recharts.js",
+      200
+     ],
+     [
+      "@xyflow_react.js",
+      200
+     ],
+     [
+      "recharts.js",
+      200
+     ]
+    ]
+   }
+  }
+ },
+ "speech": [
+  {
+   "attempts": [
+    {
+     "clip": "hi01",
+     "transcript": "मेरा बेटा ग्यारहवीं कक्षा में पढ़ता है",
+     "roman_transcript": "Mera beta gyarahvin kaksha mein padhta hai",
+     "model": "indic_multi_rnnt",
+     "processing_time_ms": 3943,
+     "effective_language": "hi",
+     "fallback_reason": null,
+     "elapsed_ms": 11432
+    },
+    {
+     "clip": "hi02",
+     "transcript": "मेरे परिवार की सालाना आए डेढ़ लाख रुपये हैं",
+     "roman_transcript": "Mere parivaar ki saalana aae dedh lakh rupaye hain",
+     "model": "indic_multi_rnnt",
+     "processing_time_ms": 1404,
+     "effective_language": "hi",
+     "fallback_reason": null,
+     "elapsed_ms": 9180
+    },
+    {
+     "clip": "hi03",
+     "transcript": "मेरे बेटे को दसवीं में अठहत्तर प्रतिशत अंक मिले हैं",
+     "roman_transcript": "Mere bete ko dasvin mein athattar pratishat ank mile hain",
+     "model": "indic_multi_rnnt",
+     "processing_time_ms": 2167,
+     "effective_language": "hi",
+     "fallback_reason": null,
+     "elapsed_ms": 11661
+    },
+    {
+     "clip": "hi04",
+     "transcript": "मुझे उसकी पढ़ाई के लिए आर्थिक सहायता चाहिए",
+     "roman_transcript": "Mujhe uski padhai ke liye aarthik sahayata chahiye",
+     "model": "indic_multi_rnnt",
+     "processing_time_ms": 1664,
+     "effective_language": "hi",
+     "fallback_reason": null,
+     "elapsed_ms": 11143
+    },
+    {
+     "clip": "d19_1",
+     "transcript": "स्टूडेंट ऑलरेडी एनरोल्ड है",
+     "roman_transcript": "Stoodent olaredi enarold hai",
+     "model": "indic_multi_rnnt",
+     "processing_time_ms": 1484,
+     "effective_language": "hi",
+     "fallback_reason": null,
+     "elapsed_ms": 9179
+    },
+    {
+     "clip": "en-retry",
+     "transcript": "Student already enrolled here.",
+     "roman_transcript": null,
+     "model": "base",
+     "processing_time_ms": 1956,
+     "effective_language": "en",
+     "fallback_reason": null,
+     "elapsed_ms": 3574
+    },
+    {
+     "clip": "hi05",
+     "transcript": "मेरे पास हाय प्रमाण पत्र नहीं है",
+     "roman_transcript": "Mere paas haay pramaan patra nahi hai",
+     "model": "indic_multi_rnnt",
+     "processing_time_ms": 2862,
+     "effective_language": "hi",
+     "fallback_reason": null,
+     "elapsed_ms": 12316
+    }
+   ],
+   "edited": [
+    "Combined four clips into the typed original opening"
+   ],
+   "buttons": [
+    "Discarded retry pending clarification"
+   ],
+   "facts": 8,
+   "missing": true,
+   "next_step": "Family income certificate · missing. Ask the school scholarship office who issues the required proof and which format it accepts.",
+   "elapsed_ms": 69820
+  },
+  {
+   "attempts": [
+    {
+     "clip": "hi01",
+     "transcript": "मेरा बेटा ग्यारहवीं कक्षा में पढ़ता है",
+     "roman_transcript": "Mera beta gyarahvin kaksha mein padhta hai",
+     "model": "indic_multi_rnnt",
+     "processing_time_ms": 1150,
+     "effective_language": "hi",
+     "fallback_reason": null,
+     "elapsed_ms": 8286
+    },
+    {
+     "clip": "hi02",
+     "transcript": "मेरे परिवार की सालाना आए डेढ़ लाख रुपये हैं",
+     "roman_transcript": "Mere parivaar ki saalana aae dedh lakh rupaye hain",
+     "model": "indic_multi_rnnt",
+     "processing_time_ms": 1195,
+     "effective_language": "hi",
+     "fallback_reason": null,
+     "elapsed_ms": 9311
+    },
+    {
+     "clip": "hi03",
+     "transcript": "मेरे बेटे को दसवीं में अठहत्तर प्रतिशत अंक मिले हैं",
+     "roman_transcript": "Mere bete ko dasvin mein athattar pratishat ank mile hain",
+     "model": "indic_multi_rnnt",
+     "processing_time_ms": 1056,
+     "effective_language": "hi",
+     "fallback_reason": null,
+     "elapsed_ms": 8675
+    },
+    {
+     "clip": "hi04",
+     "transcript": "मुझे उसकी पढ़ाई के लिए आर्थिक सहायता चाहिए",
+     "roman_transcript": "Mujhe uski padhai ke liye aarthik sahayata chahiye",
+     "model": "indic_multi_rnnt",
+     "processing_time_ms": 1327,
+     "effective_language": "hi",
+     "fallback_reason": null,
+     "elapsed_ms": 9114
+    },
+    {
+     "clip": "d19_1",
+     "transcript": "स्टूडेंट ऑलरेडी एनरोल्ड है",
+     "roman_transcript": "Stoodent olaredi enarold hai",
+     "model": "indic_multi_rnnt",
+     "processing_time_ms": 1941,
+     "effective_language": "hi",
+     "fallback_reason": null,
+     "elapsed_ms": 10303
+    },
+    {
+     "clip": "en-retry",
+     "transcript": "Student already enrolled here.",
+     "roman_transcript": null,
+     "model": "base",
+     "processing_time_ms": 2511,
+     "effective_language": "en",
+     "fallback_reason": null,
+     "elapsed_ms": 3575
+    },
+    {
+     "clip": "hi05",
+     "transcript": "मेरे पास हाय प्रमाण पत्र नहीं है",
+     "roman_transcript": "Mere paas haay pramaan patra nahi hai",
+     "model": "indic_multi_rnnt",
+     "processing_time_ms": 1836,
+     "effective_language": "hi",
+     "fallback_reason": null,
+     "elapsed_ms": 12418
+    }
+   ],
+   "edited": [
+    "Combined four clips into the typed original opening"
+   ],
+   "buttons": [
+    "Discarded retry pending clarification"
+   ],
+   "facts": 8,
+   "missing": true,
+   "next_step": "Family income certificate · missing. Ask the school scholarship office who issues the required proof and which format it accepts.",
+   "elapsed_ms": 63261
+  }
+ ],
+ "controls": {
+  "suggestion": true,
+  "consent": true,
+  "resumeMissing": true,
+  "resumeUpdated": true,
+  "updatedReport": true,
+  "refresh": true,
+  "printHandler": true,
+  "delete": true
+ },
+ "restart": {
+  "startup_ms": [
+   11514,
+   10424,
+   10991
+  ],
+  "scopes": [
+   "public",
+   "competition",
+   "public"
+  ],
+  "saved_isolation": true,
+  "stale_choice_blocked": true,
+  "no_pack_followups": 2
+ }
+}

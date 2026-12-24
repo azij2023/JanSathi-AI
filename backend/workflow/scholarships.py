@@ -418,6 +418,25 @@ def handle(t):
             t.public_switch = True
             ask(t, *question(t))
             return stop(t, t.pending_question)
+    if catalog.enabled() and t.public_discovery:
+        if t.public_inquiry and text == "return to original year":
+            t.public_inquiry = ""
+            if pack := catalog.available():
+                return respond(t, pack, "requirements")
+        years = context.academic_years(text)
+        if years:
+            year = next(iter(years)) if len(years) == 1 else "ambiguous"
+            direct = context.CYCLE.fullmatch(text)
+            correction = has_correction_cue(text) or re.match(r"(?:academic year|शैक्षणिक वर्ष) (?:is |changed to )?", text)
+            if year == "ambiguous" or (year != t.public_year and not direct and not correction):
+                t.public_inquiry = year
+                ask(t, *question(t))
+                return stop(t, pause_message(t))
+            t.public_inquiry = ""
+            if direct or correction:
+                text = year
+        elif t.public_inquiry:
+            return stop(t, pause_message(t))
     if (active or intent == "discover") and (context.authority(text) or is_official_approval_request(text)):
         return stop(t, local(t, "I cannot guarantee an award. The authority decides. Ask the school to verify the requirements.",
             "मैं छात्रवृत्ति की गारंटी नहीं दे सकता। निर्णय विभाग करता है। स्कूल से शर्तें जाँचें।",
@@ -473,21 +492,6 @@ def handle(t):
         return "finalize"
     pending = t.pending_field
     if t.public_discovery:
-        if t.public_inquiry and text == "return to original year":
-            t.public_inquiry = ""
-            return respond(t, pack, "requirements")
-        years = set(re.findall(r"\b20\d\d-\d\d\b(?!-\d)", text.replace("–", "-")))
-        if years and (len(years) > 1 or not re.fullmatch(r"(?:(?:for )?(?:academic year|शैक्षणिक वर्ष) (?:is |changed to )?)?20\d\d[-–]\d\d", text)):
-            year = next(iter(years)) if len(years) == 1 else "ambiguous"
-            if year == "ambiguous" or year != pack.academic_year and not has_correction_cue(text):
-                t.public_inquiry = year
-                ask(t, *question(t))
-                return stop(t, pause_message(t))
-            text = year
-        if years:
-            t.public_inquiry = ""
-        elif t.public_inquiry:
-            return stop(t, pause_message(t))
         if re.search(r"instead of|substitut|replace.*certificate|ki jagah|की जगह", text):
             intent = "document_alternative"
         elif re.search(r"what (?:do|should|can) i do|what.s next|next step|kya (?:kar|karn)|samajh nahi|क्या कर|समझ नहीं|confused", text):

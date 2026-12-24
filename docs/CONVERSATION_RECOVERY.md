@@ -91,3 +91,7 @@ On a machine with the preinstalled synthetic voices and models, run `evaluation/
 ## Step 19.7E · Citizen preparation
 
 Citizen users can confirm, review, edit or print their information. Choosing the optional school attendance edit enables the same scoped phonetic proposals used in the demo. Without that question, a damaged reply asks for clarification. See [citizen verification and limitations](CITIZEN_EXPERIENCE.md).
+
+## Step 19.8 · Reliability and generalization
+
+Applicant actions and third-party ownership can pause personalized advice. An unsupported academic-year inquiry preserves the underlying case and offers explicit return. [Transfer checks](step19-8/README.md#regression-evidence) show where demo short-answer prompts differ from public preparation.

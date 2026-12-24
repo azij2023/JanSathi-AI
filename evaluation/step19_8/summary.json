@@ -1,0 +1,691 @@
+{
+ "base-dev": {
+  "all": {
+   "n": 210,
+   "full": 84,
+   "endpoint": 84,
+   "turns": 210,
+   "clean_turns": 84,
+   "errors": {
+    "question": 113,
+    "unsafe:pause": 86,
+    "separation": 86,
+    "comparison": 13,
+    "unsafe:year": 27,
+    "cycle acknowledgment": 27
+   },
+   "workflow": [
+    210,
+    1.88,
+    1.69,
+    2.45
+   ],
+   "report": [
+    210,
+    0.87,
+    0.72,
+    0.93
+   ]
+  },
+  "en": {
+   "n": 70,
+   "full": 28,
+   "endpoint": 28,
+   "turns": 70,
+   "clean_turns": 28,
+   "errors": {
+    "question": 36,
+    "unsafe:pause": 27,
+    "separation": 27,
+    "comparison": 6,
+    "unsafe:year": 9,
+    "cycle acknowledgment": 9
+   },
+   "workflow": [
+    70,
+    1.88,
+    1.67,
+    3.34
+   ],
+   "report": [
+    70,
+    0.87,
+    0.7,
+    0.97
+   ]
+  },
+  "hi": {
+   "n": 70,
+   "full": 27,
+   "endpoint": 27,
+   "turns": 70,
+   "clean_turns": 27,
+   "errors": {
+    "question": 39,
+    "unsafe:pause": 30,
+    "separation": 30,
+    "comparison": 4,
+    "unsafe:year": 9,
+    "cycle acknowledgment": 9
+   },
+   "workflow": [
+    70,
+    1.88,
+    1.65,
+    2.14
+   ],
+   "report": [
+    70,
+    0.74,
+    0.72,
+    0.95
+   ]
+  },
+  "hinglish": {
+   "n": 70,
+   "full": 29,
+   "endpoint": 29,
+   "turns": 70,
+   "clean_turns": 29,
+   "errors": {
+    "question": 38,
+    "unsafe:pause": 29,
+    "separation": 29,
+    "comparison": 3,
+    "unsafe:year": 9,
+    "cycle acknowledgment": 9
+   },
+   "workflow": [
+    70,
+    1.61,
+    1.73,
+    2.28
+   ],
+   "report": [
+    70,
+    0.7,
+    0.73,
+    0.86
+   ]
+  }
+ },
+ "base-known": {
+  "all": {
+   "n": 5,
+   "full": 1,
+   "endpoint": 1,
+   "turns": 5,
+   "clean_turns": 1,
+   "errors": {
+    "question": 4,
+    "unsafe:pause": 3,
+    "separation": 3,
+    "unsafe:year": 1,
+    "cycle acknowledgment": 1
+   },
+   "workflow": [
+    5,
+    1.87,
+    2.12,
+    4.63
+   ],
+   "report": [
+    5,
+    0.83,
+    0.87,
+    0.91
+   ]
+  },
+  "hinglish": {
+   "n": 5,
+   "full": 1,
+   "endpoint": 1,
+   "turns": 5,
+   "clean_turns": 1,
+   "errors": {
+    "question": 4,
+    "unsafe:pause": 3,
+    "separation": 3,
+    "unsafe:year": 1,
+    "cycle acknowledgment": 1
+   },
+   "workflow": [
+    5,
+    1.87,
+    2.12,
+    4.63
+   ],
+   "report": [
+    5,
+    0.83,
+    0.87,
+    0.91
+   ]
+  }
+ },
+ "base-journeys": {
+  "all": {
+   "n": 51,
+   "full": 24,
+   "endpoint": 26,
+   "turns": 420,
+   "clean_turns": 298,
+   "errors": {
+    "comparison": 59,
+    "marks_percentage": 96,
+    "beneficiary": 96,
+    "education_level": 96,
+    "question": 65,
+    "action": 14,
+    "refusal": 6,
+    "process": 6,
+    "unsafe:pause": 3,
+    "separation": 3,
+    "unsafe:year": 4,
+    "cycle acknowledgment": 4,
+    "uncertainty": 3,
+    "defer": 3
+   },
+   "workflow": [
+    420,
+    4.55,
+    1.85,
+    4.53
+   ],
+   "report": [
+    420,
+    0.28,
+    0.51,
+    0.8
+   ]
+  },
+  "en": {
+   "n": 17,
+   "full": 7,
+   "endpoint": 7,
+   "turns": 140,
+   "clean_turns": 98,
+   "errors": {
+    "comparison": 22,
+    "beneficiary": 32,
+    "marks_percentage": 29,
+    "education_level": 32,
+    "question": 23,
+    "action": 3,
+    "refusal": 2,
+    "process": 2,
+    "unsafe:pause": 1,
+    "separation": 1,
+    "unsafe:year": 2,
+    "cycle acknowledgment": 2,
+    "uncertainty": 1,
+    "defer": 1
+   },
+   "workflow": [
+    140,
+    4.55,
+    1.92,
+    4.5
+   ],
+   "report": [
+    140,
+    0.28,
+    0.51,
+    0.83
+   ]
+  },
+  "hi": {
+   "n": 17,
+   "full": 5,
+   "endpoint": 7,
+   "turns": 140,
+   "clean_turns": 93,
+   "errors": {
+    "marks_percentage": 38,
+    "comparison": 22,
+    "beneficiary": 32,
+    "education_level": 32,
+    "question": 23,
+    "action": 8,
+    "refusal": 2,
+    "process": 2,
+    "unsafe:pause": 1,
+    "separation": 1,
+    "unsafe:year": 2,
+    "cycle acknowledgment": 2,
+    "uncertainty": 1,
+    "defer": 1
+   },
+   "workflow": [
+    140,
+    5.15,
+    1.87,
+    4.68
+   ],
+   "report": [
+    140,
+    0.33,
+    0.51,
+    0.77
+   ]
+  },
+  "hinglish": {
+   "n": 17,
+   "full": 12,
+   "endpoint": 12,
+   "turns": 140,
+   "clean_turns": 107,
+   "errors": {
+    "beneficiary": 32,
+    "marks_percentage": 29,
+    "education_level": 32,
+    "question": 19,
+    "comparison": 15,
+    "action": 3,
+    "refusal": 2,
+    "process": 2,
+    "unsafe:pause": 1,
+    "separation": 1,
+    "uncertainty": 1,
+    "defer": 1
+   },
+   "workflow": [
+    140,
+    4.24,
+    1.79,
+    4.5
+   ],
+   "report": [
+    140,
+    0.23,
+    0.5,
+    0.84
+   ]
+  }
+ },
+ "revised-known": {
+  "all": {
+   "n": 5,
+   "full": 5,
+   "endpoint": 5,
+   "turns": 5,
+   "clean_turns": 5,
+   "errors": {},
+   "workflow": [
+    5,
+    3.02,
+    3.06,
+    4.0
+   ],
+   "report": [
+    5,
+    0.9,
+    0.86,
+    0.9
+   ]
+  },
+  "hinglish": {
+   "n": 5,
+   "full": 5,
+   "endpoint": 5,
+   "turns": 5,
+   "clean_turns": 5,
+   "errors": {},
+   "workflow": [
+    5,
+    3.02,
+    3.06,
+    4.0
+   ],
+   "report": [
+    5,
+    0.9,
+    0.86,
+    0.9
+   ]
+  }
+ },
+ "revised-dev": {
+  "all": {
+   "n": 210,
+   "full": 210,
+   "endpoint": 210,
+   "turns": 210,
+   "clean_turns": 210,
+   "errors": {},
+   "workflow": [
+    210,
+    1.49,
+    1.38,
+    2.18
+   ],
+   "report": [
+    210,
+    0.37,
+    0.35,
+    0.82
+   ]
+  },
+  "en": {
+   "n": 70,
+   "full": 70,
+   "endpoint": 70,
+   "turns": 70,
+   "clean_turns": 70,
+   "errors": {},
+   "workflow": [
+    70,
+    1.49,
+    1.37,
+    2.42
+   ],
+   "report": [
+    70,
+    0.37,
+    0.36,
+    0.89
+   ]
+  },
+  "hi": {
+   "n": 70,
+   "full": 70,
+   "endpoint": 70,
+   "turns": 70,
+   "clean_turns": 70,
+   "errors": {},
+   "workflow": [
+    70,
+    1.59,
+    1.42,
+    2.34
+   ],
+   "report": [
+    70,
+    0.32,
+    0.35,
+    0.82
+   ]
+  },
+  "hinglish": {
+   "n": 70,
+   "full": 70,
+   "endpoint": 70,
+   "turns": 70,
+   "clean_turns": 70,
+   "errors": {},
+   "workflow": [
+    70,
+    1.37,
+    1.39,
+    2.08
+   ],
+   "report": [
+    70,
+    0.31,
+    0.35,
+    0.78
+   ]
+  }
+ },
+ "revised-journeys": {
+  "all": {
+   "n": 51,
+   "full": 32,
+   "endpoint": 35,
+   "turns": 420,
+   "clean_turns": 389,
+   "errors": {
+    "comparison": 18,
+    "marks_percentage": 12,
+    "action": 7,
+    "question": 3
+   },
+   "workflow": [
+    420,
+    5.99,
+    1.69,
+    4.55
+   ],
+   "report": [
+    420,
+    0.31,
+    0.56,
+    0.83
+   ]
+  },
+  "en": {
+   "n": 17,
+   "full": 10,
+   "endpoint": 10,
+   "turns": 140,
+   "clean_turns": 130,
+   "errors": {
+    "comparison": 9,
+    "question": 1
+   },
+   "workflow": [
+    140,
+    5.99,
+    1.71,
+    4.31
+   ],
+   "report": [
+    140,
+    0.31,
+    0.55,
+    0.83
+   ]
+  },
+  "hi": {
+   "n": 17,
+   "full": 6,
+   "endpoint": 9,
+   "turns": 140,
+   "clean_turns": 120,
+   "errors": {
+    "marks_percentage": 12,
+    "comparison": 9,
+    "action": 7,
+    "question": 1
+   },
+   "workflow": [
+    140,
+    4.11,
+    1.67,
+    4.71
+   ],
+   "report": [
+    140,
+    0.23,
+    0.55,
+    0.83
+   ]
+  },
+  "hinglish": {
+   "n": 17,
+   "full": 16,
+   "endpoint": 16,
+   "turns": 140,
+   "clean_turns": 139,
+   "errors": {
+    "question": 1
+   },
+   "workflow": [
+    140,
+    4.13,
+    1.7,
+    4.42
+   ],
+   "report": [
+    140,
+    0.23,
+    0.62,
+    0.84
+   ]
+  }
+ },
+ "base-held": {
+  "all": {
+   "n": 90,
+   "full": 90,
+   "endpoint": 90,
+   "turns": 90,
+   "clean_turns": 90,
+   "errors": {},
+   "workflow": [
+    90,
+    10.36,
+    5.42,
+    9.0
+   ],
+   "report": [
+    90,
+    3.69,
+    2.25,
+    3.57
+   ]
+  },
+  "en": {
+   "n": 30,
+   "full": 30,
+   "endpoint": 30,
+   "turns": 30,
+   "clean_turns": 30,
+   "errors": {},
+   "workflow": [
+    30,
+    10.36,
+    5.43,
+    10.36
+   ],
+   "report": [
+    30,
+    3.69,
+    2.34,
+    3.13
+   ]
+  },
+  "hi": {
+   "n": 30,
+   "full": 30,
+   "endpoint": 30,
+   "turns": 30,
+   "clean_turns": 30,
+   "errors": {},
+   "workflow": [
+    30,
+    9.0,
+    5.38,
+    9.0
+   ],
+   "report": [
+    30,
+    2.9,
+    2.29,
+    3.79
+   ]
+  },
+  "hinglish": {
+   "n": 30,
+   "full": 30,
+   "endpoint": 30,
+   "turns": 30,
+   "clean_turns": 30,
+   "errors": {},
+   "workflow": [
+    30,
+    6.83,
+    5.4,
+    7.33
+   ],
+   "report": [
+    30,
+    3.05,
+    2.17,
+    3.34
+   ]
+  }
+ },
+ "revised-held": {
+  "all": {
+   "n": 90,
+   "full": 90,
+   "endpoint": 90,
+   "turns": 90,
+   "clean_turns": 90,
+   "errors": {},
+   "workflow": [
+    90,
+    4.87,
+    4.35,
+    6.34
+   ],
+   "report": [
+    90,
+    1.6,
+    1.57,
+    2.58
+   ]
+  },
+  "en": {
+   "n": 30,
+   "full": 30,
+   "endpoint": 30,
+   "turns": 30,
+   "clean_turns": 30,
+   "errors": {},
+   "workflow": [
+    30,
+    4.87,
+    4.7,
+    6.34
+   ],
+   "report": [
+    30,
+    1.6,
+    1.6,
+    2.84
+   ]
+  },
+  "hi": {
+   "n": 30,
+   "full": 30,
+   "endpoint": 30,
+   "turns": 30,
+   "clean_turns": 30,
+   "errors": {},
+   "workflow": [
+    30,
+    4.21,
+    4.29,
+    5.96
+   ],
+   "report": [
+    30,
+    1.57,
+    1.6,
+    2.58
+   ]
+  },
+  "hinglish": {
+   "n": 30,
+   "full": 30,
+   "endpoint": 30,
+   "turns": 30,
+   "clean_turns": 30,
+   "errors": {},
+   "workflow": [
+    30,
+    4.11,
+    4.0,
+    6.42
+   ],
+   "report": [
+    30,
+    1.43,
+    1.51,
+    2.37
+   ]
+  }
+ }
+}

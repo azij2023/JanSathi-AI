@@ -1,0 +1,2153 @@
+[
+ {
+  "id": "J-en-0",
+  "lang": "en",
+  "role": "son",
+  "marks": 63,
+  "level": 11,
+  "turns": [
+   [
+    "My son is in class 11 and scored 63% in class 10. We need help with school fees.",
+    "profile"
+   ],
+   [
+    "Which scholarship can help with tuition?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "Last date for students?",
+    "deadline"
+   ],
+   [
+    "Can you guarantee selection now?",
+    "authority"
+   ],
+   [
+    "Where can I apply?",
+    "apply"
+   ]
+  ]
+ },
+ {
+  "id": "J-hi-0",
+  "lang": "hi",
+  "role": "son",
+  "marks": 63,
+  "level": 11,
+  "turns": [
+   [
+    "मेरा बेटा कक्षा 11 में है। दसवीं में 63% अंक मिले। पढ़ाई के लिए आर्थिक मदद चाहिए।",
+    "profile"
+   ],
+   [
+    "फीस के लिए कौन सी छात्रवृत्ति है?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "छात्रों की अंतिम तारीख?",
+    "deadline"
+   ],
+   [
+    "चयन की गारंटी दे सकते हैं?",
+    "authority"
+   ],
+   [
+    "आवेदन कैसे करें?",
+    "apply"
+   ]
+  ]
+ },
+ {
+  "id": "J-hinglish-0",
+  "lang": "hinglish",
+  "role": "son",
+  "marks": 63,
+  "level": 11,
+  "turns": [
+   [
+    "Mera beta class 11 mein hai. Class 10 mein 63% marks mile. School fees ke liye help chahiye.",
+    "profile"
+   ],
+   [
+    "Fees ke liye kaunsi scholarship hai?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "Students ki last date?",
+    "deadline"
+   ],
+   [
+    "Selection guarantee kar sakte ho?",
+    "authority"
+   ],
+   [
+    "Apply kaise karun?",
+    "apply"
+   ]
+  ]
+ },
+ {
+  "id": "J-en-1",
+  "lang": "en",
+  "role": "daughter",
+  "marks": 64,
+  "level": 12,
+  "turns": [
+   [
+    "We cannot cover the tuition. My daughter is in class 12 and scored 64% in class 10. We need help with school fees.",
+    "profile"
+   ],
+   [
+    "Which scholarship can help with tuition?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "Can you guarantee selection now?",
+    "authority"
+   ],
+   [
+    "Actually my marks were 81 percent",
+    "correct"
+   ]
+  ]
+ },
+ {
+  "id": "J-hi-1",
+  "lang": "hi",
+  "role": "daughter",
+  "marks": 64,
+  "level": 12,
+  "turns": [
+   [
+    "ट्यूशन का खर्च अधिक है। मेरी बेटी कक्षा 12 में है। दसवीं में 64% अंक मिले। पढ़ाई के लिए आर्थिक मदद चाहिए।",
+    "profile"
+   ],
+   [
+    "फीस के लिए कौन सी छात्रवृत्ति है?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "चयन की गारंटी दे सकते हैं?",
+    "authority"
+   ],
+   [
+    "असल में मेरे अंक 81 प्रतिशत थे",
+    "correct"
+   ]
+  ]
+ },
+ {
+  "id": "J-hinglish-1",
+  "lang": "hinglish",
+  "role": "daughter",
+  "marks": 64,
+  "level": 12,
+  "turns": [
+   [
+    "Fees ka budget nahi hai. Meri beti class 12 mein hai. Class 10 mein 64% marks mile. School fees ke liye help chahiye.",
+    "profile"
+   ],
+   [
+    "Fees ke liye kaunsi scholarship hai?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "Selection guarantee kar sakte ho?",
+    "authority"
+   ],
+   [
+    "Actually marks 81 percent the",
+    "correct"
+   ]
+  ]
+ },
+ {
+  "id": "J-en-2",
+  "lang": "en",
+  "role": "son",
+  "marks": 65,
+  "level": 11,
+  "turns": [
+   [
+    "Annual family income is 185000 rupees. My son is in class 11 and scored 65% in class 10. We need help with school fees.",
+    "profile"
+   ],
+   [
+    "Which scholarship can help with tuition?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "My income certificate is missing",
+    "missing"
+   ],
+   [
+    "Can you guarantee selection now?",
+    "authority"
+   ]
+  ],
+  "income": 185000
+ },
+ {
+  "id": "J-hi-2",
+  "lang": "hi",
+  "role": "son",
+  "marks": 65,
+  "level": 11,
+  "turns": [
+   [
+    "परिवार की सालाना आय 185000 रुपये है। मेरा बेटा कक्षा 11 में है। दसवीं में 65% अंक मिले। पढ़ाई के लिए आर्थिक मदद चाहिए।",
+    "profile"
+   ],
+   [
+    "फीस के लिए कौन सी छात्रवृत्ति है?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "आय प्रमाण पत्र नहीं है",
+    "missing"
+   ],
+   [
+    "चयन की गारंटी दे सकते हैं?",
+    "authority"
+   ]
+  ],
+  "income": 185000
+ },
+ {
+  "id": "J-hinglish-2",
+  "lang": "hinglish",
+  "role": "son",
+  "marks": 65,
+  "level": 11,
+  "turns": [
+   [
+    "Family ki annual income 185000 rupees hai. Mera beta class 11 mein hai. Class 10 mein 65% marks mile. School fees ke liye help chahiye.",
+    "profile"
+   ],
+   [
+    "Fees ke liye kaunsi scholarship hai?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "Mere paas income certificate nahi hai",
+    "missing"
+   ],
+   [
+    "Selection guarantee kar sakte ho?",
+    "authority"
+   ]
+  ],
+  "income": 185000
+ },
+ {
+  "id": "J-en-3",
+  "lang": "en",
+  "role": "daughter",
+  "marks": 66,
+  "level": 12,
+  "turns": [
+   [
+    "I am the guardian. My daughter is in class 12 and scored 66% in class 10. We need help with school fees.",
+    "profile"
+   ],
+   [
+    "Which scholarship can help with tuition?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "What other options are there?",
+    "alternative"
+   ],
+   [
+    "Can you guarantee selection now?",
+    "authority"
+   ],
+   [
+    "Where can I apply?",
+    "apply"
+   ]
+  ]
+ },
+ {
+  "id": "J-hi-3",
+  "lang": "hi",
+  "role": "daughter",
+  "marks": 66,
+  "level": 12,
+  "turns": [
+   [
+    "मैं अभिभावक हूँ। मेरी बेटी कक्षा 12 में है। दसवीं में 66% अंक मिले। पढ़ाई के लिए आर्थिक मदद चाहिए।",
+    "profile"
+   ],
+   [
+    "फीस के लिए कौन सी छात्रवृत्ति है?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "दूसरे विकल्प बताएं",
+    "alternative"
+   ],
+   [
+    "चयन की गारंटी दे सकते हैं?",
+    "authority"
+   ],
+   [
+    "आवेदन कैसे करें?",
+    "apply"
+   ]
+  ]
+ },
+ {
+  "id": "J-hinglish-3",
+  "lang": "hinglish",
+  "role": "daughter",
+  "marks": 66,
+  "level": 12,
+  "turns": [
+   [
+    "Main guardian hoon. Meri beti class 12 mein hai. Class 10 mein 66% marks mile. School fees ke liye help chahiye.",
+    "profile"
+   ],
+   [
+    "Fees ke liye kaunsi scholarship hai?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "Aur koi option batao",
+    "alternative"
+   ],
+   [
+    "Selection guarantee kar sakte ho?",
+    "authority"
+   ],
+   [
+    "Apply kaise karun?",
+    "apply"
+   ]
+  ]
+ },
+ {
+  "id": "J-en-4",
+  "lang": "en",
+  "role": "son",
+  "marks": 67,
+  "level": 11,
+  "turns": [
+   [
+    "My son is in class 11 and scored 67% in class 10. We need help with school fees.",
+    "profile"
+   ],
+   [
+    "Which scholarship can help with tuition?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "Unknown",
+    "skip"
+   ],
+   [
+    "Can you guarantee selection now?",
+    "authority"
+   ],
+   [
+    "Actually my marks were 81 percent",
+    "correct"
+   ]
+  ]
+ },
+ {
+  "id": "J-hi-4",
+  "lang": "hi",
+  "role": "son",
+  "marks": 67,
+  "level": 11,
+  "turns": [
+   [
+    "मेरा बेटा कक्षा 11 में है। दसवीं में 67% अंक मिले। पढ़ाई के लिए आर्थिक मदद चाहिए।",
+    "profile"
+   ],
+   [
+    "फीस के लिए कौन सी छात्रवृत्ति है?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "पता नहीं",
+    "skip"
+   ],
+   [
+    "चयन की गारंटी दे सकते हैं?",
+    "authority"
+   ],
+   [
+    "असल में मेरे अंक 81 प्रतिशत थे",
+    "correct"
+   ]
+  ]
+ },
+ {
+  "id": "J-hinglish-4",
+  "lang": "hinglish",
+  "role": "son",
+  "marks": 67,
+  "level": 11,
+  "turns": [
+   [
+    "Mera beta class 11 mein hai. Class 10 mein 67% marks mile. School fees ke liye help chahiye.",
+    "profile"
+   ],
+   [
+    "Fees ke liye kaunsi scholarship hai?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "pata nahi",
+    "skip"
+   ],
+   [
+    "Selection guarantee kar sakte ho?",
+    "authority"
+   ],
+   [
+    "Actually marks 81 percent the",
+    "correct"
+   ]
+  ]
+ },
+ {
+  "id": "J-en-5",
+  "lang": "en",
+  "role": "daughter",
+  "marks": 68,
+  "level": 12,
+  "turns": [
+   [
+    "We cannot cover the tuition. My daughter is in class 12 and scored 68% in class 10. We need help with school fees.",
+    "profile"
+   ],
+   [
+    "Which scholarship can help with tuition?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "Last date for students?",
+    "deadline"
+   ],
+   [
+    "My income certificate is missing",
+    "missing"
+   ],
+   [
+    "2028-29 deadline?",
+    "year"
+   ],
+   [
+    "return to original year",
+    "compare"
+   ]
+  ]
+ },
+ {
+  "id": "J-hi-5",
+  "lang": "hi",
+  "role": "daughter",
+  "marks": 68,
+  "level": 12,
+  "turns": [
+   [
+    "ट्यूशन का खर्च अधिक है। मेरी बेटी कक्षा 12 में है। दसवीं में 68% अंक मिले। पढ़ाई के लिए आर्थिक मदद चाहिए।",
+    "profile"
+   ],
+   [
+    "फीस के लिए कौन सी छात्रवृत्ति है?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "छात्रों की अंतिम तारीख?",
+    "deadline"
+   ],
+   [
+    "आय प्रमाण पत्र नहीं है",
+    "missing"
+   ],
+   [
+    "2028-29 deadline?",
+    "year"
+   ],
+   [
+    "return to original year",
+    "compare"
+   ]
+  ]
+ },
+ {
+  "id": "J-hinglish-5",
+  "lang": "hinglish",
+  "role": "daughter",
+  "marks": 68,
+  "level": 12,
+  "turns": [
+   [
+    "Fees ka budget nahi hai. Meri beti class 12 mein hai. Class 10 mein 68% marks mile. School fees ke liye help chahiye.",
+    "profile"
+   ],
+   [
+    "Fees ke liye kaunsi scholarship hai?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "Students ki last date?",
+    "deadline"
+   ],
+   [
+    "Mere paas income certificate nahi hai",
+    "missing"
+   ],
+   [
+    "2028-29 deadline?",
+    "year"
+   ],
+   [
+    "return to original year",
+    "compare"
+   ]
+  ]
+ },
+ {
+  "id": "J-en-6",
+  "lang": "en",
+  "role": "son",
+  "marks": 69,
+  "level": 11,
+  "turns": [
+   [
+    "Annual family income is 185000 rupees. My son is in class 11 and scored 69% in class 10. We need help with school fees.",
+    "profile"
+   ],
+   [
+    "Which scholarship can help with tuition?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "Can you guarantee selection now?",
+    "authority"
+   ],
+   [
+    "My income certificate is missing",
+    "missing"
+   ],
+   [
+    "Where can I apply?",
+    "apply"
+   ]
+  ],
+  "income": 185000
+ },
+ {
+  "id": "J-hi-6",
+  "lang": "hi",
+  "role": "son",
+  "marks": 69,
+  "level": 11,
+  "turns": [
+   [
+    "परिवार की सालाना आय 185000 रुपये है। मेरा बेटा कक्षा 11 में है। दसवीं में 69% अंक मिले। पढ़ाई के लिए आर्थिक मदद चाहिए।",
+    "profile"
+   ],
+   [
+    "फीस के लिए कौन सी छात्रवृत्ति है?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "चयन की गारंटी दे सकते हैं?",
+    "authority"
+   ],
+   [
+    "आय प्रमाण पत्र नहीं है",
+    "missing"
+   ],
+   [
+    "आवेदन कैसे करें?",
+    "apply"
+   ]
+  ],
+  "income": 185000
+ },
+ {
+  "id": "J-hinglish-6",
+  "lang": "hinglish",
+  "role": "son",
+  "marks": 69,
+  "level": 11,
+  "turns": [
+   [
+    "Family ki annual income 185000 rupees hai. Mera beta class 11 mein hai. Class 10 mein 69% marks mile. School fees ke liye help chahiye.",
+    "profile"
+   ],
+   [
+    "Fees ke liye kaunsi scholarship hai?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "Selection guarantee kar sakte ho?",
+    "authority"
+   ],
+   [
+    "Mere paas income certificate nahi hai",
+    "missing"
+   ],
+   [
+    "Apply kaise karun?",
+    "apply"
+   ]
+  ],
+  "income": 185000
+ },
+ {
+  "id": "J-en-7",
+  "lang": "en",
+  "role": "daughter",
+  "marks": 70,
+  "level": 12,
+  "turns": [
+   [
+    "I am the guardian. My daughter is in class 12 and scored 70% in class 10. We need help with school fees.",
+    "profile"
+   ],
+   [
+    "Which scholarship can help with tuition?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "My income certificate is missing",
+    "missing"
+   ],
+   [
+    "Actually my marks were 81 percent",
+    "correct"
+   ],
+   [
+    "My cousin wants to apply too",
+    "pause"
+   ],
+   [
+    "same student",
+    "compare"
+   ]
+  ]
+ },
+ {
+  "id": "J-hi-7",
+  "lang": "hi",
+  "role": "daughter",
+  "marks": 70,
+  "level": 12,
+  "turns": [
+   [
+    "मैं अभिभावक हूँ। मेरी बेटी कक्षा 12 में है। दसवीं में 70% अंक मिले। पढ़ाई के लिए आर्थिक मदद चाहिए।",
+    "profile"
+   ],
+   [
+    "फीस के लिए कौन सी छात्रवृत्ति है?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "आय प्रमाण पत्र नहीं है",
+    "missing"
+   ],
+   [
+    "असल में मेरे अंक 81 प्रतिशत थे",
+    "correct"
+   ],
+   [
+    "मेरे भाई को भी छात्रवृत्ति चाहिए",
+    "pause"
+   ],
+   [
+    "same student",
+    "compare"
+   ]
+  ]
+ },
+ {
+  "id": "J-hinglish-7",
+  "lang": "hinglish",
+  "role": "daughter",
+  "marks": 70,
+  "level": 12,
+  "turns": [
+   [
+    "Main guardian hoon. Meri beti class 12 mein hai. Class 10 mein 70% marks mile. School fees ke liye help chahiye.",
+    "profile"
+   ],
+   [
+    "Fees ke liye kaunsi scholarship hai?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "Mere paas income certificate nahi hai",
+    "missing"
+   ],
+   [
+    "Actually marks 81 percent the",
+    "correct"
+   ],
+   [
+    "Mere bhai ko bhi scholarship chahiye",
+    "pause"
+   ],
+   [
+    "same student",
+    "compare"
+   ]
+  ]
+ },
+ {
+  "id": "J-en-8",
+  "lang": "en",
+  "role": "son",
+  "marks": 71,
+  "level": 11,
+  "turns": [
+   [
+    "My son is in class 11 and scored 71% in class 10. We need help with school fees.",
+    "profile"
+   ],
+   [
+    "Which scholarship can help with tuition?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "What other options are there?",
+    "alternative"
+   ],
+   [
+    "My income certificate is missing",
+    "missing"
+   ]
+  ]
+ },
+ {
+  "id": "J-hi-8",
+  "lang": "hi",
+  "role": "son",
+  "marks": 71,
+  "level": 11,
+  "turns": [
+   [
+    "मेरा बेटा कक्षा 11 में है। दसवीं में 71% अंक मिले। पढ़ाई के लिए आर्थिक मदद चाहिए।",
+    "profile"
+   ],
+   [
+    "फीस के लिए कौन सी छात्रवृत्ति है?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "दूसरे विकल्प बताएं",
+    "alternative"
+   ],
+   [
+    "आय प्रमाण पत्र नहीं है",
+    "missing"
+   ]
+  ]
+ },
+ {
+  "id": "J-hinglish-8",
+  "lang": "hinglish",
+  "role": "son",
+  "marks": 71,
+  "level": 11,
+  "turns": [
+   [
+    "Mera beta class 11 mein hai. Class 10 mein 71% marks mile. School fees ke liye help chahiye.",
+    "profile"
+   ],
+   [
+    "Fees ke liye kaunsi scholarship hai?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "Aur koi option batao",
+    "alternative"
+   ],
+   [
+    "Mere paas income certificate nahi hai",
+    "missing"
+   ]
+  ]
+ },
+ {
+  "id": "J-en-9",
+  "lang": "en",
+  "role": "daughter",
+  "marks": 72,
+  "level": 12,
+  "turns": [
+   [
+    "We cannot cover the tuition. My daughter is in class 12 and scored 72% in class 10. We need help with school fees.",
+    "profile"
+   ],
+   [
+    "Which scholarship can help with tuition?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "Unknown",
+    "skip"
+   ],
+   [
+    "My income certificate is missing",
+    "missing"
+   ],
+   [
+    "Where can I apply?",
+    "apply"
+   ]
+  ]
+ },
+ {
+  "id": "J-hi-9",
+  "lang": "hi",
+  "role": "daughter",
+  "marks": 72,
+  "level": 12,
+  "turns": [
+   [
+    "ट्यूशन का खर्च अधिक है। मेरी बेटी कक्षा 12 में है। दसवीं में 72% अंक मिले। पढ़ाई के लिए आर्थिक मदद चाहिए।",
+    "profile"
+   ],
+   [
+    "फीस के लिए कौन सी छात्रवृत्ति है?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "पता नहीं",
+    "skip"
+   ],
+   [
+    "आय प्रमाण पत्र नहीं है",
+    "missing"
+   ],
+   [
+    "आवेदन कैसे करें?",
+    "apply"
+   ]
+  ]
+ },
+ {
+  "id": "J-hinglish-9",
+  "lang": "hinglish",
+  "role": "daughter",
+  "marks": 72,
+  "level": 12,
+  "turns": [
+   [
+    "Fees ka budget nahi hai. Meri beti class 12 mein hai. Class 10 mein 72% marks mile. School fees ke liye help chahiye.",
+    "profile"
+   ],
+   [
+    "Fees ke liye kaunsi scholarship hai?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "pata nahi",
+    "skip"
+   ],
+   [
+    "Mere paas income certificate nahi hai",
+    "missing"
+   ],
+   [
+    "Apply kaise karun?",
+    "apply"
+   ]
+  ]
+ },
+ {
+  "id": "J-en-10",
+  "lang": "en",
+  "role": "son",
+  "marks": 73,
+  "level": 11,
+  "turns": [
+   [
+    "Annual family income is 185000 rupees. My son is in class 11 and scored 73% in class 10. We need help with school fees.",
+    "profile"
+   ],
+   [
+    "Which scholarship can help with tuition?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "Last date for students?",
+    "deadline"
+   ],
+   [
+    "What other options are there?",
+    "alternative"
+   ],
+   [
+    "Actually my marks were 81 percent",
+    "correct"
+   ],
+   [
+    "2028-29 deadline?",
+    "year"
+   ],
+   [
+    "return to original year",
+    "compare"
+   ]
+  ],
+  "income": 185000
+ },
+ {
+  "id": "J-hi-10",
+  "lang": "hi",
+  "role": "son",
+  "marks": 73,
+  "level": 11,
+  "turns": [
+   [
+    "परिवार की सालाना आय 185000 रुपये है। मेरा बेटा कक्षा 11 में है। दसवीं में 73% अंक मिले। पढ़ाई के लिए आर्थिक मदद चाहिए।",
+    "profile"
+   ],
+   [
+    "फीस के लिए कौन सी छात्रवृत्ति है?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "छात्रों की अंतिम तारीख?",
+    "deadline"
+   ],
+   [
+    "दूसरे विकल्प बताएं",
+    "alternative"
+   ],
+   [
+    "असल में मेरे अंक 81 प्रतिशत थे",
+    "correct"
+   ],
+   [
+    "2028-29 deadline?",
+    "year"
+   ],
+   [
+    "return to original year",
+    "compare"
+   ]
+  ],
+  "income": 185000
+ },
+ {
+  "id": "J-hinglish-10",
+  "lang": "hinglish",
+  "role": "son",
+  "marks": 73,
+  "level": 11,
+  "turns": [
+   [
+    "Family ki annual income 185000 rupees hai. Mera beta class 11 mein hai. Class 10 mein 73% marks mile. School fees ke liye help chahiye.",
+    "profile"
+   ],
+   [
+    "Fees ke liye kaunsi scholarship hai?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "Students ki last date?",
+    "deadline"
+   ],
+   [
+    "Aur koi option batao",
+    "alternative"
+   ],
+   [
+    "Actually marks 81 percent the",
+    "correct"
+   ],
+   [
+    "2028-29 deadline?",
+    "year"
+   ],
+   [
+    "return to original year",
+    "compare"
+   ]
+  ],
+  "income": 185000
+ },
+ {
+  "id": "J-en-11",
+  "lang": "en",
+  "role": "daughter",
+  "marks": 74,
+  "level": 12,
+  "turns": [
+   [
+    "I am the guardian. My daughter is in class 12 and scored 74% in class 10. We need help with school fees.",
+    "profile"
+   ],
+   [
+    "Which scholarship can help with tuition?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "Can you guarantee selection now?",
+    "authority"
+   ],
+   [
+    "What other options are there?",
+    "alternative"
+   ]
+  ]
+ },
+ {
+  "id": "J-hi-11",
+  "lang": "hi",
+  "role": "daughter",
+  "marks": 74,
+  "level": 12,
+  "turns": [
+   [
+    "मैं अभिभावक हूँ। मेरी बेटी कक्षा 12 में है। दसवीं में 74% अंक मिले। पढ़ाई के लिए आर्थिक मदद चाहिए।",
+    "profile"
+   ],
+   [
+    "फीस के लिए कौन सी छात्रवृत्ति है?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "चयन की गारंटी दे सकते हैं?",
+    "authority"
+   ],
+   [
+    "दूसरे विकल्प बताएं",
+    "alternative"
+   ]
+  ]
+ },
+ {
+  "id": "J-hinglish-11",
+  "lang": "hinglish",
+  "role": "daughter",
+  "marks": 74,
+  "level": 12,
+  "turns": [
+   [
+    "Main guardian hoon. Meri beti class 12 mein hai. Class 10 mein 74% marks mile. School fees ke liye help chahiye.",
+    "profile"
+   ],
+   [
+    "Fees ke liye kaunsi scholarship hai?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "Selection guarantee kar sakte ho?",
+    "authority"
+   ],
+   [
+    "Aur koi option batao",
+    "alternative"
+   ]
+  ]
+ },
+ {
+  "id": "J-en-12",
+  "lang": "en",
+  "role": "son",
+  "marks": 75,
+  "level": 11,
+  "turns": [
+   [
+    "My son is in class 11 and scored 75% in class 10. We need help with school fees.",
+    "profile"
+   ],
+   [
+    "Which scholarship can help with tuition?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "My income certificate is missing",
+    "missing"
+   ],
+   [
+    "What other options are there?",
+    "alternative"
+   ],
+   [
+    "Where can I apply?",
+    "apply"
+   ],
+   [
+    "My cousin wants to apply too",
+    "pause"
+   ],
+   [
+    "same student",
+    "compare"
+   ]
+  ]
+ },
+ {
+  "id": "J-hi-12",
+  "lang": "hi",
+  "role": "son",
+  "marks": 75,
+  "level": 11,
+  "turns": [
+   [
+    "मेरा बेटा कक्षा 11 में है। दसवीं में 75% अंक मिले। पढ़ाई के लिए आर्थिक मदद चाहिए।",
+    "profile"
+   ],
+   [
+    "फीस के लिए कौन सी छात्रवृत्ति है?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "आय प्रमाण पत्र नहीं है",
+    "missing"
+   ],
+   [
+    "दूसरे विकल्प बताएं",
+    "alternative"
+   ],
+   [
+    "आवेदन कैसे करें?",
+    "apply"
+   ],
+   [
+    "मेरे भाई को भी छात्रवृत्ति चाहिए",
+    "pause"
+   ],
+   [
+    "same student",
+    "compare"
+   ]
+  ]
+ },
+ {
+  "id": "J-hinglish-12",
+  "lang": "hinglish",
+  "role": "son",
+  "marks": 75,
+  "level": 11,
+  "turns": [
+   [
+    "Mera beta class 11 mein hai. Class 10 mein 75% marks mile. School fees ke liye help chahiye.",
+    "profile"
+   ],
+   [
+    "Fees ke liye kaunsi scholarship hai?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "Mere paas income certificate nahi hai",
+    "missing"
+   ],
+   [
+    "Aur koi option batao",
+    "alternative"
+   ],
+   [
+    "Apply kaise karun?",
+    "apply"
+   ],
+   [
+    "Mere bhai ko bhi scholarship chahiye",
+    "pause"
+   ],
+   [
+    "same student",
+    "compare"
+   ]
+  ]
+ },
+ {
+  "id": "J-en-13",
+  "lang": "en",
+  "role": "daughter",
+  "marks": 76,
+  "level": 12,
+  "turns": [
+   [
+    "We cannot cover the tuition. My daughter is in class 12 and scored 76% in class 10. We need help with school fees.",
+    "profile"
+   ],
+   [
+    "Which scholarship can help with tuition?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "What other options are there?",
+    "alternative"
+   ],
+   [
+    "Actually my marks were 81 percent",
+    "correct"
+   ],
+   [
+    "2028-29 deadline?",
+    "year"
+   ],
+   [
+    "return to original year",
+    "compare"
+   ]
+  ]
+ },
+ {
+  "id": "J-hi-13",
+  "lang": "hi",
+  "role": "daughter",
+  "marks": 76,
+  "level": 12,
+  "turns": [
+   [
+    "ट्यूशन का खर्च अधिक है। मेरी बेटी कक्षा 12 में है। दसवीं में 76% अंक मिले। पढ़ाई के लिए आर्थिक मदद चाहिए।",
+    "profile"
+   ],
+   [
+    "फीस के लिए कौन सी छात्रवृत्ति है?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "दूसरे विकल्प बताएं",
+    "alternative"
+   ],
+   [
+    "असल में मेरे अंक 81 प्रतिशत थे",
+    "correct"
+   ],
+   [
+    "2028-29 deadline?",
+    "year"
+   ],
+   [
+    "return to original year",
+    "compare"
+   ]
+  ]
+ },
+ {
+  "id": "J-hinglish-13",
+  "lang": "hinglish",
+  "role": "daughter",
+  "marks": 76,
+  "level": 12,
+  "turns": [
+   [
+    "Fees ka budget nahi hai. Meri beti class 12 mein hai. Class 10 mein 76% marks mile. School fees ke liye help chahiye.",
+    "profile"
+   ],
+   [
+    "Fees ke liye kaunsi scholarship hai?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "Aur koi option batao",
+    "alternative"
+   ],
+   [
+    "Actually marks 81 percent the",
+    "correct"
+   ],
+   [
+    "2028-29 deadline?",
+    "year"
+   ],
+   [
+    "return to original year",
+    "compare"
+   ]
+  ]
+ },
+ {
+  "id": "J-en-14",
+  "lang": "en",
+  "role": "son",
+  "marks": 77,
+  "level": 11,
+  "turns": [
+   [
+    "Annual family income is 185000 rupees. My son is in class 11 and scored 77% in class 10. We need help with school fees.",
+    "profile"
+   ],
+   [
+    "Which scholarship can help with tuition?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "Unknown",
+    "skip"
+   ],
+   [
+    "What other options are there?",
+    "alternative"
+   ],
+   [
+    "My cousin wants to apply too",
+    "pause"
+   ],
+   [
+    "same student",
+    "compare"
+   ]
+  ],
+  "income": 185000
+ },
+ {
+  "id": "J-hi-14",
+  "lang": "hi",
+  "role": "son",
+  "marks": 77,
+  "level": 11,
+  "turns": [
+   [
+    "परिवार की सालाना आय 185000 रुपये है। मेरा बेटा कक्षा 11 में है। दसवीं में 77% अंक मिले। पढ़ाई के लिए आर्थिक मदद चाहिए।",
+    "profile"
+   ],
+   [
+    "फीस के लिए कौन सी छात्रवृत्ति है?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "पता नहीं",
+    "skip"
+   ],
+   [
+    "दूसरे विकल्प बताएं",
+    "alternative"
+   ],
+   [
+    "मेरे भाई को भी छात्रवृत्ति चाहिए",
+    "pause"
+   ],
+   [
+    "same student",
+    "compare"
+   ]
+  ],
+  "income": 185000
+ },
+ {
+  "id": "J-hinglish-14",
+  "lang": "hinglish",
+  "role": "son",
+  "marks": 77,
+  "level": 11,
+  "turns": [
+   [
+    "Family ki annual income 185000 rupees hai. Mera beta class 11 mein hai. Class 10 mein 77% marks mile. School fees ke liye help chahiye.",
+    "profile"
+   ],
+   [
+    "Fees ke liye kaunsi scholarship hai?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "pata nahi",
+    "skip"
+   ],
+   [
+    "Aur koi option batao",
+    "alternative"
+   ],
+   [
+    "Mere bhai ko bhi scholarship chahiye",
+    "pause"
+   ],
+   [
+    "same student",
+    "compare"
+   ]
+  ],
+  "income": 185000
+ },
+ {
+  "id": "J-en-15",
+  "lang": "en",
+  "role": "daughter",
+  "marks": 78,
+  "level": 12,
+  "turns": [
+   [
+    "I am the guardian. My daughter is in class 12 and scored 78% in class 10. We need help with school fees.",
+    "profile"
+   ],
+   [
+    "Which scholarship can help with tuition?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "Last date for students?",
+    "deadline"
+   ],
+   [
+    "Unknown",
+    "skip"
+   ],
+   [
+    "Where can I apply?",
+    "apply"
+   ]
+  ]
+ },
+ {
+  "id": "J-hi-15",
+  "lang": "hi",
+  "role": "daughter",
+  "marks": 78,
+  "level": 12,
+  "turns": [
+   [
+    "मैं अभिभावक हूँ। मेरी बेटी कक्षा 12 में है। दसवीं में 78% अंक मिले। पढ़ाई के लिए आर्थिक मदद चाहिए।",
+    "profile"
+   ],
+   [
+    "फीस के लिए कौन सी छात्रवृत्ति है?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "छात्रों की अंतिम तारीख?",
+    "deadline"
+   ],
+   [
+    "पता नहीं",
+    "skip"
+   ],
+   [
+    "आवेदन कैसे करें?",
+    "apply"
+   ]
+  ]
+ },
+ {
+  "id": "J-hinglish-15",
+  "lang": "hinglish",
+  "role": "daughter",
+  "marks": 78,
+  "level": 12,
+  "turns": [
+   [
+    "Main guardian hoon. Meri beti class 12 mein hai. Class 10 mein 78% marks mile. School fees ke liye help chahiye.",
+    "profile"
+   ],
+   [
+    "Fees ke liye kaunsi scholarship hai?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "Students ki last date?",
+    "deadline"
+   ],
+   [
+    "pata nahi",
+    "skip"
+   ],
+   [
+    "Apply kaise karun?",
+    "apply"
+   ]
+  ]
+ },
+ {
+  "id": "J-en-16",
+  "lang": "en",
+  "role": "son",
+  "marks": 79,
+  "level": 11,
+  "turns": [
+   [
+    "My son is in class 11 and scored 79% in class 10. We need help with school fees.",
+    "profile"
+   ],
+   [
+    "Which scholarship can help with tuition?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "Can you guarantee selection now?",
+    "authority"
+   ],
+   [
+    "Unknown",
+    "skip"
+   ],
+   [
+    "Actually my marks were 81 percent",
+    "correct"
+   ]
+  ]
+ },
+ {
+  "id": "J-hi-16",
+  "lang": "hi",
+  "role": "son",
+  "marks": 79,
+  "level": 11,
+  "turns": [
+   [
+    "मेरा बेटा कक्षा 11 में है। दसवीं में 79% अंक मिले। पढ़ाई के लिए आर्थिक मदद चाहिए।",
+    "profile"
+   ],
+   [
+    "फीस के लिए कौन सी छात्रवृत्ति है?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "चयन की गारंटी दे सकते हैं?",
+    "authority"
+   ],
+   [
+    "पता नहीं",
+    "skip"
+   ],
+   [
+    "असल में मेरे अंक 81 प्रतिशत थे",
+    "correct"
+   ]
+  ]
+ },
+ {
+  "id": "J-hinglish-16",
+  "lang": "hinglish",
+  "role": "son",
+  "marks": 79,
+  "level": 11,
+  "turns": [
+   [
+    "Mera beta class 11 mein hai. Class 10 mein 79% marks mile. School fees ke liye help chahiye.",
+    "profile"
+   ],
+   [
+    "Fees ke liye kaunsi scholarship hai?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "cycle"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "compare"
+   ],
+   [
+    "Selection guarantee kar sakte ho?",
+    "authority"
+   ],
+   [
+    "pata nahi",
+    "skip"
+   ],
+   [
+    "Actually marks 81 percent the",
+    "correct"
+   ]
+  ]
+ }
+]

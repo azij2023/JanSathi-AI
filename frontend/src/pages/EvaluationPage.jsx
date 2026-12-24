@@ -20,6 +20,13 @@ function PublicScholarship() {
   const state = useResource('public-scholarship')
   return <Resource state={state}>{result => <section className="ev-box">
     <h2>Public scholarship preparation</h2>
+    <h3>Step 19.8 · Public reliability</h3>
+    <p>32 of 51 journeys passed every turn, up from 24. Final answers alone passed in 35.
+      Marks corrections and Hindi requests for alternatives still need work.</p>
+    <p>Both versions passed 90 of 90 held cases across three template families.
+      Same-author synthetic evaluation · zero independent reviews · separate from the 40 known regressions.</p>
+    <p>Organizer readiness remains blocked without an approved pack.
+      See docs/step19-8 for the frozen scoring rules and failures.</p>
     <p>Catalog {result.catalog} · {result.academic_year} · current application status unverified</p>
     <p>One reviewed public scheme. Zero organizer-approved packs in the checkout.</p>
     <h3>Pre-implementation follow-up prompts</h3>

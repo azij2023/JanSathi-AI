@@ -108,7 +108,12 @@ def initialize(t: Turn):
 
 async def extract(t, generator):
     pending_income = t.pending_field == "income_amount"
-    result = await generator(t.current_message, t.preferred_language)
+    message = t.current_message
+    if not t.development and scholarships.catalog.enabled() and not t.collected_facts:
+        # A speaker identifying their role is not volunteering a second applicant.
+        message = re.sub(r"^(?:i am (?:a |the )?guardian|main guardian hoon|मैं अभिभावक हूँ)[.,।]\s*"
+                         r"(?=my (?:son|daughter)\b|mer[ai] bet[ai]\b|मेरी बेटी|मेरा बेटा)", "", message, flags=re.I)
+    result = await generator(message, t.preferred_language)
     a = result.analysis
     t.current_intent, t.current_stage = a.intent, result.current_stage
     t.assistant_response = a.citizen_response

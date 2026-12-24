@@ -34,3 +34,7 @@ The nullable .4 release is public only. Self-reported validity lives in the exis
 ## Replaying the known citizen audit
 
 Follow the [isolated regression procedure](pre19-8-audit/README.md). Use public mode on loopback with a disposable database. Keep the organizer and demo boundaries intact. A saved case must still belong to the current owner and scope. Recheck the catalog on resume. A paused case exposes only the clarification in the active report. The original facts remain available for explicit continuation. Interface language remains independently selected.
+
+## Step 19.8 · Reliability and generalization
+
+Keep local-only processing enabled. The [Step 19.8 checks](step19-8/README.md#reproduction) require disposable state. Public mode cannot supply competition evidence.

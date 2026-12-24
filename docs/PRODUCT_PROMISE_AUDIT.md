@@ -20,3 +20,7 @@ The [F.1 replay](step19-7f1/README.md) supports a possible historical pathway an
 ## Step 19.7F.2 · Contextual follow-ups
 
 Document timing and possession are independent self-reports. An expiry tomorrow establishes neither possession nor an official validity period. F.2 uses synthetic text, fixed cases and simulated microphones. The evaluator scores selected final state fields and projection consistency. It cannot establish general speech accuracy, legal eligibility or comprehensive protection against ambiguous phrasing. [Evidence](step19-7f2/README.md)
+
+## Step 19.8 · Reliability and generalization
+
+The [requirement evidence table](step19-8/README.md#evidence-by-requirement) separates citizen preparation, development-only demonstrations and organizer blockers. No approved organizer pack or independent review.

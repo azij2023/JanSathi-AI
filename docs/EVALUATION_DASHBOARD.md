@@ -156,3 +156,7 @@ The citizen preparation panel compares paired fact sets, conflict agreement, hel
 ## Development import recovery
 
 If Graph or Analytics fails, check module requests for HTTP 504 Outdated Optimize Dep. Stop only the project's Vite instance. Restart it with `npm.cmd --prefix frontend run dev -- --host 127.0.0.1 --port 5173 --strictPort --force`, reload, expand relationships and toggle latency. Repeat after a normal restart. Keep the lockfile and installed dependencies. [Audit evidence](pre19-8-audit/README.md) distinguishes this development failure from production route guards.
+
+## Step 19.8 · Reliability and generalization
+
+Overview now reports the strict journey and endpoint counts separately. [Step 19.8](step19-8/README.md) explains the same-author split, exposure and limitations.

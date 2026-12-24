@@ -484,3 +484,7 @@ The default competition mode requires organizer-approved information for scheme 
 ## Pre-19.8 citizen audit repair
 
 See the [known-case comparison and offline reproduction guide](docs/pre19-8-audit/README.md). The public assistant pauses comparisons on a possible student change or an unsupported year inquiry. The original case can be resumed. Reviewed 2025-26 rules remain historical. This repair adds no scheme, model or deployment.
+
+## Step 19.8 · Reliability and generalization
+
+The [Step 19.8 reliability report](docs/step19-8/README.md) records 32/51 complete synthetic journeys and 35/51 successful endpoints. Public preparation needs supervision. Organizer delivery remains blocked.
