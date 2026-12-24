@@ -84,7 +84,7 @@ def build_case_file(state: Session, language: Language | None = None, *, revisio
         meta.citizen_mode = "public" if public_scholarships.enabled() else "competition"
         pack = public_scholarships.available()
         meta.catalog_version = pack.version if pack else None
-    if not development and (state.public_switch or state.public_inquiry):
+    if not development and (state.public_switch or state.public_inquiry or state.marks_stage):
         from backend.workflow.scholarships import pause_message
         message = pause_message(state.model_copy(update={"preferred_language": lang}))
         paused = CaseFile(metadata=meta, citizen_information=[], missing_information=[],

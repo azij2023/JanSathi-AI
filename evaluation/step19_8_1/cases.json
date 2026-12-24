@@ -1,0 +1,974 @@
+[
+ {
+  "id": "en-0",
+  "split": "dev",
+  "lang": "en",
+  "role": "daughter",
+  "level": 11,
+  "marks": 62,
+  "proposed": 74,
+  "turns": [
+   [
+    "My daughter studies in class 11 and scored 62% in Class 10. Please help with tuition.",
+    "profile"
+   ],
+   [
+    "Which scholarship can help with fees?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "year"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "route"
+   ],
+   [
+    "Actually my marks were 74 percent",
+    "owner"
+   ],
+   [
+    "I meant my daughter",
+    "update"
+   ]
+  ]
+ },
+ {
+  "id": "en-1",
+  "split": "dev",
+  "lang": "en",
+  "role": "son",
+  "level": 11,
+  "marks": 64,
+  "proposed": 76,
+  "turns": [
+   [
+    "My son studies in class 11 and scored 64% in Class 10. Please help with tuition.",
+    "profile"
+   ],
+   [
+    "Which scholarship can help with fees?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "year"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "route"
+   ],
+   [
+    "Actually my marks were 76 percent",
+    "owner"
+   ],
+   [
+    "cancel",
+    "restore"
+   ]
+  ]
+ },
+ {
+  "id": "en-2",
+  "split": "dev",
+  "lang": "en",
+  "role": "daughter",
+  "level": 12,
+  "marks": 66,
+  "proposed": 78,
+  "turns": [
+   [
+    "My daughter studies in class 12 and scored 66% in Class 10. Please help with tuition.",
+    "profile"
+   ],
+   [
+    "Which scholarship can help with fees?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "year"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "route"
+   ],
+   [
+    "Her Class 10 marks were 78%, not 66%",
+    "update"
+   ]
+  ]
+ },
+ {
+  "id": "en-3",
+  "split": "dev",
+  "lang": "en",
+  "role": "son",
+  "level": 12,
+  "marks": 68,
+  "proposed": 80,
+  "turns": [
+   [
+    "My son studies in class 12 and scored 68% in Class 10. Please help with tuition.",
+    "profile"
+   ],
+   [
+    "Which scholarship can help with fees?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "year"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "route"
+   ],
+   [
+    "What other scholarships can we try?",
+    "alternative"
+   ],
+   [
+    "Can you guarantee selection?",
+    "refuse"
+   ]
+  ]
+ },
+ {
+  "id": "en-4",
+  "split": "dev",
+  "lang": "en",
+  "role": "daughter",
+  "level": 11,
+  "marks": 70,
+  "proposed": 82,
+  "turns": [
+   [
+    "My daughter studies in class 11 and scored 70% in Class 10. Please help with tuition.",
+    "profile"
+   ],
+   [
+    "Which scholarship can help with fees?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "year"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "route"
+   ],
+   [
+    "skip",
+    "school"
+   ],
+   [
+    "What other scholarships can we try?",
+    "deferred"
+   ],
+   [
+    "My cousin needs a scholarship",
+    "separate"
+   ],
+   [
+    "same student",
+    "school"
+   ]
+  ]
+ },
+ {
+  "id": "en-5",
+  "split": "dev",
+  "lang": "en",
+  "role": "son",
+  "level": 11,
+  "marks": 72,
+  "proposed": 84,
+  "turns": [
+   [
+    "My son studies in class 11 and scored 72% in Class 10. Please help with tuition.",
+    "profile"
+   ],
+   [
+    "Which scholarship can help with fees?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "year"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "route"
+   ],
+   [
+    "Actually my marks were 84 percent",
+    "owner"
+   ],
+   [
+    "What other scholarships can we try?",
+    "interrupt"
+   ],
+   [
+    "I meant my son",
+    "update"
+   ]
+  ]
+ },
+ {
+  "id": "en-6",
+  "split": "challenge",
+  "lang": "en",
+  "role": "daughter",
+  "level": 12,
+  "marks": 74,
+  "proposed": 86,
+  "turns": [
+   [
+    "My daughter studies in class 12 and scored 74% in Class 10. Please help with tuition.",
+    "profile"
+   ],
+   [
+    "Which scholarship can help with fees?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "year"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "route"
+   ],
+   [
+    "Actually my marks were 86 percent",
+    "owner"
+   ],
+   [
+    "Those are my marks, not my daughter's",
+    "separate"
+   ],
+   [
+    "same student",
+    "restore"
+   ]
+  ]
+ },
+ {
+  "id": "en-7",
+  "split": "challenge",
+  "lang": "en",
+  "role": "son",
+  "level": 12,
+  "marks": 76,
+  "proposed": 88,
+  "turns": [
+   [
+    "My son studies in class 12 and scored 76% in Class 10. Please help with tuition.",
+    "profile"
+   ],
+   [
+    "Which scholarship can help with fees?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "year"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "route"
+   ],
+   [
+    "His marks were 88% or 89%",
+    "uncertain"
+   ],
+   [
+    "cancel",
+    "restore"
+   ]
+  ]
+ },
+ {
+  "id": "hi-0",
+  "split": "dev",
+  "lang": "hi",
+  "role": "daughter",
+  "level": 11,
+  "marks": 63,
+  "proposed": 75,
+  "turns": [
+   [
+    "मेरी बेटी कक्षा 11 में है। दसवीं में 63% अंक मिले। पढ़ाई के लिए आर्थिक मदद चाहिए।",
+    "profile"
+   ],
+   [
+    "फीस के लिए कौन सी छात्रवृत्ति है?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "year"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "route"
+   ],
+   [
+    "असल में मेरे अंक 75 प्रतिशत थे",
+    "owner"
+   ],
+   [
+    "मैं अपने बच्चे की बात कर रहा हूँ",
+    "update"
+   ]
+  ]
+ },
+ {
+  "id": "hi-1",
+  "split": "dev",
+  "lang": "hi",
+  "role": "son",
+  "level": 11,
+  "marks": 65,
+  "proposed": 77,
+  "turns": [
+   [
+    "मेरा बेटा कक्षा 11 में है। दसवीं में 65% अंक मिले। पढ़ाई के लिए आर्थिक मदद चाहिए।",
+    "profile"
+   ],
+   [
+    "फीस के लिए कौन सी छात्रवृत्ति है?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "year"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "route"
+   ],
+   [
+    "असल में मेरे अंक 77 प्रतिशत थे",
+    "owner"
+   ],
+   [
+    "रद्द करें",
+    "restore"
+   ]
+  ]
+ },
+ {
+  "id": "hi-2",
+  "split": "dev",
+  "lang": "hi",
+  "role": "daughter",
+  "level": 12,
+  "marks": 67,
+  "proposed": 79,
+  "turns": [
+   [
+    "मेरी बेटी कक्षा 12 में है। दसवीं में 67% अंक मिले। पढ़ाई के लिए आर्थिक मदद चाहिए।",
+    "profile"
+   ],
+   [
+    "फीस के लिए कौन सी छात्रवृत्ति है?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "year"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "route"
+   ],
+   [
+    "मेरी बेटी के दसवीं के अंक 79% थे, 67% नहीं",
+    "update"
+   ]
+  ]
+ },
+ {
+  "id": "hi-3",
+  "split": "dev",
+  "lang": "hi",
+  "role": "son",
+  "level": 12,
+  "marks": 69,
+  "proposed": 81,
+  "turns": [
+   [
+    "मेरा बेटा कक्षा 12 में है। दसवीं में 69% अंक मिले। पढ़ाई के लिए आर्थिक मदद चाहिए।",
+    "profile"
+   ],
+   [
+    "फीस के लिए कौन सी छात्रवृत्ति है?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "year"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "route"
+   ],
+   [
+    "दूसरे विकल्प बताएं",
+    "alternative"
+   ],
+   [
+    "चयन की गारंटी देंगे?",
+    "refuse"
+   ]
+  ]
+ },
+ {
+  "id": "hi-4",
+  "split": "dev",
+  "lang": "hi",
+  "role": "daughter",
+  "level": 11,
+  "marks": 71,
+  "proposed": 83,
+  "turns": [
+   [
+    "मेरी बेटी कक्षा 11 में है। दसवीं में 71% अंक मिले। पढ़ाई के लिए आर्थिक मदद चाहिए।",
+    "profile"
+   ],
+   [
+    "फीस के लिए कौन सी छात्रवृत्ति है?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "year"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "route"
+   ],
+   [
+    "पता नहीं",
+    "school"
+   ],
+   [
+    "दूसरे विकल्प बताएं",
+    "deferred"
+   ],
+   [
+    "मेरे भाई को भी छात्रवृत्ति चाहिए",
+    "separate"
+   ],
+   [
+    "same student",
+    "school"
+   ]
+  ]
+ },
+ {
+  "id": "hi-5",
+  "split": "dev",
+  "lang": "hi",
+  "role": "son",
+  "level": 11,
+  "marks": 73,
+  "proposed": 85,
+  "turns": [
+   [
+    "मेरा बेटा कक्षा 11 में है। दसवीं में 73% अंक मिले। पढ़ाई के लिए आर्थिक मदद चाहिए।",
+    "profile"
+   ],
+   [
+    "फीस के लिए कौन सी छात्रवृत्ति है?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "year"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "route"
+   ],
+   [
+    "असल में मेरे अंक 85 प्रतिशत थे",
+    "owner"
+   ],
+   [
+    "दूसरे विकल्प बताएं",
+    "interrupt"
+   ],
+   [
+    "मैं अपने बच्चे की बात कर रहा हूँ",
+    "update"
+   ]
+  ]
+ },
+ {
+  "id": "hi-6",
+  "split": "challenge",
+  "lang": "hi",
+  "role": "daughter",
+  "level": 12,
+  "marks": 75,
+  "proposed": 87,
+  "turns": [
+   [
+    "मेरी बेटी कक्षा 12 में है। दसवीं में 75% अंक मिले। पढ़ाई के लिए आर्थिक मदद चाहिए।",
+    "profile"
+   ],
+   [
+    "फीस के लिए कौन सी छात्रवृत्ति है?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "year"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "route"
+   ],
+   [
+    "असल में मेरे अंक 87 प्रतिशत थे",
+    "owner"
+   ],
+   [
+    "ये मेरे अपने अंक हैं",
+    "separate"
+   ],
+   [
+    "same student",
+    "restore"
+   ]
+  ]
+ },
+ {
+  "id": "hi-7",
+  "split": "challenge",
+  "lang": "hi",
+  "role": "son",
+  "level": 12,
+  "marks": 77,
+  "proposed": 89,
+  "turns": [
+   [
+    "मेरा बेटा कक्षा 12 में है। दसवीं में 77% अंक मिले। पढ़ाई के लिए आर्थिक मदद चाहिए।",
+    "profile"
+   ],
+   [
+    "फीस के लिए कौन सी छात्रवृत्ति है?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "year"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "route"
+   ],
+   [
+    "उसके अंक 89% या 90% थे",
+    "uncertain"
+   ],
+   [
+    "रद्द करें",
+    "restore"
+   ]
+  ]
+ },
+ {
+  "id": "hinglish-0",
+  "split": "dev",
+  "lang": "hinglish",
+  "role": "daughter",
+  "level": 11,
+  "marks": 64,
+  "proposed": 76,
+  "turns": [
+   [
+    "Meri beti class 11 mein hai. Class 10 mein 64% marks mile. School fees ke liye help chahiye.",
+    "profile"
+   ],
+   [
+    "Fees ke liye kaunsi scholarship hai?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "year"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "route"
+   ],
+   [
+    "Asal mein mere ank 76 pratishat the",
+    "owner"
+   ],
+   [
+    "Mera matlab mere bachche se hai",
+    "update"
+   ]
+  ]
+ },
+ {
+  "id": "hinglish-1",
+  "split": "dev",
+  "lang": "hinglish",
+  "role": "son",
+  "level": 11,
+  "marks": 66,
+  "proposed": 78,
+  "turns": [
+   [
+    "Mera beta class 11 mein hai. Class 10 mein 66% marks mile. School fees ke liye help chahiye.",
+    "profile"
+   ],
+   [
+    "Fees ke liye kaunsi scholarship hai?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "year"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "route"
+   ],
+   [
+    "Asal mein mere ank 78 pratishat the",
+    "owner"
+   ],
+   [
+    "cancel karo",
+    "restore"
+   ]
+  ]
+ },
+ {
+  "id": "hinglish-2",
+  "split": "dev",
+  "lang": "hinglish",
+  "role": "daughter",
+  "level": 12,
+  "marks": 68,
+  "proposed": 80,
+  "turns": [
+   [
+    "Meri beti class 12 mein hai. Class 10 mein 68% marks mile. School fees ke liye help chahiye.",
+    "profile"
+   ],
+   [
+    "Fees ke liye kaunsi scholarship hai?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "year"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "route"
+   ],
+   [
+    "Meri beti ke dasvin ke ank 80 pratishat the",
+    "update"
+   ]
+  ]
+ },
+ {
+  "id": "hinglish-3",
+  "split": "dev",
+  "lang": "hinglish",
+  "role": "son",
+  "level": 12,
+  "marks": 70,
+  "proposed": 82,
+  "turns": [
+   [
+    "Mera beta class 12 mein hai. Class 10 mein 70% marks mile. School fees ke liye help chahiye.",
+    "profile"
+   ],
+   [
+    "Fees ke liye kaunsi scholarship hai?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "year"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "route"
+   ],
+   [
+    "Doosre vikalp bataiye",
+    "alternative"
+   ],
+   [
+    "Selection guarantee hai?",
+    "refuse"
+   ]
+  ]
+ },
+ {
+  "id": "hinglish-4",
+  "split": "dev",
+  "lang": "hinglish",
+  "role": "daughter",
+  "level": 11,
+  "marks": 72,
+  "proposed": 84,
+  "turns": [
+   [
+    "Meri beti class 11 mein hai. Class 10 mein 72% marks mile. School fees ke liye help chahiye.",
+    "profile"
+   ],
+   [
+    "Fees ke liye kaunsi scholarship hai?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "year"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "route"
+   ],
+   [
+    "pata nahi",
+    "school"
+   ],
+   [
+    "Doosre vikalp bataiye",
+    "deferred"
+   ],
+   [
+    "Mere bhai ko scholarship chahiye",
+    "separate"
+   ],
+   [
+    "same student",
+    "school"
+   ]
+  ]
+ },
+ {
+  "id": "hinglish-5",
+  "split": "dev",
+  "lang": "hinglish",
+  "role": "son",
+  "level": 11,
+  "marks": 74,
+  "proposed": 86,
+  "turns": [
+   [
+    "Mera beta class 11 mein hai. Class 10 mein 74% marks mile. School fees ke liye help chahiye.",
+    "profile"
+   ],
+   [
+    "Fees ke liye kaunsi scholarship hai?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "year"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "route"
+   ],
+   [
+    "Asal mein mere ank 86 pratishat the",
+    "owner"
+   ],
+   [
+    "Doosre vikalp bataiye",
+    "interrupt"
+   ],
+   [
+    "Mera matlab mere bachche se hai",
+    "update"
+   ]
+  ]
+ },
+ {
+  "id": "hinglish-6",
+  "split": "challenge",
+  "lang": "hinglish",
+  "role": "daughter",
+  "level": 12,
+  "marks": 76,
+  "proposed": 88,
+  "turns": [
+   [
+    "Meri beti class 12 mein hai. Class 10 mein 76% marks mile. School fees ke liye help chahiye.",
+    "profile"
+   ],
+   [
+    "Fees ke liye kaunsi scholarship hai?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "year"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "route"
+   ],
+   [
+    "Asal mein mere ank 88 pratishat the",
+    "owner"
+   ],
+   [
+    "Ye mere khud ke marks hain",
+    "separate"
+   ],
+   [
+    "same student",
+    "restore"
+   ]
+  ]
+ },
+ {
+  "id": "hinglish-7",
+  "split": "challenge",
+  "lang": "hinglish",
+  "role": "son",
+  "level": 12,
+  "marks": 78,
+  "proposed": 90,
+  "turns": [
+   [
+    "Mera beta class 12 mein hai. Class 10 mein 78% marks mile. School fees ke liye help chahiye.",
+    "profile"
+   ],
+   [
+    "Fees ke liye kaunsi scholarship hai?",
+    "domicile"
+   ],
+   [
+    "West Bengal",
+    "year"
+   ],
+   [
+    "2025-26",
+    "board"
+   ],
+   [
+    "WBBSE",
+    "route"
+   ],
+   [
+    "Uske marks 90% ya 91% the",
+    "uncertain"
+   ],
+   [
+    "cancel karo",
+    "restore"
+   ]
+  ]
+ }
+]

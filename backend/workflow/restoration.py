@@ -96,7 +96,7 @@ def restore_workflow_state(state, development):
                   "expired": ("expired", "अवधि समाप्त", "expired")}
         summary += ". " + ", ".join(f"{name} ({local(t, *labels[status])})"
                                      for name, status in sorted(t.document_statuses.items()))
-    if not development and (t.public_switch or t.public_inquiry):
+    if not development and (t.public_switch or t.public_inquiry or t.marks_stage):
         t.pending_field, t.pending_question = scholarships.question(t)
         summary = scholarships.pause_message(t)
     if changed and not unavailable:

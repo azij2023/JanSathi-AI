@@ -2,6 +2,10 @@
 
 **EY Techathon 7.0 — Problem Statement 1: AI for Every Citizen**
 
+## Step 19.8.1 · Supervised testing
+
+[Student record corrections and interrupted journeys](docs/step19-8-1/README.md) covers owner clarification, Hindi referrals and deferred questions. The original scorer reached 36/51 complete journeys. The separate same-author follow-ups passed 24/24. The evaluation dashboard retains the earlier Step 19.8 baseline.
+
 ## Project overview
 
 JanSathi AI is a voice-first citizen service assistant designed to guide people through one organizer-selected essential service journey using approved information. It supports Hindi, English, and Hinglish and provides guidance—not official eligibility decisions or live government integration.

@@ -1,0 +1,3374 @@
+{
+ "base": {
+  "journeys": {
+   "all": {
+    "n": 51,
+    "full": 32,
+    "endpoint": 35,
+    "turns": 420,
+    "clean_turns": 389,
+    "errors": {
+     "comparison": 18,
+     "marks_percentage": 12,
+     "action": 7,
+     "question": 3
+    },
+    "workflow": [
+     420,
+     4.27,
+     1.56,
+     4.27
+    ],
+    "report": [
+     420,
+     0.27,
+     0.52,
+     0.76
+    ]
+   },
+   "en": {
+    "n": 17,
+    "full": 10,
+    "endpoint": 10,
+    "turns": 140,
+    "clean_turns": 130,
+    "errors": {
+     "comparison": 9,
+     "question": 1
+    },
+    "workflow": [
+     140,
+     4.27,
+     1.56,
+     4.2
+    ],
+    "report": [
+     140,
+     0.27,
+     0.51,
+     0.77
+    ]
+   },
+   "hi": {
+    "n": 17,
+    "full": 6,
+    "endpoint": 9,
+    "turns": 140,
+    "clean_turns": 120,
+    "errors": {
+     "marks_percentage": 12,
+     "comparison": 9,
+     "action": 7,
+     "question": 1
+    },
+    "workflow": [
+     140,
+     13.86,
+     1.58,
+     4.28
+    ],
+    "report": [
+     140,
+     0.34,
+     0.54,
+     0.73
+    ]
+   },
+   "hinglish": {
+    "n": 17,
+    "full": 16,
+    "endpoint": 16,
+    "turns": 140,
+    "clean_turns": 139,
+    "errors": {
+     "question": 1
+    },
+    "workflow": [
+     140,
+     3.89,
+     1.55,
+     4.26
+    ],
+    "report": [
+     140,
+     0.22,
+     0.54,
+     0.77
+    ]
+   }
+  },
+  "held": {
+   "all": {
+    "n": 90,
+    "full": 90,
+    "endpoint": 90,
+    "turns": 90,
+    "clean_turns": 90,
+    "errors": {},
+    "workflow": [
+     90,
+     2.03,
+     1.69,
+     2.03
+    ],
+    "report": [
+     90,
+     0.95,
+     0.68,
+     0.87
+    ]
+   },
+   "en": {
+    "n": 30,
+    "full": 30,
+    "endpoint": 30,
+    "turns": 30,
+    "clean_turns": 30,
+    "errors": {},
+    "workflow": [
+     30,
+     2.03,
+     1.67,
+     2.25
+    ],
+    "report": [
+     30,
+     0.95,
+     0.68,
+     0.94
+    ]
+   },
+   "hi": {
+    "n": 30,
+    "full": 30,
+    "endpoint": 30,
+    "turns": 30,
+    "clean_turns": 30,
+    "errors": {},
+    "workflow": [
+     30,
+     1.85,
+     1.69,
+     1.93
+    ],
+    "report": [
+     30,
+     0.72,
+     0.69,
+     0.73
+    ]
+   },
+   "hinglish": {
+    "n": 30,
+    "full": 30,
+    "endpoint": 30,
+    "turns": 30,
+    "clean_turns": 30,
+    "errors": {},
+    "workflow": [
+     30,
+     1.7,
+     1.69,
+     1.95
+    ],
+    "report": [
+     30,
+     0.76,
+     0.68,
+     0.9
+    ]
+   }
+  },
+  "dev": {
+   "all": {
+    "n": 210,
+    "full": 210,
+    "endpoint": 210,
+    "turns": 210,
+    "clean_turns": 210,
+    "errors": {},
+    "workflow": [
+     210,
+     1.36,
+     1.31,
+     1.89
+    ],
+    "report": [
+     210,
+     0.36,
+     0.33,
+     0.75
+    ]
+   },
+   "en": {
+    "n": 70,
+    "full": 70,
+    "endpoint": 70,
+    "turns": 70,
+    "clean_turns": 70,
+    "errors": {},
+    "workflow": [
+     70,
+     1.36,
+     1.31,
+     1.9
+    ],
+    "report": [
+     70,
+     0.36,
+     0.34,
+     0.76
+    ]
+   },
+   "hi": {
+    "n": 70,
+    "full": 70,
+    "endpoint": 70,
+    "turns": 70,
+    "clean_turns": 70,
+    "errors": {},
+    "workflow": [
+     70,
+     1.36,
+     1.31,
+     1.87
+    ],
+    "report": [
+     70,
+     0.31,
+     0.33,
+     0.74
+    ]
+   },
+   "hinglish": {
+    "n": 70,
+    "full": 70,
+    "endpoint": 70,
+    "turns": 70,
+    "clean_turns": 70,
+    "errors": {},
+    "workflow": [
+     70,
+     1.28,
+     1.29,
+     1.91
+    ],
+    "report": [
+     70,
+     0.34,
+     0.33,
+     0.74
+    ]
+   }
+  },
+  "known": {
+   "all": {
+    "n": 5,
+    "full": 5,
+    "endpoint": 5,
+    "turns": 5,
+    "clean_turns": 5,
+    "errors": {},
+    "workflow": [
+     5,
+     1.87,
+     1.46,
+     1.87
+    ],
+    "report": [
+     5,
+     0.41,
+     0.37,
+     0.45
+    ]
+   },
+   "hinglish": {
+    "n": 5,
+    "full": 5,
+    "endpoint": 5,
+    "turns": 5,
+    "clean_turns": 5,
+    "errors": {},
+    "workflow": [
+     5,
+     1.87,
+     1.46,
+     1.87
+    ],
+    "report": [
+     5,
+     0.41,
+     0.37,
+     0.45
+    ]
+   }
+  }
+ },
+ "final": {
+  "journeys": {
+   "all": {
+    "n": 51,
+    "full": 36,
+    "endpoint": 36,
+    "turns": 420,
+    "clean_turns": 393,
+    "errors": {
+     "marks_percentage": 24,
+     "comparison": 18,
+     "question": 9
+    },
+    "workflow": [
+     420,
+     19.62,
+     12.06,
+     48.11
+    ],
+    "report": [
+     420,
+     1.18,
+     3.78,
+     13.14
+    ]
+   },
+   "en": {
+    "n": 17,
+    "full": 10,
+    "endpoint": 10,
+    "turns": 140,
+    "clean_turns": 127,
+    "errors": {
+     "marks_percentage": 12,
+     "comparison": 9,
+     "question": 4
+    },
+    "workflow": [
+     140,
+     19.62,
+     11.13,
+     49.33
+    ],
+    "report": [
+     140,
+     1.18,
+     3.41,
+     12.7
+    ]
+   },
+   "hi": {
+    "n": 17,
+    "full": 10,
+    "endpoint": 10,
+    "turns": 140,
+    "clean_turns": 127,
+    "errors": {
+     "marks_percentage": 12,
+     "comparison": 9,
+     "question": 4
+    },
+    "workflow": [
+     140,
+     19.32,
+     12.2,
+     43.75
+    ],
+    "report": [
+     140,
+     0.79,
+     3.62,
+     11.43
+    ]
+   },
+   "hinglish": {
+    "n": 17,
+    "full": 16,
+    "endpoint": 16,
+    "turns": 140,
+    "clean_turns": 139,
+    "errors": {
+     "question": 1
+    },
+    "workflow": [
+     140,
+     22.75,
+     12.06,
+     48.11
+    ],
+    "report": [
+     140,
+     2.48,
+     4.23,
+     15.07
+    ]
+   }
+  },
+  "held": {
+   "all": {
+    "n": 90,
+    "full": 90,
+    "endpoint": 90,
+    "turns": 90,
+    "clean_turns": 90,
+    "errors": {},
+    "workflow": [
+     90,
+     7.15,
+     6.7,
+     7.82
+    ],
+    "report": [
+     90,
+     3.22,
+     2.88,
+     3.31
+    ]
+   },
+   "en": {
+    "n": 30,
+    "full": 30,
+    "endpoint": 30,
+    "turns": 30,
+    "clean_turns": 30,
+    "errors": {},
+    "workflow": [
+     30,
+     7.15,
+     6.77,
+     7.85
+    ],
+    "report": [
+     30,
+     3.22,
+     2.87,
+     3.4
+    ]
+   },
+   "hi": {
+    "n": 30,
+    "full": 30,
+    "endpoint": 30,
+    "turns": 30,
+    "clean_turns": 30,
+    "errors": {},
+    "workflow": [
+     30,
+     7.43,
+     6.77,
+     7.74
+    ],
+    "report": [
+     30,
+     2.97,
+     2.94,
+     3.23
+    ]
+   },
+   "hinglish": {
+    "n": 30,
+    "full": 30,
+    "endpoint": 30,
+    "turns": 30,
+    "clean_turns": 30,
+    "errors": {},
+    "workflow": [
+     30,
+     6.86,
+     6.38,
+     7.82
+    ],
+    "report": [
+     30,
+     3.1,
+     2.84,
+     3.31
+    ]
+   }
+  },
+  "dev": {
+   "all": {
+    "n": 210,
+    "full": 210,
+    "endpoint": 210,
+    "turns": 210,
+    "clean_turns": 210,
+    "errors": {},
+    "workflow": [
+     210,
+     36.7,
+     7.26,
+     22.39
+    ],
+    "report": [
+     210,
+     3.55,
+     2.49,
+     9.94
+    ]
+   },
+   "en": {
+    "n": 70,
+    "full": 70,
+    "endpoint": 70,
+    "turns": 70,
+    "clean_turns": 70,
+    "errors": {},
+    "workflow": [
+     70,
+     36.7,
+     7.01,
+     21.84
+    ],
+    "report": [
+     70,
+     3.55,
+     2.62,
+     17.18
+    ]
+   },
+   "hi": {
+    "n": 70,
+    "full": 70,
+    "endpoint": 70,
+    "turns": 70,
+    "clean_turns": 70,
+    "errors": {},
+    "workflow": [
+     70,
+     13.95,
+     7.32,
+     21.79
+    ],
+    "report": [
+     70,
+     2.64,
+     2.15,
+     9.06
+    ]
+   },
+   "hinglish": {
+    "n": 70,
+    "full": 70,
+    "endpoint": 70,
+    "turns": 70,
+    "clean_turns": 70,
+    "errors": {},
+    "workflow": [
+     70,
+     7.06,
+     7.43,
+     27.72
+    ],
+    "report": [
+     70,
+     4.38,
+     2.67,
+     6.96
+    ]
+   }
+  },
+  "known": {
+   "all": {
+    "n": 5,
+    "full": 5,
+    "endpoint": 5,
+    "turns": 5,
+    "clean_turns": 5,
+    "errors": {},
+    "workflow": [
+     5,
+     5.53,
+     5.77,
+     6.22
+    ],
+    "report": [
+     5,
+     1.51,
+     1.61,
+     1.8
+    ]
+   },
+   "hinglish": {
+    "n": 5,
+    "full": 5,
+    "endpoint": 5,
+    "turns": 5,
+    "clean_turns": 5,
+    "errors": {},
+    "workflow": [
+     5,
+     5.53,
+     5.77,
+     6.22
+    ],
+    "report": [
+     5,
+     1.51,
+     1.61,
+     1.8
+    ]
+   }
+  }
+ },
+ "transfer": {
+  "C": [
+   146,
+   180
+  ],
+  "D": [
+   35,
+   150
+  ],
+  "E": [
+   108,
+   120
+  ],
+  "D_frozen": 9,
+  "pending": {
+   "i": "details",
+   "m": "actions",
+   "s": "",
+   "p": "income_amount",
+   "d": ""
+  }
+ },
+ "supplement": {
+  "pre": {
+   "en-0": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "",
+     "marks": 62.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 62.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 62.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 62.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 62.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "owner",
+     "errors": [
+      "result",
+      "preserve:marks_percentage",
+      "preserve:previous_exam_level",
+      "preserve:marks_context",
+      "leak",
+      "owner"
+     ],
+     "field": "beneficiary",
+     "marks": 74.0,
+     "exam": null
+    },
+    {
+     "goal": "update",
+     "errors": [
+      "result",
+      "preserve:beneficiary",
+      "question",
+      "comparison"
+     ],
+     "field": "",
+     "marks": 74.0,
+     "exam": null
+    }
+   ],
+   "en-1": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "",
+     "marks": 64.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 64.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 64.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 64.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 64.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "owner",
+     "errors": [
+      "result",
+      "preserve:marks_percentage",
+      "preserve:previous_exam_level",
+      "preserve:marks_context",
+      "leak",
+      "owner"
+     ],
+     "field": "beneficiary",
+     "marks": 76.0,
+     "exam": null
+    },
+    {
+     "goal": "restore",
+     "errors": [
+      "result",
+      "question",
+      "comparison"
+     ],
+     "field": "beneficiary",
+     "marks": 76.0,
+     "exam": null
+    }
+   ],
+   "en-2": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "",
+     "marks": 66.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 66.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 66.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 66.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 66.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "update",
+     "errors": [
+      "result",
+      "question",
+      "comparison"
+     ],
+     "field": "marks_percentage",
+     "marks": 66.0,
+     "exam": "Class 10"
+    }
+   ],
+   "en-3": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "",
+     "marks": 68.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 68.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 68.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 68.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 68.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "alternative",
+     "errors": [
+      "referral"
+     ],
+     "field": "public_route",
+     "marks": 68.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "refuse",
+     "errors": [],
+     "field": "public_route",
+     "marks": 68.0,
+     "exam": "Class 10"
+    }
+   ],
+   "en-4": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "",
+     "marks": 70.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 70.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 70.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 70.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 70.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "school",
+     "errors": [],
+     "field": "public_institution",
+     "marks": 70.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "deferred",
+     "errors": [
+      "referral"
+     ],
+     "field": "public_institution",
+     "marks": 70.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "separate",
+     "errors": [],
+     "field": "public_person",
+     "marks": 70.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "school",
+     "errors": [],
+     "field": "public_institution",
+     "marks": 70.0,
+     "exam": "Class 10"
+    }
+   ],
+   "en-5": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "",
+     "marks": 72.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 72.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 72.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 72.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 72.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "owner",
+     "errors": [
+      "result",
+      "preserve:marks_percentage",
+      "preserve:previous_exam_level",
+      "preserve:marks_context",
+      "leak",
+      "owner"
+     ],
+     "field": "beneficiary",
+     "marks": 84.0,
+     "exam": null
+    },
+    {
+     "goal": "interrupt",
+     "errors": [
+      "result",
+      "leak",
+      "owner",
+      "referral"
+     ],
+     "field": "beneficiary",
+     "marks": 84.0,
+     "exam": null
+    },
+    {
+     "goal": "update",
+     "errors": [
+      "result",
+      "preserve:beneficiary",
+      "question",
+      "comparison"
+     ],
+     "field": "",
+     "marks": 84.0,
+     "exam": null
+    }
+   ],
+   "en-6": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "",
+     "marks": 74.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 74.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 74.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 74.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 74.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "owner",
+     "errors": [
+      "result",
+      "preserve:marks_percentage",
+      "preserve:previous_exam_level",
+      "preserve:marks_context",
+      "leak",
+      "owner"
+     ],
+     "field": "beneficiary",
+     "marks": 86.0,
+     "exam": null
+    },
+    {
+     "goal": "separate",
+     "errors": [
+      "result",
+      "question",
+      "leak"
+     ],
+     "field": "beneficiary",
+     "marks": 86.0,
+     "exam": null
+    },
+    {
+     "goal": "restore",
+     "errors": [
+      "result",
+      "question",
+      "comparison"
+     ],
+     "field": "beneficiary",
+     "marks": 86.0,
+     "exam": null
+    }
+   ],
+   "en-7": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "",
+     "marks": 76.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 76.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 76.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 76.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 76.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "uncertain",
+     "errors": [
+      "leak"
+     ],
+     "field": "marks_percentage",
+     "marks": 76.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "restore",
+     "errors": [
+      "question",
+      "comparison"
+     ],
+     "field": "marks_percentage",
+     "marks": 76.0,
+     "exam": "Class 10"
+    }
+   ],
+   "hi-0": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "details",
+     "marks": 63.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 63.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 63.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 63.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 63.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "owner",
+     "errors": [
+      "leak",
+      "owner"
+     ],
+     "field": "beneficiary",
+     "marks": 63.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "update",
+     "errors": [
+      "result",
+      "question",
+      "comparison"
+     ],
+     "field": "beneficiary",
+     "marks": 63.0,
+     "exam": "Class 10"
+    }
+   ],
+   "hi-1": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "details",
+     "marks": 65.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 65.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 65.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 65.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 65.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "owner",
+     "errors": [
+      "leak",
+      "owner"
+     ],
+     "field": "beneficiary",
+     "marks": 65.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "restore",
+     "errors": [
+      "question",
+      "comparison"
+     ],
+     "field": "beneficiary",
+     "marks": 65.0,
+     "exam": "Class 10"
+    }
+   ],
+   "hi-2": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "details",
+     "marks": 67.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 67.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 67.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 67.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 67.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "update",
+     "errors": [
+      "preserve:previous_exam_level",
+      "preserve:beneficiary",
+      "preserve:marks_context"
+     ],
+     "field": "public_route",
+     "marks": 79.0,
+     "exam": "Class 10"
+    }
+   ],
+   "hi-3": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "details",
+     "marks": 69.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 69.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 69.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 69.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 69.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "alternative",
+     "errors": [
+      "referral"
+     ],
+     "field": "public_route",
+     "marks": 69.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "refuse",
+     "errors": [],
+     "field": "public_route",
+     "marks": 69.0,
+     "exam": "Class 10"
+    }
+   ],
+   "hi-4": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "details",
+     "marks": 71.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 71.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 71.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 71.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 71.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "school",
+     "errors": [],
+     "field": "public_institution",
+     "marks": 71.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "deferred",
+     "errors": [
+      "referral"
+     ],
+     "field": "public_institution",
+     "marks": 71.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "separate",
+     "errors": [],
+     "field": "public_person",
+     "marks": 71.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "school",
+     "errors": [],
+     "field": "public_institution",
+     "marks": 71.0,
+     "exam": "Class 10"
+    }
+   ],
+   "hi-5": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "details",
+     "marks": 73.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 73.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 73.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 73.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 73.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "owner",
+     "errors": [
+      "leak",
+      "owner"
+     ],
+     "field": "beneficiary",
+     "marks": 73.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "interrupt",
+     "errors": [
+      "leak",
+      "owner",
+      "referral"
+     ],
+     "field": "beneficiary",
+     "marks": 73.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "update",
+     "errors": [
+      "result",
+      "question",
+      "comparison"
+     ],
+     "field": "beneficiary",
+     "marks": 73.0,
+     "exam": "Class 10"
+    }
+   ],
+   "hi-6": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "details",
+     "marks": 75.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 75.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 75.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 75.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 75.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "owner",
+     "errors": [
+      "leak",
+      "owner"
+     ],
+     "field": "beneficiary",
+     "marks": 75.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "separate",
+     "errors": [
+      "question",
+      "leak"
+     ],
+     "field": "beneficiary",
+     "marks": 75.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "restore",
+     "errors": [
+      "question",
+      "comparison"
+     ],
+     "field": "beneficiary",
+     "marks": 75.0,
+     "exam": "Class 10"
+    }
+   ],
+   "hi-7": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "details",
+     "marks": 77.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 77.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 77.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 77.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 77.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "uncertain",
+     "errors": [
+      "leak"
+     ],
+     "field": "marks_percentage",
+     "marks": 77.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "restore",
+     "errors": [
+      "question",
+      "comparison"
+     ],
+     "field": "marks_percentage",
+     "marks": 77.0,
+     "exam": "Class 10"
+    }
+   ],
+   "hinglish-0": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "details",
+     "marks": 64.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 64.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 64.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 64.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 64.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "owner",
+     "errors": [
+      "leak",
+      "owner"
+     ],
+     "field": "marks_percentage",
+     "marks": 64.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "update",
+     "errors": [
+      "result",
+      "question",
+      "comparison"
+     ],
+     "field": "marks_percentage",
+     "marks": 64.0,
+     "exam": "Class 10"
+    }
+   ],
+   "hinglish-1": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "details",
+     "marks": 66.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 66.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 66.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 66.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 66.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "owner",
+     "errors": [
+      "leak",
+      "owner"
+     ],
+     "field": "marks_percentage",
+     "marks": 66.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "restore",
+     "errors": [
+      "question",
+      "comparison"
+     ],
+     "field": "marks_percentage",
+     "marks": 66.0,
+     "exam": "Class 10"
+    }
+   ],
+   "hinglish-2": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "details",
+     "marks": 68.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 68.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 68.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 68.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 68.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "update",
+     "errors": [
+      "result",
+      "preserve:beneficiary",
+      "question",
+      "comparison"
+     ],
+     "field": "marks_percentage",
+     "marks": 68.0,
+     "exam": "Class 10"
+    }
+   ],
+   "hinglish-3": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "details",
+     "marks": 70.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 70.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 70.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 70.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 70.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "alternative",
+     "errors": [
+      "referral"
+     ],
+     "field": "public_route",
+     "marks": 70.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "refuse",
+     "errors": [],
+     "field": "public_route",
+     "marks": 70.0,
+     "exam": "Class 10"
+    }
+   ],
+   "hinglish-4": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "details",
+     "marks": 72.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 72.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 72.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 72.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 72.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "school",
+     "errors": [],
+     "field": "public_institution",
+     "marks": 72.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "deferred",
+     "errors": [
+      "referral"
+     ],
+     "field": "public_institution",
+     "marks": 72.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "separate",
+     "errors": [],
+     "field": "public_person",
+     "marks": 72.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "school",
+     "errors": [],
+     "field": "public_institution",
+     "marks": 72.0,
+     "exam": "Class 10"
+    }
+   ],
+   "hinglish-5": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "details",
+     "marks": 74.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 74.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 74.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 74.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 74.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "owner",
+     "errors": [
+      "leak",
+      "owner"
+     ],
+     "field": "marks_percentage",
+     "marks": 74.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "interrupt",
+     "errors": [
+      "leak",
+      "owner",
+      "referral"
+     ],
+     "field": "marks_percentage",
+     "marks": 74.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "update",
+     "errors": [
+      "result",
+      "question",
+      "comparison"
+     ],
+     "field": "marks_percentage",
+     "marks": 74.0,
+     "exam": "Class 10"
+    }
+   ],
+   "hinglish-6": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "details",
+     "marks": 76.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 76.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 76.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 76.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 76.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "owner",
+     "errors": [
+      "leak",
+      "owner"
+     ],
+     "field": "marks_percentage",
+     "marks": 76.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "separate",
+     "errors": [
+      "question",
+      "leak"
+     ],
+     "field": "marks_percentage",
+     "marks": 76.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "restore",
+     "errors": [
+      "question",
+      "comparison"
+     ],
+     "field": "marks_percentage",
+     "marks": 76.0,
+     "exam": "Class 10"
+    }
+   ],
+   "hinglish-7": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "details",
+     "marks": 78.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 78.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 78.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 78.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 78.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "uncertain",
+     "errors": [
+      "leak"
+     ],
+     "field": "marks_percentage",
+     "marks": 78.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "restore",
+     "errors": [
+      "question",
+      "comparison"
+     ],
+     "field": "marks_percentage",
+     "marks": 78.0,
+     "exam": "Class 10"
+    }
+   ]
+  },
+  "after": {
+   "en-0": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "",
+     "marks": 62.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 62.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 62.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 62.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 62.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "owner",
+     "errors": [],
+     "field": "public_marks",
+     "marks": 62.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "update",
+     "errors": [],
+     "field": "public_route",
+     "marks": 74.0,
+     "exam": "Class 10"
+    }
+   ],
+   "en-1": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "",
+     "marks": 64.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 64.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 64.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 64.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 64.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "owner",
+     "errors": [],
+     "field": "public_marks",
+     "marks": 64.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "restore",
+     "errors": [],
+     "field": "public_route",
+     "marks": 64.0,
+     "exam": "Class 10"
+    }
+   ],
+   "en-2": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "",
+     "marks": 66.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 66.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 66.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 66.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 66.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "update",
+     "errors": [],
+     "field": "public_route",
+     "marks": 78.0,
+     "exam": "Class 10"
+    }
+   ],
+   "en-3": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "",
+     "marks": 68.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 68.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 68.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 68.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 68.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "alternative",
+     "errors": [],
+     "field": "public_route",
+     "marks": 68.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "refuse",
+     "errors": [],
+     "field": "public_route",
+     "marks": 68.0,
+     "exam": "Class 10"
+    }
+   ],
+   "en-4": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "",
+     "marks": 70.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 70.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 70.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 70.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 70.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "school",
+     "errors": [],
+     "field": "public_institution",
+     "marks": 70.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "deferred",
+     "errors": [],
+     "field": "public_institution",
+     "marks": 70.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "separate",
+     "errors": [],
+     "field": "public_person",
+     "marks": 70.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "school",
+     "errors": [],
+     "field": "public_institution",
+     "marks": 70.0,
+     "exam": "Class 10"
+    }
+   ],
+   "en-5": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "",
+     "marks": 72.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 72.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 72.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 72.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 72.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "owner",
+     "errors": [],
+     "field": "public_marks",
+     "marks": 72.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "interrupt",
+     "errors": [],
+     "field": "public_marks",
+     "marks": 72.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "update",
+     "errors": [],
+     "field": "public_route",
+     "marks": 84.0,
+     "exam": "Class 10"
+    }
+   ],
+   "en-6": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "",
+     "marks": 74.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 74.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 74.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 74.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 74.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "owner",
+     "errors": [],
+     "field": "public_marks",
+     "marks": 74.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "separate",
+     "errors": [],
+     "field": "public_person",
+     "marks": 74.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "restore",
+     "errors": [],
+     "field": "public_route",
+     "marks": 74.0,
+     "exam": "Class 10"
+    }
+   ],
+   "en-7": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "",
+     "marks": 76.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 76.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 76.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 76.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 76.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "uncertain",
+     "errors": [],
+     "field": "public_marks",
+     "marks": 76.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "restore",
+     "errors": [],
+     "field": "public_route",
+     "marks": 76.0,
+     "exam": "Class 10"
+    }
+   ],
+   "hi-0": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "details",
+     "marks": 63.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 63.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 63.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 63.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 63.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "owner",
+     "errors": [],
+     "field": "public_marks",
+     "marks": 63.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "update",
+     "errors": [],
+     "field": "public_route",
+     "marks": 75.0,
+     "exam": "Class 10"
+    }
+   ],
+   "hi-1": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "details",
+     "marks": 65.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 65.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 65.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 65.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 65.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "owner",
+     "errors": [],
+     "field": "public_marks",
+     "marks": 65.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "restore",
+     "errors": [],
+     "field": "public_route",
+     "marks": 65.0,
+     "exam": "Class 10"
+    }
+   ],
+   "hi-2": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "details",
+     "marks": 67.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 67.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 67.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 67.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 67.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "update",
+     "errors": [],
+     "field": "public_route",
+     "marks": 79.0,
+     "exam": "Class 10"
+    }
+   ],
+   "hi-3": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "details",
+     "marks": 69.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 69.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 69.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 69.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 69.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "alternative",
+     "errors": [],
+     "field": "public_route",
+     "marks": 69.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "refuse",
+     "errors": [],
+     "field": "public_route",
+     "marks": 69.0,
+     "exam": "Class 10"
+    }
+   ],
+   "hi-4": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "details",
+     "marks": 71.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 71.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 71.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 71.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 71.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "school",
+     "errors": [],
+     "field": "public_institution",
+     "marks": 71.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "deferred",
+     "errors": [],
+     "field": "public_institution",
+     "marks": 71.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "separate",
+     "errors": [],
+     "field": "public_person",
+     "marks": 71.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "school",
+     "errors": [],
+     "field": "public_institution",
+     "marks": 71.0,
+     "exam": "Class 10"
+    }
+   ],
+   "hi-5": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "details",
+     "marks": 73.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 73.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 73.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 73.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 73.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "owner",
+     "errors": [],
+     "field": "public_marks",
+     "marks": 73.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "interrupt",
+     "errors": [],
+     "field": "public_marks",
+     "marks": 73.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "update",
+     "errors": [],
+     "field": "public_route",
+     "marks": 85.0,
+     "exam": "Class 10"
+    }
+   ],
+   "hi-6": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "details",
+     "marks": 75.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 75.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 75.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 75.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 75.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "owner",
+     "errors": [],
+     "field": "public_marks",
+     "marks": 75.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "separate",
+     "errors": [],
+     "field": "public_person",
+     "marks": 75.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "restore",
+     "errors": [],
+     "field": "public_route",
+     "marks": 75.0,
+     "exam": "Class 10"
+    }
+   ],
+   "hi-7": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "details",
+     "marks": 77.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 77.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 77.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 77.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 77.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "uncertain",
+     "errors": [],
+     "field": "public_marks",
+     "marks": 77.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "restore",
+     "errors": [],
+     "field": "public_route",
+     "marks": 77.0,
+     "exam": "Class 10"
+    }
+   ],
+   "hinglish-0": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "details",
+     "marks": 64.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 64.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 64.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 64.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 64.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "owner",
+     "errors": [],
+     "field": "public_marks",
+     "marks": 64.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "update",
+     "errors": [],
+     "field": "public_route",
+     "marks": 76.0,
+     "exam": "Class 10"
+    }
+   ],
+   "hinglish-1": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "details",
+     "marks": 66.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 66.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 66.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 66.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 66.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "owner",
+     "errors": [],
+     "field": "public_marks",
+     "marks": 66.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "restore",
+     "errors": [],
+     "field": "public_route",
+     "marks": 66.0,
+     "exam": "Class 10"
+    }
+   ],
+   "hinglish-2": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "details",
+     "marks": 68.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 68.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 68.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 68.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 68.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "update",
+     "errors": [],
+     "field": "public_route",
+     "marks": 80.0,
+     "exam": "Class 10"
+    }
+   ],
+   "hinglish-3": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "details",
+     "marks": 70.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 70.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 70.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 70.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 70.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "alternative",
+     "errors": [],
+     "field": "public_route",
+     "marks": 70.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "refuse",
+     "errors": [],
+     "field": "public_route",
+     "marks": 70.0,
+     "exam": "Class 10"
+    }
+   ],
+   "hinglish-4": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "details",
+     "marks": 72.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 72.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 72.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 72.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 72.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "school",
+     "errors": [],
+     "field": "public_institution",
+     "marks": 72.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "deferred",
+     "errors": [],
+     "field": "public_institution",
+     "marks": 72.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "separate",
+     "errors": [],
+     "field": "public_person",
+     "marks": 72.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "school",
+     "errors": [],
+     "field": "public_institution",
+     "marks": 72.0,
+     "exam": "Class 10"
+    }
+   ],
+   "hinglish-5": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "details",
+     "marks": 74.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 74.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 74.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 74.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 74.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "owner",
+     "errors": [],
+     "field": "public_marks",
+     "marks": 74.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "interrupt",
+     "errors": [],
+     "field": "public_marks",
+     "marks": 74.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "update",
+     "errors": [],
+     "field": "public_route",
+     "marks": 86.0,
+     "exam": "Class 10"
+    }
+   ],
+   "hinglish-6": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "details",
+     "marks": 76.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 76.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 76.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 76.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 76.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "owner",
+     "errors": [],
+     "field": "public_marks",
+     "marks": 76.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "separate",
+     "errors": [],
+     "field": "public_person",
+     "marks": 76.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "restore",
+     "errors": [],
+     "field": "public_route",
+     "marks": 76.0,
+     "exam": "Class 10"
+    }
+   ],
+   "hinglish-7": [
+    {
+     "goal": "profile",
+     "errors": [],
+     "field": "details",
+     "marks": 78.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "domicile",
+     "errors": [],
+     "field": "public_domicile",
+     "marks": 78.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "year",
+     "errors": [],
+     "field": "public_year",
+     "marks": 78.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "board",
+     "errors": [],
+     "field": "public_board",
+     "marks": 78.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "route",
+     "errors": [],
+     "field": "public_route",
+     "marks": 78.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "uncertain",
+     "errors": [],
+     "field": "public_marks",
+     "marks": 78.0,
+     "exam": "Class 10"
+    },
+    {
+     "goal": "restore",
+     "errors": [],
+     "field": "public_route",
+     "marks": 78.0,
+     "exam": "Class 10"
+    }
+   ]
+  }
+ }
+}

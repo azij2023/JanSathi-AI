@@ -1,0 +1,127 @@
+"""Resolve a proposed replacement before touching a student's recorded score."""
+import re
+
+from backend.intelligence.semantics import RESULTS, percentages
+from backend.intelligence.normalization import has_correction_cue
+from .questions import local
+
+FIELD = "marks_percentage"
+RESULT = r"\b(?:marks?|score[ds]?|result|ank|percent|got|obtained|secured|pratishat)\b|अंक|प्रतिशत|मार्क्स"
+EXAM = re.compile(r"(?:class|grade|कक्षा)\s*(\d+)|(\d+)(?:th|वीं)|दसवीं|दसवी|dasv[iy]n|dasvi\b|tenth")
+OWNER = r"\bmy (?:own )?(?:marks|score|result)|\bi (?:scored|got)|mere (?:ank|marks)|मेरे (?:अपने )?अंक"
+CANCEL = {"cancel", "cancel correction", "never mind", "cancel karo", "रद्द", "रद्द करें", "रहने दें"}
+
+
+def clear(t):
+    t.marks_stage = ""
+    t.proposed_marks = None
+
+
+def prompt(t):
+    score = t.proposed_marks
+    if t.marks_stage == "value" or score is None:
+        return local(t, "Which single percentage belongs to this student's exam?",
+                     "इस विद्यार्थी की परीक्षा का एक सही प्रतिशत बताएं।",
+                     "Is student ka sahi exam percentage batayein.")
+    if t.marks_stage == "exam":
+        return local(t, f"Was {score:g}% for Class 10? Type Class 10 or cancel.",
+                     f"क्या {score:g}% कक्षा 10 के हैं? कक्षा 10 लिखें या रद्द करें।",
+                     f"Kya {score:g}% Class 10 ke hain? Class 10 likhein ya cancel karein.")
+    exam = t.collected_facts.get("previous_exam_level", "")
+    daughter = t.collected_facts.get("beneficiary") == "daughter"
+    child = "daughter" if daughter else "son"
+    relation = "आपकी बेटी" if daughter else "आपके बेटे"
+    student = "aapki beti" if daughter else "aapke bachche (bete)"
+    return local(t, f"Is {score:g}% your {child}’s {exam} result or someone else’s?",
+                 f"{score:g}% {relation} के {exam} के अंक हैं या किसी और के?",
+                 f"{score:g}% {student} ke {exam} ke marks hain ya kisi aur ke?")
+
+
+def commit(t):
+    facts = t.collected_facts
+    old = facts[FIELD]
+    if facts.get("previous_exam_level") is None:
+        facts["previous_exam_level"] = "Class 10"
+        facts["marks_context"] = "previous"
+        t.fact_provenance["previous_exam_level"] = t.turn_id
+    if old != t.proposed_marks:
+        facts[FIELD] = t.proposed_marks
+        t.fact_provenance[FIELD] = t.turn_id
+        t.correction_history.append((FIELD, old, t.proposed_marks, t.turn_id))
+        t.corrected_fields.add(FIELD)
+        t.changed.add(FIELD)
+    t.uncertain_facts.discard(FIELD)
+    t.confirmed_facts.add(FIELD)
+    t.invalidate_assessments()
+    clear(t)
+    return "updated"
+
+
+def handle(t, text):
+    facts = t.collected_facts
+    role = facts.get("beneficiary")
+    if role not in {"son", "daughter", "self"} or FIELD not in facts:
+        return None
+    if t.marks_stage and text in CANCEL:
+        clear(t)
+        return "cancelled"
+    if t.marks_stage and (text == "another applicant" or re.search(
+            r"those are my|these are my|my own|मेरे अपने|mere khud|another (?:child|student)|someone else", text)):
+        clear(t)
+        return "separate"
+    child = {"daughter":r"\b(?:daughter|her|beti)\b|बेटी",
+             "son":r"\b(?:son|his|beta|bete)\b|बेट[ेा]", "self":OWNER}[role]
+    declared = bool(re.search(child, text) or text == "current applicant" or
+                    re.search(r"my child|mere bachche|अपने बच्चे", text))
+    if re.search(r"\bnot (?:my )?(?:" + child + ")", text):
+        declared = False
+    exam = EXAM.search(text)
+    previous = facts.get("previous_exam_level")
+    if t.marks_stage == "exam" and re.fullmatch(r"(?:class|कक्षा)\s*10", text):
+        return commit(t)
+    items = percentages(text) if re.search(RESULT, text) or t.marks_stage else ()
+    if items and any(x.kind not in RESULTS | {"ambiguous", "superseded"} for x in items):
+        return "clarify" if t.marks_stage else None
+    if not items and not t.marks_stage:
+        return None
+    if FIELD in t.conflicting_facts:
+        return None
+    level = "Class " + (exam[1] or exam[2] or "10") if exam else None
+    if previous not in (None, "Class 10") or level not in (None, "Class 10"):
+        clear(t)
+        t.marks_stage = "value"
+        return "clarify"
+    if not items:
+        # A mention in a new question is not a declaration of ownership.
+        if (t.marks_stage != "owner" or not declared or "?" in t.current_message
+                or re.search(r"\b(?:can|does|what|how|when|why|maybe|if|not|nahi)\b|नहीं|शायद", text)):
+            return "clarify"
+    else:
+        # Never resolve a choice between scores by taking the first or last number.
+        values = [float(x.mention.value) for x in items]
+        if len(values) == 2 and values[1] == facts[FIELD] and re.search(
+                r"\bnot\b|\bnahi\b|नहीं", text) and not re.search(r"\bor\b|\bya\b|या ", text):
+            if re.search(r"\bnot\s*$",text[:items[0].mention.start]):
+                values = []
+            else:
+                values.pop()
+        elif re.search(r"\bnot\b|nahi|नहीं", text):
+            values = []
+        if len(values) != 1 or re.search(r"maybe|शायद|shayad", text) or "?" in t.current_message:
+            clear(t)
+            t.marks_stage = "value"
+            return "clarify"
+        t.proposed_marks = values[0]
+        # A bare correction can refer to the recorded field. Possessives need an owner.
+        neutral = (has_correction_cue(text) and not t.marks_stage
+                   and not re.search(r"\b(my|i|mine|his|her|their|mere|meri|mera|our)\b|मेर|उसके|'s", text))
+        if role == "self" and re.search(r"\b(?:her|his|their)\b", text):
+            clear(t)
+            return "separate"
+        if role != "self" and (re.search(OWNER, text) or (not declared and not neutral)):
+            t.marks_stage = "owner"
+            return "clarify"
+    if not previous and not level:
+        t.marks_stage = "exam"
+        return "clarify"
+    return commit(t)

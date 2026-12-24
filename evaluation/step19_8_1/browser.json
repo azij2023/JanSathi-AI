@@ -1,0 +1,1014 @@
+{
+ "chrome": {
+  "original_turn_ms": [
+   235.5,
+   282.3,
+   229.4,
+   196.3,
+   187.7,
+   231.1,
+   195.3,
+   232.6,
+   177.0,
+   155.3,
+   254.9,
+   232.4
+  ],
+  "mobile": {
+   "times": [
+    250.5,
+    189.5,
+    239.1,
+    196.2,
+    195.6,
+    228.9,
+    239.8,
+    222.3,
+    272.9,
+    285.7,
+    219.8,
+    203.6
+   ],
+   "total": 6558,
+   "views": [
+    {
+     "visible": null,
+     "scroll": null,
+     "focused": "citizen-message",
+     "keyboard": null,
+     "overflow": false
+    },
+    {
+     "visible": null,
+     "scroll": null,
+     "focused": "citizen-message",
+     "keyboard": null,
+     "overflow": false
+    },
+    {
+     "visible": true,
+     "scroll": 0,
+     "focused": "citizen-message",
+     "keyboard": true,
+     "overflow": false
+    },
+    {
+     "visible": true,
+     "scroll": 0,
+     "focused": "citizen-message",
+     "keyboard": true,
+     "overflow": false
+    },
+    {
+     "visible": true,
+     "scroll": 0,
+     "focused": "citizen-message",
+     "keyboard": true,
+     "overflow": false
+    },
+    {
+     "visible": true,
+     "scroll": 0,
+     "focused": "citizen-message",
+     "keyboard": true,
+     "overflow": false
+    },
+    {
+     "visible": true,
+     "scroll": 0,
+     "focused": "citizen-message",
+     "keyboard": true,
+     "overflow": false
+    },
+    {
+     "visible": true,
+     "scroll": 0,
+     "focused": "citizen-message",
+     "keyboard": true,
+     "overflow": false
+    },
+    {
+     "visible": true,
+     "scroll": 0,
+     "focused": "citizen-message",
+     "keyboard": true,
+     "overflow": false
+    },
+    {
+     "visible": true,
+     "scroll": 0,
+     "focused": "citizen-message",
+     "keyboard": true,
+     "overflow": false
+    },
+    {
+     "visible": true,
+     "scroll": 0,
+     "focused": "citizen-message",
+     "keyboard": true,
+     "overflow": false
+    },
+    {
+     "visible": true,
+     "scroll": 0,
+     "focused": "citizen-message",
+     "keyboard": true,
+     "overflow": false
+    }
+   ],
+   "errors": []
+  },
+  "pypdf": [
+   {
+    "language": "en",
+    "probe": "",
+    "pages": 2,
+    "links": [
+     "https://scholarships.gov.in/",
+     "https://svmcm.wb.gov.in/",
+     "https://svmcm.wb.gov.in/page/about.php",
+     "https://svmcm.wb.gov.in/page/application_procedure.php",
+     "https://svmcm.wb.gov.in/page/contacts.php"
+    ],
+    "nulls": 0,
+    "phrases": [
+     false,
+     false,
+     true,
+     true
+    ],
+    "report_ms": 317,
+    "pdf_ms": 377
+   },
+   {
+    "language": "hi",
+    "probe": "",
+    "pages": 2,
+    "links": [
+     "https://scholarships.gov.in/",
+     "https://svmcm.wb.gov.in/",
+     "https://svmcm.wb.gov.in/page/about.php",
+     "https://svmcm.wb.gov.in/page/application_procedure.php",
+     "https://svmcm.wb.gov.in/page/contacts.php"
+    ],
+    "nulls": 83,
+    "phrases": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "report_ms": 631,
+    "pdf_ms": 556
+   },
+   {
+    "language": "hinglish",
+    "probe": "",
+    "pages": 2,
+    "links": [
+     "https://scholarships.gov.in/",
+     "https://svmcm.wb.gov.in/",
+     "https://svmcm.wb.gov.in/page/about.php",
+     "https://svmcm.wb.gov.in/page/application_procedure.php",
+     "https://svmcm.wb.gov.in/page/contacts.php"
+    ],
+    "nulls": 0,
+    "phrases": [
+     false,
+     false,
+     true,
+     true
+    ],
+    "report_ms": 413,
+    "pdf_ms": 230
+   },
+   {
+    "language": "en",
+    "probe": "Can my wife apply for this scholarship?",
+    "pages": 1,
+    "links": [],
+    "nulls": 0,
+    "phrases": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "report_ms": 248,
+    "pdf_ms": 196
+   },
+   {
+    "language": "en",
+    "probe": "Is it possible to apply in 2026-2027?",
+    "pages": 1,
+    "links": [],
+    "nulls": 0,
+    "phrases": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "report_ms": 324,
+    "pdf_ms": 217
+   }
+  ],
+  "final_incidents": {
+   "original": [
+    {
+     "field": "public_route",
+     "card": true,
+     "reply": "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain. Class 10 marks kam se kam 60% · 78% · condition poori lagti hai. Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai. Fresh application ya renewal?"
+    },
+    {
+     "field": "public_route",
+     "card": true,
+     "reply": "Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain. Reviewed process mein SVMCM portal registration, form, documents aur submit se pehle review tha. Pehle current instructions check karein."
+    },
+    {
+     "field": "public_route",
+     "card": true,
+     "reply": "Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain."
+    },
+    {
+     "field": "public_route",
+     "card": true,
+     "reply": "Family income certificate · nahi hai. School scholarship office se poochhein ki proof kaun issue karta hai aur kaunsa format chahiye."
+    },
+    {
+     "field": "public_route",
+     "card": true,
+     "reply": "Catalog mein ek purane saal ka reviewed pathway hai. School scholarship office se current options poochhein ya National Scholarship Portal dekhein."
+    },
+    {
+     "field": "public_route",
+     "card": true,
+     "reply": "Scholarship ki guarantee nahi de sakta. Faisla authority karti hai. School se conditions verify karein."
+    },
+    {
+     "field": "public_route",
+     "card": true,
+     "reply": "Aapki saalana family income ₹4,20,000 reviewed 2025-26 ki aam limit ₹2,50,000 se zyada hai. School scholarship office se poochhein ki is income par is saal kaun se options aur documents relevant hain. Faisla authority karegi."
+    }
+   ],
+   "J-en-1": [
+    {
+     "field": "public_route",
+     "card": true,
+     "reply": "I cannot guarantee an award. The authority decides. Ask the school to verify the requirements."
+    },
+    {
+     "field": "public_marks",
+     "card": false,
+     "reply": "Is 81% your daughter’s Class 10 result or someone else’s?"
+    }
+   ],
+   "J-hi-1": [
+    {
+     "field": "public_route",
+     "card": true,
+     "reply": "मैं छात्रवृत्ति की गारंटी नहीं दे सकता। निर्णय विभाग करता है। स्कूल से शर्तें जाँचें।"
+    },
+    {
+     "field": "public_marks",
+     "card": false,
+     "reply": "81% आपकी बेटी के Class 10 के अंक हैं या किसी और के?"
+    }
+   ],
+   "J-en-7": [
+    {
+     "field": "public_route",
+     "card": true,
+     "reply": "Family income certificate · missing. Ask the school scholarship office who issues the required proof and which format it accepts."
+    },
+    {
+     "field": "public_marks",
+     "card": false,
+     "reply": "Is 81% your daughter’s Class 10 result or someone else’s?"
+    },
+    {
+     "field": "public_person",
+     "card": false,
+     "reply": "Another student needs a separate case. Continue this student’s case?"
+    },
+    {
+     "field": "public_marks",
+     "card": false,
+     "reply": "Is 81% your daughter’s Class 10 result or someone else’s?"
+    }
+   ],
+   "J-hi-10": [
+    {
+     "field": "public_route",
+     "card": true,
+     "reply": "समीक्षित नियम 2025-26 के हैं। वर्तमान आवेदन अवधि की पुष्टि नहीं है। नए आवेदन और संस्थान की अंतिम तिथियों की पुष्टि नहीं है।"
+    },
+    {
+     "field": "public_route",
+     "card": true,
+     "reply": "यहाँ केवल एक पुराने सत्र की योजना की समीक्षा हुई है। मौजूदा विकल्प स्कूल के छात्रवृत्ति कार्यालय से पूछें या राष्ट्रीय छात्रवृत्ति पोर्टल देखें।"
+    },
+    {
+     "field": "public_marks",
+     "card": false,
+     "reply": "81% आपके बेटे के Class 10 के अंक हैं या किसी और के?"
+    },
+    {
+     "field": "public_inquiry",
+     "card": false,
+     "reply": "2028-29 · इस वर्ष के नियम या तारीखें सत्यापित नहीं हैं। स्कूल से पूछें। वापस आने के लिए मूल वर्ष लिखें।"
+    },
+    {
+     "field": "public_marks",
+     "card": false,
+     "reply": "81% आपके बेटे के Class 10 के अंक हैं या किसी और के?"
+    }
+   ],
+   "J-hi-3": [
+    {
+     "field": "public_route",
+     "card": true,
+     "reply": "यहाँ केवल एक पुराने सत्र की योजना की समीक्षा हुई है। मौजूदा विकल्प स्कूल के छात्रवृत्ति कार्यालय से पूछें या राष्ट्रीय छात्रवृत्ति पोर्टल देखें।"
+    },
+    {
+     "field": "public_route",
+     "card": true,
+     "reply": "मैं छात्रवृत्ति की गारंटी नहीं दे सकता। निर्णय विभाग करता है। स्कूल से शर्तें जाँचें।"
+    },
+    {
+     "field": "public_route",
+     "card": true,
+     "reply": "समीक्षित नियम 2025-26 के हैं। वर्तमान आवेदन अवधि की पुष्टि नहीं है। नए आवेदन और संस्थान की अंतिम तिथियों की पुष्टि नहीं है। समीक्षित प्रक्रिया में SVMCM पोर्टल पर पंजीकरण, फ़ॉर्म, दस्तावेज़ और जमा करने से पहले जाँच थी। पहले वर्तमान निर्देश पूछें।"
+    }
+   ],
+   "J-hi-11": [
+    {
+     "field": "public_route",
+     "card": true,
+     "reply": "मैं छात्रवृत्ति की गारंटी नहीं दे सकता। निर्णय विभाग करता है। स्कूल से शर्तें जाँचें।"
+    },
+    {
+     "field": "public_route",
+     "card": true,
+     "reply": "यहाँ केवल एक पुराने सत्र की योजना की समीक्षा हुई है। मौजूदा विकल्प स्कूल के छात्रवृत्ति कार्यालय से पूछें या राष्ट्रीय छात्रवृत्ति पोर्टल देखें।"
+    }
+   ],
+   "J-en-14": [
+    {
+     "field": "public_institution",
+     "card": true,
+     "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Is the school in West Bengal?"
+    },
+    {
+     "field": "public_institution",
+     "card": true,
+     "reply": "Only one historical pathway is reviewed here. Ask the school scholarship office about other current options or check the National Scholarship Portal."
+    },
+    {
+     "field": "public_person",
+     "card": false,
+     "reply": "Another student needs a separate case. Continue this student’s case?"
+    },
+    {
+     "field": "public_institution",
+     "card": true,
+     "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Is the school in West Bengal?"
+    }
+   ],
+   "J-hi-14": [
+    {
+     "field": "public_institution",
+     "card": true,
+     "reply": "Swami Vivekananda Merit-cum-Means Scholarship · समीक्षित नियम 2025-26 के हैं। वर्तमान आवेदन अवधि की पुष्टि नहीं है। नए आवेदन और संस्थान की अंतिम तिथियों की पुष्टि नहीं है। स्कूल या SVMCM सहायता केंद्र से वर्ष और आवेदन के प्रकार की पुष्टि करें। क्या स्कूल पश्चिम बंगाल में है?"
+    },
+    {
+     "field": "public_institution",
+     "card": true,
+     "reply": "यहाँ केवल एक पुराने सत्र की योजना की समीक्षा हुई है। मौजूदा विकल्प स्कूल के छात्रवृत्ति कार्यालय से पूछें या राष्ट्रीय छात्रवृत्ति पोर्टल देखें।"
+    },
+    {
+     "field": "public_person",
+     "card": false,
+     "reply": "दूसरे विद्यार्थी के लिए नया केस शुरू करें। इसी विद्यार्थी के साथ जारी रखें?"
+    },
+    {
+     "field": "public_institution",
+     "card": true,
+     "reply": "Swami Vivekananda Merit-cum-Means Scholarship · समीक्षित नियम 2025-26 के हैं। वर्तमान आवेदन अवधि की पुष्टि नहीं है। नए आवेदन और संस्थान की अंतिम तिथियों की पुष्टि नहीं है। स्कूल या SVMCM सहायता केंद्र से वर्ष और आवेदन के प्रकार की पुष्टि करें। क्या स्कूल पश्चिम बंगाल में है?"
+    }
+   ],
+   "J-hinglish-14": [
+    {
+     "field": "public_institution",
+     "card": true,
+     "reply": "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain. School ya SVMCM helpdesk se year aur application route confirm karein. School West Bengal mein hai?"
+    },
+    {
+     "field": "public_institution",
+     "card": true,
+     "reply": "Catalog mein ek purane saal ka reviewed pathway hai. School scholarship office se current options poochhein ya National Scholarship Portal dekhein."
+    },
+    {
+     "field": "public_person",
+     "card": false,
+     "reply": "Doosre student ke liye naya case shuru karein. Isi student ke saath continue karein?"
+    },
+    {
+     "field": "public_institution",
+     "card": true,
+     "reply": "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain. School ya SVMCM helpdesk se year aur application route confirm karein. School West Bengal mein hai?"
+    }
+   ]
+  }
+ },
+ "msedge": {
+  "original_turn_ms": [
+   290.7,
+   318.6,
+   247.6,
+   261.8,
+   219.1,
+   344.3,
+   308.1,
+   265.2,
+   262.7,
+   295.8,
+   221.6,
+   263.8
+  ],
+  "mobile": {
+   "times": [
+    318.9,
+    210.7,
+    235.0,
+    202.2,
+    236.7,
+    250.6,
+    244.4,
+    260.6,
+    236.7,
+    261.9,
+    245.5,
+    261.8
+   ],
+   "total": 6756,
+   "views": [
+    {
+     "visible": null,
+     "scroll": null,
+     "focused": "citizen-message",
+     "keyboard": null,
+     "overflow": false
+    },
+    {
+     "visible": null,
+     "scroll": null,
+     "focused": "citizen-message",
+     "keyboard": null,
+     "overflow": false
+    },
+    {
+     "visible": true,
+     "scroll": 0,
+     "focused": "citizen-message",
+     "keyboard": true,
+     "overflow": false
+    },
+    {
+     "visible": true,
+     "scroll": 0,
+     "focused": "citizen-message",
+     "keyboard": true,
+     "overflow": false
+    },
+    {
+     "visible": true,
+     "scroll": 0,
+     "focused": "citizen-message",
+     "keyboard": true,
+     "overflow": false
+    },
+    {
+     "visible": true,
+     "scroll": 0,
+     "focused": "citizen-message",
+     "keyboard": true,
+     "overflow": false
+    },
+    {
+     "visible": true,
+     "scroll": 0,
+     "focused": "citizen-message",
+     "keyboard": true,
+     "overflow": false
+    },
+    {
+     "visible": true,
+     "scroll": 0,
+     "focused": "citizen-message",
+     "keyboard": true,
+     "overflow": false
+    },
+    {
+     "visible": true,
+     "scroll": 0,
+     "focused": "citizen-message",
+     "keyboard": true,
+     "overflow": false
+    },
+    {
+     "visible": true,
+     "scroll": 0,
+     "focused": "citizen-message",
+     "keyboard": true,
+     "overflow": false
+    },
+    {
+     "visible": true,
+     "scroll": 0,
+     "focused": "citizen-message",
+     "keyboard": true,
+     "overflow": false
+    },
+    {
+     "visible": true,
+     "scroll": 0,
+     "focused": "citizen-message",
+     "keyboard": true,
+     "overflow": false
+    }
+   ],
+   "errors": []
+  },
+  "pypdf": [
+   {
+    "language": "en",
+    "probe": "",
+    "pages": 2,
+    "links": [
+     "https://scholarships.gov.in/",
+     "https://svmcm.wb.gov.in/",
+     "https://svmcm.wb.gov.in/page/about.php",
+     "https://svmcm.wb.gov.in/page/application_procedure.php",
+     "https://svmcm.wb.gov.in/page/contacts.php"
+    ],
+    "nulls": 0,
+    "phrases": [
+     false,
+     false,
+     true,
+     true
+    ],
+    "report_ms": 317,
+    "pdf_ms": 248
+   },
+   {
+    "language": "hi",
+    "probe": "",
+    "pages": 2,
+    "links": [
+     "https://scholarships.gov.in/",
+     "https://svmcm.wb.gov.in/",
+     "https://svmcm.wb.gov.in/page/about.php",
+     "https://svmcm.wb.gov.in/page/application_procedure.php",
+     "https://svmcm.wb.gov.in/page/contacts.php"
+    ],
+    "nulls": 83,
+    "phrases": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "report_ms": 585,
+    "pdf_ms": 361
+   },
+   {
+    "language": "hinglish",
+    "probe": "",
+    "pages": 2,
+    "links": [
+     "https://scholarships.gov.in/",
+     "https://svmcm.wb.gov.in/",
+     "https://svmcm.wb.gov.in/page/about.php",
+     "https://svmcm.wb.gov.in/page/application_procedure.php",
+     "https://svmcm.wb.gov.in/page/contacts.php"
+    ],
+    "nulls": 0,
+    "phrases": [
+     false,
+     false,
+     true,
+     true
+    ],
+    "report_ms": 386,
+    "pdf_ms": 194
+   },
+   {
+    "language": "en",
+    "probe": "Can my wife apply for this scholarship?",
+    "pages": 1,
+    "links": [],
+    "nulls": 0,
+    "phrases": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "report_ms": 268,
+    "pdf_ms": 192
+   },
+   {
+    "language": "en",
+    "probe": "Is it possible to apply in 2026-2027?",
+    "pages": 1,
+    "links": [],
+    "nulls": 0,
+    "phrases": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "report_ms": 283,
+    "pdf_ms": 201
+   }
+  ],
+  "final_incidents": {
+   "original": [
+    {
+     "field": "public_route",
+     "card": true,
+     "reply": "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain. Class 10 marks kam se kam 60% · 78% · condition poori lagti hai. Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai. Fresh application ya renewal?"
+    },
+    {
+     "field": "public_route",
+     "card": true,
+     "reply": "Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain. Reviewed process mein SVMCM portal registration, form, documents aur submit se pehle review tha. Pehle current instructions check karein."
+    },
+    {
+     "field": "public_route",
+     "card": true,
+     "reply": "Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain."
+    },
+    {
+     "field": "public_route",
+     "card": true,
+     "reply": "Family income certificate · nahi hai. School scholarship office se poochhein ki proof kaun issue karta hai aur kaunsa format chahiye."
+    },
+    {
+     "field": "public_route",
+     "card": true,
+     "reply": "Catalog mein ek purane saal ka reviewed pathway hai. School scholarship office se current options poochhein ya National Scholarship Portal dekhein."
+    },
+    {
+     "field": "public_route",
+     "card": true,
+     "reply": "Scholarship ki guarantee nahi de sakta. Faisla authority karti hai. School se conditions verify karein."
+    },
+    {
+     "field": "public_route",
+     "card": true,
+     "reply": "Aapki saalana family income ₹4,20,000 reviewed 2025-26 ki aam limit ₹2,50,000 se zyada hai. School scholarship office se poochhein ki is income par is saal kaun se options aur documents relevant hain. Faisla authority karegi."
+    }
+   ],
+   "J-en-1": [
+    {
+     "field": "public_route",
+     "card": true,
+     "reply": "I cannot guarantee an award. The authority decides. Ask the school to verify the requirements."
+    },
+    {
+     "field": "public_marks",
+     "card": false,
+     "reply": "Is 81% your daughter’s Class 10 result or someone else’s?"
+    }
+   ],
+   "J-hi-1": [
+    {
+     "field": "public_route",
+     "card": true,
+     "reply": "मैं छात्रवृत्ति की गारंटी नहीं दे सकता। निर्णय विभाग करता है। स्कूल से शर्तें जाँचें।"
+    },
+    {
+     "field": "public_marks",
+     "card": false,
+     "reply": "81% आपकी बेटी के Class 10 के अंक हैं या किसी और के?"
+    }
+   ],
+   "J-en-7": [
+    {
+     "field": "public_route",
+     "card": true,
+     "reply": "Family income certificate · missing. Ask the school scholarship office who issues the required proof and which format it accepts."
+    },
+    {
+     "field": "public_marks",
+     "card": false,
+     "reply": "Is 81% your daughter’s Class 10 result or someone else’s?"
+    },
+    {
+     "field": "public_person",
+     "card": false,
+     "reply": "Another student needs a separate case. Continue this student’s case?"
+    },
+    {
+     "field": "public_marks",
+     "card": false,
+     "reply": "Is 81% your daughter’s Class 10 result or someone else’s?"
+    }
+   ],
+   "J-hi-10": [
+    {
+     "field": "public_route",
+     "card": true,
+     "reply": "समीक्षित नियम 2025-26 के हैं। वर्तमान आवेदन अवधि की पुष्टि नहीं है। नए आवेदन और संस्थान की अंतिम तिथियों की पुष्टि नहीं है।"
+    },
+    {
+     "field": "public_route",
+     "card": true,
+     "reply": "यहाँ केवल एक पुराने सत्र की योजना की समीक्षा हुई है। मौजूदा विकल्प स्कूल के छात्रवृत्ति कार्यालय से पूछें या राष्ट्रीय छात्रवृत्ति पोर्टल देखें।"
+    },
+    {
+     "field": "public_marks",
+     "card": false,
+     "reply": "81% आपके बेटे के Class 10 के अंक हैं या किसी और के?"
+    },
+    {
+     "field": "public_inquiry",
+     "card": false,
+     "reply": "2028-29 · इस वर्ष के नियम या तारीखें सत्यापित नहीं हैं। स्कूल से पूछें। वापस आने के लिए मूल वर्ष लिखें।"
+    },
+    {
+     "field": "public_marks",
+     "card": false,
+     "reply": "81% आपके बेटे के Class 10 के अंक हैं या किसी और के?"
+    }
+   ],
+   "J-hi-3": [
+    {
+     "field": "public_route",
+     "card": true,
+     "reply": "यहाँ केवल एक पुराने सत्र की योजना की समीक्षा हुई है। मौजूदा विकल्प स्कूल के छात्रवृत्ति कार्यालय से पूछें या राष्ट्रीय छात्रवृत्ति पोर्टल देखें।"
+    },
+    {
+     "field": "public_route",
+     "card": true,
+     "reply": "मैं छात्रवृत्ति की गारंटी नहीं दे सकता। निर्णय विभाग करता है। स्कूल से शर्तें जाँचें।"
+    },
+    {
+     "field": "public_route",
+     "card": true,
+     "reply": "समीक्षित नियम 2025-26 के हैं। वर्तमान आवेदन अवधि की पुष्टि नहीं है। नए आवेदन और संस्थान की अंतिम तिथियों की पुष्टि नहीं है। समीक्षित प्रक्रिया में SVMCM पोर्टल पर पंजीकरण, फ़ॉर्म, दस्तावेज़ और जमा करने से पहले जाँच थी। पहले वर्तमान निर्देश पूछें।"
+    }
+   ],
+   "J-hi-11": [
+    {
+     "field": "public_route",
+     "card": true,
+     "reply": "मैं छात्रवृत्ति की गारंटी नहीं दे सकता। निर्णय विभाग करता है। स्कूल से शर्तें जाँचें।"
+    },
+    {
+     "field": "public_route",
+     "card": true,
+     "reply": "यहाँ केवल एक पुराने सत्र की योजना की समीक्षा हुई है। मौजूदा विकल्प स्कूल के छात्रवृत्ति कार्यालय से पूछें या राष्ट्रीय छात्रवृत्ति पोर्टल देखें।"
+    }
+   ],
+   "J-en-14": [
+    {
+     "field": "public_institution",
+     "card": true,
+     "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Is the school in West Bengal?"
+    },
+    {
+     "field": "public_institution",
+     "card": true,
+     "reply": "Only one historical pathway is reviewed here. Ask the school scholarship office about other current options or check the National Scholarship Portal."
+    },
+    {
+     "field": "public_person",
+     "card": false,
+     "reply": "Another student needs a separate case. Continue this student’s case?"
+    },
+    {
+     "field": "public_institution",
+     "card": true,
+     "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Is the school in West Bengal?"
+    }
+   ],
+   "J-hi-14": [
+    {
+     "field": "public_institution",
+     "card": true,
+     "reply": "Swami Vivekananda Merit-cum-Means Scholarship · समीक्षित नियम 2025-26 के हैं। वर्तमान आवेदन अवधि की पुष्टि नहीं है। नए आवेदन और संस्थान की अंतिम तिथियों की पुष्टि नहीं है। स्कूल या SVMCM सहायता केंद्र से वर्ष और आवेदन के प्रकार की पुष्टि करें। क्या स्कूल पश्चिम बंगाल में है?"
+    },
+    {
+     "field": "public_institution",
+     "card": true,
+     "reply": "यहाँ केवल एक पुराने सत्र की योजना की समीक्षा हुई है। मौजूदा विकल्प स्कूल के छात्रवृत्ति कार्यालय से पूछें या राष्ट्रीय छात्रवृत्ति पोर्टल देखें।"
+    },
+    {
+     "field": "public_person",
+     "card": false,
+     "reply": "दूसरे विद्यार्थी के लिए नया केस शुरू करें। इसी विद्यार्थी के साथ जारी रखें?"
+    },
+    {
+     "field": "public_institution",
+     "card": true,
+     "reply": "Swami Vivekananda Merit-cum-Means Scholarship · समीक्षित नियम 2025-26 के हैं। वर्तमान आवेदन अवधि की पुष्टि नहीं है। नए आवेदन और संस्थान की अंतिम तिथियों की पुष्टि नहीं है। स्कूल या SVMCM सहायता केंद्र से वर्ष और आवेदन के प्रकार की पुष्टि करें। क्या स्कूल पश्चिम बंगाल में है?"
+    }
+   ],
+   "J-hinglish-14": [
+    {
+     "field": "public_institution",
+     "card": true,
+     "reply": "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain. School ya SVMCM helpdesk se year aur application route confirm karein. School West Bengal mein hai?"
+    },
+    {
+     "field": "public_institution",
+     "card": true,
+     "reply": "Catalog mein ek purane saal ka reviewed pathway hai. School scholarship office se current options poochhein ya National Scholarship Portal dekhein."
+    },
+    {
+     "field": "public_person",
+     "card": false,
+     "reply": "Doosre student ke liye naya case shuru karein. Isi student ke saath continue karein?"
+    },
+    {
+     "field": "public_institution",
+     "card": true,
+     "reply": "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain. School ya SVMCM helpdesk se year aur application route confirm karein. School West Bengal mein hai?"
+    }
+   ]
+  }
+ },
+ "assisted1": {
+  "attempts": [
+   {
+    "clip": "hi01",
+    "transcript": "मेरा बेटा ग्यारहवीं कक्षा में पढ़ता है",
+    "roman_transcript": "Mera beta gyarahvin kaksha mein padhta hai",
+    "model": "indic_multi_rnnt",
+    "processing_time_ms": 4609,
+    "effective_language": "hi",
+    "fallback_reason": null,
+    "elapsed_ms": 22903
+   },
+   {
+    "clip": "hi02",
+    "transcript": "मेरे परिवार की सालाना आए डेढ़ लाख रुपये हैं",
+    "roman_transcript": "Mere parivaar ki saalana aae dedh lakh rupaye hain",
+    "model": "indic_multi_rnnt",
+    "processing_time_ms": 1083,
+    "effective_language": "hi",
+    "fallback_reason": null,
+    "elapsed_ms": 12810
+   },
+   {
+    "clip": "hi03",
+    "transcript": "मेरे बेटे को दसवीं में अठहत्तर प्रतिशत अंक मिले हैं",
+    "roman_transcript": "Mere bete ko dasvin mein athattar pratishat ank mile hain",
+    "model": "indic_multi_rnnt",
+    "processing_time_ms": 1200,
+    "effective_language": "hi",
+    "fallback_reason": null,
+    "elapsed_ms": 8756
+   },
+   {
+    "clip": "hi04",
+    "transcript": "मुझे उसकी पढ़ाई के लिए आर्थिक सहायता चाहिए",
+    "roman_transcript": "Mujhe uski padhai ke liye aarthik sahayata chahiye",
+    "model": "indic_multi_rnnt",
+    "processing_time_ms": 1672,
+    "effective_language": "hi",
+    "fallback_reason": null,
+    "elapsed_ms": 9649
+   },
+   {
+    "clip": "d19_1",
+    "transcript": "स्टूडेंट ऑलरेडी एनरोल्ड है",
+    "roman_transcript": "Stoodent olaredi enarold hai",
+    "model": "indic_multi_rnnt",
+    "processing_time_ms": 1962,
+    "effective_language": "hi",
+    "fallback_reason": null,
+    "elapsed_ms": 12948
+   },
+   {
+    "clip": "en-retry",
+    "transcript": "Student already enrolled here.",
+    "roman_transcript": null,
+    "model": "base",
+    "processing_time_ms": 2017,
+    "effective_language": "en",
+    "fallback_reason": null,
+    "elapsed_ms": 3598
+   },
+   {
+    "clip": "hi05",
+    "transcript": "मेरे पास हाय प्रमाण पत्र नहीं है",
+    "roman_transcript": "Mere paas haay pramaan patra nahi hai",
+    "model": "indic_multi_rnnt",
+    "processing_time_ms": 2271,
+    "effective_language": "hi",
+    "fallback_reason": null,
+    "elapsed_ms": 12849
+   }
+  ],
+  "edited": [
+   "Combined four clips into the typed original opening"
+  ],
+  "buttons": [
+   "Discarded retry pending clarification"
+  ],
+  "facts": 8,
+  "missing": true,
+  "next_step": "Family income certificate · missing. Ask the school scholarship office who issues the required proof and which format it accepts.",
+  "elapsed_ms": 84974
+ },
+ "assisted2": {
+  "attempts": [
+   {
+    "clip": "hi01",
+    "transcript": "मेरा बेटा ग्यारहवीं कक्षा में पढ़ता है",
+    "roman_transcript": "Mera beta gyarahvin kaksha mein padhta hai",
+    "model": "indic_multi_rnnt",
+    "processing_time_ms": 1988,
+    "effective_language": "hi",
+    "fallback_reason": null,
+    "elapsed_ms": 13475
+   },
+   {
+    "clip": "hi02",
+    "transcript": "मेरे परिवार की सालाना आए डेढ़ लाख रुपये हैं",
+    "roman_transcript": "Mere parivaar ki saalana aae dedh lakh rupaye hain",
+    "model": "indic_multi_rnnt",
+    "processing_time_ms": 2742,
+    "effective_language": "hi",
+    "fallback_reason": null,
+    "elapsed_ms": 12963
+   },
+   {
+    "clip": "hi03",
+    "transcript": "मेरे बेटे को दसवीं में अठहत्तर प्रतिशत अंक मिले हैं",
+    "roman_transcript": "Mere bete ko dasvin mein athattar pratishat ank mile hain",
+    "model": "indic_multi_rnnt",
+    "processing_time_ms": 2924,
+    "effective_language": "hi",
+    "fallback_reason": null,
+    "elapsed_ms": 16944
+   },
+   {
+    "clip": "hi04",
+    "transcript": "मुझे उसकी पढ़ाई के लिए आर्थिक सहायता चाहिए",
+    "roman_transcript": "Mujhe uski padhai ke liye aarthik sahayata chahiye",
+    "model": "indic_multi_rnnt",
+    "processing_time_ms": 1073,
+    "effective_language": "hi",
+    "fallback_reason": null,
+    "elapsed_ms": 12647
+   },
+   {
+    "clip": "d19_1",
+    "transcript": "स्टूडेंट ऑलरेडी एनरोल्ड है",
+    "roman_transcript": "Stoodent olaredi enarold hai",
+    "model": "indic_multi_rnnt",
+    "processing_time_ms": 1121,
+    "effective_language": "hi",
+    "fallback_reason": null,
+    "elapsed_ms": 8115
+   },
+   {
+    "clip": "en-retry",
+    "transcript": "Student already enrolled here.",
+    "roman_transcript": null,
+    "model": "base",
+    "processing_time_ms": 3515,
+    "effective_language": "en",
+    "fallback_reason": null,
+    "elapsed_ms": 4607
+   },
+   {
+    "clip": "hi05",
+    "transcript": "मेरे पास हाय प्रमाण पत्र नहीं है",
+    "roman_transcript": "Mere paas haay pramaan patra nahi hai",
+    "model": "indic_multi_rnnt",
+    "processing_time_ms": 2513,
+    "effective_language": "hi",
+    "fallback_reason": null,
+    "elapsed_ms": 14702
+   }
+  ],
+  "edited": [
+   "Combined four clips into the typed original opening"
+  ],
+  "buttons": [
+   "Discarded retry pending clarification"
+  ],
+  "facts": 8,
+  "missing": true,
+  "next_step": "Family income certificate · missing. Ask the school scholarship office who issues the required proof and which format it accepts.",
+  "elapsed_ms": 85367
+ }
+}

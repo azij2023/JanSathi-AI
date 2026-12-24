@@ -127,6 +127,10 @@ function VoiceAssistant({ language, t, settings }) {
 
   function chooseAnswer(question, option) {
     if (busy || isProcessing || progressBusy || messages.at(-1)?.expected !== question) return
+    if (option.value === 'type_marks') {
+      document.getElementById('citizen-message')?.focus()
+      return
+    }
     if (sendMessage(option.label, replyLanguage, { question_id: question.question_id, value: option.value })) {
       stopSpeech()
       pendingAutoSpeechRef.current = null

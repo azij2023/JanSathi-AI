@@ -7,7 +7,7 @@ from backend.knowledge import public_scholarships as catalog
 from backend.intelligence.normalization import has_correction_cue
 from backend.policy.schemas import Truth
 from .questions import ask, local
-from . import preparation, public_context as context
+from . import marks_revision, preparation, public_context as context
 
 INTENTS = {
     "help": r"helpdesk|human (help|support)|सहायता केंद्र|speak with a person|insaan se baat|इंसान से बात|मानव सहायता",
@@ -20,13 +20,16 @@ INTENTS = {
     "benefit": r"how much.*(?:pay|get)|kitna mil|कितनी राशि|scholarship amount",
     "requirements": r"marks.*(?:kam|required|requirement)|eligibility conditions|कितने अंक|कितने प्रतिशत",
     "documents": r"\b(?:documents|checklist)\b|दस्तावेज़|दस्तावेज|kagaz",
-    "alternatives": r"other options?|alternative (?:scheme|scholarship)|aur koi option|doosri scholarship|दूसरी छात्रवृत्ति|दूसरा विकल्प",
+    "alternatives": r"(?:दूसर[ेािी]|अन्य|और|कोई और)\s*(?:भी )?(?:विकल्प|विकलप|ऑप्शन|योजना|स्कॉलरशिप)|(?:doosr|dusr|aur |anya )\w*\s*(?:bhi )?(?:vikalp|vikalap|option|scheme|scholarship)|other (?:scholarships?|schemes?|alternatives?)|other options?|alternative (?:scheme|scholarship)|aur koi option|doosri scholarship|दूसरी छात्रवृत्ति|दूसरा विकल्प",
     "discover": r"scholarship|student aid|छात्रवृत्ति|chhatravritti|kuch paisa mil",
 }
 
 
 def interpret(text, active=False):
     text = text.casefold().strip()
+    if active and re.search(r"certificate|document|प्रमाण|दस्तावेज|pramaan", text) and re.search(
+            r"alternative|विकल्प|vikalp|substitute|replace|jagah", text):
+        return "document_alternative"
     for intent, pattern in INTENTS.items():
         if re.search(pattern, text) and (active or intent == "discover"
                                         or re.search(r"scholarship|छात्रवृत्ति", text)):
@@ -53,6 +56,10 @@ QUESTIONS = [
 def pause_message(t):
     if t.public_switch:
         return question(t)[1]
+    if t.marks_stage and not t.public_inquiry:
+        return local(t, "Marks change pending. Confirm the student and exam or cancel.",
+                     "अंक में बदलाव बाकी है। विद्यार्थी और परीक्षा की पुष्टि करें या रद्द करें।",
+                     "Marks badlav pending hai. Student aur exam confirm karein ya cancel karein.")
     if t.public_inquiry == "ambiguous":
         return local(t, "Which single academic year should I check?", "कौन सा एक शैक्षणिक वर्ष जाँचें?",
                      "Kaunsa ek academic year check karun?")
@@ -76,6 +83,8 @@ def question(t):
             "Doosre student ke liye naya case shuru karein. Isi student ke saath continue karein?")
     if t.public_inquiry:
         return "public_inquiry", pause_message(t)
+    if t.marks_stage:
+        return "public_marks", marks_revision.prompt(t)
     if t.public_document:
         return "public_document", local(t, "Which status is correct?", "कौन सी स्थिति सही है?", "Kaunsa status sahi hai?")
     if t.public_route == "renewal" or t.public_exception:
@@ -161,7 +170,7 @@ def checklist(t, pack):
 def guidance(t, pack):
     """One projection for reviewed chat, consented resume, speech, report and print."""
     if (not pack or not catalog.enabled() or t.knowledge_mode != "public" or not t.public_discovery
-            or t.public_switch or t.public_inquiry or not catalog.compatible(t)):
+            or t.public_switch or t.public_inquiry or t.marks_stage or not catalog.compatible(t)):
         return None
     historical = (t.public_year == pack.academic_year and t.public_domicile == "west_bengal"
                   and t.public_route != "renewal" and t.public_institution != "other"
@@ -248,6 +257,13 @@ def reason(t, pack):
     return local(t, "Confirm the student profile before comparing.", "तुलना से पहले विद्यार्थी का विवरण जाँचें।", "Comparison se pehle student details check karein.")
 
 
+def alternatives(t):
+    return local(t,
+        "Only one historical pathway is reviewed here. Ask the school scholarship office about other current options or check the National Scholarship Portal.",
+        "यहाँ केवल एक पुराने सत्र की योजना की समीक्षा हुई है। मौजूदा विकल्प स्कूल के छात्रवृत्ति कार्यालय से पूछें या राष्ट्रीय छात्रवृत्ति पोर्टल देखें।",
+        "Catalog mein ek purane saal ka reviewed pathway hai. School scholarship office se current options poochhein ya National Scholarship Portal dekhein.")
+
+
 def respond(t, pack, intent, *, updating_facts=False):
     card = guidance(t, pack)
     if not card:
@@ -286,9 +302,7 @@ def respond(t, pack, intent, *, updating_facts=False):
                      f"{pack.academic_year} की उच्च माध्यमिक दर {rate} प्रति माह है। निर्णय संबंधित विभाग करता है।",
                      f"{pack.academic_year} ki higher-secondary rate {rate} mahine ki hai. Award authority decide karti hai.")
     elif intent == "alternatives":
-        text = local(t, "This catalog has one reviewed pathway. Ask your school about alternatives or check the National Scholarship Portal.",
-                     "इस सूची में एक समीक्षित योजना है। दूसरे विकल्पों के लिए स्कूल या राष्ट्रीय छात्रवृत्ति पोर्टल देखें।",
-                     "Catalog mein ek reviewed pathway hai. Doosre options ke liye school ya National Scholarship Portal dekhein.")
+        text = alternatives(t)
     else:
         text = pack.scheme + " · " + card.status
         if card.comparisons:
@@ -413,14 +427,22 @@ def handle(t):
         if t.public_switch or context.beneficiary_change(text, t.collected_facts.get("beneficiary")):
             if t.public_switch and text in {"continue current student", "same student", "yes", "haan", "हाँ"}:
                 t.public_switch = False
+                if t.marks_stage:
+                    ask(t, *question(t))
+                    return stop(t, t.pending_question)
                 if pack := catalog.available():
                     return respond(t, pack, "discover")
+            if text == "another applicant" or not re.search(r"apply|scholarship|छात्रवृत्ति|आवेदन", text):
+                marks_revision.clear(t)
             t.public_switch = True
             ask(t, *question(t))
             return stop(t, t.pending_question)
     if catalog.enabled() and t.public_discovery:
         if t.public_inquiry and text == "return to original year":
             t.public_inquiry = ""
+            if t.marks_stage:
+                ask(t, *question(t))
+                return stop(t, t.pending_question)
             if pack := catalog.available():
                 return respond(t, pack, "requirements")
         years = context.academic_years(text)
@@ -441,6 +463,36 @@ def handle(t):
         return stop(t, local(t, "I cannot guarantee an award. The authority decides. Ask the school to verify the requirements.",
             "मैं छात्रवृत्ति की गारंटी नहीं दे सकता। निर्णय विभाग करता है। स्कूल से शर्तें जाँचें।",
             "Scholarship ki guarantee nahi de sakta. Faisla authority karti hai. School se conditions verify karein."), "authority_boundary")
+    if t.marks_stage and not catalog.available():
+        return stop(t, pause_message(t))
+    if catalog.enabled() and not t.public_switch and (pack := catalog.available()):
+        if t.marks_stage and intent == "alternatives":
+            ask(t, *question(t))
+            return stop(t, alternatives(t) + " " + t.pending_question)
+        if t.marks_stage and intent in {"deadline", "apply", "document_alternative"}:
+            ask(t, *question(t))
+            answer = local(t, "Check the official portal or ask the school. No substitute is verified.",
+                           "आधिकारिक पोर्टल देखें या स्कूल से पूछें। किसी विकल्प की पुष्टि नहीं है।",
+                           "Official portal ya school se poochhein. Koi substitute verified nahi hai.")
+            if intent != "document_alternative":
+                answer = portal_text(t, pack) + " " + local(t, "Ask the school before applying.",
+                    "आवेदन से पहले स्कूल से पूछें।", "Apply karne se pehle school se poochhein.")
+            return stop(t, answer + " " + t.pending_question)
+        if change := marks_revision.handle(t, text):
+            if change == "separate":
+                t.public_switch = True
+            if change in ("clarify", "separate"):
+                ask(t, *question(t))
+                return stop(t, t.pending_question)
+            if t.public_discovery:
+                return respond(t, pack, "requirements")
+            t.pending_field = t.pending_question = ""
+            return stop(t, preparation.summary(t)[0], "information_summary")
+        if t.public_discovery and "public_route" in t.deferred_fields and re.search(
+                r"(?:revisit|back to|change|return to).*(?:route|fresh|renewal)|route.*(?:dobara|again)|आवेदन का प्रकार", text):
+            t.deferred_fields.discard("public_route")
+            ask(t, *question(t))
+            return stop(t, t.pending_question)
     if t.public_discovery:
         role = t.collected_facts.get("beneficiary")
         if context.excluded_reference(text, role) or (context.incidental(text, role) and not intent):
@@ -502,7 +554,7 @@ def handle(t):
             ask(t, "public_document", local(t, "Did you mean the income certificate? Choose its status.",
                 "क्या आप आय प्रमाण पत्र की बात कर रहे हैं? स्थिति चुनें।", "Income certificate ki baat kar rahe hain? Status chunein."))
             return stop(t, t.pending_question)
-        if intent != "document_alternative" and (route := document_reply(t, text, pack)):
+        if intent not in {"document_alternative", "alternatives"} and (route := document_reply(t, text, pack)):
             return route
         application = context.route(text)
         if application and t.current_message.strip().endswith("?"):

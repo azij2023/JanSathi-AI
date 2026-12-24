@@ -66,6 +66,8 @@ class Context(Record):
     public_route: Literal["", "fresh", "renewal"] = ""
     public_institution: Literal["", "wb", "other"] = ""
     public_switch: bool = False
+    marks_stage: Literal["", "owner", "exam", "value"] = ""
+    proposed_marks: float | None = Field(default=None, ge=0, le=100)
     public_review: bool = False
     public_version: str = Field(default="", max_length=80)
     public_inquiry: str = Field(default="", pattern=r"^(?:20\d{2}-\d{2}|ambiguous)?$")

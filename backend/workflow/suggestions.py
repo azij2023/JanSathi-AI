@@ -31,6 +31,11 @@ class StaleChoice(Exception):
 
 # Canonical input is server-owned. UI labels never flow into extraction.
 CHOICES = {
+    "current_applicant": ("current applicant", "This student", "इसी विद्यार्थी के", "Isi student ke"),
+    "other_applicant": ("another applicant", "Another person", "किसी और के", "Kisi aur ke"),
+    "cancel_marks": ("cancel correction", "Cancel correction", "बदलाव रद्द करें", "Badlav cancel karein"),
+    "type_marks": ("custom marks reply", "Type another answer", "अपना उत्तर लिखें", "Apna jawab likhein"),
+    "class_ten": ("class 10", "Class 10", "कक्षा 10", "Class 10"),
     "original_year": ("return to original year", "Return to my year", "मूल वर्ष पर लौटें", "Pehle wala year"),
     "same_student": ("continue current student", "Continue this case", "इसी केस में रहें", "Isi case ko jaari rakhein"),
     "fresh": ("fresh", "Fresh", "नया", "Fresh"),
@@ -107,6 +112,9 @@ def choices(state):
         if "conversion_confirmed" in state.confirmation_fields:
             change = "no"
         return "confirmation", ["correct", change, "unknown"]
+    if key == "public_marks":
+        options = {"owner": ["current_applicant", "other_applicant"], "exam": ["class_ten"]}
+        return key, options.get(state.marks_stage, []) + ["cancel_marks", "type_marks"]
     if key == "public_inquiry":
         return key, ["original_year"] if state.public_year else []
     if key == "public_person":

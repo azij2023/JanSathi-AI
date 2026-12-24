@@ -36,6 +36,7 @@ def context(state):
         support_requested=state.support_requested,
         service_scope="public" if state.knowledge_mode == "public" else "competition",
         public_route=state.public_route, public_institution=state.public_institution,
+        marks_stage=state.marks_stage, proposed_marks=state.proposed_marks,
         public_switch=state.public_switch, public_review=state.public_review,
         public_version=state.public_version, public_document=state.public_document,
         public_exception=state.public_exception,

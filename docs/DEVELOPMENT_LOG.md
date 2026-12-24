@@ -642,3 +642,9 @@ Replayed the [recorded audit](pre19-8-audit/README.md) from 55e7c4d. Added expli
 ## Step 19.8 · Reliability and generalization
 
 Started at 27ba7d2. Froze the same-author evaluation, repaired applicant and cycle handling and improved mobile action navigation. Both versions passed 90/90 held messages. See the [walkthrough](step19-8/README.md) and [failed turns](step19-8/failures.md).
+
+## Step 19.8.1 · Student records and interrupted journeys
+
+On 24 December 2026 the baseline was 483cafdd. Added a pending public marks correction, localized choices, saved-state restoration and suppression of affected report and spoken comparisons. Hindi alternatives now give a historical-scope referral. Skipped application routes can be revisited explicitly.
+
+The original scorer moved from 32 to 36 complete journeys out of 51. It still records 27 failed turns. The same-author supplemental rubric reached 24/24 with no independent reviewers. Backend 981/981 and frontend 64/64 passed. Chrome and Edge covered save, restart, correction, stale choices, cancellation, separate applicants, expiry and printing. Hindi PDF extraction varies by reader. Keep supervised testing status. See the [evidence and limitations](step19-8-1/README.md), [failure ledger](step19-8-1/ledger.md) and [commands](step19-8-1/reproduce.md).
