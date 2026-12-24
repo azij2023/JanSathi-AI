@@ -24,3 +24,7 @@ The benchmark artifact records the observed frozen intent, numeric boundary and 
 ## Step 19.7F.1 · Citizen case file
 
 Use the [current walkthrough](step19-7f1/README.md) for the updated deadline, confirmation priority, student switches and historical checks. A different year, renewal or unresolved board withholds fresh rows. A daughter inquiry during a son's case pauses the comparison. Start a separate case to enter another profile. Choosing the current student restores the existing profile.
+
+## Step 19.7F.2 · Contextual follow-ups
+
+Try ‘I have my admission receipt but my income certificate is missing’. Then ask about a second son. The case pauses personalized guidance and offers continuing or restarting. A fresh versus renewal question asks for clarification. Student and institution dates remain unconfirmed. [Evidence](step19-7f2/README.md)

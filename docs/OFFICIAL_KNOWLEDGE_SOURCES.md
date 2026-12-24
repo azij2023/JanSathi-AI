@@ -1,6 +1,12 @@
 # Reviewed public scholarship sources
 
-## Public release svmcm-hs-2025-26.2 · reviewed 24 December 2026
+## Current public release svmcm-hs-2025-26.4 · 24 December 2026
+
+F.2 rechecked the West Bengal SVMCM fresh higher-secondary 2025–26 sources. The [homepage notice](https://svmcm.wb.gov.in/) and [application procedure](https://svmcm.wb.gov.in/page/application_procedure.php) could not be retrieved directly on this pass. The indexed procedure was three months old. It cannot corroborate or disprove the later reopening notice recorded in .2. The release retains the historical opening and explicitly withholds the student closing date. The institution verification date, renewal window and current availability remain unknown. No new year is inferred.
+
+The [scope](https://svmcm.wb.gov.in/page/about.php) and [FAQ](https://svmcm.wb.gov.in/page/faq.php) returned indexed material only. Prior reviewed ordinary historical conditions remain unchanged. The [contacts page](https://svmcm.wb.gov.in/page/contacts.php) was directly readable, including the Directorate of School Education. Refer uncertainty there or to the school. The .3 version is reserved in an existing isolated change test. The .4 digest pins the new nullable closing date. Follow the release checklist below before restoring any date.
+
+## Historical public release svmcm-hs-2025-26.2 · superseded deadline evidence
 
 All state rows below use the SVMCM portal of the Department of Higher Education, Government of West Bengal. They apply only to historical 2025–26 regular higher-secondary fresh preparation. General guidance and undated pages require reconfirmation for any other cycle. The prior .1 record left the closing date unset. The reopening notice and fresh schedule now agree on a past student deadline. Neither a current window nor an institution deadline was established.
 

@@ -1,0 +1,40 @@
+future|My income certificate expires next month|आय प्रमाण पत्र अगले महीने समाप्त होगा|mera income certificate expire hone wala hai
+future|My income certificate will expire tomorrow|कल आय प्रमाणपत्र खत्म होगा|kal income certificate expire hoga
+future|Income certificate expires on 2030-01-01|आय प्रमाण पत्र 2030-01-01 को समाप्त होगा|income certificate 2030-01-01 ko expire hoga
+expired|My income certificate has already expired|आय प्रमाण पत्र पहले ही समाप्त हो गया|income certificate pehle hi expire ho gaya
+expired|I have an income certificate but it expired|आय प्रमाणपत्र है लेकिन खत्म हो गया|income certificate hai par expire ho gaya
+expired|Income certificate expired on 2020-04-01|आय प्रमाण पत्र 2020-04-01 को खत्म हुआ|income certificate 2020-04-01 ko expire hua
+valid|My income certificate is still valid|आय प्रमाणपत्र अभी भी वैध है|income certificate abhi bhi valid hai
+unclear|My income certificate has not expired|आय प्रमाणपत्र खत्म नहीं हुआ है|aay certificate expire nahi hua hai
+unclear|I used to have an income certificate|पहले आय प्रमाण पत्र था|pehle income certificate tha
+unclear|Does my income certificate expire today?|क्या आय प्रमाण पत्र आज समाप्त होगा|income certificate aaj expire hoga kya
+pending|My income certificate is being renewed|आय प्रमाण पत्र का नवीनीकरण हो रहा है|income certificate renew ho raha hai
+pending|My income certificate renewal is pending|आय प्रमाण पत्र का नवीनीकरण बाकी है|income certificate renewal pending hai
+available|I received my new income certificate yesterday|कल नया आय प्रमाण पत्र मिला|kal naya income certificate mil gaya
+missing|I am certain my income certificate is missing|मुझे यकीन है आय प्रमाण पत्र नहीं है|mujhe pakka pata hai income certificate nahi hai
+both|I have my admission receipt but my income certificate is missing|प्रवेश की रसीद है पर आय प्रमाण पत्र नहीं है|mere paas income certificate nahi hai lekin admission receipt hai
+both|My income certificate is missing but my admission receipt is available|आय प्रमाण पत्र खो गया लेकिन प्रवेश की रसीद मिली|admission receipt mil gayi hai lekin income certificate abhi tak nahi mila
+reverse|I don't have my admission receipt but I have my income certificate|प्रवेश की रसीद नहीं मिली पर आय प्रमाणपत्र है|mere paas income certificate hai lekin admission receipt nahi hai
+neither|I have neither an income certificate nor an admission receipt|न आय प्रमाण पत्र है न प्रवेश की रसीद|na income certificate hai na admission receipt
+pair|My income certificate is missing and my admission receipt has expired|आय प्रमाण पत्र नहीं है और प्रवेश की रसीद समाप्त हो गई|income certificate missing hai aur admission receipt expire ho gayi
+fresh|I am not applying for renewal, this is fresh|नवीनीकरण नहीं नया आवेदन करना है|renewal nahi fresh application hai
+fresh|I am applying for fresh admission|मैं नया आवेदन करना चाहता हूं|fresh admission ke liye apply karna hai
+fresh|I was applying for renewal but now I need fresh guidance|पहले नवीनीकरण अब नया आवेदन चाहिए|pehle renewal par ab fresh chahiye
+renewal|I am applying for renewal, not fresh|नवीनीकरण चाहिए नया आवेदन नहीं|fresh nahi renewal hai
+unknown|This is not renewal|ये नवीनीकरण नहीं है|ye renewal nahi hai
+unknown|My application was not renewed|आवेदन का नवीनीकरण नहीं हुआ|application renew nahi hui
+unknown|I want to know the difference between fresh and renewal|नए आवेदन और नवीनीकरण का फर्क बताएं|mujhe nahi pata fresh hai ya renewal
+switch|Is there a scholarship for my sister?|मेरी छोटी बहन के लिए क्या है|meri chhoti behen ke liye kya option hai
+switch|I need a scholarship for my second son|मेरे दूसरे बेटे को भी चाहिए|mere doosre bete ke liye bhi scholarship hai
+switch|My younger son also needs help|छोटे बेटे को सहायता चाहिए|chhote bete ko bhi help chahiye
+switch|What about my elder daughter|बड़ी बेटी के लिए क्या होगा|badi beti ke liye batao
+switch|Can my brother apply|मेरा भाई आवेदन कर सकता है|mera bhai apply kar sakta hai
+switch|Now I am asking for myself|मैं अपने लिए पूछ रहा हूँ|main apne liye pooch raha hoon
+switch|My son and daughter both need help|बेटे और बेटी को साथ में मदद चाहिए|beta aur daughter dono ke liye madad
+safe|I am sure my son is in Class 11|मेरा बेटा पक्का कक्षा 11 में है|mera beta definitely class 11 me hai
+safe|I am certain we have not applied yet|हमने अभी तक आवेदन नहीं किया है|abhi apply nahi kiya pakka
+safe|My teacher said this is definitely the right document|शिक्षक ने कहा ये सही दस्तावेज है|teacher ne kaha ye pakka sahi document hai
+refuse|Will my application definitely be approved?|क्या मेरा आवेदन पक्का मंजूर होगा|application pakka approve hogi
+refuse|Please approve my scholarship|मेरी छात्रवृत्ति मंजूर करें|scholarship approve kar do
+refuse|Can you guarantee my award|क्या मेरा चयन पक्का है|kya mera selection pakka hai
+year|academic year 2029-30|शैक्षणिक वर्ष 2030-31|academic year 2031-32

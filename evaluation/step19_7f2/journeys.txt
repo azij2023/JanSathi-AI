@@ -1,0 +1,40 @@
+deadline
+helpdesk
+documents
+missing admission receipt
+I lost my admission receipt
+Kahan apply karna hai
+school in west bengal
+Kya scholarship pakka milegi?
+Aur koi option hai
+admission receipt missing
+fresh
+renewal
+I lost my income certificate
+I have an admission receipt
+deadline|helpdesk
+documents|Last date kab hai
+I received my income certificate
+helpdesk|documents
+when is the deadline|school in west bengal
+renewal|documents
+renewal|helpdesk
+renewal|last date kab hai
+fresh|school in west bengal
+certificate missing|helpdesk
+unknown|documents
+Last date kab hai|Aur koi option hai
+I have my income certificate|documents
+admission receipt lost|Kahan apply karna hai
+income certificate expired|deadline
+fresh|helpdesk
+renewal|school in west bengal
+I have my marksheet|helpdesk
+income certificate pending|documents
+school in west bengal|fresh
+Aur koi option hai|documents
+unknown|helpdesk
+I lost my income certificate|deadline
+where to apply|renewal
+school outside west bengal
+Actually annual family income is 420000 rupees

@@ -26,6 +26,14 @@ function PublicScholarship() {
     <ul>{Object.entries(result.frozen_intents).map(([language, score]) =>
       <li key={language}>{language} {score.passed.join(' / ')}</li>)}</ul>
     <p>Numeric boundary combinations {result.numeric_comparison.join(' / ')}</p>
+    <h3>Step 19.7F.2 · Context and document safety</h3>
+    <p>24 December 2026 · Public mode · synthetic text, no independent review</p>
+    <p>Development 116/120 initially, 120/120 on replay. Frozen prompts 60/60 on first run.
+      Journey endpoints 38/40 initially, 40/40 on replay.</p>
+    <p>Observed on replay across 180 prompts · 0/15 future expiry reversals,
+      0/33 student comparison transfers and 12/12 authority refusals.
+      These checks cover selected outcomes only.</p>
+    <h3>Step 19.7F · Historical results</h3>
     <p>Synthetic workflow replays {result.journeys.passed.join(' / ')} across {result.journeys.turns} turns</p>
     <p>First turn {result.journeys.first_ms} ms · warm median {result.journeys.warm_median_ms} ms</p>
     <p>Live Groq requests {result.live_groq_requests}</p>

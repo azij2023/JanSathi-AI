@@ -352,6 +352,8 @@ function VoiceAssistant({ language, t, settings }) {
         )}
       </div>
       <ConversationHistory
+        onSeparate={restartConversation}
+        separateLabel={progress.start}
         messages={messages}
         onAnswer={chooseAnswer}
         disabled={busy || progressBusy}

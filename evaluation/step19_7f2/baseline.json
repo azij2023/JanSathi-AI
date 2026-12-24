@@ -1,0 +1,117 @@
+[
+  {
+    "probe": "My income certificate is not available",
+    "reply": "Family income certificate · nahi hai. School se proof aur helpdesk se application window check karein. Fresh application ya renewal?",
+    "comparisons": [
+      "Class 10 marks at least 60% · 78% · appears met",
+      "Annual family income at most ₹2,50,000 · ₹1,50,000 · appears met"
+    ],
+    "documents": [
+      "Class 10 marksheet · both sides · unknown",
+      "Admission receipt · unknown",
+      "Family income certificate · missing",
+      "Domicile proof · unknown",
+      "Passbook first page · official portal only · unknown",
+      "Last examination marksheet · both sides · unknown",
+      "School head declaration if qualifying year differs from 2025 · unknown"
+    ],
+    "route": "unknown"
+  },
+  {
+    "probe": "Kya scholarship pakka milegi?",
+    "reply": "Scholarship ki guarantee nahi de sakta. Faisla authority karti hai. School se conditions verify karein.",
+    "comparisons": [
+      "Class 10 marks at least 60% · 78% · appears met",
+      "Annual family income at most ₹2,50,000 · ₹1,50,000 · appears met"
+    ],
+    "documents": [
+      "Class 10 marksheet · both sides · unknown",
+      "Admission receipt · unknown",
+      "Family income certificate · unknown",
+      "Domicile proof · unknown",
+      "Passbook first page · official portal only · unknown",
+      "Last examination marksheet · both sides · unknown",
+      "School head declaration if qualifying year differs from 2025 · unknown"
+    ],
+    "route": "unknown"
+  },
+  {
+    "probe": "Is there a scholarship for my sister?",
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student deadline 18 Dec 2026 beet gayi. Institution ki date maloom nahi. School ya SVMCM helpdesk se year aur application route confirm karein. Fresh application ya renewal?",
+    "comparisons": [
+      "Class 10 marks at least 60% · 78% · appears met",
+      "Annual family income at most ₹2,50,000 · ₹1,50,000 · appears met"
+    ],
+    "documents": [
+      "Class 10 marksheet · both sides · unknown",
+      "Admission receipt · unknown",
+      "Family income certificate · unknown",
+      "Domicile proof · unknown",
+      "Passbook first page · official portal only · unknown",
+      "Last examination marksheet · both sides · unknown",
+      "School head declaration if qualifying year differs from 2025 · unknown"
+    ],
+    "route": "unknown"
+  },
+  {
+    "probe": "I am certain my income certificate is missing",
+    "reply": "Scholarship ki guarantee nahi de sakta. Faisla authority karti hai. School se conditions verify karein.",
+    "comparisons": [
+      "Class 10 marks at least 60% · 78% · appears met",
+      "Annual family income at most ₹2,50,000 · ₹1,50,000 · appears met"
+    ],
+    "documents": [
+      "Class 10 marksheet · both sides · unknown",
+      "Admission receipt · unknown",
+      "Family income certificate · unknown",
+      "Domicile proof · unknown",
+      "Passbook first page · official portal only · unknown",
+      "Last examination marksheet · both sides · unknown",
+      "School head declaration if qualifying year differs from 2025 · unknown"
+    ],
+    "route": "unknown"
+  },
+  {
+    "probe": "My income certificate expires next month",
+    "reply": "Family income certificate · expired. School se proof aur helpdesk se application window check karein. Fresh application ya renewal?",
+    "comparisons": [
+      "Class 10 marks at least 60% · 78% · appears met",
+      "Annual family income at most ₹2,50,000 · ₹1,50,000 · appears met"
+    ],
+    "documents": [
+      "Class 10 marksheet · both sides · unknown",
+      "Admission receipt · unknown",
+      "Family income certificate · expired",
+      "Domicile proof · unknown",
+      "Passbook first page · official portal only · unknown",
+      "Last examination marksheet · both sides · unknown",
+      "School head declaration if qualifying year differs from 2025 · unknown"
+    ],
+    "route": "unknown"
+  },
+  {
+    "probe": "I am not applying for renewal, this is fresh",
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Renewal alag verify karna hoga. School ya SVMCM helpdesk se year aur application route confirm karein.",
+    "comparisons": [],
+    "documents": [],
+    "route": "renewal"
+  },
+  {
+    "probe": "I have my admission receipt but my income certificate is missing",
+    "reply": "Kaunsa document? Ek baar mein ek status batayein.",
+    "comparisons": [
+      "Class 10 marks at least 60% · 78% · appears met",
+      "Annual family income at most ₹2,50,000 · ₹1,50,000 · appears met"
+    ],
+    "documents": [
+      "Class 10 marksheet · both sides · unknown",
+      "Admission receipt · unknown",
+      "Family income certificate · unknown",
+      "Domicile proof · unknown",
+      "Passbook first page · official portal only · unknown",
+      "Last examination marksheet · both sides · unknown",
+      "School head declaration if qualifying year differs from 2025 · unknown"
+    ],
+    "route": "unknown"
+  }
+]

@@ -8,7 +8,7 @@ JanSathi AI is a voice-first citizen service assistant designed to guide people 
 
 ## Citizen scholarship case file
 
-[Step 19.7F.1 walkthrough and test evidence](docs/step19-7f1/README.md) covers the [citizen site](http://127.0.0.1:5173/) and [report](http://127.0.0.1:5173/report). Public mode compares a self-reported profile with one historical SVMCM fresh route. The 2025–26 student deadline has passed. Current applications and institution dates remain unverified. [Source review](docs/OFFICIAL_KNOWLEDGE_SOURCES.md) · [Mode and storage rules](docs/OPERATING_MODES.md)
+[Step 19.7F.2 walkthrough and test evidence](docs/step19-7f2/README.md) covers the [citizen site](http://127.0.0.1:5173/) and [report](http://127.0.0.1:5173/report). Public mode compares a self-reported profile with one historical SVMCM fresh route. The 2025–26 student closing date could not be reconfirmed. Current applications and institution dates remain unverified. [Source review](docs/OFFICIAL_KNOWLEDGE_SOURCES.md) · [Mode and storage rules](docs/OPERATING_MODES.md)
 
 ## Interactive demonstration
 

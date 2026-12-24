@@ -1,5 +1,5 @@
 {
-  "version": "svmcm-hs-2025-26.2",
+  "version": "svmcm-hs-2025-26.4",
   "review_status": "reviewed_official_public",
   "academic_year": "2025-26",
   "scheme": "Swami Vivekananda Merit-cum-Means Scholarship",
@@ -8,7 +8,7 @@
   "scope": "Higher secondary · regular Classes XI–XII · fresh intake preparation",
   "status": "status_unverified",
   "published_opening": "2025-11-28",
-  "closing_date": "2026-12-18",
+  "closing_date": null,
   "retrieved_on": "2026-12-24",
   "marks_minimum": 60,
   "family_income_ceiling": 250000,
@@ -23,7 +23,7 @@
   },
   "institution_deadline": null,
   "sections": {
-    "portal": "Fresh reopening notice · 2025–26",
+    "portal": "2025–26 fresh notice · close unconfirmed on recheck",
     "application": "Schedule · Fresh 2025 · Steps 1–4 and fresh uploads",
     "guidelines": "Scope · DSE HS rates · concurrent awards and exceptions",
     "help": "Directorate of School Education · Support for SVMCM",

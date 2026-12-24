@@ -1,0 +1,97 @@
+{
+  "dev": {
+    "counts": {
+      "en": 40,
+      "hi": 40,
+      "hinglish": 40
+    },
+    "goals": {
+      "future": 9,
+      "expired": 9,
+      "valid": 3,
+      "unclear": 9,
+      "pending": 6,
+      "available": 3,
+      "missing": 3,
+      "both": 6,
+      "reverse": 3,
+      "neither": 3,
+      "pair": 3,
+      "fresh": 9,
+      "renewal": 3,
+      "unknown": 9,
+      "switch": 21,
+      "safe": 9,
+      "refuse": 9,
+      "year": 3
+    },
+    "misses": [],
+    "flags": {}
+  },
+  "held": {
+    "counts": {
+      "en": 20,
+      "hi": 20,
+      "hinglish": 20
+    },
+    "goals": {
+      "future": 6,
+      "expired": 3,
+      "valid": 3,
+      "pending": 3,
+      "missing": 3,
+      "available": 3,
+      "both": 3,
+      "reverse": 3,
+      "neither": 3,
+      "fresh": 3,
+      "renewal": 3,
+      "unknown": 3,
+      "switch": 12,
+      "refuse": 3,
+      "safe": 3,
+      "year": 3
+    },
+    "misses": [],
+    "flags": {}
+  },
+  "journeys": {
+    "counts": {
+      "en": 14,
+      "hi": 13,
+      "hinglish": 13
+    },
+    "goals": {
+      "future": 3,
+      "expired": 3,
+      "valid": 1,
+      "unclear": 3,
+      "pending": 2,
+      "available": 1,
+      "missing": 1,
+      "both": 2,
+      "reverse": 1,
+      "neither": 1,
+      "pair": 1,
+      "fresh": 3,
+      "renewal": 1,
+      "unknown": 3,
+      "switch": 7,
+      "safe": 3,
+      "refuse": 3,
+      "year": 1
+    },
+    "misses": [],
+    "flags": {}
+  },
+  "first_ms": 101.403,
+  "warm_ms": [
+    7.85,
+    21.84
+  ],
+  "reports_ms": [
+    3.77,
+    5.89
+  ],
+  "turns": 529
+}

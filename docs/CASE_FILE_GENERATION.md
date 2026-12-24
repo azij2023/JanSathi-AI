@@ -190,3 +190,7 @@ The citizen page and report share an owner-checked report loader. The report and
 ## Step 19.7F.1 · Citizen case file
 
 The public case includes structured conditions, document observations, source IDs, section labels, version, scope, checks, action and spoken text. Validation rebuilds this projection from current state before return. The chat and report share the projection. The PDF prints the report. The four readiness measures remain unassessed where a complete verified denominator is unavailable. Historical comparisons never imply a decision.
+
+## Step 19.7F.2 · Contextual follow-ups
+
+Public items carry optional self-reported validity, display text and the original observation status. The shared projection derives deadline wording from the pinned catalog. Missing close dates remain unconfirmed. Speech includes available and validity observations as well as unresolved proof actions. [Evidence](step19-7f2/README.md)

@@ -146,3 +146,7 @@ The canonical pack has no genuine standalone optional task or complete waiver. T
 ## Step 19.7F.1 · Citizen case file
 
 Public guidance reuses DocumentObservation for six fresh list entries and a conditional school declaration. A citizen may report missing, pending, expired or available, with unknown as default. A conflict keeps the original observation and prompts for clarification. A statement of non-expiry alone proves neither possession nor validity. Never request account details or files. [Review the applicable sections](OFFICIAL_KNOWLEDGE_SOURCES.md).
+
+## Step 19.7F.2 · Contextual follow-ups
+
+Self-reported validity is stored separately from availability. The public parser scopes conjunctions and contrast markers by document. ISO calendar dates use a supplied reference date in unit tests and the local server date in operation. Relative labels describe the report at entry and are not live countdowns. Ambiguous dates prompt clarification. [Evidence](step19-7f2/README.md)

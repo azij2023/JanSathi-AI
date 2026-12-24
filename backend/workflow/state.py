@@ -53,6 +53,7 @@ class Session(BaseModel):
     public_switch: bool = False
     public_review: bool = False
     public_version: str = Field(default="", max_length=80)
+    public_validity: dict[str, Literal["future", "today", "expired", "valid", "not_expired"]] = {}
     public_document: str = Field(default="", max_length=50)
     public_exception: bool = False
     public_domicile: Literal["", "west_bengal", "other"] = ""

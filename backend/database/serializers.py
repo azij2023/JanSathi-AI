@@ -39,6 +39,7 @@ def context(state):
         public_switch=state.public_switch, public_review=state.public_review,
         public_version=state.public_version, public_document=state.public_document,
         public_exception=state.public_exception,
+        public_validity=state.public_validity,
         public_discovery=state.public_discovery,
         public_domicile=state.public_domicile,
         public_year=state.public_year,

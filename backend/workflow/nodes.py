@@ -42,7 +42,12 @@ def initialize(t: Turn):
     t.current_stage = "deterministic"
     t.knowledge_mode = ("public" if not t.development and scholarships.catalog.enabled()
                         else config.KNOWLEDGE_MODE)
-    if _PRIVATE_IDENTIFIER.search(t.current_message):
+    screened = t.current_message
+    if t.public_discovery and re.search("expir|समाप्त|खत्म", screened, re.I):
+        # Only an isolated ISO calendar expression following a certificate label.
+        screened = re.sub(r"(certificate|प्रमाण\s*पत्र)\s+20\d\d-\d\d-\d\d(?=\s+(?:ko|को|expir|समाप्त|खत्म))",
+                          r"\1 DATE", screened, flags=re.I)
+    if _PRIVATE_IDENTIFIER.search(screened):
         t.current_intent = t.response_type = "unsupported_request"
         t.assistant_response = local(t, "Please leave out document and account numbers. Only share availability.",
             "कृपया दस्तावेज़ या खाता नंबर न दें। सिर्फ उपलब्धता बताएं।",

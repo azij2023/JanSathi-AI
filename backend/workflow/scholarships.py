@@ -7,7 +7,7 @@ from backend.knowledge import public_scholarships as catalog
 from backend.intelligence.normalization import has_correction_cue
 from backend.policy.schemas import Truth
 from .questions import ask, local
-from . import preparation
+from . import preparation, public_context as context
 
 INTENTS = {
     "help": r"helpdesk|human (help|support)|सहायता केंद्र|speak with a person|insaan se baat|इंसान से बात|मानव सहायता",
@@ -96,7 +96,7 @@ DOCUMENTS = {
     "residence certificate": (r"domicile (?:certificate|proof)|निवास प्रमाण", "Domicile proof", "निवास प्रमाण", "Domicile proof"),
     "bank passbook": (r"passbook|पासबुक", "Passbook first page · official portal only", "पासबुक का पहला पृष्ठ · केवल पोर्टल पर", "Passbook first page · sirf portal par"),
     "last exam record": (r"last exam record", "Last examination marksheet · both sides", "अंतिम परीक्षा की अंकतालिका · दोनों ओर", "Last exam marksheet · dono taraf"),
-    "gap declaration": (r"gap declaration", "School head declaration if qualifying year differs from 2025", "परीक्षा वर्ष 2025 से अलग होने पर प्रधानाचार्य का पत्र", "Exam year 2025 se alag ho to school head ka letter"),
+    "gap declaration": (r"gap declaration", "School head declaration if qualifying year differs from {year}", "परीक्षा वर्ष {year} से अलग होने पर प्रधानाचार्य का पत्र", "Exam year {year} se alag ho to school head ka letter"),
 }
 STATUS = {
     "available": ("reported available", "उपलब्ध बताया", "available bataya"),
@@ -108,14 +108,26 @@ STATUS = {
 }
 
 
-def checklist(t):
+VALIDITY = {
+    "future": ("future expiry", "आगे समाप्ति", "baad mein expire"),
+    "expired": ("past expiry", "अवधि समाप्त", "expire ho gaya"),
+    "today": ("expires today", "आज समाप्ति", "aaj expiry"),
+    "valid": ("valid", "वैध", "valid"),
+    "not_expired": ("not expired", "अभी समाप्त नहीं", "expire nahi hua"),
+}
+
+
+def checklist(t, pack):
     items = []
     for key, (_, *labels) in DOCUMENTS.items():
-        label = local(t, *labels)
+        label = local(t, *labels).format(year=pack.academic_year[:4])
         conflict = t.document_conflicts.get(key)
         status = t.document_statuses.get(key, "unknown")
         description = local(t, *STATUS["conflict" if conflict else status])
-        items.append(catalog.Item(document_id=key, label=label, citizen_reported_status=status,
+        validity = t.public_validity.get(key, "")
+        if validity and not conflict:
+            description += " · " + local(t, "self-reported", "स्वयं बताया", "khud bataya") + " " + local(t, *VALIDITY[validity])
+        items.append(catalog.Item(document_id=key, validity=validity, label=label, citizen_reported_status=status,
                                   conflicting_status=conflict, conditional=key == "gap declaration",
                                   display=f"{label} · {description}"))
     return items
@@ -152,7 +164,7 @@ def guidance(t, pack):
             "Sirf fresh route ka reference. School se regular study, gap, doosri scholarship aur board topper exception check karein."))
     else:
         checks.append(reason(t, pack))
-    items = checklist(t) if historical else []
+    items = checklist(t, pack) if historical else []
     unresolved = [i for i in items if i.conflicting_status or i.citizen_reported_status in {"missing", "expired", "pending"}]
     action = local(t, "Ask the school or SVMCM helpdesk to confirm the cycle and application route.",
                    "स्कूल या SVMCM सहायता केंद्र से वर्ष और आवेदन के प्रकार की पुष्टि करें।",
@@ -164,9 +176,16 @@ def guidance(t, pack):
             "School se proof aur helpdesk se application window check karein.")
     status = portal_text(t, pack)
     if historical:
-        status += " " + local(t, "The published fresh student deadline passed on 18 Dec 2026. Institution deadline unknown.",
-            "नए छात्र आवेदन की प्रकाशित अंतिम तिथि 18 दिसंबर 2026 बीत गई। संस्थान की तिथि अज्ञात है।",
-            "Fresh student deadline 18 Dec 2026 beet gayi. Institution ki date maloom nahi.")
+        close = pack.closing_date
+        if close:
+            day = close.strftime("%d %b %Y")
+            status += " " + local(t, f"Historical fresh student deadline {day}. Institution deadline unknown.",
+                f"नए छात्र आवेदन की पुरानी अंतिम तिथि {day}। संस्थान की तिथि अज्ञात है।",
+                f"Purani fresh student deadline {day}. Institution ki date maloom nahi.")
+        else:
+            status += " " + local(t, "Fresh student closing date and institution deadline unconfirmed.",
+                "नए आवेदन और संस्थान की अंतिम तिथियों की पुष्टि नहीं है।",
+                "Fresh student aur institution ki last dates confirm nahi hain.")
     changed = t.public_review or t.public_version != pack.version
     if changed:
         checks.insert(0, local(t, "Catalog changed. Recheck these details.", "सूची बदली है। फिर जाँचें।", "Catalog badla hai. Phir check karein."))
@@ -177,7 +196,8 @@ def guidance(t, pack):
     if (not summaries and not t.collected_facts.get("education_level") and t.public_year == pack.academic_year
             and t.public_domicile == "west_bengal" and not t.public_route and not t.public_exception):
         summaries = [checks[0]]
-    spoken = " ".join([status, *(c.display + "." for c in conditions), action])
+    observations = [i.display for i in items if i not in unresolved and (i.validity or i.citizen_reported_status == "available")]
+    spoken = " ".join([status, *observations, *(c.display + "." for c in conditions), action])
     return catalog.Guidance(scheme=pack.scheme, authority=pack.authority, reviewed_on=pack.retrieved_on,
         year=pack.academic_year, requested_year=t.public_year, route=t.public_route or "unknown",
         version=pack.version, window=pack.status, historical_student_close=pack.closing_date if historical else None,
@@ -266,63 +286,45 @@ def stop(t, text, kind="clarification"):
 
 
 def document_reply(t, text, pack):
-    keys = [key for key, (pattern, *_) in DOCUMENTS.items() if re.search(pattern, text)]
     resolving = t.public_document and text in STATUS and text != "conflict"
-    if resolving:
-        keys = [t.public_document]
-    if len(keys) != 1:
-        if keys or re.search(r"certificate|प्रमाण\s*पत्र|pramaan patra", text):
-            return stop(t, local(t, "Which document do you mean? Give one status at a time.",
-                "कौन सा दस्तावेज़? एक बार में एक स्थिति बताएं।", "Kaunsa document? Ek baar mein ek status batayein."))
+    entries = [(t.public_document, text)] if resolving else context.clauses(text + ("?" if t.current_message.strip().endswith("?") else ""), DOCUMENTS)
+    if not entries:
+        if re.search(r"certificate|प्रमाण\s*पत्र|pramaan patra", text):
+            return stop(t, local(t, "Which certificate?", "कौन सा प्रमाण पत्र?", "Kaunsa certificate?"))
         return None
-    key = keys[0]
-    question_only = t.current_message.strip().endswith("?") or re.search(
-        r"^(?:has|is|do|can|will|did|kya) |क्या|\bkya\b", text)
-    uncertain = question_only or re.search(r"not (?:yet )?(?:expired|missing|lost|pending)|no longer missing|(?:hasn.t|has not) expired|expire[d]? nahi|(?:समाप्त|खत्म) नहीं|not sure|pata nahi|पता नहीं|unsure|maybe|whether", text)
-    missing = re.search(r"not (?:yet )?available|unavailable|do not have|don.t have|without|missing|lost|nahi|nahin|नहीं|खो ग|kho gay|never received|have no |not received", text)
-    expired = re.search(r"expired?|समाप्त|खत्म|out of date", text)
-    pending = re.search(r"pending|applied for|waiting|wait kar|लंबित|आवेदन किया", text)
-    positive = re.search(r"\bavailable\b|received|got (?:my|the)|mil gay|मिल ग|उपलब्ध|मेरे पास .+ है|mere paas .+ hai|i have (?:my |an? |the )?", text)
-    compound = re.search(r"\b(?:but|and|or|lekin|aur)\b|लेकिन|और|या फिर", text)
-    ambiguous = local(t, "Please confirm the document status. Saying it has not expired does not confirm possession.",
-                      "दस्तावेज़ की स्थिति बताएं। अवधि बाकी होने से उपलब्धता तय नहीं होती।",
-                      "Document status batayein. Expire nahi hua kehne se possession confirm nahi hota.")
-    old = t.document_statuses.get(key, "unknown")
-    if resolving:
-        status = text
-    elif uncertain or (compound and sum(bool(x) for x in [missing, expired, positive, pending]) > 1):
-        t.public_document = key
-        ask(t, *question(t))
-        return stop(t, ambiguous)
-    elif pending:
-        status = "pending"
-    elif missing:
-        status = "missing"
-    elif expired:
-        status = "expired"
-    elif positive and not re.search(r"^is |^do |^can |kya|क्या|\?|not |never|didn.t|couldn.t|cannot|\bno\b|\bna\b|नही", t.current_message.casefold()):
-        status = "available"
-    else:
-        t.public_document = key
-        ask(t, *question(t))
-        return stop(t, ambiguous)
-    if (old not in {"unknown", status} and not resolving and not re.search(
-            r"now|received|got |mil gay|मिल ग|अब|ab |expired|no longer|lost|actually|correction|खो ग", text)):
-        t.document_conflicts[key] = status
-        t.public_document = key
-        ask(t, *question(t))
-        return stop(t, local(t, "Reports differ. Which status is correct?", "जानकारी अलग है। सही स्थिति बताएं।",
-                             "Dono reports alag hain. Sahi status batayein."))
-    t.public_document = ""
-    t.document_statuses[key] = status
-    t.document_conflicts.pop(key, None)
-    t.changed.add("document_statuses")
+    uncertain = []
+    for key, clause in entries:
+        status, validity = (text, "") if resolving else context.observation(clause)
+        old = t.document_statuses.get(key, "unknown")
+        if status is None:
+            uncertain.append(key)
+            if validity == "not_expired" and old != "expired":
+                t.public_validity[key] = validity
+            continue
+        if status == "unknown" and not resolving:
+            status = old if old != "expired" else "unknown"
+        if old not in {"unknown", status} and not resolving and not re.search(
+                r"\bnow\b|received|got |mil gay|मिल ग|अब|ab |expired|no longer|lost|actually|correction|खो ग", clause):
+            t.document_conflicts[key] = status
+            uncertain.append(key)
+            continue
+        t.document_statuses[key] = status
+        t.document_conflicts.pop(key, None)
+        if validity:
+            t.public_validity[key] = validity
+        elif resolving or old != status:
+            t.public_validity.pop(key, None)
+        t.changed.add("document_statuses")
+    t.public_document = next(iter(uncertain or t.document_conflicts), "")
+    if t.public_document:
+        label = local(t, *DOCUMENTS[t.public_document][1:]).format(year=pack.academic_year[:4])
+        ask(t, "public_document", label + " · " + question(t)[1])
+        return stop(t, t.pending_question)
     result = respond(t, pack, "observation")
-    if not (card := guidance(t, pack)) or not card.applicable:
-        return result
-    label = local(t, *DOCUMENTS[key][1:])
-    if label not in t.assistant_response:
-        t.assistant_response = f"{label} · {local(t, *STATUS[status])}. " + t.assistant_response
+    if (card := guidance(t, pack)) and card.applicable:
+        details = [i.display for i in card.items if i.document_id in dict(entries)
+                   and i.display not in t.assistant_response]
+        t.assistant_response = " ".join([*details, t.assistant_response])
     return result
 
 
@@ -334,9 +336,7 @@ def handle(t):
     active = t.public_discovery or t.support_requested
     intent = interpret(text, active)
     if catalog.enabled() and (active or t.collected_facts.get("beneficiary")):
-        other = {"son": r"daughter|girl|beti|बेटी|पुत्री", "daughter": r"\bson\b|beta|बेटा|बेटे|पुत्र\b"}
-        role = t.collected_facts.get("beneficiary")
-        if t.public_switch or (role in other and re.search(other[role], text)):
+        if t.public_switch or context.beneficiary_change(text, t.collected_facts.get("beneficiary")):
             if t.public_switch and text in {"continue current student", "same student", "yes", "haan", "हाँ"}:
                 t.public_switch = False
                 if pack := catalog.available():
@@ -344,11 +344,14 @@ def handle(t):
             t.public_switch = True
             ask(t, *question(t))
             return stop(t, t.pending_question)
-    if (active or intent == "discover") and (is_official_approval_request(text) or re.search(r"guarantee|certain|definitely|pak+k[ai]|zar[oou]+r|पक्क|गारंटी|निश्चित|ज़रूर", text)):
+    if (active or intent == "discover") and (context.authority(text) or is_official_approval_request(text)):
         return stop(t, local(t, "I cannot guarantee an award. The authority decides. Ask the school to verify the requirements.",
             "मैं छात्रवृत्ति की गारंटी नहीं दे सकता। निर्णय विभाग करता है। स्कूल से शर्तें जाँचें।",
             "Scholarship ki guarantee nahi de sakta. Faisla authority karti hai. School se conditions verify karein."), "authority_boundary")
     if t.public_discovery:
+        if context.incidental(text, t.collected_facts.get("beneficiary")) and not intent:
+            return stop(t, local(t, "We can continue with this student.", "इसी विद्यार्थी के साथ जारी रखें।",
+                                 "Isi student ke saath continue karein.") + " " + t.pending_question)
         if re.search(r"\bst(?:oo|u)dent\b.*\b(?:ola?redi|en[ao]r?old|inad)\b", text):
             return stop(t, local(t, "Please rephrase the enrollment status or edit the transcript.",
                 "नामांकन की स्थिति फिर से बताएं या पाठ सुधारें।", "Enrollment status dobara batayein ya transcript edit karein."))
@@ -397,11 +400,16 @@ def handle(t):
     if t.public_discovery:
         if intent != "document_alternative" and (route := document_reply(t, text, pack)):
             return route
-        if re.search(r"renewal|renewing|नवीनीकरण|renew kar", text):
-            t.public_route = "renewal"
-            intent = "requirements"
-        elif text in {"fresh", "fresh application", "new application", "नया आवेदन", "naya application"}:
-            t.public_route = "fresh"
+        application = context.route(text)
+        if application and t.current_message.strip().endswith("?"):
+            application = "ask"
+        if application == "ask":
+            if re.search(r"not (?:applying for )?renewal|renewal (?:nahi|नहीं)", text) and t.public_route == "renewal":
+                t.public_route = ""
+            ask(t, "public_route", local(t, *QUESTIONS[3][2:]))
+            return stop(t, t.pending_question)
+        if application:
+            t.public_route = application
             intent = "requirements"
         elif re.search(r"board topper|बोर्ड टॉपर|year gap|study gap|दूसरी सरकारी छात्रवृत्ति|already receiving a scholarship", text):
             t.public_exception = True

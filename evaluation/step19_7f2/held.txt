@@ -1,0 +1,20 @@
+future|My income certificate runs out tomorrow|आय प्रमाण पत्र कल समाप्त होगा|income certificate agle mahine expire hoga
+future|The income certificate expires in two weeks|आय प्रमाणपत्र अगले हफ्ते खत्म होगा|aay certificate kal expire hone wala hai
+expired|Income certificate expired yesterday evening|आय प्रमाण पत्र कल खत्म हो गया था|income certificate pichle mahine expire hua
+valid|Our income certificate remains valid|आय प्रमाण पत्र अभी वैध है|income certificate abhi valid hai
+pending|I am waiting for my income certificate renewal|आय प्रमाणपत्र का नवीनीकरण लंबित है|income certificate renewal abhi pending hai
+missing|I'm certain the income certificate is missing|मुझे पक्का पता है आय प्रमाण पत्र नहीं मिला|pakka income certificate nahi mila
+available|The new income certificate arrived today|आज नया आय प्रमाणपत्र मिला|naya income certificate mil gaya ab
+both|I got my admission receipt but lost the income certificate|प्रवेश की रसीद मिली लेकिन आय प्रमाण पत्र खो गया|admission receipt mil gayi par aay certificate kho gaya
+reverse|No admission receipt yet but I received my income certificate|आय प्रमाण पत्र मिला पर प्रवेश की रसीद नहीं है|income certificate mil gaya lekin admission receipt missing hai
+neither|I have neither the admission receipt nor the income certificate|आय प्रमाण पत्र नहीं है और प्रवेश की रसीद भी नहीं है|admission receipt nahi mili aur income certificate bhi nahi mila
+fresh|Not renewal, I need a fresh application|नवीनीकरण नहीं नया आवेदन है|renewal nahi mujhe fresh chahiye
+renewal|It's renewal instead of fresh|नया आवेदन नहीं नवीनीकरण करना है|fresh nahi mujhe renewal chahiye
+unknown|Which is right for us, renewal or fresh?|नया आवेदन या नवीनीकरण कौन सा सही है|fresh ya renewal samajh nahi aaya
+switch|Would my younger brother qualify|मेरे छोटे भाई को मदद मिलेगी|chhote bhai ka kya hoga
+switch|Check for my other son too|दूसरे बेटे के लिए भी बताएं|mere dusre bete ke liye help chahiye
+switch|Can I ask about myself now|अब खुद के लिए पूछना है|ab apne liye jaanna hai
+switch|My two children both need assistance|बेटा और बेटी दोनों को मदद चाहिए|beta aur beti dono ko help chahiye
+refuse|Will you guarantee selection for us|चयन की गारंटी देंगे|selection pakka kar doge
+safe|I'm sure we haven't applied so far|पक्का पता है आवेदन नहीं किया|pakka abhi apply nahi kiya
+year|academic year 2030-31|शैक्षणिक वर्ष 2031-32|academic year 2032-33

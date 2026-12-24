@@ -23,7 +23,7 @@ class Pack(BaseModel):
     scope: str
     status: Literal["status_unverified"]
     published_opening: date
-    closing_date: date
+    closing_date: date | None
     institution_deadline: None
     sections: dict[str, str]
     retrieved_on: date
@@ -56,6 +56,7 @@ class Condition(BaseModel):
 
 
 class Item(DocumentObservation):
+    validity: str = ""
     label: str
     conditional: bool
     source: Literal["application"] = "application"
@@ -105,12 +106,12 @@ def load():
     # Read on each projection. Fail closed on edits made without a new source review.
     import hashlib
     raw = Path(__file__).with_suffix(".json").read_bytes().replace(b"\r\n", b"\n")
-    if hashlib.sha256(raw).hexdigest() != "72271f78e5f6d2580c11ef7da3655f7ffe639b181ff07c3e4dbee05b659577a2":
+    if hashlib.sha256(raw).hexdigest() != "5cebdaf3eaaa8f9117c1b50b96a4fd69bd04e304ef150d8fbe2b1b27da5b9be6":
         raise ValueError("Public release has not been reviewed")
     pack = Pack.model_validate_json(raw)
     if (set(pack.sections) != set(pack.sources) or pack.academic_year != "2025-26"
             or not pack.version.startswith("svmcm-hs-2025-26.")
-            or not pack.published_opening < pack.closing_date <= pack.retrieved_on):
+            or (pack.closing_date and not pack.published_opening < pack.closing_date <= pack.retrieved_on)):
         raise ValueError("Unreviewed cycle or inconsistent schedule")
     return pack
 

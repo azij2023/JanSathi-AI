@@ -628,3 +628,9 @@ Started at 9dadce0 on main. Reproduced incorrect possession, certainty routing, 
 A full rerun caught a regression in the existing optional enrollment confirmation. Restricting the new handler to active discovery restored the Yes option. Final results were 910 backend and 64 frontend tests passing, including cached E5, plus dependency checks, lint and build. Public regression replay passed 40/40 journeys. The first frozen English run missed 3/20 and the final replay passed 20/20 after fixes. The no-pack checks measure isolation. All inputs were synthetic. No independent labeling or official evaluation occurred.
 
 Chrome and Edge retained the missing proof through correction and generated linked reports in three languages. The guarded demo switched A to B. The public server remained on disposable storage. No spend, model downloads or live Groq requests. See [walkthrough, limitations and reproduction](step19-7f1/README.md) and [source inventory](OFFICIAL_KNOWLEDGE_SOURCES.md).
+
+## Step 19.7F.2 · Contextual understanding and document reliability
+
+Started at decb8a0. Five failing HTTP tests reproduced future expiry reversal, renewal negation, two proof reports, a sibling inquiry and an incorrect authority refusal. Added clause-scoped observations, self-reported validity, student clarification and catalog-derived deadline text. The .4 release withholds an unconfirmed closing date. The original source record and benchmarks remain available.
+
+The final suite passed 926 backend and 64 frontend tests with lint, build and dependency checks. First results were 116/120 development, 60/60 held and 38/40 journey endpoints. The final replay passed all endpoints after correcting ISO date handling. An additional helper-reference check exposed a profile interruption, now covered by a regression. No independent human review. Both browsers printed linked reports in three languages. [Detailed evidence and limitations](step19-7f2/README.md).

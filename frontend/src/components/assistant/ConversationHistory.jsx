@@ -47,7 +47,7 @@ function ConversationHeading({ messages, t, responseModeLabel }) {
   )
 }
 
-function ConversationHistory({ messages, onAnswer, disabled, revision, isProcessing, t, onReplay, activeMessageId, isSpeaking, isPaused, speechT }) {
+function ConversationHistory({ onSeparate, separateLabel, messages, onAnswer, disabled, revision, isProcessing, t, onReplay, activeMessageId, isSpeaking, isPaused, speechT }) {
   const bottomRef = useRef(null)
   const follow = useRef(true)
   const latestAssistantMessage = [...messages].reverse().find((message) => message.role === 'assistant')
@@ -84,6 +84,8 @@ function ConversationHistory({ messages, onAnswer, disabled, revision, isProcess
               <p>{message.text}</p>
               {isCurrentQuestion(messages, message, revision, isProcessing) && (
                   <div className="answer-options" role="group" aria-label={message.text}>
+                    {message.expected.field === 'public_person' &&
+                      <button type="button" disabled={disabled} onClick={onSeparate}>{separateLabel}</button>}
                     {message.expected.options.map(option => (
                       <button key={option.value} type="button" disabled={disabled}
                         onClick={() => onAnswer(message.expected, option)}>{option.label}</button>

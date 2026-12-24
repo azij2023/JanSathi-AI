@@ -1,0 +1,29 @@
+{
+  "timings": {
+    "first_chat_ms": 473.1,
+    "expiry_ms": 303.6,
+    "en_report_ms": 544,
+    "en_pdf_ms": 345,
+    "hi_report_ms": 826,
+    "hi_pdf_ms": 715,
+    "hinglish_report_ms": 449,
+    "hinglish_pdf_ms": 449
+  },
+  "pdfs": {
+    "en": {
+      "pages": 2,
+      "links": 7
+    },
+    "hi": {
+      "pages": 2,
+      "links": 7
+    },
+    "hinglish": {
+      "pages": 2,
+      "links": 7
+    }
+  },
+  "errors": [],
+  "initial_pdf": true,
+  "simulated_mode_clear": true
+}

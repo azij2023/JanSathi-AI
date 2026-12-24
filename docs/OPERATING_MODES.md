@@ -26,3 +26,7 @@ The server chooses citizen mode. Default competition requires a validated author
 The existing public SQLite namespace contains an additional service_scope in context. Only an explicit historical public knowledge mode can identify an unmarked public record. Other ambiguous legacy rows stay stored and hidden under normal retention. Do not relabel them by inference. New records require matching service scope and knowledge mode. Consent, owner, expiry and revision still apply. A cross-mode temporary turn starts empty. A saved case must be resumed in its own mode. A changed catalog invalidates previous choices and triggers reassessment. A missing or altered release withholds the card while retaining self-reports.
 
 The citizen context endpoint exposes mode and version. The browser clears active chat on focus, page restoration or a five-second check after a change. Report print and speech controls recheck authorization. Already exported files, OS printing and previously seen text cannot be revoked.
+
+## Step 19.7F.2 · Contextual follow-ups
+
+The nullable .4 release is public only. Self-reported validity lives in the existing owner-scoped context JSON. Missing legacy fields default to an empty map. Switching student requires a new case or explicitly continuing the existing one. Save before starting a separate case to retain the original. No competition knowledge or demo policy changed. [Evidence](step19-7f2/README.md)
