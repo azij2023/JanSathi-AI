@@ -6,10 +6,39 @@ from backend.intelligence.normalization import has_correction_cue
 from .questions import local
 
 FIELD = "marks_percentage"
-RESULT = r"\b(?:marks?|score[ds]?|result|ank|percent|got|obtained|secured|pratishat)\b|अंक|प्रतिशत|मार्क्स"
+RESULT = r"\b(?:marks?|score[ds]?|result|ank|got|obtained|secured|received|aaye|mile)\b|अंक|मार्क्स|मिले"
 EXAM = re.compile(r"(?:class|grade|कक्षा)\s*(\d+)|(\d+)(?:th|वीं)|दसवीं|दसवी|dasv[iy]n|dasvi\b|tenth")
 OWNER = r"\bmy (?:own )?(?:marks|score|result)|\bi (?:scored|got)|mere (?:ank|marks)|मेरे (?:अपने )?अंक"
-CANCEL = {"cancel", "cancel correction", "never mind", "cancel karo", "रद्द", "रद्द करें", "रहने दें"}
+
+# Speech transcripts often omit the final question mark. Evaluate modality before
+# a percentage can reach either the revision path or the general fact merger.
+NON_ASSERTION = re.compile(
+    r"\b(?:if|suppose|supposing|imagine|would|could|might|may|maybe|perhaps|possibly|"
+    r"probably|guess|think|unsure|whether|hypothetical|target|aims?|wants?|needs?|qualify|"
+    r"hopes?|expect(?:s|ed)?|refuse|decline|uncertain|lagta hai|mat badlo|pata nahi|"
+    r"required|minimum|cutoff|threshold|attendance|agar|yadi|shayad|chahiye|hote|hoti)\b|"
+    r"^(?:can|should|what|how|is|are|did|does|do|will|kya)\b|"
+    r"लगता है|पता नहीं|मत बदल|अगर|यदि|शायद|मान लो|मान लें|ज़रूरत|चाहिए|क्या|होते|होती|उपस्थिति|लक्ष्य|ज़रूरी|न्यूनतम|not sure|not certain"
+)
+CANCEL_REQUEST = re.compile(
+    r"(?:(?:please|kindly|कृपया|kripya)[, ]+)?"
+    r"(?:(?:बदलाव|सुधार) )?(?:cancel|रद्द|रहने दें|never mind)"
+    r"(?: (?:the |this )?(?:change|correction|update|karo|kar do|kijiye|करें|कर दो))?"
+    r"(?:[, ]+(?:please|thanks|धन्यवाद))?"
+)
+
+
+def ownership_reply(text, child):
+    # Require an answer about ownership. A relationship inside a request,
+    # document observation or other sentence does not bind the pending score.
+    person = rf"(?:{child}|child|bachche|बच्चे)"
+    return bool(re.fullmatch(
+        rf"(?:(?:yes|haan|हाँ)[, ]+)?(?:(?:i meant|i mean|for|those are|these are|"
+        rf"they are|it was|it is|mera matlab|ये|यह|मैं)[, ]+)?"
+        rf"(?:(?:my|our|meri|mere|mera|apne|मेरी|मेरे|अपने) )?{person}"
+        rf"(?:'s)?(?: (?:marks|score|result|ke marks|के अंक|के|ke))?"
+        rf"(?: (?:hain|the|हैं|थे|se hai|की बात कर रहा हूँ|की बात कर रही हूँ))?", text
+    )) or text == "current applicant"
 
 
 def clear(t):
@@ -62,11 +91,11 @@ def handle(t, text):
     role = facts.get("beneficiary")
     if role not in {"son", "daughter", "self"} or FIELD not in facts:
         return None
-    if t.marks_stage and text in CANCEL:
+    if t.marks_stage and CANCEL_REQUEST.fullmatch(text) and "?" not in t.current_message:
         clear(t)
         return "cancelled"
     if t.marks_stage and (text == "another applicant" or re.search(
-            r"those are my|these are my|my own|मेरे अपने|mere khud|another (?:child|student)|someone else", text)):
+            r"(?:those|these) are my (?:marks|scores?|result)\b|my own|मेरे अपने|mere khud|another (?:child|student)|someone else", text)):
         clear(t)
         return "separate"
     child = {"daughter":r"\b(?:daughter|her|beti)\b|बेटी",
@@ -79,22 +108,28 @@ def handle(t, text):
     previous = facts.get("previous_exam_level")
     if t.marks_stage == "exam" and re.fullmatch(r"(?:class|कक्षा)\s*10", text):
         return commit(t)
-    items = percentages(text) if re.search(RESULT, text) or t.marks_stage else ()
-    if items and any(x.kind not in RESULTS | {"ambiguous", "superseded"} for x in items):
-        return "clarify" if t.marks_stage else None
+    items = percentages(text)
+    if items:
+        # Never fall through to the general merger with a non-result percentage.
+        bare = all(x.kind == "ambiguous" for x in items)
+        result_context = (re.search(RESULT, text) or exam or has_correction_cue(text)
+                          or t.marks_stage == "value")
+        if ("?" in t.current_message or NON_ASSERTION.search(text)
+                or (bare and not result_context)
+                or any(x.kind not in RESULTS | {"ambiguous", "superseded"} for x in items)):
+            return "clarify" if t.marks_stage else "unchanged"
     if not items and not t.marks_stage:
         return None
     if FIELD in t.conflicting_facts:
         return None
     level = "Class " + (exam[1] or exam[2] or "10") if exam else None
-    if previous not in (None, "Class 10") or level not in (None, "Class 10"):
+    if len(set(EXAM.findall(text))) > 1 or previous not in (None, "Class 10") or level not in (None, "Class 10"):
         clear(t)
         t.marks_stage = "value"
         return "clarify"
     if not items:
-        # A mention in a new question is not a declaration of ownership.
-        if (t.marks_stage != "owner" or not declared or "?" in t.current_message
-                or re.search(r"\b(?:can|does|what|how|when|why|maybe|if|not|nahi)\b|नहीं|शायद", text)):
+        if (t.marks_stage != "owner" or "?" in t.current_message
+                or not ownership_reply(text, child)):
             return "clarify"
     else:
         # Never resolve a choice between scores by taking the first or last number.
@@ -107,7 +142,7 @@ def handle(t, text):
                 values.pop()
         elif re.search(r"\bnot\b|nahi|नहीं", text):
             values = []
-        if len(values) != 1 or re.search(r"maybe|शायद|shayad", text) or "?" in t.current_message:
+        if len(values) != 1:
             clear(t)
             t.marks_stage = "value"
             return "clarify"

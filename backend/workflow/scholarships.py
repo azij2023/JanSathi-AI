@@ -353,6 +353,7 @@ def document_reply(t, text, pack):
             return stop(t, local(t, "Which certificate?", "कौन सा प्रमाण पत्र?", "Kaunsa certificate?"))
         return None
     uncertain = []
+    recorded = {}
     for key, clause in entries:
         status, validity = (text, "") if resolving else context.observation(clause)
         old = t.document_statuses.get(key, "unknown")
@@ -380,8 +381,16 @@ def document_reply(t, text, pack):
             t.public_validity[key] = validity
         elif resolving or old != status:
             t.public_validity.pop(key, None)
+        recorded[key] = status
         t.changed.add("document_statuses")
     t.public_document = next(iter(uncertain or t.document_conflicts), "")
+    if t.marks_stage:
+        ask(t, *question(t))
+        updates = []
+        for key, status in recorded.items():
+            label = local(t, *DOCUMENTS[key][1:]).format(year=pack.academic_year[:4])
+            updates.append(f"{label} · {local(t, *STATUS[status])}.")
+        return stop(t, " ".join([*updates, t.pending_question]))
     if t.public_document:
         label = local(t, *DOCUMENTS[t.public_document][1:]).format(year=pack.academic_year[:4])
         ask(t, "public_document", label + " · " + question(t)[1])
@@ -478,7 +487,14 @@ def handle(t):
                 answer = portal_text(t, pack) + " " + local(t, "Ask the school before applying.",
                     "आवेदन से पहले स्कूल से पूछें।", "Apply karne se pehle school se poochhein.")
             return stop(t, answer + " " + t.pending_question)
+        if t.marks_stage and context.clauses(text, DOCUMENTS):
+            return document_reply(t, text, pack)
         if change := marks_revision.handle(t, text):
+            if change == "unchanged":
+                ask(t, *question(t))
+                return stop(t, local(t, "I kept the recorded result. Please state an actual exam result to change it.",
+                    "दर्ज अंक नहीं बदले। बदलाव के लिए परीक्षा के वास्तविक अंक बताएं।",
+                    "Record ke marks nahi badle. Badalne ke liye exam ke actual marks batayein.") + " " + t.pending_question)
             if change == "separate":
                 t.public_switch = True
             if change in ("clarify", "separate"):

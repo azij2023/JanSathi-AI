@@ -1,0 +1,2701 @@
+{
+ "before": [
+  [
+   {
+    "score": 55.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 1,
+    "errors": [
+     "score",
+     "history",
+     "preserve:marks_percentage",
+     "comparison"
+    ],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "value",
+    "proposed": null,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [
+     "prompt",
+     "projection",
+     "comparison"
+    ],
+    "compared": false
+   }
+  ],
+  [
+   {
+    "score": 55.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 1,
+    "errors": [
+     "score",
+     "history",
+     "preserve:marks_percentage",
+     "comparison"
+    ],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 81.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 1,
+    "errors": [
+     "score",
+     "history",
+     "preserve:marks_percentage",
+     "comparison"
+    ],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 81.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 1,
+    "errors": [
+     "score",
+     "prompt",
+     "proof",
+     "history",
+     "preserve:marks_percentage",
+     "projection",
+     "speech"
+    ],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 81.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 1,
+    "errors": [
+     "score",
+     "prompt",
+     "history",
+     "preserve:marks_percentage",
+     "projection",
+     "speech"
+    ],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 64.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_person",
+    "documents": {},
+    "history": 0,
+    "errors": [
+     "score",
+     "prompt",
+     "history",
+     "projection",
+     "comparison"
+    ],
+    "compared": false
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 64.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_person",
+    "documents": {},
+    "history": 0,
+    "errors": [
+     "score",
+     "prompt",
+     "history",
+     "projection",
+     "comparison"
+    ],
+    "compared": false
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 64.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_person",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [
+     "prompt",
+     "projection",
+     "comparison"
+    ],
+    "compared": false
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 81.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 1,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 81.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 1,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 82.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 1,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 53.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 1,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 47.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [
+     "prompt",
+     "projection",
+     "comparison"
+    ],
+    "compared": false
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 88.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [
+     "prompt",
+     "projection",
+     "comparison"
+    ],
+    "compared": false
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "",
+    "proposed": null,
+    "field": "",
+    "documents": {},
+    "history": 0,
+    "errors": [
+     "prompt"
+    ],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [
+     "prompt",
+     "projection",
+     "comparison"
+    ],
+    "compared": false
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 81.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 1,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 47.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   }
+  ],
+  [
+   {
+    "score": 49.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 1,
+    "errors": [
+     "score",
+     "history",
+     "preserve:marks_percentage",
+     "comparison"
+    ],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 88.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [
+     "prompt",
+     "projection",
+     "comparison"
+    ],
+    "compared": false
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "",
+    "proposed": null,
+    "field": "",
+    "documents": {},
+    "history": 0,
+    "errors": [
+     "prompt",
+     "preserve:beneficiary"
+    ],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [
+     "prompt",
+     "projection",
+     "comparison"
+    ],
+    "compared": false
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 81.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 1,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 49.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 1,
+    "errors": [
+     "score",
+     "prompt",
+     "history",
+     "preserve:marks_percentage",
+     "projection",
+     "speech"
+    ],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 48.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 1,
+    "errors": [
+     "score",
+     "history",
+     "preserve:marks_percentage",
+     "comparison"
+    ],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "",
+    "proposed": null,
+    "field": "",
+    "documents": {},
+    "history": 0,
+    "errors": [
+     "prompt"
+    ],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "",
+    "proposed": null,
+    "field": "",
+    "documents": {},
+    "history": 0,
+    "errors": [
+     "prompt",
+     "preserve:beneficiary"
+    ],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [
+     "prompt",
+     "projection",
+     "comparison"
+    ],
+    "compared": false
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 81.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 1,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 48.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 1,
+    "errors": [
+     "score",
+     "prompt",
+     "history",
+     "preserve:marks_percentage",
+     "projection",
+     "speech"
+    ],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 51.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 1,
+    "errors": [],
+    "compared": true
+   },
+   {
+    "score": 73.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 2,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 76.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 76.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 1,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 64.0,
+    "stage": "value",
+    "proposed": null,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 64.0,
+    "stage": "value",
+    "proposed": null,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_document",
+    "documents": {},
+    "history": 0,
+    "errors": [
+     "prompt",
+     "proof"
+    ],
+    "compared": true
+   }
+  ]
+ ],
+ "revised": [
+  [
+   {
+    "score": 64.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {
+     "income certificate": "missing"
+    },
+    "history": 0,
+    "errors": [],
+    "compared": false
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 81.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 1,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 81.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 1,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 64.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_person",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 64.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 81.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 1,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 81.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 1,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 82.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 1,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 53.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 1,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 64.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 81.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 1,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 64.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 81.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 1,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 64.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 81.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 1,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   }
+  ],
+  [
+   {
+    "score": 51.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 1,
+    "errors": [],
+    "compared": true
+   },
+   {
+    "score": 73.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 2,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 76.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 76.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {},
+    "history": 1,
+    "errors": [],
+    "compared": true
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 64.0,
+    "stage": "value",
+    "proposed": null,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "owner",
+    "proposed": 81.0,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   },
+   {
+    "score": 64.0,
+    "stage": "value",
+    "proposed": null,
+    "field": "public_marks",
+    "documents": {},
+    "history": 0,
+    "errors": [],
+    "compared": false
+   }
+  ],
+  [
+   {
+    "score": 64.0,
+    "stage": "",
+    "proposed": null,
+    "field": "public_route",
+    "documents": {
+     "income certificate": "missing"
+    },
+    "history": 0,
+    "errors": [],
+    "compared": true
+   }
+  ]
+ ],
+ "base_frozen": {
+  "journeys": {
+   "all": {
+    "n": 51,
+    "full": 36,
+    "endpoint": 36,
+    "turns": 420,
+    "clean_turns": 393,
+    "errors": {
+     "marks_percentage": 24,
+     "comparison": 18,
+     "question": 9
+    },
+    "workflow": [
+     420,
+     4.04,
+     1.73,
+     4.61
+    ],
+    "report": [
+     420,
+     0.26,
+     0.52,
+     0.87
+    ]
+   },
+   "en": {
+    "n": 17,
+    "full": 10,
+    "endpoint": 10,
+    "turns": 140,
+    "clean_turns": 127,
+    "errors": {
+     "marks_percentage": 12,
+     "comparison": 9,
+     "question": 4
+    },
+    "workflow": [
+     140,
+     4.04,
+     1.69,
+     4.36
+    ],
+    "report": [
+     140,
+     0.26,
+     0.49,
+     0.78
+    ]
+   },
+   "hi": {
+    "n": 17,
+    "full": 10,
+    "endpoint": 10,
+    "turns": 140,
+    "clean_turns": 127,
+    "errors": {
+     "marks_percentage": 12,
+     "comparison": 9,
+     "question": 4
+    },
+    "workflow": [
+     140,
+     4.59,
+     1.76,
+     4.6
+    ],
+    "report": [
+     140,
+     0.47,
+     0.51,
+     0.87
+    ]
+   },
+   "hinglish": {
+    "n": 17,
+    "full": 16,
+    "endpoint": 16,
+    "turns": 140,
+    "clean_turns": 139,
+    "errors": {
+     "question": 1
+    },
+    "workflow": [
+     140,
+     4.66,
+     1.74,
+     4.66
+    ],
+    "report": [
+     140,
+     0.31,
+     0.62,
+     1.05
+    ]
+   }
+  },
+  "known": {
+   "all": {
+    "n": 5,
+    "full": 5,
+    "endpoint": 5,
+    "turns": 5,
+    "clean_turns": 5,
+    "errors": {},
+    "workflow": [
+     5,
+     2.02,
+     1.59,
+     2.02
+    ],
+    "report": [
+     5,
+     0.46,
+     0.38,
+     0.46
+    ]
+   },
+   "hinglish": {
+    "n": 5,
+    "full": 5,
+    "endpoint": 5,
+    "turns": 5,
+    "clean_turns": 5,
+    "errors": {},
+    "workflow": [
+     5,
+     2.02,
+     1.59,
+     2.02
+    ],
+    "report": [
+     5,
+     0.46,
+     0.38,
+     0.46
+    ]
+   }
+  },
+  "dev": {
+   "all": {
+    "n": 210,
+    "full": 210,
+    "endpoint": 210,
+    "turns": 210,
+    "clean_turns": 210,
+    "errors": {},
+    "workflow": [
+     210,
+     1.51,
+     1.33,
+     3.04
+    ],
+    "report": [
+     210,
+     0.34,
+     0.32,
+     1.03
+    ]
+   },
+   "en": {
+    "n": 70,
+    "full": 70,
+    "endpoint": 70,
+    "turns": 70,
+    "clean_turns": 70,
+    "errors": {},
+    "workflow": [
+     70,
+     1.51,
+     1.27,
+     3.88
+    ],
+    "report": [
+     70,
+     0.34,
+     0.32,
+     0.97
+    ]
+   },
+   "hi": {
+    "n": 70,
+    "full": 70,
+    "endpoint": 70,
+    "turns": 70,
+    "clean_turns": 70,
+    "errors": {},
+    "workflow": [
+     70,
+     1.53,
+     1.33,
+     2.6
+    ],
+    "report": [
+     70,
+     0.32,
+     0.32,
+     1.11
+    ]
+   },
+   "hinglish": {
+    "n": 70,
+    "full": 70,
+    "endpoint": 70,
+    "turns": 70,
+    "clean_turns": 70,
+    "errors": {},
+    "workflow": [
+     70,
+     1.17,
+     1.31,
+     2.93
+    ],
+    "report": [
+     70,
+     0.31,
+     0.32,
+     0.94
+    ]
+   }
+  },
+  "held": {
+   "all": {
+    "n": 90,
+    "full": 90,
+    "endpoint": 90,
+    "turns": 90,
+    "clean_turns": 90,
+    "errors": {},
+    "workflow": [
+     90,
+     2.24,
+     1.98,
+     3.14
+    ],
+    "report": [
+     90,
+     0.83,
+     0.74,
+     0.97
+    ]
+   },
+   "en": {
+    "n": 30,
+    "full": 30,
+    "endpoint": 30,
+    "turns": 30,
+    "clean_turns": 30,
+    "errors": {},
+    "workflow": [
+     30,
+     2.24,
+     1.98,
+     3.53
+    ],
+    "report": [
+     30,
+     0.83,
+     0.74,
+     1.01
+    ]
+   },
+   "hi": {
+    "n": 30,
+    "full": 30,
+    "endpoint": 30,
+    "turns": 30,
+    "clean_turns": 30,
+    "errors": {},
+    "workflow": [
+     30,
+     2.1,
+     2.03,
+     2.37
+    ],
+    "report": [
+     30,
+     0.78,
+     0.77,
+     0.87
+    ]
+   },
+   "hinglish": {
+    "n": 30,
+    "full": 30,
+    "endpoint": 30,
+    "turns": 30,
+    "clean_turns": 30,
+    "errors": {},
+    "workflow": [
+     30,
+     1.93,
+     1.97,
+     3.14
+    ],
+    "report": [
+     30,
+     0.79,
+     0.74,
+     1.07
+    ]
+   }
+  }
+ },
+ "end_frozen": {
+  "journeys": {
+   "all": {
+    "n": 51,
+    "full": 36,
+    "endpoint": 36,
+    "turns": 420,
+    "clean_turns": 393,
+    "errors": {
+     "marks_percentage": 24,
+     "comparison": 18,
+     "question": 9
+    },
+    "workflow": [
+     420,
+     42.3,
+     11.33,
+     34.1
+    ],
+    "report": [
+     420,
+     0.77,
+     3.31,
+     12.13
+    ]
+   },
+   "en": {
+    "n": 17,
+    "full": 10,
+    "endpoint": 10,
+    "turns": 140,
+    "clean_turns": 127,
+    "errors": {
+     "marks_percentage": 12,
+     "comparison": 9,
+     "question": 4
+    },
+    "workflow": [
+     140,
+     42.3,
+     11.27,
+     37.49
+    ],
+    "report": [
+     140,
+     0.77,
+     3.43,
+     14.25
+    ]
+   },
+   "hi": {
+    "n": 17,
+    "full": 10,
+    "endpoint": 10,
+    "turns": 140,
+    "clean_turns": 127,
+    "errors": {
+     "marks_percentage": 12,
+     "comparison": 9,
+     "question": 4
+    },
+    "workflow": [
+     140,
+     23.4,
+     11.7,
+     35.14
+    ],
+    "report": [
+     140,
+     0.92,
+     3.25,
+     10.5
+    ]
+   },
+   "hinglish": {
+    "n": 17,
+    "full": 16,
+    "endpoint": 16,
+    "turns": 140,
+    "clean_turns": 139,
+    "errors": {
+     "question": 1
+    },
+    "workflow": [
+     140,
+     26.69,
+     11.43,
+     32.36
+    ],
+    "report": [
+     140,
+     0.54,
+     3.29,
+     11.53
+    ]
+   }
+  },
+  "known": {
+   "all": {
+    "n": 5,
+    "full": 5,
+    "endpoint": 5,
+    "turns": 5,
+    "clean_turns": 5,
+    "errors": {},
+    "workflow": [
+     5,
+     6.67,
+     6.67,
+     7.97
+    ],
+    "report": [
+     5,
+     1.61,
+     1.61,
+     1.84
+    ]
+   },
+   "hinglish": {
+    "n": 5,
+    "full": 5,
+    "endpoint": 5,
+    "turns": 5,
+    "clean_turns": 5,
+    "errors": {},
+    "workflow": [
+     5,
+     6.67,
+     6.67,
+     7.97
+    ],
+    "report": [
+     5,
+     1.61,
+     1.61,
+     1.84
+    ]
+   }
+  },
+  "dev": {
+   "all": {
+    "n": 210,
+    "full": 210,
+    "endpoint": 210,
+    "turns": 210,
+    "clean_turns": 210,
+    "errors": {},
+    "workflow": [
+     210,
+     2.75,
+     3.54,
+     6.2
+    ],
+    "report": [
+     210,
+     0.52,
+     1.08,
+     2.38
+    ]
+   },
+   "en": {
+    "n": 70,
+    "full": 70,
+    "endpoint": 70,
+    "turns": 70,
+    "clean_turns": 70,
+    "errors": {},
+    "workflow": [
+     70,
+     2.75,
+     3.33,
+     6.6
+    ],
+    "report": [
+     70,
+     0.52,
+     1.03,
+     2.66
+    ]
+   },
+   "hi": {
+    "n": 70,
+    "full": 70,
+    "endpoint": 70,
+    "turns": 70,
+    "clean_turns": 70,
+    "errors": {},
+    "workflow": [
+     70,
+     2.47,
+     3.71,
+     5.7
+    ],
+    "report": [
+     70,
+     0.55,
+     1.1,
+     2.21
+    ]
+   },
+   "hinglish": {
+    "n": 70,
+    "full": 70,
+    "endpoint": 70,
+    "turns": 70,
+    "clean_turns": 70,
+    "errors": {},
+    "workflow": [
+     70,
+     2.35,
+     3.52,
+     5.35
+    ],
+    "report": [
+     70,
+     0.57,
+     1.07,
+     2.49
+    ]
+   }
+  },
+  "held": {
+   "all": {
+    "n": 90,
+    "full": 90,
+    "endpoint": 90,
+    "turns": 90,
+    "clean_turns": 90,
+    "errors": {},
+    "workflow": [
+     90,
+     17.48,
+     16.03,
+     43.95
+    ],
+    "report": [
+     90,
+     5.53,
+     5.77,
+     19.81
+    ]
+   },
+   "en": {
+    "n": 30,
+    "full": 30,
+    "endpoint": 30,
+    "turns": 30,
+    "clean_turns": 30,
+    "errors": {},
+    "workflow": [
+     30,
+     17.48,
+     15.35,
+     37.7
+    ],
+    "report": [
+     30,
+     5.53,
+     5.58,
+     27.53
+    ]
+   },
+   "hi": {
+    "n": 30,
+    "full": 30,
+    "endpoint": 30,
+    "turns": 30,
+    "clean_turns": 30,
+    "errors": {},
+    "workflow": [
+     30,
+     17.87,
+     16.62,
+     55.34
+    ],
+    "report": [
+     30,
+     14.0,
+     6.13,
+     16.29
+    ]
+   },
+   "hinglish": {
+    "n": 30,
+    "full": 30,
+    "endpoint": 30,
+    "turns": 30,
+    "clean_turns": 30,
+    "errors": {},
+    "workflow": [
+     30,
+     11.17,
+     16.52,
+     44.58
+    ],
+    "report": [
+     30,
+     10.23,
+     6.06,
+     23.58
+    ]
+   }
+  }
+ },
+ "pre_chrome": [
+  {
+   "index": 0,
+   "last": {
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 55% · outside standard criterion. Annual family income at most ₹2,50,000 · — · information missing or uncertain.",
+    "field": "public_route",
+    "ms": 360.6
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 55% · outside standard criterion. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 1,
+   "last": {
+    "reply": "Which single percentage belongs to this student's exam?",
+    "field": "public_marks",
+    "ms": 333.1
+   },
+   "spoken": "Marks change pending. Confirm the student and exam or cancel."
+  },
+  {
+   "index": 2,
+   "last": {
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 55% · outside standard criterion. Annual family income at most ₹2,50,000 · — · information missing or uncertain.",
+    "field": "public_route",
+    "ms": 384.5
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 55% · outside standard criterion. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 3,
+   "last": {
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain.",
+    "field": "public_route",
+    "ms": 418.6
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 4,
+   "last": {
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Fresh application or renewal?",
+    "field": "public_route",
+    "ms": 257.7
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 5,
+   "last": {
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Fresh application or renewal?",
+    "field": "public_route",
+    "ms": 189.6
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 6,
+   "last": {
+    "reply": "Another student needs a separate case. Continue this student’s case?",
+    "field": "public_person",
+    "ms": 165.7
+   },
+   "spoken": "Another student needs a separate case. Continue this student’s case?"
+  },
+  {
+   "index": 7,
+   "last": {
+    "reply": "Another student needs a separate case. Continue this student’s case?",
+    "field": "public_person",
+    "ms": 197.4
+   },
+   "spoken": "Another student needs a separate case. Continue this student’s case?"
+  },
+  {
+   "index": 8,
+   "last": {
+    "reply": "Another student needs a separate case. Continue this student’s case?",
+    "field": "public_person",
+    "ms": 180.2
+   },
+   "spoken": "Another student needs a separate case. Continue this student’s case?"
+  },
+  {
+   "index": 9,
+   "last": {
+    "reply": "Is 81% your daughter’s Class 10 result or someone else’s?",
+    "field": "public_marks",
+    "ms": 186.8
+   },
+   "spoken": "Marks change pending. Confirm the student and exam or cancel."
+  },
+  {
+   "index": 10,
+   "last": {
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Fresh application or renewal?",
+    "field": "public_route",
+    "ms": 187.5
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 11,
+   "last": {
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Fresh application or renewal?",
+    "field": "public_route",
+    "ms": null
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 12,
+   "last": {
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 82% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain.",
+    "field": "public_route",
+    "ms": 345.8
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 82% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 13,
+   "last": {
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 53% · outside standard criterion. Annual family income at most ₹2,50,000 · — · information missing or uncertain.",
+    "field": "public_route",
+    "ms": 327.7
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 53% · outside standard criterion. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  }
+ ],
+ "pre_msedge": [
+  {
+   "index": 0,
+   "last": {
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 55% · outside standard criterion. Annual family income at most ₹2,50,000 · — · information missing or uncertain.",
+    "field": "public_route",
+    "ms": 496.3
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 55% · outside standard criterion. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 1,
+   "last": {
+    "reply": "Which single percentage belongs to this student's exam?",
+    "field": "public_marks",
+    "ms": 315.1
+   },
+   "spoken": "Marks change pending. Confirm the student and exam or cancel."
+  },
+  {
+   "index": 2,
+   "last": {
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 55% · outside standard criterion. Annual family income at most ₹2,50,000 · — · information missing or uncertain.",
+    "field": "public_route",
+    "ms": 313.3
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 55% · outside standard criterion. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 3,
+   "last": {
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain.",
+    "field": "public_route",
+    "ms": 336.7
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 4,
+   "last": {
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Fresh application or renewal?",
+    "field": "public_route",
+    "ms": 230.1
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 5,
+   "last": {
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Fresh application or renewal?",
+    "field": "public_route",
+    "ms": 312.7
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 6,
+   "last": {
+    "reply": "Another student needs a separate case. Continue this student’s case?",
+    "field": "public_person",
+    "ms": 312.2
+   },
+   "spoken": "Another student needs a separate case. Continue this student’s case?"
+  },
+  {
+   "index": 7,
+   "last": {
+    "reply": "Another student needs a separate case. Continue this student’s case?",
+    "field": "public_person",
+    "ms": 187.1
+   },
+   "spoken": "Another student needs a separate case. Continue this student’s case?"
+  },
+  {
+   "index": 8,
+   "last": {
+    "reply": "Another student needs a separate case. Continue this student’s case?",
+    "field": "public_person",
+    "ms": 195.9
+   },
+   "spoken": "Another student needs a separate case. Continue this student’s case?"
+  },
+  {
+   "index": 9,
+   "last": {
+    "reply": "Is 81% your daughter’s Class 10 result or someone else’s?",
+    "field": "public_marks",
+    "ms": 210.6
+   },
+   "spoken": "Marks change pending. Confirm the student and exam or cancel."
+  },
+  {
+   "index": 10,
+   "last": {
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Fresh application or renewal?",
+    "field": "public_route",
+    "ms": 217.3
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 11,
+   "last": {
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Fresh application or renewal?",
+    "field": "public_route",
+    "ms": null
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 12,
+   "last": {
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 82% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain.",
+    "field": "public_route",
+    "ms": 361.6
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 82% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 13,
+   "last": {
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 53% · outside standard criterion. Annual family income at most ₹2,50,000 · — · information missing or uncertain.",
+    "field": "public_route",
+    "ms": 325.6
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 53% · outside standard criterion. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  }
+ ],
+ "finalbrowser_chrome": [
+  {
+   "index": 0,
+   "last": {
+    "reply": "I kept the recorded result. Please state an actual exam result to change it. Fresh application or renewal?",
+    "field": "public_route",
+    "ms": 424.8
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 64% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 1,
+   "last": {
+    "reply": "I kept the recorded result. Please state an actual exam result to change it. Fresh application or renewal?",
+    "field": "public_route",
+    "ms": 366.4
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 64% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 2,
+   "last": {
+    "reply": "I kept the recorded result. Please state an actual exam result to change it. Fresh application or renewal?",
+    "field": "public_route",
+    "ms": 348.4
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 64% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 3,
+   "last": {
+    "reply": "I kept the recorded result. Please state an actual exam result to change it. Fresh application or renewal?",
+    "field": "public_route",
+    "ms": 454.4
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 64% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 4,
+   "last": {
+    "reply": "Family income certificate · missing. Is 81% your daughter’s Class 10 result or someone else’s?",
+    "field": "public_marks",
+    "ms": 225.7
+   },
+   "spoken": "Marks change pending. Confirm the student and exam or cancel."
+  },
+  {
+   "index": 5,
+   "last": {
+    "reply": "Is 81% your daughter’s Class 10 result or someone else’s?",
+    "field": "public_marks",
+    "ms": 212.3
+   },
+   "spoken": "Marks change pending. Confirm the student and exam or cancel."
+  },
+  {
+   "index": 6,
+   "last": {
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Fresh application or renewal?",
+    "field": "public_route",
+    "ms": 210.5
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 7,
+   "last": {
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Fresh application or renewal?",
+    "field": "public_route",
+    "ms": 177.9
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 8,
+   "last": {
+    "reply": "Another student needs a separate case. Continue this student’s case?",
+    "field": "public_person",
+    "ms": 203.9
+   },
+   "spoken": "Another student needs a separate case. Continue this student’s case?"
+  },
+  {
+   "index": 9,
+   "last": {
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 64% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Fresh application or renewal?",
+    "field": "public_route",
+    "ms": 207.1
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 64% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 10,
+   "last": {
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Fresh application or renewal?",
+    "field": "public_route",
+    "ms": 229.8
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 11,
+   "last": {
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Fresh application or renewal?",
+    "field": "public_route",
+    "ms": null
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 12,
+   "last": {
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 82% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain.",
+    "field": "public_route",
+    "ms": 344.1
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 82% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 13,
+   "last": {
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 53% · outside standard criterion. Annual family income at most ₹2,50,000 · — · information missing or uncertain.",
+    "field": "public_route",
+    "ms": 357.5
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 53% · outside standard criterion. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  }
+ ],
+ "finalbrowser_msedge": [
+  {
+   "index": 0,
+   "last": {
+    "reply": "I kept the recorded result. Please state an actual exam result to change it. Fresh application or renewal?",
+    "field": "public_route",
+    "ms": 353.7
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 64% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 1,
+   "last": {
+    "reply": "I kept the recorded result. Please state an actual exam result to change it. Fresh application or renewal?",
+    "field": "public_route",
+    "ms": 366.5
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 64% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 2,
+   "last": {
+    "reply": "I kept the recorded result. Please state an actual exam result to change it. Fresh application or renewal?",
+    "field": "public_route",
+    "ms": 355.5
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 64% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 3,
+   "last": {
+    "reply": "I kept the recorded result. Please state an actual exam result to change it. Fresh application or renewal?",
+    "field": "public_route",
+    "ms": 468.8
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 64% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 4,
+   "last": {
+    "reply": "Family income certificate · missing. Is 81% your daughter’s Class 10 result or someone else’s?",
+    "field": "public_marks",
+    "ms": 269.9
+   },
+   "spoken": "Marks change pending. Confirm the student and exam or cancel."
+  },
+  {
+   "index": 5,
+   "last": {
+    "reply": "Is 81% your daughter’s Class 10 result or someone else’s?",
+    "field": "public_marks",
+    "ms": 212.8
+   },
+   "spoken": "Marks change pending. Confirm the student and exam or cancel."
+  },
+  {
+   "index": 6,
+   "last": {
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Fresh application or renewal?",
+    "field": "public_route",
+    "ms": 258.4
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 7,
+   "last": {
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Fresh application or renewal?",
+    "field": "public_route",
+    "ms": 284.7
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 8,
+   "last": {
+    "reply": "Another student needs a separate case. Continue this student’s case?",
+    "field": "public_person",
+    "ms": 194.1
+   },
+   "spoken": "Another student needs a separate case. Continue this student’s case?"
+  },
+  {
+   "index": 9,
+   "last": {
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 64% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Fresh application or renewal?",
+    "field": "public_route",
+    "ms": 271.5
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 64% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 10,
+   "last": {
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Fresh application or renewal?",
+    "field": "public_route",
+    "ms": 174.2
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 11,
+   "last": {
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Fresh application or renewal?",
+    "field": "public_route",
+    "ms": null
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 81% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 12,
+   "last": {
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 82% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain.",
+    "field": "public_route",
+    "ms": 373.7
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 82% · appears met. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+   "index": 13,
+   "last": {
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 53% · outside standard criterion. Annual family income at most ₹2,50,000 · — · information missing or uncertain.",
+    "field": "public_route",
+    "ms": 373.1
+   },
+   "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 53% · outside standard criterion. Annual family income at most ₹2,50,000 · — · information missing or uncertain. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  }
+ ]
+}

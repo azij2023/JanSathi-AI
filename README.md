@@ -2,6 +2,10 @@
 
 **EY Techathon 7.0 — Problem Statement 1: AI for Every Citizen**
 
+## Step 19.8.2 · Hypothetical scores and interruptions
+
+[Evidence and reproduction guide](docs/step19-8-2/README.md). The public assistant now keeps hypothetical scores out of a recorded result and can record a missing certificate while waiting for score ownership. The same-author matrix passed 40/40 conversations. Earlier frozen journeys remain 36/51. Continue supervised testing.
+
 ## Step 19.8.1 · Supervised testing
 
 [Student record corrections and interrupted journeys](docs/step19-8-1/README.md) covers owner clarification, Hindi referrals and deferred questions. The original scorer reached 36/51 complete journeys. The separate same-author follow-ups passed 24/24. The evaluation dashboard retains the earlier Step 19.8 baseline.

@@ -1,0 +1,388 @@
+[
+ {
+  "lang": "en",
+  "turns": [
+   "If my daughter scored 55 percent would she qualify"
+  ],
+  "score": 64,
+  "field": "public_route",
+  "missing": false
+ },
+ {
+  "lang": "en",
+  "turns": [
+   "If my daughter scored 55 percent would she qualify?"
+  ],
+  "score": 64,
+  "field": "public_route",
+  "missing": false
+ },
+ {
+  "lang": "en",
+  "turns": [
+   "My daughter might have scored 55 percent"
+  ],
+  "score": 64,
+  "field": "public_route",
+  "missing": false
+ },
+ {
+  "lang": "en",
+  "turns": [
+   "My daughter needs 81 percent to qualify"
+  ],
+  "score": 64,
+  "field": "public_route",
+  "missing": false
+ },
+ {
+  "lang": "en",
+  "turns": [
+   "Actually my marks were 81 percent",
+   "My daughter has no income certificate"
+  ],
+  "score": 64,
+  "field": "public_marks",
+  "missing": true
+ },
+ {
+  "lang": "en",
+  "turns": [
+   "Actually my marks were 81 percent",
+   "My daughter needs help"
+  ],
+  "score": 64,
+  "field": "public_marks",
+  "missing": false
+ },
+ {
+  "lang": "en",
+  "turns": [
+   "Actually my marks were 81 percent",
+   "Those are my daughter's marks"
+  ],
+  "score": 81,
+  "field": "public_route",
+  "missing": false
+ },
+ {
+  "lang": "en",
+  "turns": [
+   "Actually my marks were 81 percent",
+   "Those are my daughter’s marks"
+  ],
+  "score": 81,
+  "field": "public_route",
+  "missing": false
+ },
+ {
+  "lang": "en",
+  "turns": [
+   "Actually my marks were 81 percent",
+   "Those are my own marks"
+  ],
+  "score": 64,
+  "field": "public_person",
+  "missing": false
+ },
+ {
+  "lang": "en",
+  "turns": [
+   "Actually my marks were 81 percent",
+   "cancel please"
+  ],
+  "score": 64,
+  "field": "public_route",
+  "missing": false
+ },
+ {
+  "lang": "en",
+  "turns": [
+   "Actually my marks were 81 percent",
+   "I meant my daughter"
+  ],
+  "score": 81,
+  "field": "public_route",
+  "missing": false
+ },
+ {
+  "lang": "en",
+  "turns": [
+   "Actually my marks were 81 percent",
+   "@current_applicant"
+  ],
+  "score": 81,
+  "field": "public_route",
+  "missing": false
+ },
+ {
+  "lang": "en",
+  "turns": [
+   "Her Class 10 marks were 82%"
+  ],
+  "score": 82,
+  "field": "public_route",
+  "missing": false
+ },
+ {
+  "lang": "en",
+  "turns": [
+   "Her Class 10 marks were 53%"
+  ],
+  "score": 53,
+  "field": "public_route",
+  "missing": false
+ },
+ {
+  "lang": "en",
+  "turns": [
+   "Suppose she got 47% in Class 10"
+  ],
+  "score": 64,
+  "field": "public_route",
+  "missing": false
+ },
+ {
+  "lang": "en",
+  "turns": [
+   "She aims for 88 percent marks"
+  ],
+  "score": 64,
+  "field": "public_route",
+  "missing": false
+ },
+ {
+  "lang": "en",
+  "turns": [
+   "Her attendance is 91%"
+  ],
+  "score": 64,
+  "field": "public_route",
+  "missing": false
+ },
+ {
+  "lang": "en",
+  "turns": [
+   "Actually my marks were 81 percent",
+   "please cancel the correction"
+  ],
+  "score": 64,
+  "field": "public_route",
+  "missing": false
+ },
+ {
+  "lang": "en",
+  "turns": [
+   "Actually my marks were 81 percent",
+   "please don't cancel"
+  ],
+  "score": 64,
+  "field": "public_marks",
+  "missing": false
+ },
+ {
+  "lang": "en",
+  "turns": [
+   "Actually my marks were 81 percent",
+   "my daughter"
+  ],
+  "score": 81,
+  "field": "public_route",
+  "missing": false
+ },
+ {
+  "lang": "en",
+  "turns": [
+   "Actually my marks were 81 percent",
+   "Suppose she got 47% in Class 10"
+  ],
+  "score": 64,
+  "field": "public_marks",
+  "missing": false
+ },
+ {
+  "lang": "hi",
+  "turns": [
+   "अगर मेरी बेटी के 49 प्रतिशत अंक होते तो क्या होता"
+  ],
+  "score": 64,
+  "field": "public_route",
+  "missing": false
+ },
+ {
+  "lang": "hi",
+  "turns": [
+   "उसे 88 प्रतिशत अंक चाहिए"
+  ],
+  "score": 64,
+  "field": "public_route",
+  "missing": false
+ },
+ {
+  "lang": "hi",
+  "turns": [
+   "मेरी बेटी की उपस्थिति 92 प्रतिशत है"
+  ],
+  "score": 64,
+  "field": "public_route",
+  "missing": false
+ },
+ {
+  "lang": "hi",
+  "turns": [
+   "असल में मेरे अंक 81 प्रतिशत थे",
+   "कृपया बदलाव रद्द करें"
+  ],
+  "score": 64,
+  "field": "public_route",
+  "missing": false
+ },
+ {
+  "lang": "hi",
+  "turns": [
+   "असल में मेरे अंक 81 प्रतिशत थे",
+   "रद्द मत करें"
+  ],
+  "score": 64,
+  "field": "public_marks",
+  "missing": false
+ },
+ {
+  "lang": "hi",
+  "turns": [
+   "असल में मेरे अंक 81 प्रतिशत थे",
+   "मेरी बेटी"
+  ],
+  "score": 81,
+  "field": "public_route",
+  "missing": false
+ },
+ {
+  "lang": "hi",
+  "turns": [
+   "असल में मेरे अंक 81 प्रतिशत थे",
+   "अगर मेरी बेटी के 49 प्रतिशत अंक होते तो क्या होता"
+  ],
+  "score": 64,
+  "field": "public_marks",
+  "missing": false
+ },
+ {
+  "lang": "hinglish",
+  "turns": [
+   "Agar meri beti ke 48 percent marks hote to kya hota"
+  ],
+  "score": 64,
+  "field": "public_route",
+  "missing": false
+ },
+ {
+  "lang": "hinglish",
+  "turns": [
+   "Usko 80 percent marks chahiye"
+  ],
+  "score": 64,
+  "field": "public_route",
+  "missing": false
+ },
+ {
+  "lang": "hinglish",
+  "turns": [
+   "Meri beti ki attendance 90 percent hai"
+  ],
+  "score": 64,
+  "field": "public_route",
+  "missing": false
+ },
+ {
+  "lang": "hinglish",
+  "turns": [
+   "Asal mein mere ank 81 pratishat the",
+   "please cancel karo"
+  ],
+  "score": 64,
+  "field": "public_route",
+  "missing": false
+ },
+ {
+  "lang": "hinglish",
+  "turns": [
+   "Asal mein mere ank 81 pratishat the",
+   "cancel mat karo"
+  ],
+  "score": 64,
+  "field": "public_marks",
+  "missing": false
+ },
+ {
+  "lang": "hinglish",
+  "turns": [
+   "Asal mein mere ank 81 pratishat the",
+   "meri beti"
+  ],
+  "score": 81,
+  "field": "public_route",
+  "missing": false
+ },
+ {
+  "lang": "hinglish",
+  "turns": [
+   "Asal mein mere ank 81 pratishat the",
+   "Agar meri beti ke 48 percent marks hote to kya hota"
+  ],
+  "score": 64,
+  "field": "public_marks",
+  "missing": false
+ },
+ {
+  "lang": "en",
+  "turns": [
+   "Her Class 10 marks were 51%",
+   "Her Class 10 marks were 73%"
+  ],
+  "score": 73,
+  "field": "public_route",
+  "missing": false,
+  "intermediate": 51
+ },
+ {
+  "lang": "en",
+  "turns": [
+   "Actually my marks were 81 percent",
+   "Actually my marks were 76 percent",
+   "my daughter"
+  ],
+  "score": 76,
+  "field": "public_route",
+  "missing": false
+ },
+ {
+  "lang": "en",
+  "turns": [
+   "Actually my marks were 81 percent",
+   "Her Class 11 marks were 66%"
+  ],
+  "score": 64,
+  "field": "public_marks",
+  "missing": false
+ },
+ {
+  "lang": "en",
+  "turns": [
+   "Actually my marks were 81 percent",
+   "Her marks were 77% or 78%"
+  ],
+  "score": 64,
+  "field": "public_marks",
+  "missing": false
+ },
+ {
+  "lang": "en",
+  "turns": [
+   "My daughter has no income certificate"
+  ],
+  "score": 64,
+  "field": "public_route",
+  "missing": true
+ }
+]

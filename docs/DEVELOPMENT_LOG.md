@@ -648,3 +648,9 @@ Started at 27ba7d2. Froze the same-author evaluation, repaired applicant and cyc
 On 24 December 2026 the baseline was 483cafdd. Added a pending public marks correction, localized choices, saved-state restoration and suppression of affected report and spoken comparisons. Hindi alternatives now give a historical-scope referral. Skipped application routes can be revisited explicitly.
 
 The original scorer moved from 32 to 36 complete journeys out of 51. It still records 27 failed turns. The same-author supplemental rubric reached 24/24 with no independent reviewers. Backend 981/981 and frontend 64/64 passed. Chrome and Edge covered save, restart, correction, stale choices, cancellation, separate applicants, expiry and printing. Hindi PDF extraction varies by reader. Keep supervised testing status. See the [evidence and limitations](step19-8-1/README.md), [failure ledger](step19-8-1/ledger.md) and [commands](step19-8-1/reproduce.md).
+
+## Step 19.8.2 · Hypothetical scores and interruptions
+
+Started from 53bf30f. Reproduced changes to a daughter's result on both the public site and local HTTP. The backend now checks whether the user asserted an actual result, requires a contextual ownership answer, accepts polite cancellation and processes document observations without resolving the score proposal. Added coverage for mixed document observations, saved restart, keyboard selection and independent review tasks.
+
+The frozen 40-case matrix moved from 16 to 40 complete conversations and from 41 to 65 successful turns. The earlier 36/51 complete journeys and 393/420 turns were unchanged. No independent reviews were performed. Continue supervised testing. See [measurements](step19-8-2/README.md), [exceptions](step19-8-2/ledger.md) and [reproduction](step19-8-2/reproduce.md).

@@ -181,7 +181,7 @@ def observation(text):
         return None, ""
     if re.search(r"pending|waiting|applied for|wait kar|being renewed|renew ho|लंबित|नवीनीकरण|आवेदन किया", text):
         return "pending", v
-    if re.search(r"not (?:yet )?available|not have|unavailable|do not have|without|missing|lost|nahi|नहीं|खो ग|kho gay|never received|have no |not received|^no |^na |^न ", text):
+    if re.search(r"not (?:yet )?available|not have|unavailable|do not have|without|missing|lost|nahi|नहीं|खो ग|kho gay|never received|(?:have|has) no |not received|^no |^na |^न ", text):
         return "missing", v
     if v == "expired":
         return "expired", v
