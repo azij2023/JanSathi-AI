@@ -150,3 +150,7 @@ Public guidance reuses DocumentObservation for six fresh list entries and a cond
 ## Step 19.7F.2 · Contextual follow-ups
 
 Self-reported validity is stored separately from availability. The public parser scopes conjunctions and contrast markers by document. ISO calendar dates use a supplied reference date in unit tests and the local server date in operation. Relative labels describe the report at entry and are not live countdowns. Ambiguous dates prompt clarification. [Evidence](step19-7f2/README.md)
+
+## Public certificate reports
+
+A self-reported expiry describes a date, without authenticating the document or establishing possession. Resolve relative dates using the India calendar and recompute known end dates when projecting the checklist. Ask for clarification on ambiguous formats. A shared possession verb applies only to clearly coordinated document names. A substitution question supplies no evidence of possession or acceptance. See the [audit cases](pre19-8-audit/README.md).

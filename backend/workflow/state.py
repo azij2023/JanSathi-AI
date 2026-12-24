@@ -53,6 +53,8 @@ class Session(BaseModel):
     public_switch: bool = False
     public_review: bool = False
     public_version: str = Field(default="", max_length=80)
+    public_inquiry: str = Field(default="", pattern=r"^(?:20\d{2}-\d{2}|ambiguous)?$")
+    public_ends: dict[str, str] = {}
     public_validity: dict[str, Literal["future", "today", "expired", "valid", "not_expired"]] = {}
     public_document: str = Field(default="", max_length=50)
     public_exception: bool = False

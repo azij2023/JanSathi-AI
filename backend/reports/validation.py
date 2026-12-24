@@ -8,6 +8,12 @@ def validate_case_file(case, state, revision, policy=None, checklist=None):
     if (m.report_revision != state.turn_id or m.source_session_revision != revision or
             m.fictional != bool(m.warning) or (m.fictional and WARNING not in m.warning)):
         raise ValueError("Invalid report identity")
+    if state.public_switch or state.public_inquiry:
+        from backend.workflow.scholarships import pause_message
+        message = pause_message(state.model_copy(update={"preferred_language": m.preferred_language}))
+        if (case.citizen_information or case.observations or case.public_scholarship
+                or case.spoken_summary != message or case.primary_action.label != message or case.limitation != message):
+            raise ValueError("Paused case contains personal guidance")
     if case.public_scholarship or state.public_discovery or m.knowledge_mode == "public":
         from backend.workflow.scholarships import guidance, catalog
         projected = guidance(state.model_copy(update={"preferred_language": m.preferred_language}), catalog.available())

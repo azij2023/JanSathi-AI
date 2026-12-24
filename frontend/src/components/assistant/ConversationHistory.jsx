@@ -124,7 +124,7 @@ function ConversationHistory({ onSeparate, separateLabel, messages, onAnswer, di
         )}
         <div ref={bottomRef} />
       </div>
-      <ScholarshipCard data={latestAssistantMessage?.scholarship} language={latestAssistantMessage?.language} />
+      <ScholarshipCard data={messages.at(-1)?.scholarship} language={latestAssistantMessage?.language} />
     </section>
   )
 }

@@ -128,6 +128,8 @@ function VoiceAssistant({ language, t, settings }) {
   function chooseAnswer(question, option) {
     if (busy || isProcessing || progressBusy || messages.at(-1)?.expected !== question) return
     if (sendMessage(option.label, replyLanguage, { question_id: question.question_id, value: option.value })) {
+      stopSpeech()
+      pendingAutoSpeechRef.current = null
       voice.clearTranscript()
       setPendingTranscript(null)
     }
@@ -136,6 +138,8 @@ function VoiceAssistant({ language, t, settings }) {
   function handleSubmit(event) {
     event?.preventDefault()
     if (sendMessage(draft, replyLanguage)) {
+      stopSpeech()
+      pendingAutoSpeechRef.current = null
       setUndoDraft(null)
       if (busy) voice.cancelRecording()
       draftRef.current = ''

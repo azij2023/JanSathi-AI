@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from 'react'
 import { apiClient } from '../../services/api'
 import { Printer, Square, Volume2 } from 'lucide-react'
 import { useSpeechSynthesis } from '../../hooks/useSpeechSynthesis'
@@ -10,17 +11,23 @@ export default function ReportView({ data, includeIndex = false }) {
   const t = reportLabels(language)
   const speech = useSpeechSynthesis()
   const voice = speechTranslations[language]
+  const current = useRef(null)
+  useLayoutEffect(() => {
+    current.current = data
+    return () => { current.current = null }
+  }, [data])
   async function authorized(action) {
     if (data.metadata.fictional) return action()
     try {
       const { data: context } = await apiClient.get('/api/v1/citizen-context')
+      if (current.current !== data) return
       if (context.mode === data.metadata.citizen_mode && context.version === data.metadata.catalog_version) {
         return action()
       }
     } catch {
       // Clear the preview if its authority cannot be checked.
     }
-    window.location.reload()
+    if (current.current === data) window.location.reload()
   }
   return <>
     <div className="case-tools">

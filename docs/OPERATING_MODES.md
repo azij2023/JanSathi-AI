@@ -30,3 +30,7 @@ The citizen context endpoint exposes mode and version. The browser clears active
 ## Step 19.7F.2 · Contextual follow-ups
 
 The nullable .4 release is public only. Self-reported validity lives in the existing owner-scoped context JSON. Missing legacy fields default to an empty map. Switching student requires a new case or explicitly continuing the existing one. Save before starting a separate case to retain the original. No competition knowledge or demo policy changed. [Evidence](step19-7f2/README.md)
+
+## Replaying the known citizen audit
+
+Follow the [isolated regression procedure](pre19-8-audit/README.md). Use public mode on loopback with a disposable database. Keep the organizer and demo boundaries intact. A saved case must still belong to the current owner and scope. Recheck the catalog on resume. A paused case exposes only the clarification in the active report. The original facts remain available for explicit continuation. Interface language remains independently selected.

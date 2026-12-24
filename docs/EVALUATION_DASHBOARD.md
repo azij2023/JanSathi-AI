@@ -152,3 +152,7 @@ The protected recovery endpoint serves recorded summary data. The benchmark tab 
 ## Step 19.7E · Citizen preparation
 
 The citizen preparation panel compares paired fact sets, conflict agreement, held-out results, isolation, report and PDF content, startup and warm timing. The parity API requires development mode and the existing local dashboard access guard. See [citizen verification and limitations](CITIZEN_EXPERIENCE.md).
+
+## Development import recovery
+
+If Graph or Analytics fails, check module requests for HTTP 504 Outdated Optimize Dep. Stop only the project's Vite instance. Restart it with `npm.cmd --prefix frontend run dev -- --host 127.0.0.1 --port 5173 --strictPort --force`, reload, expand relationships and toggle latency. Repeat after a normal restart. Keep the lockfile and installed dependencies. [Audit evidence](pre19-8-audit/README.md) distinguishes this development failure from production route guards.

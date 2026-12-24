@@ -6,7 +6,7 @@ function newMessageId() {
   return crypto.randomUUID()
 }
 
-export function ChatProvider({ children, onLanguageChange, demo = null }) {
+export function ChatProvider({ children, demo = null }) {
   const [journey, setJourney] = useState(null)
   const [workspaceKey, setWorkspaceKey] = useState(0)
   const [saved, setSaved] = useState(null)
@@ -221,9 +221,8 @@ export function ChatProvider({ children, onLanguageChange, demo = null }) {
           id: newMessageId(), role: 'assistant', language: result.preferred_language,
           expected: result.expected_answer,
           scholarship: result.public_scholarship,
-          text: [result.summary, result.question].filter(Boolean).join(' '), isMock: true, restored: true,
+          text: [...new Set([result.summary, result.question].filter(Boolean))].join(' '), isMock: true, restored: true,
         }] : [])
-        if (action === 'resume') onLanguageChange(result.preferred_language)
       }
       setSaved(action === 'delete' ? null : { revision: result.revision, expiresAt: result.expires_at })
       return true
@@ -234,7 +233,7 @@ export function ChatProvider({ children, onLanguageChange, demo = null }) {
         setProgressBusy(false)
       }
     }
-  }, [sessionId, saved, onLanguageChange, demo])
+  }, [sessionId, saved, demo])
 
   const clearError = useCallback(() => setErrorCode(null), [])
   const value = useMemo(() => ({

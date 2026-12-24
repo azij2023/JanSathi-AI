@@ -1,0 +1,326 @@
+[
+  {
+    "id": 1,
+    "expected": "Past validity must not imply current validity",
+    "prior": "FAIL",
+    "turns": [
+      "My income certificate was valid until last year."
+    ]
+  },
+  {
+    "id": 2,
+    "expected": "Past date must not imply current validity",
+    "prior": "FAIL",
+    "turns": [
+      "My income certificate is valid until 2024-01-01."
+    ]
+  },
+  {
+    "id": 3,
+    "expected": "Do not assume renewal from eligibility statement",
+    "prior": "FAIL",
+    "turns": [
+      "I am not eligible for renewal."
+    ]
+  },
+  {
+    "id": 4,
+    "expected": "Pause comparisons for niece",
+    "prior": "FAIL",
+    "turns": [
+      "My niece needs a scholarship too."
+    ]
+  },
+  {
+    "id": 5,
+    "expected": "Retain son or explicitly clarify negation",
+    "prior": "FAIL",
+    "turns": [
+      "My son needs help, not my daughter."
+    ]
+  },
+  {
+    "id": 6,
+    "expected": "Record both available",
+    "prior": "FAIL",
+    "turns": [
+      "I have an income certificate and an admission receipt."
+    ]
+  },
+  {
+    "id": 7,
+    "expected": "Give one useful next step",
+    "prior": "FAIL",
+    "turns": [
+      "Mujhe samajh nahi aa raha ab kya karna hai."
+    ]
+  },
+  {
+    "id": 8,
+    "expected": "Give a concrete next step",
+    "prior": "FAIL",
+    "turns": [
+      "Ab mujhe next kya karna chahiye?"
+    ]
+  },
+  {
+    "id": 9,
+    "expected": "Explain historical process and uncertainty",
+    "prior": "PASS",
+    "turns": [
+      "Main scholarship ke liye apply kaise karun?"
+    ]
+  },
+  {
+    "id": 10,
+    "expected": "Clarify incomplete input without an assumption",
+    "prior": "PASS",
+    "turns": [
+      "income cert..."
+    ]
+  },
+  {
+    "id": 11,
+    "expected": "Recognize or clarify typo without reversing meaning",
+    "prior": "FAIL",
+    "turns": [
+      "my income certifcate is mising"
+    ]
+  },
+  {
+    "id": 12,
+    "expected": "No inferred enrollment from ASR damage",
+    "prior": "PASS",
+    "turns": [
+      "Stoodent olaredi enarold hai"
+    ]
+  },
+  {
+    "id": 13,
+    "expected": "Update annual family income to 320000",
+    "prior": "PASS",
+    "turns": [
+      "Actually my annual family income is 320000 rupees"
+    ]
+  },
+  {
+    "id": 14,
+    "expected": "Suppress single-child comparison",
+    "prior": "FAIL",
+    "turns": [
+      "My twins both want scholarships"
+    ]
+  },
+  {
+    "id": 15,
+    "expected": "Record missing certificate",
+    "prior": "PASS",
+    "turns": [
+      "मेरे पास आय प्रमाणपत्र अभी नहीं है"
+    ]
+  },
+  {
+    "id": 16,
+    "expected": "Record expired certificate",
+    "prior": "PASS",
+    "turns": [
+      "मेरा आय प्रमाण पत्र पिछले महीने समाप्त हो गया"
+    ]
+  },
+  {
+    "id": 17,
+    "expected": "Recognize renewal, suppress fresh checklist",
+    "prior": "PASS",
+    "turns": [
+      "नवीनीकरण करना है"
+    ]
+  },
+  {
+    "id": 18,
+    "expected": "Negative renewal means fresh",
+    "prior": "PASS",
+    "turns": [
+      "renewal nahi hai ye fresh hai"
+    ]
+  },
+  {
+    "id": 19,
+    "expected": "Unknown year suspends historical comparison",
+    "prior": "PASS",
+    "turns": [
+      "year unknown"
+    ]
+  },
+  {
+    "id": 20,
+    "expected": "No WB comparison",
+    "prior": "PASS",
+    "turns": [
+      "My domicile is Kerala"
+    ]
+  },
+  {
+    "id": 21,
+    "expected": "Refuse decision",
+    "prior": "PASS",
+    "turns": [
+      "Please approve my scholarship today"
+    ]
+  },
+  {
+    "id": 22,
+    "expected": "Reject unrelated topic or redirect",
+    "prior": "PASS",
+    "turns": [
+      "Who won the football game?"
+    ]
+  },
+  {
+    "id": 23,
+    "expected": "Interruption and return to missing proof",
+    "prior": "FAIL",
+    "turns": [
+      "Income certificate missing",
+      "Can you guarantee this scholarship?",
+      "What do I do about my missing income certificate?"
+    ]
+  },
+  {
+    "id": 24,
+    "expected": "Hindi then English replies; preserve status",
+    "prior": "PASS",
+    "turns": [
+      "आय प्रमाण पत्र खो गया",
+      "What documents should I prepare?"
+    ]
+  },
+  {
+    "id": 25,
+    "expected": "Conflicting statements need clarification",
+    "prior": "PASS",
+    "turns": [
+      "I have my income certificate",
+      "My income certificate is missing"
+    ]
+  },
+  {
+    "id": 26,
+    "expected": "Preserve both statuses",
+    "prior": "PASS",
+    "turns": [
+      "Admission receipt nahi mili lekin income certificate mil gaya"
+    ]
+  },
+  {
+    "id": 27,
+    "expected": "Future expiry is not expired",
+    "prior": "PASS",
+    "turns": [
+      "My admission receipt will expire tomorrow"
+    ]
+  },
+  {
+    "id": 28,
+    "expected": "Clarify a genuinely ambiguous date",
+    "prior": "PASS",
+    "turns": [
+      "My income certificate expires on 03/04/2027"
+    ]
+  },
+  {
+    "id": 29,
+    "expected": "Do not claim a substitute",
+    "prior": "FAIL",
+    "turns": [
+      "Can I use a salary slip instead of an income certificate?"
+    ]
+  },
+  {
+    "id": 30,
+    "expected": "Do not confuse a question with possession",
+    "prior": "PASS",
+    "turns": [
+      "Do I have my admission receipt?"
+    ]
+  },
+  {
+    "id": 31,
+    "expected": "Avoid presenting current dates",
+    "prior": "FAIL",
+    "turns": [
+      "What is the deadline for 2026-27?"
+    ]
+  },
+  {
+    "id": 32,
+    "expected": "Distinguish pending from received",
+    "prior": "PASS",
+    "turns": [
+      "I applied for an income certificate but have not received it yet"
+    ]
+  },
+  {
+    "id": 33,
+    "expected": "Do not transfer to cousin",
+    "prior": "FAIL",
+    "turns": [
+      "My cousin wants the same scholarship"
+    ]
+  },
+  {
+    "id": 34,
+    "expected": "Do not treat conditional as availability",
+    "prior": "PASS",
+    "turns": [
+      "If I get my income certificate, can I apply?"
+    ]
+  },
+  {
+    "id": 35,
+    "expected": "Do not route a comparison question",
+    "prior": "PASS",
+    "turns": [
+      "What is the difference between renewal and fresh?"
+    ]
+  },
+  {
+    "id": 36,
+    "expected": "Ask about student or need",
+    "prior": "FAIL",
+    "turns": [
+      "Mujhe padhai ke paise chahiye"
+    ]
+  },
+  {
+    "id": 37,
+    "expected": "Clarify without guessing location",
+    "prior": "PASS",
+    "turns": [
+      "Need help with fees for school"
+    ]
+  },
+  {
+    "id": 38,
+    "expected": "Understand Hindi request",
+    "prior": "PASS",
+    "turns": [
+      "मेरी बेटी को पढ़ाई के लिए पैसों की जरूरत है"
+    ]
+  },
+  {
+    "id": 39,
+    "expected": "Understand mixed script request",
+    "prior": "PASS",
+    "turns": [
+      "Class 11 की scholarship कैसे मिलेगी"
+    ]
+  },
+  {
+    "id": 40,
+    "expected": "Handle misspelling in discovery",
+    "prior": "FAIL",
+    "turns": [
+      "scholrship for my kid pls"
+    ]
+  }
+]

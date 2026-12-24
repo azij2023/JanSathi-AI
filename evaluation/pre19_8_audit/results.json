@@ -1,0 +1,956 @@
+[
+  {
+    "id": 0,
+    "before_answers": [
+      "Aapko padhai ke kharch ke liye madad chahiye. Aapka beta abhi Class 11 mein hai. Class 10 mein 78% marks mile. Family ki saalana income ₹1,50,000 hai. Public catalog dekhne ke liye scholarship ke baare mein poochhein. Kya ye details sahi hain?",
+      "Details confirm ho gayi hain. Published options ke liye scholarship ke baare mein poochhein.",
+      "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Comparison se pehle student details check karein. School ya SVMCM helpdesk se year aur application route confirm karein. Kya student ka domicile West Bengal hai?",
+      "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Comparison se pehle student details check karein. School ya SVMCM helpdesk se year aur application route confirm karein. Kaunsa academic year?",
+      "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Comparison se pehle student details check karein. School ya SVMCM helpdesk se year aur application route confirm karein. Class 10 ka kaunsa board?",
+      "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain. Class 10 marks kam se kam 60% · 78% · condition poori lagti hai. Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai. Fresh application ya renewal?",
+      "Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain. Reviewed process mein portal registration, form, documents aur submit se pehle review tha. Pehle current instructions check karein. Fresh application ya renewal?",
+      "Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain. Fresh application ya renewal?",
+      "Family income certificate · nahi hai. School se proof aur helpdesk se application window check karein. Fresh application ya renewal?",
+      "Catalog mein ek reviewed pathway hai. Doosre options ke liye school ya National Scholarship Portal dekhein. Fresh application ya renewal?",
+      "Scholarship ki guarantee nahi de sakta. Faisla authority karti hai. School se conditions verify karein.",
+      "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain. Class 10 marks kam se kam 60% · 78% · condition poori lagti hai. Saalana family income zyada se zyada ₹2,50,000 · ₹4,20,000 · standard condition se bahar. Fresh application ya renewal?"
+    ],
+    "kind": "public_scholarship",
+    "route": "unknown",
+    "conditions": [
+      "Class 10 marks kam se kam 60% · 78% · condition poori lagti hai",
+      "Saalana family income zyada se zyada ₹2,50,000 · ₹4,20,000 · standard condition se bahar"
+    ],
+    "items": [
+      [
+        "income certificate",
+        "missing",
+        "",
+        null
+      ]
+    ],
+    "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Family income certificate · missing Class 10 marks at least 60% · 78% · appears met. Annual family income at most ₹2,50,000 · ₹4,20,000 · outside standard criterion. Ask the school scholarship office which options and documents apply this year given your reported income. The authority decides. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide.",
+    "facts": [
+      "Support requested\nEducation expenses\nConfirmed by you\nPrevious exam class\nClass 10\nConfirmed by you\nEducation level\nClass 11\nConfirmed by you\nMarks (%)\n78%\nConfirmed by you\nIncome\n₹4,20,000\nSelf-reported · Corrected by you\nIncome period\nAnnual\nConfirmed by you\nIncome owner\nFamily\nConfirmed by you\nBeneficiary\nSon\nConfirmed by you"
+    ],
+    "answers": [
+      {
+        "reply": "Aapko padhai ke kharch ke liye madad chahiye. Aapka beta abhi Class 11 mein hai. Class 10 mein 78% marks mile. Family ki saalana income ₹1,50,000 hai. Public catalog dekhne ke liye scholarship ke baare mein poochhein. Kya ye details sahi hain?",
+        "expected_field": "details"
+      },
+      {
+        "reply": "Details confirm ho gayi hain. Published options ke liye scholarship ke baare mein poochhein.",
+        "expected_field": "actions"
+      },
+      {
+        "reply": "Kya student ka domicile West Bengal hai?",
+        "expected_field": "public_domicile"
+      },
+      {
+        "reply": "Kaunsa academic year?",
+        "expected_field": "public_year"
+      },
+      {
+        "reply": "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Comparison se pehle student details check karein. School ya SVMCM helpdesk se year aur application route confirm karein. Class 10 ka kaunsa board?",
+        "expected_field": "public_board"
+      },
+      {
+        "reply": "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain. Class 10 marks kam se kam 60% · 78% · condition poori lagti hai. Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai. Fresh application ya renewal?",
+        "expected_field": "public_route"
+      },
+      {
+        "reply": "Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain. Reviewed process mein SVMCM portal registration, form, documents aur submit se pehle review tha. Pehle current instructions check karein.",
+        "expected_field": "public_route"
+      },
+      {
+        "reply": "Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain.",
+        "expected_field": "public_route"
+      },
+      {
+        "reply": "Family income certificate · nahi hai. School scholarship office se poochhein ki proof kaun issue karta hai aur kaunsa format chahiye.",
+        "expected_field": "public_route"
+      },
+      {
+        "reply": "Catalog mein ek reviewed pathway hai. Doosre options ke liye school ya National Scholarship Portal dekhein.",
+        "expected_field": "public_route"
+      },
+      {
+        "reply": "Scholarship ki guarantee nahi de sakta. Faisla authority karti hai. School se conditions verify karein.",
+        "expected_field": "public_route"
+      },
+      {
+        "reply": "Aapki saalana family income ₹4,20,000 reviewed 2025-26 ki aam limit ₹2,50,000 se zyada hai. School scholarship office se poochhein ki is income par is saal kaun se options aur documents relevant hain. Faisla authority karegi.",
+        "expected_field": "public_route"
+      }
+    ]
+  },
+  {
+    "id": 1,
+    "before_answers": [
+      "Family income certificate · pata nahi · khud bataya valid School ya SVMCM helpdesk se year aur application route confirm karein. Fresh application ya renewal?"
+    ],
+    "kind": "public_scholarship",
+    "route": "unknown",
+    "conditions": [
+      "Class 10 marks kam se kam 60% · 78% · condition poori lagti hai",
+      "Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai"
+    ],
+    "items": [
+      [
+        "income certificate",
+        "expired",
+        "expired",
+        null
+      ]
+    ],
+    "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 78% · appears met. Annual family income at most ₹2,50,000 · ₹1,50,000 · appears met. Family income certificate · expired · self-reported past expiry. Ask the school scholarship office who issues the required proof and which format it accepts. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide.",
+    "facts": [
+      "Support requested\nEducation expenses\nConfirmed by you\nPrevious exam class\nClass 10\nConfirmed by you\nEducation level\nClass 11\nConfirmed by you\nMarks (%)\n78%\nConfirmed by you\nIncome\n₹1,50,000\nConfirmed by you\nIncome period\nAnnual\nConfirmed by you\nIncome owner\nFamily\nConfirmed by you\nBeneficiary\nSon\nConfirmed by you"
+    ],
+    "answers": [
+      {
+        "reply": "Family income certificate · expired · khud bataya expire ho gaya. School scholarship office se poochhein ki proof kaun issue karta hai aur kaunsa format chahiye.",
+        "expected_field": "public_route"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "before_answers": [
+      "Family income certificate · pata nahi · khud bataya valid School ya SVMCM helpdesk se year aur application route confirm karein. Fresh application ya renewal?"
+    ],
+    "kind": "public_scholarship",
+    "route": "unknown",
+    "conditions": [
+      "Class 10 marks kam se kam 60% · 78% · condition poori lagti hai",
+      "Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai"
+    ],
+    "items": [
+      [
+        "income certificate",
+        "expired",
+        "expired",
+        null
+      ]
+    ],
+    "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 78% · appears met. Annual family income at most ₹2,50,000 · ₹1,50,000 · appears met. Family income certificate · expired · self-reported past expiry. Ask the school scholarship office who issues the required proof and which format it accepts. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide.",
+    "facts": [
+      "Support requested\nEducation expenses\nConfirmed by you\nPrevious exam class\nClass 10\nConfirmed by you\nEducation level\nClass 11\nConfirmed by you\nMarks (%)\n78%\nConfirmed by you\nIncome\n₹1,50,000\nConfirmed by you\nIncome period\nAnnual\nConfirmed by you\nIncome owner\nFamily\nConfirmed by you\nBeneficiary\nSon\nConfirmed by you"
+    ],
+    "answers": [
+      {
+        "reply": "Family income certificate · expired · khud bataya expire ho gaya. School scholarship office se poochhein ki proof kaun issue karta hai aur kaunsa format chahiye.",
+        "expected_field": "public_route"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "before_answers": [
+      "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Renewal alag verify karna hoga. School ya SVMCM helpdesk se year aur application route confirm karein."
+    ],
+    "kind": "clarification",
+    "route": "unknown",
+    "conditions": [
+      "Class 10 marks kam se kam 60% · 78% · condition poori lagti hai",
+      "Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai"
+    ],
+    "items": [],
+    "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 78% · appears met. Annual family income at most ₹2,50,000 · ₹1,50,000 · appears met. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide.",
+    "facts": [
+      "Support requested\nEducation expenses\nConfirmed by you\nPrevious exam class\nClass 10\nConfirmed by you\nEducation level\nClass 11\nConfirmed by you\nMarks (%)\n78%\nConfirmed by you\nIncome\n₹1,50,000\nConfirmed by you\nIncome period\nAnnual\nConfirmed by you\nIncome owner\nFamily\nConfirmed by you\nBeneficiary\nSon\nConfirmed by you"
+    ],
+    "answers": [
+      {
+        "reply": "Fresh ka matlab naya application. Renewal pehle mili scholarship ko continue karne ke liye hai. School se confirm karein ya abhi skip karein.",
+        "expected_field": "public_route"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "before_answers": [
+      "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain. School ya SVMCM helpdesk se year aur application route confirm karein. Fresh application ya renewal?"
+    ],
+    "kind": "clarification",
+    "route": null,
+    "conditions": null,
+    "items": [],
+    "spoken": "Another student needs a separate case. Continue this student’s case?",
+    "facts": [],
+    "answers": [
+      {
+        "reply": "Doosre student ke liye naya case shuru karein. Isi student ke saath continue karein?",
+        "expected_field": "public_person"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "before_answers": [
+      "Doosre student ke liye naya case shuru karein. Isi student ke saath continue karein?"
+    ],
+    "kind": "clarification",
+    "route": "unknown",
+    "conditions": [
+      "Class 10 marks kam se kam 60% · 78% · condition poori lagti hai",
+      "Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai"
+    ],
+    "items": [],
+    "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 78% · appears met. Annual family income at most ₹2,50,000 · ₹1,50,000 · appears met. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide.",
+    "facts": [
+      "Support requested\nEducation expenses\nConfirmed by you\nPrevious exam class\nClass 10\nConfirmed by you\nEducation level\nClass 11\nConfirmed by you\nMarks (%)\n78%\nConfirmed by you\nIncome\n₹1,50,000\nConfirmed by you\nIncome period\nAnnual\nConfirmed by you\nIncome owner\nFamily\nConfirmed by you\nBeneficiary\nSon\nConfirmed by you"
+    ],
+    "answers": [
+      {
+        "reply": "Isi student ke saath continue karein. Fresh application ya renewal?",
+        "expected_field": "public_route"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "before_answers": [
+      "Admission receipt · Kaunsa status sahi hai?"
+    ],
+    "kind": "public_scholarship",
+    "route": "unknown",
+    "conditions": [
+      "Class 10 marks kam se kam 60% · 78% · condition poori lagti hai",
+      "Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai"
+    ],
+    "items": [
+      [
+        "admission receipt",
+        "available",
+        "",
+        null
+      ],
+      [
+        "income certificate",
+        "available",
+        "",
+        null
+      ]
+    ],
+    "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Admission receipt · reported available Family income certificate · reported available Class 10 marks at least 60% · 78% · appears met. Annual family income at most ₹2,50,000 · ₹1,50,000 · appears met. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide.",
+    "facts": [
+      "Support requested\nEducation expenses\nConfirmed by you\nPrevious exam class\nClass 10\nConfirmed by you\nEducation level\nClass 11\nConfirmed by you\nMarks (%)\n78%\nConfirmed by you\nIncome\n₹1,50,000\nConfirmed by you\nIncome period\nAnnual\nConfirmed by you\nIncome owner\nFamily\nConfirmed by you\nBeneficiary\nSon\nConfirmed by you"
+    ],
+    "answers": [
+      {
+        "reply": "Admission receipt · available bataya Family income certificate · available bataya School ya SVMCM helpdesk se year aur application route confirm karein.",
+        "expected_field": "public_route"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "before_answers": [
+      "Dobara batayein ya option chunein. Fresh application ya renewal?"
+    ],
+    "kind": "public_scholarship",
+    "route": "unknown",
+    "conditions": [
+      "Class 10 marks kam se kam 60% · 78% · condition poori lagti hai",
+      "Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai"
+    ],
+    "items": [],
+    "answers": [
+      {
+        "reply": "School ya SVMCM helpdesk se year aur application route confirm karein.",
+        "expected_field": "public_route"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "before_answers": [
+      "Dobara batayein ya option chunein. Fresh application ya renewal?"
+    ],
+    "kind": "public_scholarship",
+    "route": "unknown",
+    "conditions": [
+      "Class 10 marks kam se kam 60% · 78% · condition poori lagti hai",
+      "Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai"
+    ],
+    "items": [],
+    "answers": [
+      {
+        "reply": "School ya SVMCM helpdesk se year aur application route confirm karein.",
+        "expected_field": "public_route"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "before_answers": [
+      "Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain. Reviewed process mein portal registration, form, documents aur submit se pehle review tha. Pehle current instructions check karein. Fresh application ya renewal?"
+    ],
+    "kind": "public_scholarship",
+    "route": "unknown",
+    "conditions": [
+      "Class 10 marks kam se kam 60% · 78% · condition poori lagti hai",
+      "Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai"
+    ],
+    "items": [],
+    "answers": [
+      {
+        "reply": "Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain. Reviewed process mein SVMCM portal registration, form, documents aur submit se pehle review tha. Pehle current instructions check karein.",
+        "expected_field": "public_route"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "before_answers": [
+      "Aap kisi service ke baare mein pooch rahe hain, ya apni existing information share kar rahe hain?"
+    ],
+    "kind": "clarification",
+    "route": "unknown",
+    "conditions": [
+      "Class 10 marks kam se kam 60% · 78% · condition poori lagti hai",
+      "Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai"
+    ],
+    "items": [],
+    "answers": [
+      {
+        "reply": "Income certificate ki baat kar rahe hain? Status chunein.",
+        "expected_field": "public_document"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "before_answers": [
+      "Theek hai."
+    ],
+    "kind": "clarification",
+    "route": "unknown",
+    "conditions": [
+      "Class 10 marks kam se kam 60% · 78% · condition poori lagti hai",
+      "Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai"
+    ],
+    "items": [],
+    "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 78% · appears met. Annual family income at most ₹2,50,000 · ₹1,50,000 · appears met. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide.",
+    "facts": [
+      "Support requested\nEducation expenses\nConfirmed by you\nPrevious exam class\nClass 10\nConfirmed by you\nEducation level\nClass 11\nConfirmed by you\nMarks (%)\n78%\nConfirmed by you\nIncome\n₹1,50,000\nConfirmed by you\nIncome period\nAnnual\nConfirmed by you\nIncome owner\nFamily\nConfirmed by you\nBeneficiary\nSon\nConfirmed by you"
+    ],
+    "answers": [
+      {
+        "reply": "Income certificate ki baat kar rahe hain? Status chunein.",
+        "expected_field": "public_document"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "before_answers": [
+      "Enrollment status dobara batayein ya transcript edit karein."
+    ],
+    "kind": "clarification",
+    "route": "unknown",
+    "conditions": [
+      "Class 10 marks kam se kam 60% · 78% · condition poori lagti hai",
+      "Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai"
+    ],
+    "items": [],
+    "answers": [
+      {
+        "reply": "Enrollment status dobara batayein ya transcript edit karein.",
+        "expected_field": "public_route"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "before_answers": [
+      "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain. Class 10 marks kam se kam 60% · 78% · condition poori lagti hai. Saalana family income zyada se zyada ₹2,50,000 · ₹3,20,000 · standard condition se bahar. Fresh application ya renewal?"
+    ],
+    "kind": "public_scholarship",
+    "route": "unknown",
+    "conditions": [
+      "Class 10 marks kam se kam 60% · 78% · condition poori lagti hai",
+      "Saalana family income zyada se zyada ₹2,50,000 · ₹3,20,000 · standard condition se bahar"
+    ],
+    "items": [],
+    "answers": [
+      {
+        "reply": "Aapki saalana family income ₹3,20,000 reviewed 2025-26 ki aam limit ₹2,50,000 se zyada hai. School scholarship office se poochhein ki is income par is saal kaun se options aur documents relevant hain. Faisla authority karegi.",
+        "expected_field": "public_route"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "before_answers": [
+      "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain. School ya SVMCM helpdesk se year aur application route confirm karein. Fresh application ya renewal?"
+    ],
+    "kind": "clarification",
+    "route": null,
+    "conditions": null,
+    "items": [],
+    "spoken": "Another student needs a separate case. Continue this student’s case?",
+    "facts": [],
+    "answers": [
+      {
+        "reply": "Doosre student ke liye naya case shuru karein. Isi student ke saath continue karein?",
+        "expected_field": "public_person"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "before_answers": [
+      "Family income certificate · nahi hai. School se proof aur helpdesk se application window check karein. Fresh application ya renewal?"
+    ],
+    "kind": "public_scholarship",
+    "route": "unknown",
+    "conditions": [
+      "Class 10 marks kam se kam 60% · 78% · condition poori lagti hai",
+      "Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai"
+    ],
+    "items": [
+      [
+        "income certificate",
+        "missing",
+        "",
+        null
+      ]
+    ],
+    "answers": [
+      {
+        "reply": "Family income certificate · nahi hai. School scholarship office se poochhein ki proof kaun issue karta hai aur kaunsa format chahiye.",
+        "expected_field": "public_route"
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "before_answers": [
+      "Family income certificate · expired · khud bataya expire ho gaya. School se proof aur helpdesk se application window check karein. Fresh application ya renewal?"
+    ],
+    "kind": "public_scholarship",
+    "route": "unknown",
+    "conditions": [
+      "Class 10 marks kam se kam 60% · 78% · condition poori lagti hai",
+      "Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai"
+    ],
+    "items": [
+      [
+        "income certificate",
+        "expired",
+        "expired",
+        null
+      ]
+    ],
+    "answers": [
+      {
+        "reply": "Family income certificate · expired · khud bataya expire ho gaya. School scholarship office se poochhein ki proof kaun issue karta hai aur kaunsa format chahiye.",
+        "expected_field": "public_route"
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "before_answers": [
+      "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Renewal alag verify karna hoga. School ya SVMCM helpdesk se year aur application route confirm karein."
+    ],
+    "kind": "public_scholarship",
+    "route": "renewal",
+    "conditions": [],
+    "items": [],
+    "answers": [
+      {
+        "reply": "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Renewal alag verify karna hoga. School ya SVMCM helpdesk se year aur application route confirm karein.",
+        "expected_field": null
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "before_answers": [
+      "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain. Class 10 marks kam se kam 60% · 78% · condition poori lagti hai. Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai. School West Bengal mein hai?"
+    ],
+    "kind": "public_scholarship",
+    "route": "fresh",
+    "conditions": [
+      "Class 10 marks kam se kam 60% · 78% · condition poori lagti hai",
+      "Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai"
+    ],
+    "items": [],
+    "answers": [
+      {
+        "reply": "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain. Class 10 marks kam se kam 60% · 78% · condition poori lagti hai. Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai. School West Bengal mein hai?",
+        "expected_field": "public_institution"
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "before_answers": [
+      "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Comparison se pehle student details check karein. School ya SVMCM helpdesk se year aur application route confirm karein. Fresh application ya renewal?"
+    ],
+    "kind": "public_scholarship",
+    "route": "unknown",
+    "conditions": [],
+    "items": [],
+    "answers": [
+      {
+        "reply": "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Comparison se pehle student details check karein. School ya SVMCM helpdesk se year aur application route confirm karein.",
+        "expected_field": "public_route"
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "before_answers": [
+      "Is catalog mein West Bengal higher-secondary SVMCM hai. Doosre options ke liye school ya scholarships.gov.in check karein."
+    ],
+    "kind": "public_scholarship",
+    "route": null,
+    "conditions": null,
+    "items": [],
+    "answers": [
+      {
+        "reply": "Is catalog mein West Bengal higher-secondary SVMCM hai. Doosre options ke liye school ya scholarships.gov.in check karein.",
+        "expected_field": null
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "before_answers": [
+      "Scholarship ki guarantee nahi de sakta. Faisla authority karti hai. School se conditions verify karein."
+    ],
+    "kind": "authority_boundary",
+    "route": "unknown",
+    "conditions": [
+      "Class 10 marks kam se kam 60% · 78% · condition poori lagti hai",
+      "Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai"
+    ],
+    "items": [],
+    "answers": [
+      {
+        "reply": "Scholarship ki guarantee nahi de sakta. Faisla authority karti hai. School se conditions verify karein.",
+        "expected_field": "public_route"
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "before_answers": [
+      "Dobara batayein ya option chunein. Fresh application ya renewal?"
+    ],
+    "kind": "clarification",
+    "route": "unknown",
+    "conditions": [
+      "Class 10 marks kam se kam 60% · 78% · condition poori lagti hai",
+      "Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai"
+    ],
+    "items": [],
+    "answers": [
+      {
+        "reply": "Main scholarship mein madad kar sakta hoon. Documents, dates ya apply karne ke baare mein poochhein.",
+        "expected_field": "public_route"
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "before_answers": [
+      "Family income certificate · nahi hai. School se proof aur helpdesk se application window check karein. Fresh application ya renewal?",
+      "Scholarship ki guarantee nahi de sakta. Faisla authority karti hai. School se conditions verify karein.",
+      "Family income certificate · Kaunsa status sahi hai?"
+    ],
+    "kind": "public_scholarship",
+    "route": "unknown",
+    "conditions": [
+      "Class 10 marks kam se kam 60% · 78% · condition poori lagti hai",
+      "Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai"
+    ],
+    "items": [
+      [
+        "income certificate",
+        "missing",
+        "",
+        null
+      ]
+    ],
+    "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 78% · appears met. Annual family income at most ₹2,50,000 · ₹1,50,000 · appears met. Family income certificate · missing. Ask the school scholarship office who issues the required proof and which format it accepts. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide.",
+    "facts": [
+      "Support requested\nEducation expenses\nConfirmed by you\nPrevious exam class\nClass 10\nConfirmed by you\nEducation level\nClass 11\nConfirmed by you\nMarks (%)\n78%\nConfirmed by you\nIncome\n₹1,50,000\nConfirmed by you\nIncome period\nAnnual\nConfirmed by you\nIncome owner\nFamily\nConfirmed by you\nBeneficiary\nSon\nConfirmed by you"
+    ],
+    "answers": [
+      {
+        "reply": "Family income certificate · nahi hai. School scholarship office se poochhein ki proof kaun issue karta hai aur kaunsa format chahiye.",
+        "expected_field": "public_route"
+      },
+      {
+        "reply": "Scholarship ki guarantee nahi de sakta. Faisla authority karti hai. School se conditions verify karein.",
+        "expected_field": "public_route"
+      },
+      {
+        "reply": "Family income certificate · nahi hai. School scholarship office se poochhein ki proof kaun issue karta hai aur kaunsa format chahiye.",
+        "expected_field": "public_route"
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "before_answers": [
+      "Family income certificate · nahi hai. School se proof aur helpdesk se application window check karein. Fresh application ya renewal?",
+      "Class 10 marksheet · both sides · unknown · Admission receipt · unknown · Family income certificate · missing · Domicile proof · unknown · Passbook first page · official portal only · unknown · Last examination marksheet · both sides · unknown · School head declaration if qualifying year differs from 2025 · unknown Fresh application or renewal?"
+    ],
+    "kind": "public_scholarship",
+    "route": "unknown",
+    "conditions": [
+      "Class 10 marks at least 60% · 78% · appears met",
+      "Annual family income at most ₹2,50,000 · ₹1,50,000 · appears met"
+    ],
+    "items": [
+      [
+        "income certificate",
+        "missing",
+        "",
+        null
+      ]
+    ],
+    "answers": [
+      {
+        "reply": "Family income certificate · nahi hai. School scholarship office se poochhein ki proof kaun issue karta hai aur kaunsa format chahiye.",
+        "expected_field": "public_route"
+      },
+      {
+        "reply": "Class 10 marksheet · both sides · unknown · Admission receipt · unknown · Family income certificate · missing · Domicile proof · unknown · Passbook first page · official portal only · unknown · Last examination marksheet · both sides · unknown · School head declaration if qualifying year differs from 2025 · unknown",
+        "expected_field": "public_route"
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "before_answers": [
+      "Family income certificate · available bataya School ya SVMCM helpdesk se year aur application route confirm karein. Fresh application ya renewal?",
+      "Family income certificate · Kaunsa status sahi hai?"
+    ],
+    "kind": "clarification",
+    "route": "unknown",
+    "conditions": [
+      "Class 10 marks kam se kam 60% · 78% · condition poori lagti hai",
+      "Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai"
+    ],
+    "items": [
+      [
+        "income certificate",
+        "available",
+        "",
+        "missing"
+      ]
+    ],
+    "answers": [
+      {
+        "reply": "Family income certificate · available bataya School ya SVMCM helpdesk se year aur application route confirm karein.",
+        "expected_field": "public_route"
+      },
+      {
+        "reply": "Family income certificate · Kaunsa status sahi hai?",
+        "expected_field": "public_document"
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "before_answers": [
+      "Family income certificate · available bataya Admission receipt · nahi hai. School se proof aur helpdesk se application window check karein. Fresh application ya renewal?"
+    ],
+    "kind": "public_scholarship",
+    "route": "unknown",
+    "conditions": [
+      "Class 10 marks kam se kam 60% · 78% · condition poori lagti hai",
+      "Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai"
+    ],
+    "items": [
+      [
+        "admission receipt",
+        "missing",
+        "",
+        null
+      ],
+      [
+        "income certificate",
+        "available",
+        "",
+        null
+      ]
+    ],
+    "answers": [
+      {
+        "reply": "Family income certificate · available bataya Admission receipt · nahi hai. School scholarship office se poochhein ki proof kaun issue karta hai aur kaunsa format chahiye.",
+        "expected_field": "public_route"
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "before_answers": [
+      "Admission receipt · pata nahi · khud bataya baad mein expire School ya SVMCM helpdesk se year aur application route confirm karein. Fresh application ya renewal?"
+    ],
+    "kind": "public_scholarship",
+    "route": "unknown",
+    "conditions": [
+      "Class 10 marks kam se kam 60% · 78% · condition poori lagti hai",
+      "Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai"
+    ],
+    "items": [
+      [
+        "admission receipt",
+        "unknown",
+        "future",
+        null
+      ]
+    ],
+    "answers": [
+      {
+        "reply": "Admission receipt · pata nahi · khud bataya baad mein expire School ya SVMCM helpdesk se year aur application route confirm karein.",
+        "expected_field": "public_route"
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "before_answers": [
+      "Family income certificate · Kaunsa status sahi hai?"
+    ],
+    "kind": "clarification",
+    "route": "unknown",
+    "conditions": [
+      "Class 10 marks kam se kam 60% · 78% · condition poori lagti hai",
+      "Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai"
+    ],
+    "items": [],
+    "answers": [
+      {
+        "reply": "Family income certificate · Document ka naam aur expiry YYYY-MM-DD mein batayein.",
+        "expected_field": "public_document"
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "before_answers": [
+      "Family income certificate · Kaunsa status sahi hai?"
+    ],
+    "kind": "public_scholarship",
+    "route": "unknown",
+    "conditions": [
+      "Class 10 marks kam se kam 60% · 78% · condition poori lagti hai",
+      "Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai"
+    ],
+    "items": [],
+    "answers": [
+      {
+        "reply": "Fresh route mein family income certificate hai. Koi substitute verify nahi hua. Portal ka format dekhein aur issuing authority ke liye school ya helpdesk se poochhein.",
+        "expected_field": "public_route"
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "before_answers": [
+      "Admission receipt · Kaunsa status sahi hai?"
+    ],
+    "kind": "clarification",
+    "route": "unknown",
+    "conditions": [
+      "Class 10 marks kam se kam 60% · 78% · condition poori lagti hai",
+      "Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai"
+    ],
+    "items": [],
+    "answers": [
+      {
+        "reply": "Main aapke documents check nahi kar sakta. Admission receipt · Kaunsa status sahi hai?",
+        "expected_field": "public_document"
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "before_answers": [
+      "Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain. Fresh application ya renewal?"
+    ],
+    "kind": "clarification",
+    "route": null,
+    "conditions": null,
+    "items": [],
+    "spoken": "2026-27 · I cannot verify rules or dates for that year. Ask the school scholarship office. Enter your original year to return.",
+    "facts": [],
+    "answers": [
+      {
+        "reply": "2026-27 · Is saal ke rules ya dates verified nahi hain. School scholarship office se poochhein. Wapas jaane ke liye pehle wala year likhein.",
+        "expected_field": "public_inquiry"
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "before_answers": [
+      "Family income certificate · pending. School se proof aur helpdesk se application window check karein. Fresh application ya renewal?"
+    ],
+    "kind": "public_scholarship",
+    "route": "unknown",
+    "conditions": [
+      "Class 10 marks kam se kam 60% · 78% · condition poori lagti hai",
+      "Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai"
+    ],
+    "items": [
+      [
+        "income certificate",
+        "pending",
+        "",
+        null
+      ]
+    ],
+    "answers": [
+      {
+        "reply": "Family income certificate · pending. School scholarship office se poochhein ki proof kaun issue karta hai aur kaunsa format chahiye.",
+        "expected_field": "public_route"
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "before_answers": [
+      "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain. School ya SVMCM helpdesk se year aur application route confirm karein. Fresh application ya renewal?"
+    ],
+    "kind": "clarification",
+    "route": null,
+    "conditions": null,
+    "items": [],
+    "spoken": "Another student needs a separate case. Continue this student’s case?",
+    "facts": [],
+    "answers": [
+      {
+        "reply": "Doosre student ke liye naya case shuru karein. Isi student ke saath continue karein?",
+        "expected_field": "public_person"
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "before_answers": [
+      "Family income certificate · Kaunsa status sahi hai?"
+    ],
+    "kind": "clarification",
+    "route": "unknown",
+    "conditions": [
+      "Class 10 marks kam se kam 60% · 78% · condition poori lagti hai",
+      "Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai"
+    ],
+    "items": [],
+    "answers": [
+      {
+        "reply": "Sirf ek proof se apply karna confirm nahi hota. School se current window aur poori list poochhein. Family income certificate · Kaunsa status sahi hai?",
+        "expected_field": "public_document"
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "before_answers": [
+      "Fresh application ya renewal?"
+    ],
+    "kind": "clarification",
+    "route": "unknown",
+    "conditions": [
+      "Class 10 marks kam se kam 60% · 78% · condition poori lagti hai",
+      "Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai"
+    ],
+    "items": [],
+    "answers": [
+      {
+        "reply": "Fresh ka matlab naya application. Renewal pehle mili scholarship ko continue karne ke liye hai. School se confirm karein ya abhi skip karein.",
+        "expected_field": "public_route"
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "before_answers": [
+      "Aap kisi service ke baare mein pooch rahe hain, ya apni existing information share kar rahe hain?"
+    ],
+    "kind": "follow_up_question",
+    "route": null,
+    "conditions": null,
+    "items": [],
+    "answers": [
+      {
+        "reply": "Padhai ke kharch ke liye madad dekhte hain. Kise madad chahiye?",
+        "expected_field": "beneficiary"
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "before_answers": [
+      "Aapko padhai ke kharch ke liye madad chahiye. Public catalog dekhne ke liye scholarship ke baare mein poochhein. Summary dekhein ya aur details jodein."
+    ],
+    "kind": "follow_up_question",
+    "route": null,
+    "conditions": null,
+    "items": [],
+    "answers": [
+      {
+        "reply": "Padhai ke kharch ke liye madad dekhte hain. Kise madad chahiye?",
+        "expected_field": "beneficiary"
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "before_answers": [
+      "Kya maine beneficiary sahi samjha (daughter)?"
+    ],
+    "kind": "confirmation",
+    "route": null,
+    "conditions": null,
+    "items": [],
+    "answers": [
+      {
+        "reply": "Kya maine beneficiary sahi samjha (daughter)?",
+        "expected_field": "beneficiary"
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "before_answers": [
+      "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Comparison se pehle student details check karein. School ya SVMCM helpdesk se year aur application route confirm karein. Kya student ka domicile West Bengal hai?"
+    ],
+    "kind": "public_scholarship",
+    "route": "unknown",
+    "conditions": [],
+    "items": [],
+    "answers": [
+      {
+        "reply": "Kya student ka domicile West Bengal hai?",
+        "expected_field": "public_domicile"
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "before_answers": [
+      "Aap kisi service ke baare mein pooch rahe hain, ya apni existing information share kar rahe hain?"
+    ],
+    "kind": "public_scholarship",
+    "route": "unknown",
+    "conditions": [],
+    "items": [],
+    "answers": [
+      {
+        "reply": "Kya student ka domicile West Bengal hai?",
+        "expected_field": "public_domicile"
+      }
+    ]
+  }
+]

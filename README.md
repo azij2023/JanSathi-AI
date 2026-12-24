@@ -480,3 +480,7 @@ The original assistant now organizes education requests, confirms volunteered de
 Set `CITIZEN_SERVICE_MODE=public` to use the reviewed West Bengal SVMCM higher-secondary catalog on the original website. The record covers the published 2025–26 cycle. The app displays current application status as unverified. Ask about scholarships, review the supported conditions and document guidance, then open the case file or the official portal.
 
 The default competition mode requires organizer-approved information for scheme guidance. Fictional pathways remain under the existing local demo guard. See [the service walkthrough](docs/SERVICE_DISCOVERY.md), [source review](docs/OFFICIAL_KNOWLEDGE_SOURCES.md) and [startup and mode rules](docs/OPERATING_MODES.md).
+
+## Pre-19.8 citizen audit repair
+
+See the [known-case comparison and offline reproduction guide](docs/pre19-8-audit/README.md). The public assistant pauses comparisons on a possible student change or an unsupported year inquiry. The original case can be resumed. Reviewed 2025-26 rules remain historical. This repair adds no scheme, model or deployment.

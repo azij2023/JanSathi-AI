@@ -84,6 +84,14 @@ def build_case_file(state: Session, language: Language | None = None, *, revisio
         meta.citizen_mode = "public" if public_scholarships.enabled() else "competition"
         pack = public_scholarships.available()
         meta.catalog_version = pack.version if pack else None
+    if not development and (state.public_switch or state.public_inquiry):
+        from backend.workflow.scholarships import pause_message
+        message = pause_message(state.model_copy(update={"preferred_language": lang}))
+        paused = CaseFile(metadata=meta, citizen_information=[], missing_information=[],
+                          conflicting_information=[], authority_disclaimer=local(lang, "authority"),
+                          primary_action=Action(code="prepare", label=message, sources=[]),
+                          limitation=message, spoken_summary=message)
+        return validate_case_file(paused, state, revision)
     case = None
     # No organizer release permits citizen-facing publication of rules or source passages.
     if development and state.selected_service_id:
