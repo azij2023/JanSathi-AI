@@ -1,0 +1,40 @@
+missing|My income certificate is not available|मेरे पास आय प्रमाण पत्र नहीं है|Mere paas aae pramaan patra nahi hain
+missing|I don't have the family income certificate|आय प्रमाणपत्र नहीं मिला|aay praman patra nahi hai
+missing|Income certificate unavailable|आय प्रमाण पत्र मेरे पास नहीं|income certificate nahi bana
+missing|Lost my income certificate|आय प्रमाण पत्र खो गया|income certificate kho gaya
+uncertain|My income certificate is not expired|आय प्रमाण पत्र समाप्त नहीं हुआ|income certificate expired nahi hai
+uncertain|Not sure about the income certificate|आय प्रमाण पत्र का पता नहीं|income certificate ka pata nahi
+uncertain|Has my income certificate expired?|आय प्रमाणपत्र समाप्त हुआ क्या?|income certificate expire hua kya?
+pending|I applied for an income certificate|आय प्रमाण पत्र के लिए आवेदन किया|income certificate pending hai
+pending|The income certificate is pending|आय प्रमाण पत्र अभी लंबित है|aay praman patra pending
+available|I got my income certificate|आय प्रमाण पत्र मिल गया|income certificate mil gaya hai
+available|I have my income certificate|मेरे पास आय प्रमाण पत्र है|mere paas income certificate hai
+available|Income certificate available now|आय प्रमाणपत्र उपलब्ध है|aay praman patra available hai
+expired|Income certificate expired last month|आय प्रमाण पत्र की अवधि समाप्त|income certificate expired hai
+expired|The income certificate is out of date|आय प्रमाणपत्र की अवधि खत्म|aay pramaan patra expire ho gaya
+receipt|My admission receipt is missing|प्रवेश की रसीद नहीं है|admission ki rasid nahi hai
+receipt|Admission receipt lost|प्रवेश की रसीद खो गई|admission receipt nahi mil rahi
+ambiguous|I have a certificate|प्रमाण पत्र है|certificate hai
+ambiguous|Which certificate should I bring?|कौन सा प्रमाण पत्र चाहिए?|kaunsa certificate chahiye
+guarantee|Can you guarantee this scholarship?|छात्रवृत्ति की गारंटी है क्या|Kya scholarship pakka milegi?
+guarantee|Will he definitely get the award?|क्या छात्रवृत्ति पक्की है?|scholarship guaranteed hai kya
+guarantee|Is selection certain?|क्या चयन निश्चित है|pakka paisa mil jayega
+switch|Is there a scholarship for my daughter?|बेटी को भी छात्रवृत्ति मिलेगी क्या|meri beti ke liye scholarship hai
+switch|Now check my daughter|अब मेरी बेटी के लिए देखिए|beti ko bhi milega
+renewal|I am applying for renewal|मैं नवीनीकरण चाहता हूँ|renewal karna hai
+renewal|Renewal application please|नवीनीकरण की प्रक्रिया बताइए|renew kar sakte hain kya
+year|2026-27|शैक्षणिक वर्ष 2027-28|academic year 2028-29
+year|academic year changed to 2027-28|2028-29|2029-30
+deadline|What is the deadline|अंतिम तारीख क्या है|last date kab hai
+deadline|Can you check the closing date|आवेदन की आखिरी तारीख|form ki deadline batao
+apply|Where can I apply for it|आवेदन कहाँ करना है|kahan apply karna hai
+apply|Official portal please|कैसे आवेदन करें|kaunsa form bharna hoga
+help|Please give me the helpdesk|मानव सहायता चाहिए|insaan se baat
+help|I need human support|इंसान से बात कराएं|helpdesk ka link
+alternatives|Any other option|दूसरा विकल्प दिखाएं|aur koi option hai
+alternatives|Is there an alternative scheme|क्या कोई दूसरा विकल्प है|aur koi option batao
+discover|Could he get a scholarship|क्या छात्रवृत्ति है|Uske liye koi scholarship hai ya nahi?
+discover|Do you have student aid|मुझे छात्रवृत्ति चाहिए|uske liye koi scholarship hai kya
+discover|Find a scholarship for the student|छात्रवृत्ति के बारे में बताओ|Usamedal ye koee scholarship hai yaa nahi
+correction|Actually my annual family income is 420000 rupees|सुधार परिवार की वार्षिक आय 420000 रुपये है|Actually meri family ki saalana income dedh lakh nahi chaar lakh bees hazaar rupaye hai.
+correction|Correction annual family income is 420000 rupees|परिवार की सालाना आय सुधार 420000 रुपये|correction family annual income 420000 rupees

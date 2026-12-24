@@ -34,6 +34,11 @@ def validated(values, schema=Facts):
 def context(state):
     return Context(
         support_requested=state.support_requested,
+        service_scope="public" if state.knowledge_mode == "public" else "competition",
+        public_route=state.public_route, public_institution=state.public_institution,
+        public_switch=state.public_switch, public_review=state.public_review,
+        public_version=state.public_version, public_document=state.public_document,
+        public_exception=state.public_exception,
         public_discovery=state.public_discovery,
         public_domicile=state.public_domicile,
         public_year=state.public_year,
@@ -132,7 +137,7 @@ def restore_workflow_state(db, row):
             knowledge_pack_version=row["knowledge_version"], knowledge_mode=row["knowledge_mode"],
             collected_facts=validated(values), fact_provenance=provenance, confirmed_facts=confirmed,
             document_statuses=documents, document_ids=ids, document_conflicts=conflicts,
-            conflicting_facts=proposed, **ctx.model_dump(exclude={"conflicting_facts","support_confirmed"}))
+            conflicting_facts=proposed, **ctx.model_dump(exclude={"conflicting_facts","support_confirmed","service_scope"}))
         if ctx.support_requested and ctx.support_confirmed:
             state.confirmed_facts.add("support_requested")
         return Saved(metadata, state)

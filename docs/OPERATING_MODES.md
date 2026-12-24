@@ -18,3 +18,11 @@ $env:CITIZEN_SERVICE_MODE = 'public'
 ```
 
 The original website requests local-only processing. The existing opt-in provider classifier for API callers is retained. Public scholarship intents, comparisons and evidence are local. Browser microphone decoding uses the existing speech configuration.
+
+## Step 19.7F.1 · Citizen case file
+
+The server chooses citizen mode. Default competition requires a validated authorized pack. With none, only personal preparation is available. Public uses a pinned local release without runtime search. The public branch does not query fictional or competition indexes for comparisons. Demo remains opt-in and temporary. The challenge brief confers no policy authorization.
+
+The existing public SQLite namespace contains an additional service_scope in context. Only an explicit historical public knowledge mode can identify an unmarked public record. Other ambiguous legacy rows stay stored and hidden under normal retention. Do not relabel them by inference. New records require matching service scope and knowledge mode. Consent, owner, expiry and revision still apply. A cross-mode temporary turn starts empty. A saved case must be resumed in its own mode. A changed catalog invalidates previous choices and triggers reassessment. A missing or altered release withholds the card while retaining self-reports.
+
+The citizen context endpoint exposes mode and version. The browser clears active chat on focus, page restoration or a five-second check after a change. Report print and speech controls recheck authorization. Already exported files, OS printing and previously seen text cannot be revoked.

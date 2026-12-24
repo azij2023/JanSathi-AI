@@ -6,6 +6,10 @@
 
 JanSathi AI is a voice-first citizen service assistant designed to guide people through one organizer-selected essential service journey using approved information. It supports Hindi, English, and Hinglish and provides guidance—not official eligibility decisions or live government integration.
 
+## Citizen scholarship case file
+
+[Step 19.7F.1 walkthrough and test evidence](docs/step19-7f1/README.md) covers the [citizen site](http://127.0.0.1:5173/) and [report](http://127.0.0.1:5173/report). Public mode compares a self-reported profile with one historical SVMCM fresh route. The 2025–26 student deadline has passed. Current applications and institution dates remain unverified. [Source review](docs/OFFICIAL_KNOWLEDGE_SOURCES.md) · [Mode and storage rules](docs/OPERATING_MODES.md)
+
 ## Interactive demonstration
 
 [Step 19.3 setup, examples and screenshots](docs/INTERACTIVE_DEMO.md) cover the local [interactive demo](http://127.0.0.1:5173/demo). Start an empty conversation with **Try interactive demo**, use synthetic details, answer one question at a time and open the live readiness report to inspect citations or print a fictional PDF. The two student pathways require development mode, loopback access and `DEMO_JOURNEY_ENABLED=true`. The flag defaults to false. Demo turns use a separate temporary session with no provider or database access. Public chat still requires approved knowledge.

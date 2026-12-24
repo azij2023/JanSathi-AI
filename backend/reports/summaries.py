@@ -117,6 +117,8 @@ def build_mock_application(meta, facts, items, action, referral):
 
 
 def build_spoken_summary(case):
+    if case.public_scholarship:
+        return case.public_scholarship.spoken + " " + case.authority_disclaimer
     m = case.metadata
     lang = m.preferred_language
     parts = [m.warning, m.service_name, case.limitation]

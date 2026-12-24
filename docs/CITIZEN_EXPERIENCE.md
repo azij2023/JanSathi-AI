@@ -100,3 +100,7 @@ foreach ($mode in 'chrome','edge','speech','regression','dashboard') {
 ```
 
 Browser runs use system Python with Playwright, Chrome, Edge and pypdf. They regenerate the corresponding E traces and screenshots. The paired check leaves the frozen baseline and result files untouched. Benchmark artifacts are cached by the backend, so restart it after replacing measurements before capturing the dashboard.
+
+## Step 19.7F.1 · Citizen case file
+
+Follow the [F.1 original-site walkthrough](step19-7f1/README.md). Use reviewed text or keyboard choices. The school and SVMCM helpdesk can resolve missing proof, exceptions and cycle questions. The current case updates on correction. Earlier messages stay in the chat history. No award decision is issued.

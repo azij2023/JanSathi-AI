@@ -60,8 +60,16 @@ class Record(BaseModel):
 
 
 class Context(Record):
+    service_scope: Literal["public", "competition", "demo", "legacy"] = "legacy"
     support_requested: bool = False
     public_discovery: bool = False
+    public_route: Literal["", "fresh", "renewal"] = ""
+    public_institution: Literal["", "wb", "other"] = ""
+    public_switch: bool = False
+    public_review: bool = False
+    public_version: str = Field(default="", max_length=80)
+    public_document: str = Field(default="", max_length=50)
+    public_exception: bool = False
     public_domicile: Literal["", "west_bengal", "other"] = ""
     public_year: str = Field(default="", pattern=r"^(?:20\d{2}-\d{2})?$")
     public_board: Literal["", "listed", "other"] = ""

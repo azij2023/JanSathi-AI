@@ -1,0 +1,111 @@
+[
+  {
+    "probe": "My income certificate is not available",
+    "reply": "Income certificate available mark kiya.",
+    "comparisons": [
+      "Class 10 marks at least 60% · 78% · appears met",
+      "Annual family income at most ₹2,50,000 · ₹1,50,000 · appears met"
+    ],
+    "documents": [
+      "Class 10 and last qualifying marksheets",
+      "Admission receipt",
+      "Family income certificate · reported available",
+      "Domicile proof listed by the portal",
+      "Bank passbook copy for the official portal only",
+      "Institution declaration if the portal requires year-gap evidence"
+    ],
+    "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Review your details with the assistant. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+    "probe": "Kya scholarship pakka milegi?",
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Class 10 marks kam se kam 60% · 78% · condition poori lagti hai. Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai.",
+    "comparisons": [
+      "Class 10 marks at least 60% · 78% · appears met",
+      "Annual family income at most ₹2,50,000 · ₹1,50,000 · appears met"
+    ],
+    "documents": [
+      "Class 10 and last qualifying marksheets",
+      "Admission receipt",
+      "Family income certificate · availability unknown",
+      "Domicile proof listed by the portal",
+      "Bank passbook copy for the official portal only",
+      "Institution declaration if the portal requires year-gap evidence"
+    ],
+    "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Review your details with the assistant. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+    "probe": "Is there a scholarship for my daughter?",
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Class 10 marks kam se kam 60% · 78% · condition poori lagti hai. Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai.",
+    "comparisons": [
+      "Class 10 marks at least 60% · 78% · appears met",
+      "Annual family income at most ₹2,50,000 · ₹1,50,000 · appears met"
+    ],
+    "documents": [
+      "Class 10 and last qualifying marksheets",
+      "Admission receipt",
+      "Family income certificate · availability unknown",
+      "Domicile proof listed by the portal",
+      "Bank passbook copy for the official portal only",
+      "Institution declaration if the portal requires year-gap evidence"
+    ],
+    "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Review your details with the assistant. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+    "probe": "My admission receipt is missing",
+    "reply": "Aap kisi service ke baare mein pooch rahe hain, ya apni existing information share kar rahe hain?",
+    "comparisons": [
+      "Class 10 marks at least 60% · 78% · appears met",
+      "Annual family income at most ₹2,50,000 · ₹1,50,000 · appears met"
+    ],
+    "documents": [
+      "Class 10 and last qualifying marksheets",
+      "Admission receipt",
+      "Family income certificate · availability unknown",
+      "Domicile proof listed by the portal",
+      "Bank passbook copy for the official portal only",
+      "Institution declaration if the portal requires year-gap evidence"
+    ],
+    "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Review your details with the assistant. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+    "probe": "I am applying for renewal",
+    "reply": "Aap kisi service ke baare mein pooch rahe hain, ya apni existing information share kar rahe hain?",
+    "comparisons": [
+      "Class 10 marks at least 60% · 78% · appears met",
+      "Annual family income at most ₹2,50,000 · ₹1,50,000 · appears met"
+    ],
+    "documents": [
+      "Class 10 and last qualifying marksheets",
+      "Admission receipt",
+      "Family income certificate · availability unknown",
+      "Domicile proof listed by the portal",
+      "Bank passbook copy for the official portal only",
+      "Institution declaration if the portal requires year-gap evidence"
+    ],
+    "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Review your details with the assistant. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+    "probe": "2026-27",
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Apne year ke rules school ya helpdesk se confirm karein.",
+    "comparisons": [],
+    "documents": [],
+    "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Review your details with the assistant. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  },
+  {
+    "probe": "Mere paas aae pramaan patra nahi hain",
+    "reply": "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Class 10 marks kam se kam 60% · 78% · condition poori lagti hai. Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai.",
+    "comparisons": [
+      "Class 10 marks at least 60% · 78% · appears met",
+      "Annual family income at most ₹2,50,000 · ₹1,50,000 · appears met"
+    ],
+    "documents": [
+      "Class 10 and last qualifying marksheets",
+      "Admission receipt",
+      "Family income certificate · missing",
+      "Domicile proof listed by the portal",
+      "Bank passbook copy for the official portal only",
+      "Institution declaration if the portal requires year-gap evidence"
+    ],
+    "spoken": "The reviewed rules cover 2025-26. The current application window is unverified. Review your details with the assistant. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide."
+  }
+]

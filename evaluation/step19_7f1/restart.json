@@ -1,0 +1,15 @@
+{
+  "startup_ms": [
+    48304,
+    15940,
+    14887
+  ],
+  "scopes": [
+    "public",
+    "competition",
+    "public"
+  ],
+  "saved_isolation": true,
+  "stale_choice_blocked": true,
+  "no_pack_followups": 2
+}

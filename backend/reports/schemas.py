@@ -9,6 +9,8 @@ from backend.workflow.state import Language, Value
 
 
 class Metadata(Record):
+    citizen_mode: Literal["competition", "public"] | None = None
+    catalog_version: str | None = None
     report_id: str
     case_reference: str
     report_schema_version: Literal["1.0"] = "1.0"
@@ -19,7 +21,7 @@ class Metadata(Record):
     service_sources: list[str] = []
     knowledge_pack_id: str | None = None
     knowledge_version: str | None = None
-    knowledge_mode: Literal["demo", "unavailable"]
+    knowledge_mode: Literal["demo", "unavailable", "public"]
     fictional: bool
     warning: str | None
     source_session_revision: int = Field(ge=0)

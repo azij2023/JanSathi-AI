@@ -31,6 +31,12 @@ class StaleChoice(Exception):
 
 # Canonical input is server-owned. UI labels never flow into extraction.
 CHOICES = {
+    "same_student": ("continue current student", "Continue this case", "इसी केस में रहें", "Isi case ko jaari rakhein"),
+    "fresh": ("fresh", "Fresh", "नया", "Fresh"),
+    "renewal": ("renewal", "Renewal", "नवीनीकरण", "Renewal"),
+    "wb_school": ("school in west bengal", "School in West Bengal", "पश्चिम बंगाल का स्कूल", "West Bengal mein school"),
+    "other_school": ("school outside west bengal", "School elsewhere", "दूसरे राज्य में", "Doosre state mein"),
+    "doc_unknown": ("unknown", "Unknown", "पता नहीं", "Pata nahi"),
     "west_bengal": ("west bengal", "West Bengal", "पश्चिम बंगाल", "West Bengal"),
     "other_state": ("other state", "Another state", "अन्य राज्य", "Doosra state"),
     "public_skip": ("skip for now", "Skip for now", "अभी छोड़ें", "Abhi chhodein"),
@@ -100,6 +106,14 @@ def choices(state):
         if "conversion_confirmed" in state.confirmation_fields:
             change = "no"
         return "confirmation", ["correct", change, "unknown"]
+    if key == "public_person":
+        return key, ["same_student"]
+    if key == "public_document":
+        return key, ["available", "missing", "pending", "expired", "doc_unknown"]
+    if key == "public_route":
+        return key, ["fresh", "renewal", "public_skip"]
+    if key == "public_institution":
+        return key, ["wb_school", "other_school", "public_skip"]
     if key == "public_domicile":
         return key, ["west_bengal", "other_state", "public_skip"]
     if key in {"public_year", "public_board"}:
@@ -126,7 +140,7 @@ def expected(state, revision=None):
         return None
     kind, keys = choices(state)
     index = {"en":1,"hi":2,"hinglish":3}[state.preferred_language]
-    identity = (state.interactive, state.session_id, state.turn_id, state.pending_field, kind, tuple(keys),
+    identity = (state.knowledge_mode, state.public_version, state.interactive, state.session_id, state.turn_id, state.pending_field, kind, tuple(keys),
                 state.preferred_language, revision)
     return Expected(question_id=sha256(str(identity).encode()).hexdigest()[:24],
                     field=state.pending_field, kind=kind, attempts=state.question_attempts,

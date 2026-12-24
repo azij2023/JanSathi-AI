@@ -112,7 +112,15 @@ class Workflow:
                 if (meta.get("knowledge_pack_id"), meta.get("knowledge_version")) != (
                         session.knowledge_pack_id, session.knowledge_pack_version):
                     session = Session(session_id=session.session_id, turn_id=session.turn_id)
+            if not self.development and session.turn_id and (
+                    (session.knowledge_mode == "public") != catalog.enabled()):
+                # A caller may provide a UUID for a fresh conversation. Drop all prior context.
+                session = Session(session_id=session.session_id)
             if selection:
+                if not self.development and catalog.enabled():
+                    pack = catalog.available()
+                    if not pack or session.public_version != pack.version:
+                        raise StaleChoice
                 message = resolve(session, selection)
             t = await self._turn(session, message, language, start, service_id)
             entry.state = t.snapshot()
@@ -127,5 +135,11 @@ class Workflow:
         with tracing_context(enabled=False):
             result = await self.graph.ainvoke({"turn": t}, {"recursion_limit": 12})
         t = result["turn"]
+        if not self.development and catalog.enabled():
+            pack = catalog.available()
+            version = pack.version if pack else ""
+            if session.turn_id and session.public_version != version:
+                t.public_review = True
+            t.public_version = version
         t.duration_ms = round((perf_counter() - start) * 1000, 3)
         return t

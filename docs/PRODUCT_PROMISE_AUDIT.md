@@ -12,3 +12,7 @@
 | Mock application and system evaluation | Official navigation for public preparation. Historical mock application and dashboard remain development features. | Dashboard labels public synthetic measures separately. | No government form submission or live account handling. |
 
 The project README states the competition objective. A primary competition brief and organizer-approved pack were unavailable in the repository. The user-provided competition constraints govern this implementation.
+
+## Step 19.7F.1 · Citizen case file
+
+The [F.1 replay](step19-7f1/README.md) supports a possible historical pathway and an action for a missing proof. It cannot establish current availability, authenticate evidence, rank schemes, decide eligibility or guarantee an award. One developer-authored language set and fake-device checks provide regression evidence. No independent label review, organizer validation, production use or real microphone accuracy was measured.

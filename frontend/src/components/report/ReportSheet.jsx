@@ -161,28 +161,28 @@ export default function ReportSheet({ data, includeIndex = false }) {
       <strong>{m.service_name || t.preparation}</strong><Sources ids={m.service_sources} />
       <small>{date} IST · {t.revision} {m.report_revision}{m.knowledge_version && ' · ' + m.knowledge_pack_id + ' v' + m.knowledge_version}</small>
     </header>
-    <section className="case-next" aria-label={t.recommendedAction}>
+    {!data.public_scholarship && <section className="case-next" aria-label={t.recommendedAction}>
       <strong>{summary.title}</strong>
       <p>{summary.detail}<Sources ids={summary.sources} /></p>
-    </section>
-    {!m.fictional && <p>{t.personalNote}</p>}
+    </section>}
+    {!data.public_scholarship && !m.fictional && <p>{t.personalNote}</p>}
     <Readiness data={data.readiness} t={t} />
     <CitizenInformation data={data} t={t} />
     <ScholarshipCard data={data.public_scholarship} language={lang} />
-    <Requirements rows={data.requirements} t={t} />
-    <div id="checklist" className={data.checklist.length ? 'new-page' : ''}>
+    {!data.public_scholarship && <Requirements rows={data.requirements} t={t} />}
+    {!data.public_scholarship && <div id="checklist" className={data.checklist.length ? 'new-page' : ''}>
       <Checklist rows={data.checklist.filter(i => i.mandatory)} t={t} title={t.checklist} />
       {!!optional.length && <Checklist rows={optional} t={t} title={t.optional} />}
       {!!data.applicable_exceptions.length && <section><h2>{t.exception}</h2>
         {data.applicable_exceptions.map(e => <p key={e.exception_id}>{e.explanation}<Sources ids={e.sources} /></p>)}</section>}
       <Preparation data={data} t={t} steps={steps} />
-    </div>
+    </div>}
     {!!data.evidence.length && <Evidence evidence={data.evidence} t={t} />}
     {includeIndex && !!data.evidence.length && <EvidenceIndex data={data} t={t} />}
     <nav className="case-links" aria-label={t.navigation}>
       <a href="#overview">{t.overview}</a>
       {!!data.checklist.length && <a href="#checklist">{t.proofs}</a>}
-      <a href="#steps">{t.steps}</a>
+      {!data.public_scholarship && <a href="#steps">{t.steps}</a>}
       {!!data.evidence.length && <a href="#sources">{t.sources}</a>}
       {includeIndex && !!data.evidence.length && <a href="#index">{t.indexTitle}</a>}
     </nav>

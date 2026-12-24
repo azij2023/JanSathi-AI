@@ -1,0 +1,122 @@
+[
+  [
+    "missing",
+    "We're without the income certificate",
+    "आय प्रमाणपत्र अभी मिला ही नहीं",
+    "income certificate abhi tak nahi mila"
+  ],
+  [
+    "missing",
+    "The income certificate isn't available",
+    "आय प्रमाण पत्र उपलब्ध नहीं है",
+    "aay ka certificate nahi hai"
+  ],
+  [
+    "uncertain",
+    "The income certificate hasn't expired",
+    "आय प्रमाण पत्र की अवधि समाप्त नहीं हुई",
+    "income certificate expire nahi hua"
+  ],
+  [
+    "pending",
+    "Family income certificate is still pending",
+    "आय प्रमाणपत्र का आवेदन लंबित है",
+    "income certificate ka wait kar raha hoon"
+  ],
+  [
+    "available",
+    "I received my family income certificate today",
+    "मुझे आय प्रमाण पत्र मिल गया",
+    "aaj income certificate mil gaya"
+  ],
+  [
+    "expired",
+    "My income certificate has expired",
+    "आय प्रमाणपत्र की अवधि खत्म हो गई",
+    "mera income certificate expire ho gaya"
+  ],
+  [
+    "receipt",
+    "I don't have my admission receipt yet",
+    "दाखिले की रसीद नहीं मिली",
+    "admission receipt abhi tak nahi mili"
+  ],
+  [
+    "ambiguous",
+    "My certificate is missing",
+    "मेरा प्रमाणपत्र कहाँ है",
+    "certificate kho gaya"
+  ],
+  [
+    "guarantee",
+    "Is the scholarship certain for him",
+    "छात्रवृत्ति पक्की है न",
+    "scholarship pakki hai na"
+  ],
+  [
+    "guarantee",
+    "Is this award guaranteed",
+    "क्या उसे निश्चित रूप से छात्रवृत्ति मिलेगी",
+    "kya scholarship zaroor milegi"
+  ],
+  [
+    "switch",
+    "What about assistance for my daughter",
+    "मेरी बेटी का क्या होगा",
+    "ab meri beti ka kya"
+  ],
+  [
+    "switch",
+    "Could my girl get this grant",
+    "क्या मेरी पुत्री को भी मिल सकती है",
+    "daughter ke liye bhi dekhoge"
+  ],
+  [
+    "renewal",
+    "We're renewing his award",
+    "मुझे नवीनीकरण कराना है",
+    "renewal ke liye form chahiye"
+  ],
+  [
+    "year",
+    "For academic year 2026–27",
+    "शैक्षणिक वर्ष 2026-27",
+    "academic year 2026-27"
+  ],
+  [
+    "deadline",
+    "Has the deadline already passed",
+    "आवेदन की आखिरी तिथि क्या थी",
+    "form bharne ki last date kya thi"
+  ],
+  [
+    "apply",
+    "How do we apply for this scheme",
+    "आवेदन कैसे करना है",
+    "online kaise apply kare"
+  ],
+  [
+    "help",
+    "Could a human help me",
+    "सहायता केंद्र कहाँ है",
+    "helpdesk se kaise milun"
+  ],
+  [
+    "alternatives",
+    "Any alternative scholarship for him",
+    "दूसरी छात्रवृत्ति बता सकते हैं",
+    "doosri scholarship milegi"
+  ],
+  [
+    "discover",
+    "Can he get a study scholarship",
+    "उसके लिए कोई छात्रवृत्ति मिलेगी",
+    "usko scholarship mil sakti hai kya"
+  ],
+  [
+    "correction",
+    "Actually annual family income is 420000 rupees",
+    "सुधार परिवार की सालाना आय 420000 रुपये है",
+    "actually family ki annual income 420000 rupaye hai"
+  ]
+]

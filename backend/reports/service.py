@@ -6,6 +6,9 @@ from .builder import build_case_file
 
 
 def _check_scope(state, development):
+    from backend.knowledge.public_scholarships import enabled
+    if not development and ((state.knowledge_mode == "public") != enabled()):
+        raise SavedUnavailable
     if not development and (
         (state.knowledge_mode == "demo" and (state.selected_service_id or state.knowledge_pack_id))
         or (state.document_checklist and state.document_checklist.fictional)

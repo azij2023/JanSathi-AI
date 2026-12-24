@@ -186,3 +186,7 @@ Let F count recorded fields, R requirements and rules, D documents, A alternativ
 ## Step 19.7E · Citizen preparation
 
 The citizen page and report share an owner-checked report loader. The report and print sheet show supplied facts with pending confirmation and correction markers. A corrected income replaces the previous value. No fictional checklist, evidence or score is issued. See [citizen verification and limitations](CITIZEN_EXPERIENCE.md).
+
+## Step 19.7F.1 · Citizen case file
+
+The public case includes structured conditions, document observations, source IDs, section labels, version, scope, checks, action and spoken text. Validation rebuilds this projection from current state before return. The chat and report share the projection. The PDF prints the report. The four readiness measures remain unassessed where a complete verified denominator is unavailable. Historical comparisons never imply a decision.

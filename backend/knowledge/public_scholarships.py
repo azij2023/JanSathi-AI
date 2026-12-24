@@ -1,11 +1,11 @@
 """Reviewed, bounded public scholarship catalog. No network activity at runtime."""
 from datetime import date
-from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
+from backend.documents.schemas import DocumentObservation
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from backend import config
 from backend.policy.operators import evaluate_operator
@@ -23,7 +23,9 @@ class Pack(BaseModel):
     scope: str
     status: Literal["status_unverified"]
     published_opening: date
-    closing_date: None
+    closing_date: date
+    institution_deadline: None
+    sections: dict[str, str]
     retrieved_on: date
     marks_minimum: int = Field(ge=0, le=100)
     family_income_ceiling: int = Field(ge=0)
@@ -43,7 +45,44 @@ class Pack(BaseModel):
         return values
 
 
+class Condition(BaseModel):
+    field: Literal["marks", "income"]
+    value: float | None
+    operator: Literal["gte", "lte"]
+    threshold: int
+    result: Truth
+    source: Literal["guidelines"] = "guidelines"
+    display: str
+
+
+class Item(DocumentObservation):
+    label: str
+    conditional: bool
+    source: Literal["application"] = "application"
+    display: str
+
+
 class Guidance(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    mode: Literal["public"] = "public"
+    catalog_id: Literal["wb-svmcm-hs"] = "wb-svmcm-hs"
+    reviewed_on: date
+    requested_year: str
+    route: Literal["fresh", "renewal", "unknown"]
+    jurisdiction: str
+    board: str
+    institution: str
+    window: Literal["status_unverified"]
+    historical_student_close: date | None
+    institution_deadline: None
+    sections: dict[str, str]
+    conditions: list[Condition]
+    items: list[Item]
+    missing_fields: list[str]
+    applicable: bool
+    source_changed: bool
+    spoken: str
+
     scheme: str
     authority: str
     year: str
@@ -55,10 +94,25 @@ class Guidance(BaseModel):
     next_action: str
     links: dict[str, str]
 
+    def __getitem__(self, name):
+        # The original offline evaluator reads the legacy mapping projection.
+        if name not in type(self).model_fields:
+            raise KeyError(name)
+        return getattr(self, name)
 
-@lru_cache(maxsize=1)
+
 def load():
-    return Pack.model_validate_json(Path(__file__).with_suffix(".json").read_bytes())
+    # Read on each projection. Fail closed on edits made without a new source review.
+    import hashlib
+    raw = Path(__file__).with_suffix(".json").read_bytes().replace(b"\r\n", b"\n")
+    if hashlib.sha256(raw).hexdigest() != "72271f78e5f6d2580c11ef7da3655f7ffe639b181ff07c3e4dbee05b659577a2":
+        raise ValueError("Public release has not been reviewed")
+    pack = Pack.model_validate_json(raw)
+    if (set(pack.sections) != set(pack.sources) or pack.academic_year != "2025-26"
+            or not pack.version.startswith("svmcm-hs-2025-26.")
+            or not pack.published_opening < pack.closing_date <= pack.retrieved_on):
+        raise ValueError("Unreviewed cycle or inconsistent schedule")
+    return pack
 
 
 def enabled():
@@ -69,7 +123,7 @@ def available():
     if enabled():
         try:
             return load()
-        except (OSError, ValidationError):
+        except (OSError, ValueError):
             return None
     return None
 

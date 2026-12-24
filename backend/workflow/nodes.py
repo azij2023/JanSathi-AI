@@ -48,7 +48,7 @@ def initialize(t: Turn):
             "कृपया दस्तावेज़ या खाता नंबर न दें। सिर्फ उपलब्धता बताएं।",
             "Document aur account numbers share na karein. Sirf availability batayein.")
         return "finalize"
-    if is_official_approval_request(t.current_message):
+    if is_official_approval_request(t.current_message) and not (t.public_discovery and not t.conflicting_facts):
         t.current_intent = "official_approval_request"
         t.current_stage = t.response_type = "authority_boundary"
         t.assistant_response = authority_boundary_response(t.preferred_language)
@@ -503,7 +503,7 @@ def respond(t):
 
 
 def finalize(t):
-    if not t.interactive and (t.response_type in {"greeting", "authority_boundary", "unsupported_request"} or
+    if not t.interactive and not (t.public_discovery and t.response_type == "authority_boundary") and (t.response_type in {"greeting", "authority_boundary", "unsupported_request"} or
                               (t.response_type == "information_summary" and not t.selected_service_id)):
         t.confirmation_fields.clear()
         t.pending_field = t.pending_question = ""

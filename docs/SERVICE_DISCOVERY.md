@@ -20,3 +20,7 @@ py -3.14 evaluation/verify_step19_7f_browser.py msedge
 ```
 
 The benchmark artifact records the observed frozen intent, numeric boundary and workflow replay results. Frozen utterances were authored before implementation. The numeric matrix varies marks and annual family income with consistent units. The replays share templates and check observed routing and status. These three populations measure different outcomes and give no representative accuracy estimate. Browser traces use synthetic citizen profiles. Review the source inventory and operating mode guide before extending the catalog.
+
+## Step 19.7F.1 · Citizen case file
+
+Use the [current walkthrough](step19-7f1/README.md) for the updated deadline, confirmation priority, student switches and historical checks. A different year, renewal or unresolved board withholds fresh rows. A daughter inquiry during a son's case pauses the comparison. Start a separate case to enter another profile. Choosing the current student restores the existing profile.

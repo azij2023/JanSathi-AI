@@ -8,7 +8,7 @@ from backend import config
 from . import retention, serializers
 from .connection import transaction
 from .migrations import migrate
-from .schemas import RevisionConflict, SavedUnavailable
+from .schemas import InvalidProgress, RevisionConflict, SavedUnavailable
 
 
 class SQLiteSessions:
@@ -30,11 +30,24 @@ class SQLiteSessions:
         self.initialize()
         return transaction(self.path, write=write)
 
+    def _authorized(self, row):
+        if self.scope == "demo":
+            return True
+        try:
+            scope = json.loads(row["context_json"]).get("service_scope")
+        except (ValueError, AttributeError):
+            raise InvalidProgress from None
+        # Only pre-F.1 records with an explicit public mode have certain provenance.
+        public = config.CITIZEN_SERVICE_MODE == "public"
+        if row["knowledge_mode"] == "public":
+            return public and scope in (None, "public")
+        return not public and scope == "competition"
+
     def _owned(self, db, owner, sid):
         row = db.execute("""SELECT * FROM sessions WHERE session_id=? AND owner_reference=?
                          AND scope=? AND expires_at>?""",
                          (str(sid), owner, self.scope, retention.stamp(self.clock()))).fetchone()
-        if not row or not owner:
+        if not row or not owner or not self._authorized(row):
             raise SavedUnavailable
         return row
 
@@ -50,10 +63,12 @@ class SQLiteSessions:
 
     def list_owned_sessions(self, owner):
         with self._transaction() as db:
-            rows = db.execute("""SELECT session_id,preferred_language,updated_at,expires_at,revision FROM sessions
+            rows = db.execute("""SELECT session_id,preferred_language,updated_at,expires_at,revision,knowledge_mode,context_json FROM sessions
                                WHERE owner_reference=? AND scope=? AND expires_at>? ORDER BY updated_at DESC,session_id""",
                               (owner, self.scope, retention.stamp(self.clock())))
-            return [serializers.info(r) for r in rows]
+            return [serializers.info({k: r[k] for k in ("session_id", "preferred_language",
+                                      "updated_at", "expires_at", "revision")})
+                    for r in rows if self._authorized(r)]
 
     def save_progress(self, owner, state, *, consent):
         if consent is not True or not owner or not state.turn_id:
@@ -66,6 +81,8 @@ class SQLiteSessions:
         return self._write(owner, state, revision, event, changed, route, outcome)
 
     def _write(self, owner, state, revision, event, changed, route, outcome):
+        if self.scope == "public" and ((state.knowledge_mode == "public") != (config.CITIZEN_SERVICE_MODE == "public")):
+            raise SavedUnavailable
         sid = str(state.session_id)
         if self.scope == "public" and (state.knowledge_pack_id or state.selected_service_id) and (
             state.knowledge_mode != "approved" or state.document_checklist and state.document_checklist.fictional
@@ -104,11 +121,19 @@ class SQLiteSessions:
     def detach(self, owner, sid, revision):
         # Invalidate in-flight turns without deleting the saved application.
         with self._transaction(write=True) as db:
+            try:
+                self._owned(db, owner, sid)
+            except SavedUnavailable:
+                return False
             db.execute("""UPDATE sessions SET revision=revision+1 WHERE session_id=?
                           AND owner_reference=? AND scope=? AND revision=?""", (str(sid), owner, self.scope, revision))
 
     def delete_session(self, owner, sid):
         with self._transaction(write=True) as db:
+            try:
+                self._owned(db, owner, sid)
+            except SavedUnavailable:
+                return False
             return db.execute("DELETE FROM sessions WHERE session_id=? AND owner_reference=? AND scope=?",
                               (str(sid), owner, self.scope)).rowcount == 1
 

@@ -8,6 +8,16 @@ def validate_case_file(case, state, revision, policy=None, checklist=None):
     if (m.report_revision != state.turn_id or m.source_session_revision != revision or
             m.fictional != bool(m.warning) or (m.fictional and WARNING not in m.warning)):
         raise ValueError("Invalid report identity")
+    if case.public_scholarship or state.public_discovery or m.knowledge_mode == "public":
+        from backend.workflow.scholarships import guidance, catalog
+        projected = guidance(state.model_copy(update={"preferred_language": m.preferred_language}), catalog.available())
+        if case.public_scholarship != projected or bool(projected) != (m.knowledge_mode == "public"):
+            raise ValueError("Unauthorized or stale public case")
+        if projected and (m.fictional or m.knowledge_pack_id != projected.catalog_id
+                          or m.knowledge_version != projected.version or case.limitation != projected.status
+                          or case.primary_action.label != projected.next_action
+                          or case.spoken_summary != projected.spoken + " " + case.authority_disclaimer):
+            raise ValueError("Public case identity or summary mismatch")
     if not checklist:
         if case.readiness or case.evidence or case.requirements or case.checklist or not case.limitation:
             raise ValueError("Incomplete report cannot carry conclusions")

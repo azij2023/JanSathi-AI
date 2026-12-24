@@ -99,6 +99,17 @@ def restore_workflow_state(state, development):
     if changed and not unavailable:
         summary += local(t, ". Guidance changed. Progress reassessed.", "। जानकारी बदली है। फिर से आकलन किया गया।",
                          ". Guidance badli hai. Dobara assess kiya.")
+    if not development and scholarships.catalog.enabled():
+        pack = scholarships.catalog.available()
+        version = pack.version if pack else ""
+        changed = t.public_version != version
+        t.public_version = version
+        if changed or not pack:
+            t.public_review = True
+            summary += local(t, ". Public catalog changed or unavailable. Review your case again.",
+                             "। सार्वजनिक सूची बदली या अनुपलब्ध है। विवरण जाँचें।",
+                             ". Public catalog badla ya available nahi hai. Case check karein.")
+        return t, summary, changed, not pack
     if unavailable or (not development and not t.knowledge_pack_id and (
             config.KNOWLEDGE_MODE != "approved" or not config.KNOWLEDGE_PACK_PATH)
             and not scholarships.catalog.available()):

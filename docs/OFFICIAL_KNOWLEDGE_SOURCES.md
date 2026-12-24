@@ -1,13 +1,18 @@
 # Reviewed public scholarship sources
 
-The public catalog `svmcm-hs-2025-26.1` covers fresh higher-secondary preparation for Swami Vivekananda Merit-cum-Means Scholarship (SVMCM). The Department of Higher Education, Government of West Bengal maintains the portal. The reviewed pages label the 2025 intake as session 2025–26. The catalog records the published opening of 28 November 2025 and leaves the closing date unset. Current application status is unverified. [SVMCM portal](https://svmcm.wb.gov.in/) · [Application schedule](https://svmcm.wb.gov.in/page/application_procedure.php)
+## Public release svmcm-hs-2025-26.2 · reviewed 24 December 2026
 
-| Source section | Use |
-|---|---|
-| [Guidelines, scope and rates](https://svmcm.wb.gov.in/page/about.php) | Regular Classes XI–XII at West Bengal institutions, ordinary marks floor of 60%, annual family income ceiling of ₹2,50,000, higher-secondary published rate of ₹1,000 per month. Board topper exceptions and concurrent government awards require review. |
-| [FAQs](https://svmcm.wb.gov.in/page/faq.php) | West Bengal domicile, ordinary marks and income conditions, previous sanctioned award for renewal. |
-| [Application procedure, fresh upload list and edit guidance](https://svmcm.wb.gov.in/page/application_procedure.php) | Registration, form, uploads, submission on the official portal and institutional help. Includes family income certificate format and issuing authorities. |
-| [Official contacts](https://svmcm.wb.gov.in/page/contacts.php) | Route unresolved cases to the published helpdesk or relevant directorate. |
+All state rows below use the SVMCM portal of the Department of Higher Education, Government of West Bengal. They apply only to historical 2025–26 regular higher-secondary fresh preparation. General guidance and undated pages require reconfirmation for any other cycle. The prior .1 record left the closing date unset. The reopening notice and fresh schedule now agree on a past student deadline. Neither a current window nor an institution deadline was established.
+
+| Source ID and official section | Evidence used | Review status and limit |
+|---|---|---|
+| [portal](https://svmcm.wb.gov.in/) · fresh reopening notice | 2025–26 fresh student applications through 18 December 2026 | Historical notice, current availability unverified |
+| [application](https://svmcm.wb.gov.in/page/application_procedure.php) · schedule, Fresh 2025 and steps 1–4 | Published opening 28 November 2025, closing 18 December 2026. Register, complete form, upload, review and submit on official site. | Historical verified schedule. No extrapolation to institution or renewal. |
+| [application](https://svmcm.wb.gov.in/page/application_procedure.php) · fresh uploads and income format | Both sides of Madhyamik and last examination marksheets, admission receipt, income certificate, domicile proof and first passbook page. School head declaration if qualifying year differs from 2025. | Published list, conditional declaration separate. Ask school if records coincide. No verified substitute or document inspection here. |
+| [guidelines](https://svmcm.wb.gov.in/page/about.php) · scope, DSE HS table, concurrent awards and topper provisions | Regular XI–XII at a West Bengal institution. Ordinary Class 10 minimum 60%, annual family ceiling ₹2,50,000 and schedule rate ₹1,000/month. | Published general reference. Refer exceptions, study gaps, other scholarships, institutional and equivalence questions for individual review. |
+| [faq](https://svmcm.wb.gov.in/page/faq.php) · criteria | West Bengal domicile prompt, distinct from school location | Official indexed excerpt only. Direct FAQ retrieval failed. Confirm with school, no automatic decision. |
+| [help](https://svmcm.wb.gov.in/page/contacts.php) · Directorate of School Education and support | Official helpdesk for unresolved questions | Contact destination verified, no contact attempted |
+| [national_referral](https://scholarships.gov.in/) · National Scholarship Portal student services | Government of India portal, separate from state route, no cycle asserted | Referral destination only, no candidate or alternative award verified |
 
 The higher-secondary rate table mentions an equivalent examination, while the scope section names specific boards. For an unlisted board or an equivalence question, ask the official helpdesk. A family income certificate substitute was not verified. Applicants should verify the document list and submission route for their year before taking action.
 
@@ -20,3 +25,13 @@ Reviewed leads excluded from matching include WBMDFC Aikyashree post-matric, whi
 Review public official notices, guidelines, application instructions and contacts for one named cycle. Compare the scheme, authority, dates, jurisdiction, scope and document lists. Record source sections, access date, applicability and unresolved conflicts. If a newer notice supersedes earlier guidance, document the reason. Bump the catalog version, retain the previous version in Git and update independent expected comparisons. Current schema deliberately accepts only unverified application status. Adding date-driven status requires a verified notice and tests for boundary dates and conflicting or missing sources.
 
 Run the schema and source-host validation with `backend/.venv/Scripts/python.exe -m backend.knowledge.public_scholarships`. Validation is local. A reviewer still needs to confirm that linked passages support the statements before releasing changes. Restart the backend after reviewing and replacing the catalog.
+
+### F.1 release checklist
+
+1. Reopen the notice, schedule, guidelines, upload list, FAQ and contacts on their official hosts. Compare academic years, fresh and renewal, student and institution dates independently. Record failed access, conflicting text and exceptions above. Withhold uncertain claims.
+2. Check every translated sentence, operator, document condition and destination. Update the JSON, scope gates, labels and version together. Recompute the pinned digest only after review with the command below. The pin detects unexpected file changes. It does not validate policy accuracy.
+3. Run the [F.1 checks](step19-7f1/README.md) including stale actions, missing catalog, restart and multilingual PDF. Inspect exclusions before publishing. Recheck on each notice or release and before offering another cycle.
+
+```powershell
+& $py -c "from pathlib import Path; import hashlib; print(hashlib.sha256(Path('backend/knowledge/public_scholarships.json').read_bytes().replace(b'\r\n',b'\n')).hexdigest())"
+```

@@ -142,3 +142,7 @@ Let D be the number of candidate documents, R the linked requirements, A the dir
 ## Limits
 
 The canonical pack has no genuine standalone optional task or complete waiver. Tests cover those shapes separately. Richer obligation-specific semantics would need explicit knowledge records. Clause matching cannot resolve arbitrary phrasing or ambiguous names. The preview uses fixed examples, with no public session or live application submission. No OCR, uploads, persistent case store, PDF generation, authenticity verification or official decisions were added.
+
+## Step 19.7F.1 · Citizen case file
+
+Public guidance reuses DocumentObservation for six fresh list entries and a conditional school declaration. A citizen may report missing, pending, expired or available, with unknown as default. A conflict keeps the original observation and prompts for clarification. A statement of non-expiry alone proves neither possession nor validity. Never request account details or files. [Review the applicable sections](OFFICIAL_KNOWLEDGE_SOURCES.md).

@@ -86,6 +86,14 @@ def _owner(http: Request, response: Response) -> str:
     return sha256(token.encode()).hexdigest()
 
 
+@router.get("/api/v1/citizen-context")
+def citizen_context(response: Response):
+    response.headers["Cache-Control"] = "no-store"
+    pack = public_catalog()
+    return {"mode": "public" if config.CITIZEN_SERVICE_MODE == "public" else "competition",
+            "version": pack.version if pack else None}
+
+
 @router.post("/api/v1/chat/reset", status_code=204)
 async def reset_chat(http: Request, response: Response, session_id: UUID | None = Body(None, embed=True),
                      revision: int | None = Body(None, embed=True, ge=1)):

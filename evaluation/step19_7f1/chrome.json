@@ -1,0 +1,19 @@
+{
+  "pdfs": {
+    "en": {
+      "pages": 2,
+      "links": 7
+    },
+    "hi": {
+      "pages": 2,
+      "links": 7
+    },
+    "hinglish": {
+      "pages": 2,
+      "links": 7
+    }
+  },
+  "errors": [],
+  "initial_pdf": true,
+  "simulated_mode_clear": true
+}

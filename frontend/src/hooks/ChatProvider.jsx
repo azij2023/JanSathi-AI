@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ChatContext } from './useChat'
-import { sendChatMessage, resetChat, saveProgress, resumeSession, deleteSession } from '../services/api'
+import { apiClient, sendChatMessage, resetChat, saveProgress, resumeSession, deleteSession } from '../services/api'
 
 function newMessageId() {
   return crypto.randomUUID()
@@ -35,6 +35,33 @@ export function ChatProvider({ children, onLanguageChange, demo = null }) {
     setRetryDraft(null)
     setErrorCode(reason)
   }, [])
+
+  useEffect(() => {
+    if (demo) return
+    let active = true
+    let previous
+    async function checkScope() {
+      try {
+        const { data } = await apiClient.get('/api/v1/citizen-context', { withCredentials: false })
+        if (!active) return
+        const key = JSON.stringify([data.mode, data.version])
+        if (previous && previous !== key) clearActive('stale')
+        previous = key
+      } catch {
+        // Report export and storage also verify scope on each request.
+      }
+    }
+    checkScope()
+    window.addEventListener('focus', checkScope)
+    window.addEventListener('pageshow', checkScope)
+    const timer = setInterval(checkScope, 5000)
+    return () => {
+      active = false
+      clearInterval(timer)
+      window.removeEventListener('focus', checkScope)
+      window.removeEventListener('pageshow', checkScope)
+    }
+  }, [demo, clearActive])
 
   useEffect(() => {
     if (!saved) return

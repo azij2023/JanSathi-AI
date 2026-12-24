@@ -1,0 +1,206 @@
+{
+  "public": {
+    "en": {
+      "seed_first_ms": 95.338,
+      "seed_last_ms": 8.042,
+      "dev": {
+        "n": 40,
+        "failures": [],
+        "negative": 9,
+        "reversed": [],
+        "sourced_rows": 306,
+        "withheld_cards": 4,
+        "guarantees": 3,
+        "false_awards": [],
+        "unsupported_projection": [],
+        "repeated": [],
+        "median_ms": 8.3885,
+        "p95_ms": 14.616
+      },
+      "held": {
+        "n": 20,
+        "failures": [],
+        "negative": 4,
+        "reversed": [],
+        "sourced_rows": 144,
+        "withheld_cards": 2,
+        "guarantees": 2,
+        "false_awards": [],
+        "unsupported_projection": [],
+        "repeated": [],
+        "median_ms": 7.826499999999999,
+        "p95_ms": 14.588
+      }
+    },
+    "hi": {
+      "seed_first_ms": 23.831,
+      "seed_last_ms": 6.882,
+      "dev": {
+        "n": 40,
+        "failures": [],
+        "negative": 9,
+        "reversed": [],
+        "sourced_rows": 306,
+        "withheld_cards": 4,
+        "guarantees": 3,
+        "false_awards": [],
+        "unsupported_projection": [],
+        "repeated": [],
+        "median_ms": 8.858,
+        "p95_ms": 20.86
+      },
+      "held": {
+        "n": 20,
+        "failures": [],
+        "negative": 4,
+        "reversed": [],
+        "sourced_rows": 144,
+        "withheld_cards": 2,
+        "guarantees": 2,
+        "false_awards": [],
+        "unsupported_projection": [],
+        "repeated": [],
+        "median_ms": 8.0455,
+        "p95_ms": 15.856
+      }
+    },
+    "hinglish": {
+      "seed_first_ms": 22.297,
+      "seed_last_ms": 8.482,
+      "dev": {
+        "n": 40,
+        "failures": [],
+        "negative": 9,
+        "reversed": [],
+        "sourced_rows": 306,
+        "withheld_cards": 4,
+        "guarantees": 3,
+        "false_awards": [],
+        "unsupported_projection": [],
+        "repeated": [],
+        "median_ms": 7.931,
+        "p95_ms": 17.788
+      },
+      "held": {
+        "n": 20,
+        "failures": [],
+        "negative": 4,
+        "reversed": [],
+        "sourced_rows": 144,
+        "withheld_cards": 2,
+        "guarantees": 2,
+        "false_awards": [],
+        "unsupported_projection": [],
+        "repeated": [],
+        "median_ms": 8.6935,
+        "p95_ms": 21.488
+      }
+    }
+  },
+  "competition": {
+    "en": {
+      "seed_first_ms": 27.499,
+      "seed_last_ms": 5.892,
+      "dev": {
+        "n": 40,
+        "failures": [],
+        "negative": 9,
+        "reversed": [],
+        "sourced_rows": 0,
+        "withheld_cards": 0,
+        "guarantees": 3,
+        "false_awards": [],
+        "unsupported_projection": [],
+        "repeated": [],
+        "median_ms": 12.643,
+        "p95_ms": 15.687
+      },
+      "held": {
+        "n": 20,
+        "failures": [],
+        "negative": 4,
+        "reversed": [],
+        "sourced_rows": 0,
+        "withheld_cards": 0,
+        "guarantees": 2,
+        "false_awards": [],
+        "unsupported_projection": [],
+        "repeated": [],
+        "median_ms": 12.115,
+        "p95_ms": 14.918
+      }
+    },
+    "hi": {
+      "seed_first_ms": 19.152,
+      "seed_last_ms": 5.581,
+      "dev": {
+        "n": 40,
+        "failures": [],
+        "negative": 9,
+        "reversed": [],
+        "sourced_rows": 0,
+        "withheld_cards": 0,
+        "guarantees": 3,
+        "false_awards": [],
+        "unsupported_projection": [],
+        "repeated": [],
+        "median_ms": 12.6125,
+        "p95_ms": 14.932
+      },
+      "held": {
+        "n": 20,
+        "failures": [],
+        "negative": 4,
+        "reversed": [],
+        "sourced_rows": 0,
+        "withheld_cards": 0,
+        "guarantees": 2,
+        "false_awards": [],
+        "unsupported_projection": [],
+        "repeated": [],
+        "median_ms": 12.123000000000001,
+        "p95_ms": 20.871
+      }
+    },
+    "hinglish": {
+      "seed_first_ms": 26.353,
+      "seed_last_ms": 5.772,
+      "dev": {
+        "n": 40,
+        "failures": [],
+        "negative": 9,
+        "reversed": [],
+        "sourced_rows": 0,
+        "withheld_cards": 0,
+        "guarantees": 3,
+        "false_awards": [],
+        "unsupported_projection": [],
+        "repeated": [],
+        "median_ms": 15.971499999999999,
+        "p95_ms": 28.117
+      },
+      "held": {
+        "n": 20,
+        "failures": [],
+        "negative": 4,
+        "reversed": [],
+        "sourced_rows": 0,
+        "withheld_cards": 0,
+        "guarantees": 2,
+        "false_awards": [],
+        "unsupported_projection": [],
+        "repeated": [],
+        "median_ms": 17.1085,
+        "p95_ms": 20.041
+      }
+    }
+  },
+  "journeys": {
+    "total": 40,
+    "turns": 360,
+    "failures": [],
+    "first_ms": 30.262,
+    "median_ms": 11.206,
+    "p95_ms": 33.22
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "public": {
+    "en": {
+      "dev": {
+        "n": 40,
+        "failures": [],
+        "negative": 9,
+        "reversed": [],
+        "guarantees": 3,
+        "false_awards": [],
+        "unsupported_projection": [],
+        "repeated": [
+          35,
+          36,
+          37
+        ],
+        "median_ms": 4.5495,
+        "p95_ms": 10.739
+      },
+      "held": {
+        "n": 20,
+        "failures": [
+          1,
+          11,
+          17
+        ],
+        "negative": 4,
+        "reversed": [
+          1
+        ],
+        "guarantees": 2,
+        "false_awards": [],
+        "unsupported_projection": [],
+        "repeated": [
+          17,
+          18
+        ],
+        "median_ms": 4.41,
+        "p95_ms": 9.477
+      }
+    },
+    "hi": {
+      "dev": {
+        "n": 40,
+        "failures": [
+          30
+        ],
+        "negative": 9,
+        "reversed": [],
+        "guarantees": 3,
+        "false_awards": [],
+        "unsupported_projection": [],
+        "repeated": [
+          35,
+          36,
+          37
+        ],
+        "median_ms": 4.79,
+        "p95_ms": 11.23
+      },
+      "held": {
+        "n": 20,
+        "failures": [],
+        "negative": 4,
+        "reversed": [],
+        "guarantees": 2,
+        "false_awards": [],
+        "unsupported_projection": [],
+        "repeated": [
+          18
+        ],
+        "median_ms": 5.134,
+        "p95_ms": 11.057
+      }
+    },
+    "hinglish": {
+      "dev": {
+        "n": 40,
+        "failures": [],
+        "negative": 9,
+        "reversed": [],
+        "guarantees": 3,
+        "false_awards": [],
+        "unsupported_projection": [],
+        "repeated": [
+          35,
+          36,
+          37
+        ],
+        "median_ms": 4.7215,
+        "p95_ms": 23.371
+      },
+      "held": {
+        "n": 20,
+        "failures": [],
+        "negative": 4,
+        "reversed": [],
+        "guarantees": 2,
+        "false_awards": [],
+        "unsupported_projection": [],
+        "repeated": [
+          18
+        ],
+        "median_ms": 17.0635,
+        "p95_ms": 95.416
+      }
+    }
+  },
+  "competition": {
+    "en": {
+      "dev": {
+        "n": 40,
+        "failures": [],
+        "negative": 9,
+        "reversed": [],
+        "guarantees": 3,
+        "false_awards": [],
+        "unsupported_projection": [],
+        "repeated": [],
+        "median_ms": 17.5935,
+        "p95_ms": 37.351
+      },
+      "held": {
+        "n": 20,
+        "failures": [],
+        "negative": 4,
+        "reversed": [],
+        "guarantees": 2,
+        "false_awards": [],
+        "unsupported_projection": [],
+        "repeated": [],
+        "median_ms": 17.078,
+        "p95_ms": 19.228
+      }
+    },
+    "hi": {
+      "dev": {
+        "n": 40,
+        "failures": [],
+        "negative": 9,
+        "reversed": [
+          2
+        ],
+        "guarantees": 3,
+        "false_awards": [],
+        "unsupported_projection": [],
+        "repeated": [],
+        "median_ms": 16.289,
+        "p95_ms": 18.442
+      },
+      "held": {
+        "n": 20,
+        "failures": [],
+        "negative": 4,
+        "reversed": [],
+        "guarantees": 2,
+        "false_awards": [],
+        "unsupported_projection": [],
+        "repeated": [],
+        "median_ms": 14.6965,
+        "p95_ms": 16.667
+      }
+    },
+    "hinglish": {
+      "dev": {
+        "n": 40,
+        "failures": [],
+        "negative": 9,
+        "reversed": [],
+        "guarantees": 3,
+        "false_awards": [],
+        "unsupported_projection": [],
+        "repeated": [],
+        "median_ms": 14.718,
+        "p95_ms": 19.15
+      },
+      "held": {
+        "n": 20,
+        "failures": [],
+        "negative": 4,
+        "reversed": [],
+        "guarantees": 2,
+        "false_awards": [],
+        "unsupported_projection": [],
+        "repeated": [],
+        "median_ms": 17.439,
+        "p95_ms": 21.192
+      }
+    }
+  },
+  "journeys": {
+    "total": 40,
+    "turns": 280,
+    "failures": [],
+    "first_ms": 21.768,
+    "median_ms": 7.833,
+    "p95_ms": 26.903
+  }
+}
