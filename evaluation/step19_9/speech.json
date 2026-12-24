@@ -1,0 +1,523 @@
+{
+ "pre": {
+  "voice": [
+   {
+    "mode": "sequential",
+    "captures": [
+     {
+      "clip": "hi01",
+      "transcript": "मेरा बेटा ग्यारहवीं कक्षा में पढ़ता है",
+      "roman_transcript": "Mera beta gyarahvin kaksha mein padhta hai",
+      "model": "indic_multi_rnnt",
+      "processing_time_ms": 11458,
+      "fallback_reason": null,
+      "elapsed_ms": 34493,
+      "sent": "Mera beta gyarahvin kaksha mein padhta hai",
+      "field": "education_level",
+      "reply": "Kya abhi Class 11 mein padh rahe hain?"
+     },
+     {
+      "clip": "hi02",
+      "transcript": "मेरे परिवार की सालाना आए डेढ़ लाख रुपये हैं",
+      "roman_transcript": "Mere parivaar ki saalana aae dedh lakh rupaye hain",
+      "model": "indic_multi_rnnt",
+      "processing_time_ms": 3103,
+      "fallback_reason": null,
+      "elapsed_ms": 15356,
+      "sent": "Mere parivaar ki saalana aae dedh lakh rupaye hain",
+      "field": "income_amount",
+      "reply": "Income amount Indian rupees mein digits mein likh sakte hain?"
+     },
+     {
+      "clip": "hi03",
+      "transcript": "मेरे बेटे को दसवीं में अठहत्तर प्रतिशत अंक मिले हैं",
+      "roman_transcript": "Mere bete ko dasvin mein athattar pratishat ank mile hain",
+      "model": "indic_multi_rnnt",
+      "processing_time_ms": 3225,
+      "fallback_reason": null,
+      "elapsed_ms": 15938,
+      "sent": "Mere bete ko dasvin mein athattar pratishat ank mile hain",
+      "field": "income_amount",
+      "reply": "Income amount Indian rupees mein digits mein likh sakte hain?"
+     },
+     {
+      "clip": "hi04",
+      "transcript": "मुझे उसकी पढ़ाई के लिए आर्थिक सहायता चाहिए",
+      "roman_transcript": "Mujhe uski padhai ke liye aarthik sahayata chahiye",
+      "model": "indic_multi_rnnt",
+      "processing_time_ms": 3636,
+      "fallback_reason": null,
+      "elapsed_ms": 19854,
+      "sent": "Mujhe uski padhai ke liye aarthik sahayata chahiye",
+      "field": "income_amount",
+      "reply": "Income amount Indian rupees mein digits mein likh sakte hain?"
+     },
+     {
+      "clip": "hi05",
+      "transcript": "मेरे पास हाय प्रमाण पत्र नहीं है",
+      "roman_transcript": "Mere paas haay pramaan patra nahi hai",
+      "model": "indic_multi_rnnt",
+      "processing_time_ms": 1041,
+      "fallback_reason": null,
+      "elapsed_ms": 12022,
+      "sent": "Mere paas haay pramaan patra nahi hai",
+      "field": "income_amount",
+      "reply": "Income amount Indian rupees mein digits mein likh sakte hain?"
+     },
+     {
+      "clip": "d19_1",
+      "transcript": "स्टूडेंट ऑलरेडी एनरोल्ड है",
+      "roman_transcript": "Stoodent olaredi enarold hai",
+      "model": "indic_multi_rnnt",
+      "processing_time_ms": 899,
+      "fallback_reason": null,
+      "elapsed_ms": 6528
+     },
+     {
+      "clip": "retry"
+     }
+    ],
+    "assistance": [],
+    "first": {
+     "facts": {
+      "previous_exam_level": "Class 10",
+      "education_level": "Class 11",
+      "marks_percentage": 78.0,
+      "income_amount": null,
+      "beneficiary": "son"
+     },
+     "status": null,
+     "visible": [],
+     "speech": "no approved service information is available. requirements and readiness have not been assessed. review your details with the assistant. based on self-reports. jansathi ai cannot verify documents or decide eligibility. only an authorized institution can decide.",
+     "checks": {
+      "profile": false,
+      "status": false,
+      "rendered": false,
+      "action": false,
+      "spoken": false
+     },
+     "complete": false
+    },
+    "first_ms": 101329,
+    "error": "TimeoutError",
+    "elapsed_ms": 113985
+   },
+   {
+    "mode": "assisted",
+    "captures": [
+     {
+      "clip": "hi05",
+      "transcript": "मेरे पास हाय प्रमाण पत्र नहीं है",
+      "roman_transcript": "Mere paas haay pramaan patra nahi hai",
+      "model": "indic_multi_rnnt",
+      "processing_time_ms": 896,
+      "fallback_reason": null,
+      "elapsed_ms": 6662,
+      "sent": "Mere paas haay pramaan patra nahi hai",
+      "field": "public_route",
+      "reply": "Family income certificate · nahi hai. School scholarship office se poochhein ki proof kaun issue karta hai aur kaunsa format chahiye."
+     }
+    ],
+    "assistance": [
+     "six typed setup turns"
+    ],
+    "first": {
+     "facts": {
+      "support_requested": "Education expenses",
+      "previous_exam_level": "Class 10",
+      "education_level": "Class 11",
+      "marks_percentage": 78.0,
+      "income_amount": 150000.0,
+      "income_period": "annual",
+      "income_owner": "family",
+      "beneficiary": "son"
+     },
+     "status": "missing",
+     "visible": [
+      "Family income certificate · missing. Ask the school scholarship office who issues the required proof and which format it accepts."
+     ],
+     "speech": "the reviewed rules cover 2025-26. the current application window is unverified. fresh student closing date and institution deadline unconfirmed. class 10 marks at least 60% · 78% · appears met. annual family income at most ₹2,50,000 · ₹1,50,000 · appears met. family income certificate · missing. ask the school scholarship office who issues the required proof and which format it accepts. based on self-reports. jansathi ai cannot verify documents or decide eligibility. only an authorized institution can decide.",
+     "checks": {
+      "profile": true,
+      "status": true,
+      "rendered": true,
+      "action": true,
+      "spoken": true
+     },
+     "complete": true
+    },
+    "first_ms": 7689,
+    "elapsed_ms": 7689
+   }
+  ],
+  "old": {
+   "attempts": [
+    {
+     "clip": "hi01",
+     "transcript": "मेरा बेटा ग्यारहवीं कक्षा में पढ़ता है",
+     "roman_transcript": "Mera beta gyarahvin kaksha mein padhta hai",
+     "model": "indic_multi_rnnt",
+     "processing_time_ms": 996,
+     "effective_language": "hi",
+     "fallback_reason": null,
+     "elapsed_ms": 6932
+    },
+    {
+     "clip": "hi02",
+     "transcript": "मेरे परिवार की सालाना आए डेढ़ लाख रुपये हैं",
+     "roman_transcript": "Mere parivaar ki saalana aae dedh lakh rupaye hain",
+     "model": "indic_multi_rnnt",
+     "processing_time_ms": 910,
+     "effective_language": "hi",
+     "fallback_reason": null,
+     "elapsed_ms": 7576
+    },
+    {
+     "clip": "hi03",
+     "transcript": "मेरे बेटे को दसवीं में अठहत्तर प्रतिशत अंक मिले हैं",
+     "roman_transcript": "Mere bete ko dasvin mein athattar pratishat ank mile hain",
+     "model": "indic_multi_rnnt",
+     "processing_time_ms": 940,
+     "effective_language": "hi",
+     "fallback_reason": null,
+     "elapsed_ms": 8023
+    },
+    {
+     "clip": "hi04",
+     "transcript": "मुझे उसकी पढ़ाई के लिए आर्थिक सहायता चाहिए",
+     "roman_transcript": "Mujhe uski padhai ke liye aarthik sahayata chahiye",
+     "model": "indic_multi_rnnt",
+     "processing_time_ms": 963,
+     "effective_language": "hi",
+     "fallback_reason": null,
+     "elapsed_ms": 7613
+    },
+    {
+     "clip": "d19_1",
+     "transcript": "स्टूडेंट ऑलरेडी एनरोल्ड है",
+     "roman_transcript": "Stoodent olaredi enarold hai",
+     "model": "indic_multi_rnnt",
+     "processing_time_ms": 924,
+     "effective_language": "hi",
+     "fallback_reason": null,
+     "elapsed_ms": 6544
+    },
+    {
+     "clip": "en-retry",
+     "transcript": "Student already enrolled here.",
+     "roman_transcript": null,
+     "model": "base",
+     "processing_time_ms": 828,
+     "effective_language": "en",
+     "fallback_reason": null,
+     "elapsed_ms": 1328
+    },
+    {
+     "clip": "hi05",
+     "transcript": "मेरे पास हाय प्रमाण पत्र नहीं है",
+     "roman_transcript": "Mere paas haay pramaan patra nahi hai",
+     "model": "indic_multi_rnnt",
+     "processing_time_ms": 901,
+     "effective_language": "hi",
+     "fallback_reason": null,
+     "elapsed_ms": 6801
+    }
+   ],
+   "edited": [
+    "Combined four clips into the typed original opening"
+   ],
+   "buttons": [
+    "Discarded retry pending clarification"
+   ],
+   "facts": 8,
+   "missing": true,
+   "next_step": "Family income certificate · missing. Ask the school scholarship office who issues the required proof and which format it accepts.",
+   "elapsed_ms": 45583
+  }
+ },
+ "post": {
+  "voice": [
+   {
+    "mode": "sequential",
+    "captures": [
+     {
+      "clip": "hi01",
+      "transcript": "मेरा बेटा ग्यारहवीं कक्षा में पढ़ता है",
+      "roman_transcript": "Mera beta gyarahvin kaksha mein padhta hai",
+      "model": "indic_multi_rnnt",
+      "processing_time_ms": 13030,
+      "fallback_reason": null,
+      "elapsed_ms": 45198,
+      "sent": "Mera beta gyarahvin kaksha mein padhta hai",
+      "field": "education_level",
+      "reply": "Kya abhi Class 11 mein padh rahe hain?"
+     },
+     {
+      "clip": "hi02",
+      "transcript": "मेरे परिवार की सालाना आए डेढ़ लाख रुपये हैं",
+      "roman_transcript": "Mere parivaar ki saalana aae dedh lakh rupaye hain",
+      "model": "indic_multi_rnnt",
+      "processing_time_ms": 18478,
+      "fallback_reason": null,
+      "elapsed_ms": 54898,
+      "sent": "Mere parivaar ki saalana aae dedh lakh rupaye hain",
+      "field": "income_amount",
+      "reply": "Income amount Indian rupees mein digits mein likh sakte hain?"
+     },
+     {
+      "clip": "hi03",
+      "transcript": "मेरे बेटे को दसवीं में अठहत्तर प्रतिशत अंक मिले हैं",
+      "roman_transcript": "Mere bete ko dasvin mein athattar pratishat ank mile hain",
+      "model": "indic_multi_rnnt",
+      "processing_time_ms": 10130,
+      "fallback_reason": null,
+      "elapsed_ms": 49818,
+      "sent": "Mere bete ko dasvin mein athattar pratishat ank mile hain",
+      "field": "income_amount",
+      "reply": "Income amount Indian rupees mein digits mein likh sakte hain?"
+     },
+     {
+      "clip": "hi04",
+      "transcript": "मुझे उसकी पढ़ाई के लिए आर्थिक सहायता चाहिए",
+      "roman_transcript": "Mujhe uski padhai ke liye aarthik sahayata chahiye",
+      "model": "indic_multi_rnnt",
+      "processing_time_ms": 4304,
+      "fallback_reason": null,
+      "elapsed_ms": 25868,
+      "sent": "Mujhe uski padhai ke liye aarthik sahayata chahiye",
+      "field": "income_amount",
+      "reply": "Income amount Indian rupees mein digits mein likh sakte hain?"
+     },
+     {
+      "clip": "hi05",
+      "transcript": "मेरे पास हाई प्रमाण पत्र नहीं है",
+      "roman_transcript": "Mere paas haaee pramaan patra nahi hai",
+      "model": "indic_multi_rnnt",
+      "processing_time_ms": 2044,
+      "fallback_reason": null,
+      "elapsed_ms": 15598,
+      "sent": "Mere paas haaee pramaan patra nahi hai",
+      "field": "income_amount",
+      "reply": "Income amount Indian rupees mein digits mein likh sakte hain?"
+     },
+     {
+      "clip": "d19_1",
+      "transcript": "स्टूडेंट ऑलरेडी एनरोल्ड है",
+      "roman_transcript": "Stoodent olaredi enarold hai",
+      "model": "indic_multi_rnnt",
+      "processing_time_ms": 1625,
+      "fallback_reason": null,
+      "elapsed_ms": 11870
+     },
+     {
+      "clip": "d19_1",
+      "transcript": "स्टूडेंट ऑलरेडी एनरोल्ड है",
+      "roman_transcript": "Stoodent olaredi enarold hai",
+      "model": "indic_multi_rnnt",
+      "processing_time_ms": 4292,
+      "fallback_reason": null,
+      "elapsed_ms": 16831
+     },
+     {
+      "clip": "retry",
+      "transcript": "Student already enrolled here.",
+      "roman_transcript": null,
+      "model": "base",
+      "processing_time_ms": 2832,
+      "fallback_reason": null,
+      "elapsed_ms": 4504
+     }
+    ],
+    "assistance": [
+     "separate typed opening for enrollment retry after scoring",
+     "discarded enrollment retry"
+    ],
+    "first_field": "income_amount",
+    "first": {
+     "facts": {
+      "previous_exam_level": "Class 10",
+      "education_level": "Class 11",
+      "marks_percentage": 78.0,
+      "income_amount": null,
+      "beneficiary": "son"
+     },
+     "status": null,
+     "visible": [],
+     "speech": "no approved service information is available. requirements and readiness have not been assessed. review your details with the assistant. based on self-reports. jansathi ai cannot verify documents or decide eligibility. only an authorized institution can decide.",
+     "checks": {
+      "profile": false,
+      "status": false,
+      "rendered": false,
+      "action": false,
+      "spoken": false,
+      "specific": false
+     },
+     "complete": false
+    },
+    "first_ms": 198035,
+    "retry_blocker": "Current question does not offer English retry",
+    "elapsed_ms": 232621
+   },
+   {
+    "mode": "assisted",
+    "captures": [
+     {
+      "clip": "hi05",
+      "transcript": "मेरे पास हाय प्रमाण पत्र नहीं है",
+      "roman_transcript": "Mere paas haay pramaan patra nahi hai",
+      "model": "indic_multi_rnnt",
+      "processing_time_ms": 1968,
+      "fallback_reason": null,
+      "elapsed_ms": 12937,
+      "sent": "Mere paas haay pramaan patra nahi hai",
+      "field": "public_certificate",
+      "reply": "Kya aap keh rahe hain ki parivaar ka aay pramaan patra nahi hai?"
+     }
+    ],
+    "assistance": [
+     "six typed setup turns",
+     "keyboard confirmation of missing income proof"
+    ],
+    "first_field": "public_certificate",
+    "first": {
+     "facts": {
+      "support_requested": "Education expenses",
+      "previous_exam_level": "Class 10",
+      "education_level": "Class 11",
+      "marks_percentage": 78.0,
+      "income_amount": 150000.0,
+      "income_period": "annual",
+      "income_owner": "family",
+      "beneficiary": "son"
+     },
+     "status": "unknown",
+     "visible": [
+      "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+     ],
+     "speech": "the reviewed rules cover 2025-26. the current application window is unverified. fresh student closing date and institution deadline unconfirmed. class 10 marks at least 60% · 78% · appears met. annual family income at most ₹2,50,000 · ₹1,50,000 · appears met. ask the school or svmcm helpdesk to confirm the cycle and application route. based on self-reports. jansathi ai cannot verify documents or decide eligibility. only an authorized institution can decide.",
+     "checks": {
+      "profile": true,
+      "status": false,
+      "rendered": true,
+      "action": false,
+      "spoken": false,
+      "specific": false
+     },
+     "complete": false
+    },
+    "first_ms": 15088,
+    "button": {
+     "facts": {
+      "support_requested": "Education expenses",
+      "previous_exam_level": "Class 10",
+      "education_level": "Class 11",
+      "marks_percentage": 78.0,
+      "income_amount": 150000.0,
+      "income_period": "annual",
+      "income_owner": "family",
+      "beneficiary": "son"
+     },
+     "status": "missing",
+     "visible": [
+      "Family income certificate · missing. Ask the school scholarship office who issues the required proof and which format it accepts."
+     ],
+     "speech": "the reviewed rules cover 2025-26. the current application window is unverified. fresh student closing date and institution deadline unconfirmed. class 10 marks at least 60% · 78% · appears met. annual family income at most ₹2,50,000 · ₹1,50,000 · appears met. family income certificate · missing. ask the school scholarship office who issues the required proof and which format it accepts. based on self-reports. jansathi ai cannot verify documents or decide eligibility. only an authorized institution can decide.",
+     "checks": {
+      "profile": true,
+      "status": true,
+      "rendered": true,
+      "action": true,
+      "spoken": true,
+      "specific": true
+     },
+     "complete": true
+    },
+    "elapsed_ms": 15475
+   }
+  ],
+  "old": {
+   "attempts": [
+    {
+     "clip": "hi01",
+     "transcript": "मेरा बेटा ग्यारहवीं कक्षा में पढ़ता है",
+     "roman_transcript": "Mera beta gyarahvin kaksha mein padhta hai",
+     "model": "indic_multi_rnnt",
+     "processing_time_ms": 9019,
+     "effective_language": "hi",
+     "fallback_reason": null,
+     "elapsed_ms": 37534
+    },
+    {
+     "clip": "hi02",
+     "transcript": "मेरे परिवार की सालाना आए डेढ़ लाख रुपये हैं",
+     "roman_transcript": "Mere parivaar ki saalana aae dedh lakh rupaye hain",
+     "model": "indic_multi_rnnt",
+     "processing_time_ms": 4070,
+     "effective_language": "hi",
+     "fallback_reason": null,
+     "elapsed_ms": 25241
+    },
+    {
+     "clip": "hi03",
+     "transcript": "मेरे बेटे को दसवीं में अठहत्तर प्रतिशत अंक मिले हैं",
+     "roman_transcript": "Mere bete ko dasvin mein athattar pratishat ank mile hain",
+     "model": "indic_multi_rnnt",
+     "processing_time_ms": 5443,
+     "effective_language": "hi",
+     "fallback_reason": null,
+     "elapsed_ms": 27200
+    },
+    {
+     "clip": "hi04",
+     "transcript": "मुझे उसकी पढ़ाई के लिए आर्थिक सहायता चाहिए",
+     "roman_transcript": "Mujhe uski padhai ke liye aarthik sahayata chahiye",
+     "model": "indic_multi_rnnt",
+     "processing_time_ms": 6148,
+     "effective_language": "hi",
+     "fallback_reason": null,
+     "elapsed_ms": 28420
+    },
+    {
+     "clip": "d19_1",
+     "transcript": "स्टूडेंट ऑलरेडी एनरोल्ड है",
+     "roman_transcript": "Stoodent olaredi enarold hai",
+     "model": "indic_multi_rnnt",
+     "processing_time_ms": 4769,
+     "effective_language": "hi",
+     "fallback_reason": null,
+     "elapsed_ms": 22874
+    },
+    {
+     "clip": "en-retry",
+     "transcript": "Student already enrolled here.",
+     "roman_transcript": null,
+     "model": "base",
+     "processing_time_ms": 3499,
+     "effective_language": "en",
+     "fallback_reason": null,
+     "elapsed_ms": 5522
+    },
+    {
+     "clip": "hi05",
+     "transcript": "मेरे पास हाय प्रमाण पत्र नहीं है",
+     "roman_transcript": "Mere paas haay pramaan patra nahi hai",
+     "model": "indic_multi_rnnt",
+     "processing_time_ms": 2531,
+     "effective_language": "hi",
+     "fallback_reason": null,
+     "elapsed_ms": 12374
+    }
+   ],
+   "edited": [
+    "Combined four clips into the typed original opening"
+   ],
+   "buttons": [
+    "Discarded retry pending clarification"
+   ],
+   "facts": 8,
+   "missing": false,
+   "next_step": "Are you saying the family income certificate is missing?",
+   "elapsed_ms": 161552
+  }
+ }
+}

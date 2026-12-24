@@ -58,6 +58,7 @@ class Session(BaseModel):
     public_inquiry: str = Field(default="", pattern=r"^(?:20\d{2}-\d{2}|ambiguous)?$")
     public_ends: dict[str, str] = {}
     public_validity: dict[str, Literal["future", "today", "expired", "valid", "not_expired"]] = {}
+    certificate_stage: Literal["", "name", "income", "missing_income", "status"] = ""
     public_document: str = Field(default="", max_length=50)
     public_exception: bool = False
     public_domicile: Literal["", "west_bengal", "other"] = ""

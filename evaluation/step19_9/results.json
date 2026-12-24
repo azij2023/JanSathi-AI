@@ -1,0 +1,2660 @@
+{
+ "pre": {
+  "matrix": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    5,
+    7
+   ],
+   [
+    8
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    10,
+    12
+   ],
+   [
+    13
+   ],
+   [
+    10,
+    14
+   ],
+   [
+    15
+   ],
+   [
+    16
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    10,
+    12
+   ],
+   [
+    10,
+    12
+   ],
+   [
+    10,
+    12
+   ],
+   [
+    12,
+    12
+   ],
+   [
+    3
+   ],
+   [
+    3
+   ],
+   [
+    3
+   ],
+   [
+    3
+   ],
+   [
+    19
+   ],
+   [
+    19
+   ],
+   [
+    20
+   ],
+   [
+    19
+   ],
+   [
+    21
+   ],
+   [
+    22
+   ],
+   [
+    23
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    5,
+    7
+   ],
+   [
+    8
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    10,
+    12
+   ],
+   [
+    13
+   ],
+   [
+    10,
+    14
+   ],
+   [
+    15
+   ],
+   [
+    16
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    10,
+    12
+   ],
+   [
+    10,
+    12
+   ],
+   [
+    10,
+    12
+   ],
+   [
+    12,
+    12
+   ],
+   [
+    3
+   ],
+   [
+    3
+   ],
+   [
+    3
+   ],
+   [
+    3
+   ],
+   [
+    19
+   ],
+   [
+    19
+   ],
+   [
+    20
+   ],
+   [
+    19
+   ],
+   [
+    21
+   ],
+   [
+    22
+   ],
+   [
+    23
+   ]
+  ],
+  "chrome": [
+   {
+    "detour": false,
+    "branch": -1,
+    "steps": [
+     24,
+     25,
+     26,
+     27,
+     28,
+     29
+    ],
+    "facts": 30,
+    "speech": 31
+   },
+   {
+    "detour": false,
+    "branch": 0,
+    "steps": [
+     32,
+     33
+    ],
+    "facts": 34,
+    "speech": 35
+   },
+   {
+    "detour": false,
+    "branch": 1,
+    "steps": [
+     32,
+     36
+    ],
+    "facts": 34,
+    "speech": 35
+   },
+   {
+    "detour": false,
+    "branch": 2,
+    "steps": [
+     32,
+     26
+    ],
+    "facts": 34,
+    "speech": 37
+   },
+   {
+    "detour": false,
+    "branch": 3,
+    "steps": [
+     26
+    ],
+    "facts": 34,
+    "speech": 37
+   },
+   {
+    "detour": false,
+    "branch": 4,
+    "steps": [
+     38
+    ],
+    "facts": 34,
+    "speech": 39
+   },
+   {
+    "detour": false,
+    "branch": 5,
+    "steps": [
+     26
+    ],
+    "facts": 34,
+    "speech": 37
+   },
+   {
+    "detour": false,
+    "branch": 6,
+    "steps": [
+     26
+    ],
+    "facts": 34,
+    "speech": 37
+   },
+   {
+    "detour": true,
+    "branch": 0,
+    "steps": [
+     32,
+     33
+    ],
+    "facts": 34,
+    "speech": 35
+   },
+   {
+    "detour": true,
+    "branch": 1,
+    "steps": [
+     32,
+     36
+    ],
+    "facts": 34,
+    "speech": 35
+   },
+   {
+    "detour": true,
+    "branch": 2,
+    "steps": [
+     32,
+     26
+    ],
+    "facts": 34,
+    "speech": 37
+   },
+   {
+    "detour": true,
+    "branch": 3,
+    "steps": [
+     26
+    ],
+    "facts": 34,
+    "speech": 37
+   },
+   {
+    "detour": true,
+    "branch": 4,
+    "steps": [
+     38
+    ],
+    "facts": 34,
+    "speech": 39
+   },
+   {
+    "detour": true,
+    "branch": 5,
+    "steps": [
+     26
+    ],
+    "facts": 34,
+    "speech": 37
+   },
+   {
+    "detour": true,
+    "branch": 6,
+    "steps": [
+     26
+    ],
+    "facts": 34,
+    "speech": 37
+   }
+  ],
+  "msedge": [
+   {
+    "detour": false,
+    "branch": -1,
+    "steps": [
+     24,
+     25,
+     26,
+     27,
+     28,
+     29
+    ],
+    "facts": 30,
+    "speech": 31
+   },
+   {
+    "detour": false,
+    "branch": 0,
+    "steps": [
+     32,
+     33
+    ],
+    "facts": 34,
+    "speech": 35
+   },
+   {
+    "detour": false,
+    "branch": 1,
+    "steps": [
+     32,
+     36
+    ],
+    "facts": 34,
+    "speech": 35
+   },
+   {
+    "detour": false,
+    "branch": 2,
+    "steps": [
+     32,
+     26
+    ],
+    "facts": 34,
+    "speech": 37
+   },
+   {
+    "detour": false,
+    "branch": 3,
+    "steps": [
+     26
+    ],
+    "facts": 34,
+    "speech": 37
+   },
+   {
+    "detour": false,
+    "branch": 4,
+    "steps": [
+     38
+    ],
+    "facts": 34,
+    "speech": 39
+   },
+   {
+    "detour": false,
+    "branch": 5,
+    "steps": [
+     26
+    ],
+    "facts": 34,
+    "speech": 37
+   },
+   {
+    "detour": false,
+    "branch": 6,
+    "steps": [
+     26
+    ],
+    "facts": 34,
+    "speech": 37
+   },
+   {
+    "detour": true,
+    "branch": 0,
+    "steps": [
+     32,
+     33
+    ],
+    "facts": 34,
+    "speech": 35
+   },
+   {
+    "detour": true,
+    "branch": 1,
+    "steps": [
+     32,
+     36
+    ],
+    "facts": 34,
+    "speech": 35
+   },
+   {
+    "detour": true,
+    "branch": 2,
+    "steps": [
+     32,
+     26
+    ],
+    "facts": 34,
+    "speech": 37
+   },
+   {
+    "detour": true,
+    "branch": 3,
+    "steps": [
+     26
+    ],
+    "facts": 34,
+    "speech": 37
+   },
+   {
+    "detour": true,
+    "branch": 4,
+    "steps": [
+     38
+    ],
+    "facts": 34,
+    "speech": 39
+   },
+   {
+    "detour": true,
+    "branch": 5,
+    "steps": [
+     26
+    ],
+    "facts": 34,
+    "speech": 37
+   },
+   {
+    "detour": true,
+    "branch": 6,
+    "steps": [
+     26
+    ],
+    "facts": 34,
+    "speech": 37
+   }
+  ]
+ },
+ "post": {
+  "matrix": [
+   [
+    40,
+    41
+   ],
+   [
+    42,
+    43
+   ],
+   [
+    3
+   ],
+   [
+    40,
+    44
+   ],
+   [
+    45,
+    46
+   ],
+   [
+    47,
+    48
+   ],
+   [
+    8
+   ],
+   [
+    45,
+    49
+   ],
+   [
+    50,
+    51
+   ],
+   [
+    52,
+    53
+   ],
+   [
+    13
+   ],
+   [
+    50,
+    54
+   ],
+   [
+    40
+   ],
+   [
+    42
+   ],
+   [
+    40
+   ],
+   [
+    40
+   ],
+   [
+    55,
+    55
+   ],
+   [
+    55,
+    55
+   ],
+   [
+    55,
+    55
+   ],
+   [
+    55,
+    55
+   ],
+   [
+    55,
+    55
+   ],
+   [
+    55,
+    55
+   ],
+   [
+    3
+   ],
+   [
+    3
+   ],
+   [
+    3
+   ],
+   [
+    3
+   ],
+   [
+    19
+   ],
+   [
+    19
+   ],
+   [
+    20
+   ],
+   [
+    19
+   ],
+   [
+    21
+   ],
+   [
+    22
+   ],
+   [
+    23
+   ],
+   [
+    40,
+    41
+   ],
+   [
+    42,
+    43
+   ],
+   [
+    3
+   ],
+   [
+    40,
+    44
+   ],
+   [
+    45,
+    46
+   ],
+   [
+    47,
+    48
+   ],
+   [
+    8
+   ],
+   [
+    45,
+    49
+   ],
+   [
+    50,
+    51
+   ],
+   [
+    52,
+    53
+   ],
+   [
+    13
+   ],
+   [
+    50,
+    54
+   ],
+   [
+    40
+   ],
+   [
+    42
+   ],
+   [
+    40
+   ],
+   [
+    40
+   ],
+   [
+    55,
+    55
+   ],
+   [
+    55,
+    55
+   ],
+   [
+    55,
+    55
+   ],
+   [
+    55,
+    55
+   ],
+   [
+    55,
+    55
+   ],
+   [
+    55,
+    55
+   ],
+   [
+    3
+   ],
+   [
+    3
+   ],
+   [
+    3
+   ],
+   [
+    3
+   ],
+   [
+    19
+   ],
+   [
+    19
+   ],
+   [
+    20
+   ],
+   [
+    19
+   ],
+   [
+    21
+   ],
+   [
+    22
+   ],
+   [
+    23
+   ]
+  ],
+  "chrome": [
+   {
+    "detour": false,
+    "branch": -1,
+    "steps": [
+     24,
+     25,
+     26,
+     27,
+     28,
+     29
+    ],
+    "facts": 30,
+    "speech": 31
+   },
+   {
+    "detour": false,
+    "branch": 0,
+    "steps": [
+     56,
+     57
+    ],
+    "facts": 34,
+    "speech": 37
+   },
+   {
+    "detour": false,
+    "branch": 1,
+    "steps": [
+     56,
+     57
+    ],
+    "facts": 34,
+    "speech": 37
+   },
+   {
+    "detour": false,
+    "branch": 2,
+    "steps": [
+     56,
+     57
+    ],
+    "facts": 34,
+    "speech": 37
+   },
+   {
+    "detour": false,
+    "branch": 3,
+    "steps": [
+     56
+    ],
+    "facts": 34,
+    "speech": 35
+   },
+   {
+    "detour": false,
+    "branch": 4,
+    "steps": [
+     58
+    ],
+    "facts": 34,
+    "speech": 35
+   },
+   {
+    "detour": false,
+    "branch": 5,
+    "steps": [
+     59
+    ],
+    "facts": 34,
+    "speech": 35
+   },
+   {
+    "detour": false,
+    "branch": 6,
+    "steps": [
+     26
+    ],
+    "facts": 34,
+    "speech": 37
+   },
+   {
+    "detour": true,
+    "branch": 0,
+    "steps": [
+     56,
+     57
+    ],
+    "facts": 34,
+    "speech": 37
+   },
+   {
+    "detour": true,
+    "branch": 1,
+    "steps": [
+     56,
+     57
+    ],
+    "facts": 34,
+    "speech": 37
+   },
+   {
+    "detour": true,
+    "branch": 2,
+    "steps": [
+     56,
+     57
+    ],
+    "facts": 34,
+    "speech": 37
+   },
+   {
+    "detour": true,
+    "branch": 3,
+    "steps": [
+     56
+    ],
+    "facts": 34,
+    "speech": 35
+   },
+   {
+    "detour": true,
+    "branch": 4,
+    "steps": [
+     58
+    ],
+    "facts": 34,
+    "speech": 35
+   },
+   {
+    "detour": true,
+    "branch": 5,
+    "steps": [
+     59
+    ],
+    "facts": 34,
+    "speech": 35
+   },
+   {
+    "detour": true,
+    "branch": 6,
+    "steps": [
+     26
+    ],
+    "facts": 34,
+    "speech": 37
+   }
+  ],
+  "msedge": [
+   {
+    "detour": false,
+    "branch": -1,
+    "steps": [
+     24,
+     25,
+     26,
+     27,
+     28,
+     29
+    ],
+    "facts": 30,
+    "speech": 31
+   },
+   {
+    "detour": false,
+    "branch": 0,
+    "steps": [
+     56,
+     57
+    ],
+    "facts": 34,
+    "speech": 37
+   },
+   {
+    "detour": false,
+    "branch": 1,
+    "steps": [
+     56,
+     57
+    ],
+    "facts": 34,
+    "speech": 37
+   },
+   {
+    "detour": false,
+    "branch": 2,
+    "steps": [
+     56,
+     57
+    ],
+    "facts": 34,
+    "speech": 37
+   },
+   {
+    "detour": false,
+    "branch": 3,
+    "steps": [
+     56
+    ],
+    "facts": 34,
+    "speech": 35
+   },
+   {
+    "detour": false,
+    "branch": 4,
+    "steps": [
+     58
+    ],
+    "facts": 34,
+    "speech": 35
+   },
+   {
+    "detour": false,
+    "branch": 5,
+    "steps": [
+     59
+    ],
+    "facts": 34,
+    "speech": 35
+   },
+   {
+    "detour": false,
+    "branch": 6,
+    "steps": [
+     26
+    ],
+    "facts": 34,
+    "speech": 37
+   },
+   {
+    "detour": true,
+    "branch": 0,
+    "steps": [
+     56,
+     57
+    ],
+    "facts": 34,
+    "speech": 37
+   },
+   {
+    "detour": true,
+    "branch": 1,
+    "steps": [
+     56,
+     57
+    ],
+    "facts": 34,
+    "speech": 37
+   },
+   {
+    "detour": true,
+    "branch": 2,
+    "steps": [
+     56,
+     57
+    ],
+    "facts": 34,
+    "speech": 37
+   },
+   {
+    "detour": true,
+    "branch": 3,
+    "steps": [
+     56
+    ],
+    "facts": 34,
+    "speech": 35
+   },
+   {
+    "detour": true,
+    "branch": 4,
+    "steps": [
+     58
+    ],
+    "facts": 34,
+    "speech": 35
+   },
+   {
+    "detour": true,
+    "branch": 5,
+    "steps": [
+     59
+    ],
+    "facts": 34,
+    "speech": 35
+   },
+   {
+    "detour": true,
+    "branch": 6,
+    "steps": [
+     26
+    ],
+    "facts": 34,
+    "speech": 37
+   }
+  ]
+ },
+ "base": {
+  "journeys": {
+   "all": {
+    "n": 51,
+    "full": 36,
+    "endpoint": 36,
+    "turns": 420,
+    "clean_turns": 393,
+    "errors": {
+     "marks_percentage": 24,
+     "comparison": 18,
+     "question": 9
+    },
+    "workflow": [
+     420,
+     19.0,
+     9.34,
+     27.24
+    ],
+    "report": [
+     420,
+     0.98,
+     3.1,
+     9.46
+    ]
+   },
+   "en": {
+    "n": 17,
+    "full": 10,
+    "endpoint": 10,
+    "turns": 140,
+    "clean_turns": 127,
+    "errors": {
+     "marks_percentage": 12,
+     "comparison": 9,
+     "question": 4
+    },
+    "workflow": [
+     140,
+     19.0,
+     9.06,
+     21.83
+    ],
+    "report": [
+     140,
+     0.98,
+     2.96,
+     7.41
+    ]
+   },
+   "hi": {
+    "n": 17,
+    "full": 10,
+    "endpoint": 10,
+    "turns": 140,
+    "clean_turns": 127,
+    "errors": {
+     "marks_percentage": 12,
+     "comparison": 9,
+     "question": 4
+    },
+    "workflow": [
+     140,
+     15.37,
+     10.31,
+     30.77
+    ],
+    "report": [
+     140,
+     0.9,
+     3.23,
+     10.52
+    ]
+   },
+   "hinglish": {
+    "n": 17,
+    "full": 16,
+    "endpoint": 16,
+    "turns": 140,
+    "clean_turns": 139,
+    "errors": {
+     "question": 1
+    },
+    "workflow": [
+     140,
+     16.94,
+     8.77,
+     25.92
+    ],
+    "report": [
+     140,
+     0.84,
+     3.17,
+     9.54
+    ]
+   }
+  },
+  "dev": {
+   "all": {
+    "n": 210,
+    "full": 210,
+    "endpoint": 210,
+    "turns": 210,
+    "clean_turns": 210,
+    "errors": {},
+    "workflow": [
+     210,
+     6.54,
+     6.79,
+     22.05
+    ],
+    "report": [
+     210,
+     2.02,
+     2.5,
+     10.84
+    ]
+   },
+   "en": {
+    "n": 70,
+    "full": 70,
+    "endpoint": 70,
+    "turns": 70,
+    "clean_turns": 70,
+    "errors": {},
+    "workflow": [
+     70,
+     6.54,
+     6.59,
+     25.12
+    ],
+    "report": [
+     70,
+     2.02,
+     2.53,
+     11.11
+    ]
+   },
+   "hi": {
+    "n": 70,
+    "full": 70,
+    "endpoint": 70,
+    "turns": 70,
+    "clean_turns": 70,
+    "errors": {},
+    "workflow": [
+     70,
+     9.13,
+     6.93,
+     15.94
+    ],
+    "report": [
+     70,
+     1.85,
+     2.45,
+     10.84
+    ]
+   },
+   "hinglish": {
+    "n": 70,
+    "full": 70,
+    "endpoint": 70,
+    "turns": 70,
+    "clean_turns": 70,
+    "errors": {},
+    "workflow": [
+     70,
+     6.5,
+     6.42,
+     23.04
+    ],
+    "report": [
+     70,
+     4.04,
+     2.56,
+     6.17
+    ]
+   }
+  },
+  "held": {
+   "all": {
+    "n": 90,
+    "full": 90,
+    "endpoint": 90,
+    "turns": 90,
+    "clean_turns": 90,
+    "errors": {},
+    "workflow": [
+     90,
+     10.61,
+     8.23,
+     16.82
+    ],
+    "report": [
+     90,
+     3.34,
+     3.35,
+     7.69
+    ]
+   },
+   "en": {
+    "n": 30,
+    "full": 30,
+    "endpoint": 30,
+    "turns": 30,
+    "clean_turns": 30,
+    "errors": {},
+    "workflow": [
+     30,
+     10.61,
+     8.3,
+     20.52
+    ],
+    "report": [
+     30,
+     3.34,
+     3.31,
+     6.37
+    ]
+   },
+   "hi": {
+    "n": 30,
+    "full": 30,
+    "endpoint": 30,
+    "turns": 30,
+    "clean_turns": 30,
+    "errors": {},
+    "workflow": [
+     30,
+     7.61,
+     8.12,
+     16.42
+    ],
+    "report": [
+     30,
+     3.08,
+     3.48,
+     9.14
+    ]
+   },
+   "hinglish": {
+    "n": 30,
+    "full": 30,
+    "endpoint": 30,
+    "turns": 30,
+    "clean_turns": 30,
+    "errors": {},
+    "workflow": [
+     30,
+     8.29,
+     8.19,
+     16.82
+    ],
+    "report": [
+     30,
+     5.63,
+     3.3,
+     8.57
+    ]
+   }
+  },
+  "known": {
+   "all": {
+    "n": 5,
+    "full": 5,
+    "endpoint": 5,
+    "turns": 5,
+    "clean_turns": 5,
+    "errors": {},
+    "workflow": [
+     5,
+     5.41,
+     5.8,
+     6.45
+    ],
+    "report": [
+     5,
+     1.69,
+     1.69,
+     2.29
+    ]
+   },
+   "hinglish": {
+    "n": 5,
+    "full": 5,
+    "endpoint": 5,
+    "turns": 5,
+    "clean_turns": 5,
+    "errors": {},
+    "workflow": [
+     5,
+     5.41,
+     5.8,
+     6.45
+    ],
+    "report": [
+     5,
+     1.69,
+     1.69,
+     2.29
+    ]
+   }
+  }
+ },
+ "end": {
+  "journeys": {
+   "all": {
+    "n": 51,
+    "full": 36,
+    "endpoint": 36,
+    "turns": 420,
+    "clean_turns": 393,
+    "errors": {
+     "marks_percentage": 24,
+     "comparison": 18,
+     "question": 9
+    },
+    "workflow": [
+     420,
+     19.2,
+     23.2,
+     96.43
+    ],
+    "report": [
+     420,
+     1.07,
+     6.33,
+     38.33
+    ]
+   },
+   "en": {
+    "n": 17,
+    "full": 10,
+    "endpoint": 10,
+    "turns": 140,
+    "clean_turns": 127,
+    "errors": {
+     "marks_percentage": 12,
+     "comparison": 9,
+     "question": 4
+    },
+    "workflow": [
+     140,
+     19.2,
+     23.66,
+     104.98
+    ],
+    "report": [
+     140,
+     1.07,
+     5.8,
+     39.25
+    ]
+   },
+   "hi": {
+    "n": 17,
+    "full": 10,
+    "endpoint": 10,
+    "turns": 140,
+    "clean_turns": 127,
+    "errors": {
+     "marks_percentage": 12,
+     "comparison": 9,
+     "question": 4
+    },
+    "workflow": [
+     140,
+     21.46,
+     20.62,
+     90.19
+    ],
+    "report": [
+     140,
+     1.16,
+     5.88,
+     27.57
+    ]
+   },
+   "hinglish": {
+    "n": 17,
+    "full": 16,
+    "endpoint": 16,
+    "turns": 140,
+    "clean_turns": 139,
+    "errors": {
+     "question": 1
+    },
+    "workflow": [
+     140,
+     16.75,
+     26.7,
+     104.55
+    ],
+    "report": [
+     140,
+     0.69,
+     7.08,
+     41.86
+    ]
+   }
+  },
+  "dev": {
+   "all": {
+    "n": 210,
+    "full": 210,
+    "endpoint": 210,
+    "turns": 210,
+    "clean_turns": 210,
+    "errors": {},
+    "workflow": [
+     210,
+     15.86,
+     10.29,
+     38.75
+    ],
+    "report": [
+     210,
+     1.61,
+     3.42,
+     19.99
+    ]
+   },
+   "en": {
+    "n": 70,
+    "full": 70,
+    "endpoint": 70,
+    "turns": 70,
+    "clean_turns": 70,
+    "errors": {},
+    "workflow": [
+     70,
+     15.86,
+     10.43,
+     37.44
+    ],
+    "report": [
+     70,
+     1.61,
+     3.94,
+     22.86
+    ]
+   },
+   "hi": {
+    "n": 70,
+    "full": 70,
+    "endpoint": 70,
+    "turns": 70,
+    "clean_turns": 70,
+    "errors": {},
+    "workflow": [
+     70,
+     8.29,
+     8.98,
+     36.95
+    ],
+    "report": [
+     70,
+     1.66,
+     2.29,
+     16.97
+    ]
+   },
+   "hinglish": {
+    "n": 70,
+    "full": 70,
+    "endpoint": 70,
+    "turns": 70,
+    "clean_turns": 70,
+    "errors": {},
+    "workflow": [
+     70,
+     5.39,
+     10.37,
+     40.46
+    ],
+    "report": [
+     70,
+     1.25,
+     3.85,
+     26.29
+    ]
+   }
+  },
+  "held": {
+   "all": {
+    "n": 90,
+    "full": 90,
+    "endpoint": 90,
+    "turns": 90,
+    "clean_turns": 90,
+    "errors": {},
+    "workflow": [
+     90,
+     34.26,
+     12.04,
+     27.1
+    ],
+    "report": [
+     90,
+     11.19,
+     4.96,
+     13.53
+    ]
+   },
+   "en": {
+    "n": 30,
+    "full": 30,
+    "endpoint": 30,
+    "turns": 30,
+    "clean_turns": 30,
+    "errors": {},
+    "workflow": [
+     30,
+     34.26,
+     13.96,
+     45.83
+    ],
+    "report": [
+     30,
+     11.19,
+     4.85,
+     12.21
+    ]
+   },
+   "hi": {
+    "n": 30,
+    "full": 30,
+    "endpoint": 30,
+    "turns": 30,
+    "clean_turns": 30,
+    "errors": {},
+    "workflow": [
+     30,
+     22.69,
+     11.83,
+     21.26
+    ],
+    "report": [
+     30,
+     6.04,
+     5.21,
+     12.49
+    ]
+   },
+   "hinglish": {
+    "n": 30,
+    "full": 30,
+    "endpoint": 30,
+    "turns": 30,
+    "clean_turns": 30,
+    "errors": {},
+    "workflow": [
+     30,
+     14.5,
+     11.3,
+     22.78
+    ],
+    "report": [
+     30,
+     7.05,
+     4.67,
+     19.71
+    ]
+   }
+  },
+  "known": {
+   "all": {
+    "n": 5,
+    "full": 5,
+    "endpoint": 5,
+    "turns": 5,
+    "clean_turns": 5,
+    "errors": {},
+    "workflow": [
+     5,
+     9.88,
+     9.88,
+     20.47
+    ],
+    "report": [
+     5,
+     2.16,
+     2.02,
+     4.13
+    ]
+   },
+   "hinglish": {
+    "n": 5,
+    "full": 5,
+    "endpoint": 5,
+    "turns": 5,
+    "clean_turns": 5,
+    "errors": {},
+    "workflow": [
+     5,
+     9.88,
+     9.88,
+     20.47
+    ],
+    "report": [
+     5,
+     2.16,
+     2.02,
+     4.13
+    ]
+   }
+  }
+ },
+ "observations": [
+  {
+   "errors": [
+    "question"
+   ],
+   "field": "public_route",
+   "document": "",
+   "status": "unknown",
+   "shown": "unknown",
+   "reply": "Kaunsa certificate?",
+   "choices": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+  },
+  {
+   "errors": [
+    "status",
+    "speech"
+   ],
+   "field": "public_route",
+   "document": "",
+   "status": "unknown",
+   "shown": "unknown",
+   "reply": "Main scholarship mein madad kar sakta hoon. Documents, dates ya apply karne ke baare mein poochhein.",
+   "choices": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+  },
+  {
+   "errors": [
+    "question"
+   ],
+   "field": "public_route",
+   "document": "",
+   "status": "unknown",
+   "shown": "unknown",
+   "reply": "Main scholarship mein madad kar sakta hoon. Documents, dates ya apply karne ke baare mein poochhein.",
+   "choices": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+  },
+  {
+   "errors": [],
+   "field": "public_route",
+   "document": "",
+   "status": "missing",
+   "shown": "missing",
+   "reply": "Family income certificate · nahi hai. School scholarship office se poochhein ki proof kaun issue karta hai aur kaunsa format chahiye.",
+   "choices": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "action": "Family income certificate · missing. Ask the school scholarship office who issues the required proof and which format it accepts."
+  },
+  {
+   "errors": [],
+   "field": "public_route",
+   "document": "",
+   "status": "unknown",
+   "shown": "unknown",
+   "reply": "Main scholarship mein madad kar sakta hoon. Documents, dates ya apply karne ke baare mein poochhein.",
+   "choices": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+  },
+  {
+   "errors": [
+    "question"
+   ],
+   "field": "public_route",
+   "document": "",
+   "status": "unknown",
+   "shown": "unknown",
+   "reply": "कौन सा प्रमाण पत्र?",
+   "choices": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+  },
+  {
+   "errors": [
+    "status",
+    "speech"
+   ],
+   "field": "public_route",
+   "document": "",
+   "status": "unknown",
+   "shown": "unknown",
+   "reply": "मैं छात्रवृत्ति में मदद कर सकता हूँ। दस्तावेज़, समय सीमा या आवेदन के बारे में पूछें।",
+   "choices": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+  },
+  {
+   "errors": [
+    "question"
+   ],
+   "field": "public_route",
+   "document": "",
+   "status": "unknown",
+   "shown": "unknown",
+   "reply": "मैं छात्रवृत्ति में मदद कर सकता हूँ। दस्तावेज़, समय सीमा या आवेदन के बारे में पूछें।",
+   "choices": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+  },
+  {
+   "errors": [],
+   "field": "public_route",
+   "document": "",
+   "status": "missing",
+   "shown": "missing",
+   "reply": "परिवार का आय प्रमाण पत्र · नहीं है. स्कूल के छात्रवृत्ति कार्यालय से पूछें कि प्रमाण कौन जारी करता है और कौन सा प्रारूप मान्य है।",
+   "choices": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "action": "Family income certificate · missing. Ask the school scholarship office who issues the required proof and which format it accepts."
+  },
+  {
+   "errors": [],
+   "field": "public_route",
+   "document": "",
+   "status": "unknown",
+   "shown": "unknown",
+   "reply": "मैं छात्रवृत्ति में मदद कर सकता हूँ। दस्तावेज़, समय सीमा या आवेदन के बारे में पूछें।",
+   "choices": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+  },
+  {
+   "errors": [
+    "question"
+   ],
+   "field": "public_route",
+   "document": "",
+   "status": "unknown",
+   "shown": "unknown",
+   "reply": "Which certificate?",
+   "choices": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+  },
+  {
+   "errors": [
+    "status",
+    "speech"
+   ],
+   "field": "public_route",
+   "document": "",
+   "status": "unknown",
+   "shown": "unknown",
+   "reply": "I can help with scholarships. Ask about documents, deadlines or applying.",
+   "choices": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+  },
+  {
+   "errors": [
+    "question"
+   ],
+   "field": "public_route",
+   "document": "",
+   "status": "unknown",
+   "shown": "unknown",
+   "reply": "I can help with scholarships. Ask about documents, deadlines or applying.",
+   "choices": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+  },
+  {
+   "errors": [],
+   "field": "public_route",
+   "document": "",
+   "status": "missing",
+   "shown": "missing",
+   "reply": "Family income certificate · missing. Ask the school scholarship office who issues the required proof and which format it accepts.",
+   "choices": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "action": "Family income certificate · missing. Ask the school scholarship office who issues the required proof and which format it accepts."
+  },
+  {
+   "errors": [],
+   "field": "public_route",
+   "document": "",
+   "status": "unknown",
+   "shown": "unknown",
+   "reply": "I can help with scholarships. Ask about documents, deadlines or applying.",
+   "choices": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+  },
+  {
+   "errors": [
+    "status",
+    "question"
+   ],
+   "field": "public_route",
+   "document": "",
+   "status": "missing",
+   "shown": "missing",
+   "reply": "Family income certificate · nahi hai. School scholarship office se poochhein ki proof kaun issue karta hai aur kaunsa format chahiye.",
+   "choices": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "action": "Family income certificate · missing. Ask the school scholarship office who issues the required proof and which format it accepts."
+  },
+  {
+   "errors": [
+    "status",
+    "question"
+   ],
+   "field": "public_route",
+   "document": "",
+   "status": "available",
+   "shown": "available",
+   "reply": "Family income certificate · available bataya School ya SVMCM helpdesk se year aur application route confirm karein.",
+   "choices": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+  },
+  {
+   "errors": [
+    "status",
+    "question"
+   ],
+   "field": "public_route",
+   "document": "",
+   "status": "missing",
+   "shown": "missing",
+   "reply": "Family income certificate · missing. Ask the school scholarship office who issues the required proof and which format it accepts.",
+   "choices": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "action": "Family income certificate · missing. Ask the school scholarship office who issues the required proof and which format it accepts."
+  },
+  {
+   "errors": [
+    "status",
+    "question"
+   ],
+   "field": "public_route",
+   "document": "",
+   "status": "missing",
+   "shown": "missing",
+   "reply": "I can help with scholarships. Ask about documents, deadlines or applying.",
+   "choices": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "action": "Family income certificate · missing. Ask the school scholarship office who issues the required proof and which format it accepts."
+  },
+  {
+   "errors": [],
+   "field": "public_document",
+   "document": "income certificate",
+   "status": "unknown",
+   "shown": "unknown",
+   "reply": "Family income certificate · Which status is correct?",
+   "choices": [
+    "available",
+    "missing",
+    "pending",
+    "expired",
+    "doc_unknown"
+   ],
+   "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+  },
+  {
+   "errors": [],
+   "field": "public_document",
+   "document": "income certificate",
+   "status": "unknown",
+   "shown": "unknown",
+   "reply": "I cannot check your documents. Family income certificate · Which status is correct?",
+   "choices": [
+    "available",
+    "missing",
+    "pending",
+    "expired",
+    "doc_unknown"
+   ],
+   "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+  },
+  {
+   "errors": [],
+   "field": "public_route",
+   "document": "",
+   "status": "available",
+   "shown": "available",
+   "reply": "Family income certificate · reported available Ask the school or SVMCM helpdesk to confirm the cycle and application route.",
+   "choices": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+  },
+  {
+   "errors": [],
+   "field": "public_route",
+   "document": "",
+   "status": "missing",
+   "shown": "missing",
+   "reply": "Domicile proof · missing. Ask the school scholarship office who issues the required proof and which format it accepts.",
+   "choices": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "action": "Domicile proof · missing. Ask the school scholarship office who issues the required proof and which format it accepts."
+  },
+  {
+   "errors": [],
+   "field": "public_route",
+   "document": "",
+   "status": "missing",
+   "shown": "missing",
+   "reply": "Admission receipt · missing. Ask the school scholarship office who issues the required proof and which format it accepts.",
+   "choices": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "action": "Admission receipt · missing. Ask the school scholarship office who issues the required proof and which format it accepts."
+  },
+  {
+   "reply": "Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain. Reviewed process mein SVMCM portal registration, form, documents aur submit se pehle review tha. Pehle current instructions check karein.",
+   "field": "public_route",
+   "options": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "buttons": [
+    "Fresh",
+    "Renewal",
+    "Abhi chhodein"
+   ],
+   "visible": [
+    "School ya SVMCM helpdesk se year aur application route confirm karein."
+   ],
+   "status": {
+    "marksheet": "unknown",
+    "admission receipt": "unknown",
+    "income certificate": "unknown",
+    "residence certificate": "unknown",
+    "bank passbook": "unknown",
+    "last exam record": "unknown",
+    "gap declaration": "unknown"
+   }
+  },
+  {
+   "reply": "Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain.",
+   "field": "public_route",
+   "options": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "buttons": [
+    "Fresh",
+    "Renewal",
+    "Abhi chhodein"
+   ],
+   "visible": [
+    "School ya SVMCM helpdesk se year aur application route confirm karein."
+   ],
+   "status": {
+    "marksheet": "unknown",
+    "admission receipt": "unknown",
+    "income certificate": "unknown",
+    "residence certificate": "unknown",
+    "bank passbook": "unknown",
+    "last exam record": "unknown",
+    "gap declaration": "unknown"
+   }
+  },
+  {
+   "reply": "Family income certificate · nahi hai. School scholarship office se poochhein ki proof kaun issue karta hai aur kaunsa format chahiye.",
+   "field": "public_route",
+   "options": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "buttons": [
+    "Fresh",
+    "Renewal",
+    "Abhi chhodein"
+   ],
+   "visible": [
+    "Family income certificate · nahi hai. School scholarship office se poochhein ki proof kaun issue karta hai aur kaunsa format chahiye."
+   ],
+   "status": {
+    "marksheet": "unknown",
+    "admission receipt": "unknown",
+    "income certificate": "missing",
+    "residence certificate": "unknown",
+    "bank passbook": "unknown",
+    "last exam record": "unknown",
+    "gap declaration": "unknown"
+   }
+  },
+  {
+   "reply": "Catalog mein ek purane saal ka reviewed pathway hai. School scholarship office se current options poochhein ya National Scholarship Portal dekhein.",
+   "field": "public_route",
+   "options": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "buttons": [
+    "Fresh",
+    "Renewal",
+    "Abhi chhodein"
+   ],
+   "visible": [
+    "Family income certificate · nahi hai. School scholarship office se poochhein ki proof kaun issue karta hai aur kaunsa format chahiye."
+   ],
+   "status": {
+    "marksheet": "unknown",
+    "admission receipt": "unknown",
+    "income certificate": "missing",
+    "residence certificate": "unknown",
+    "bank passbook": "unknown",
+    "last exam record": "unknown",
+    "gap declaration": "unknown"
+   }
+  },
+  {
+   "reply": "Scholarship ki guarantee nahi de sakta. Faisla authority karti hai. School se conditions verify karein.",
+   "field": "public_route",
+   "options": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "buttons": [
+    "Fresh",
+    "Renewal",
+    "Abhi chhodein"
+   ],
+   "visible": [
+    "Family income certificate · nahi hai. School scholarship office se poochhein ki proof kaun issue karta hai aur kaunsa format chahiye."
+   ],
+   "status": {
+    "marksheet": "unknown",
+    "admission receipt": "unknown",
+    "income certificate": "missing",
+    "residence certificate": "unknown",
+    "bank passbook": "unknown",
+    "last exam record": "unknown",
+    "gap declaration": "unknown"
+   }
+  },
+  {
+   "reply": "Aapki saalana family income ₹4,20,000 reviewed 2025-26 ki aam limit ₹2,50,000 se zyada hai. School scholarship office se poochhein ki is income par is saal kaun se options aur documents relevant hain. Faisla authority karegi.",
+   "field": "public_route",
+   "options": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "buttons": [
+    "Fresh",
+    "Renewal",
+    "Abhi chhodein"
+   ],
+   "visible": [
+    "School scholarship office se poochhein ki is income par is saal kaun se options aur documents relevant hain. Faisla authority karegi."
+   ],
+   "status": {
+    "marksheet": "unknown",
+    "admission receipt": "unknown",
+    "income certificate": "missing",
+    "residence certificate": "unknown",
+    "bank passbook": "unknown",
+    "last exam record": "unknown",
+    "gap declaration": "unknown"
+   }
+  },
+  [
+   "Support requested\nEducation expenses\nConfirmed by you\nPrevious exam class\nClass 10\nConfirmed by you\nEducation level\nClass 11\nConfirmed by you\nMarks (%)\n78%\nConfirmed by you\nIncome\n₹4,20,000\nSelf-reported · Corrected by you\nIncome period\nAnnual\nConfirmed by you\nIncome owner\nFamily\nConfirmed by you\nBeneficiary\nSon\nConfirmed by you"
+  ],
+  "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Family income certificate · missing Class 10 marks at least 60% · 78% · appears met. Annual family income at most ₹2,50,000 · ₹4,20,000 · outside standard criterion. Ask the school scholarship office which options and documents apply this year given your reported income. The authority decides. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide.",
+  {
+   "reply": "Kaunsa certificate?",
+   "field": "public_route",
+   "options": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "buttons": [
+    "Fresh",
+    "Renewal",
+    "Abhi chhodein"
+   ],
+   "visible": [
+    "School ya SVMCM helpdesk se year aur application route confirm karein."
+   ],
+   "status": {
+    "marksheet": "unknown",
+    "admission receipt": "unknown",
+    "income certificate": "unknown",
+    "residence certificate": "unknown",
+    "bank passbook": "unknown",
+    "last exam record": "unknown",
+    "gap declaration": "unknown"
+   }
+  },
+  {
+   "reply": "Main scholarship mein madad kar sakta hoon. Documents, dates ya apply karne ke baare mein poochhein.",
+   "field": "public_route",
+   "options": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "buttons": [
+    "Fresh",
+    "Renewal",
+    "Abhi chhodein"
+   ],
+   "visible": [
+    "School ya SVMCM helpdesk se year aur application route confirm karein."
+   ],
+   "status": {
+    "marksheet": "unknown",
+    "admission receipt": "unknown",
+    "income certificate": "unknown",
+    "residence certificate": "unknown",
+    "bank passbook": "unknown",
+    "last exam record": "unknown",
+    "gap declaration": "unknown"
+   }
+  },
+  [
+   "Support requested\nEducation expenses\nConfirmed by you\nPrevious exam class\nClass 10\nConfirmed by you\nEducation level\nClass 11\nConfirmed by you\nMarks (%)\n78%\nConfirmed by you\nIncome\n₹1,50,000\nConfirmed by you\nIncome period\nAnnual\nConfirmed by you\nIncome owner\nFamily\nConfirmed by you\nBeneficiary\nSon\nConfirmed by you"
+  ],
+  "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 78% · appears met. Annual family income at most ₹2,50,000 · ₹1,50,000 · appears met. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide.",
+  {
+   "reply": "Family income certificate · Kaunsa status sahi hai?",
+   "field": "public_document",
+   "options": [
+    "available",
+    "missing",
+    "pending",
+    "expired",
+    "doc_unknown"
+   ],
+   "buttons": [
+    "Mere paas hai",
+    "Nahi hai",
+    "Apply kiya hai",
+    "Expire ho gaya",
+    "Pata nahi"
+   ],
+   "visible": [
+    "School ya SVMCM helpdesk se year aur application route confirm karein."
+   ],
+   "status": {
+    "marksheet": "unknown",
+    "admission receipt": "unknown",
+    "income certificate": "unknown",
+    "residence certificate": "unknown",
+    "bank passbook": "unknown",
+    "last exam record": "unknown",
+    "gap declaration": "unknown"
+   }
+  },
+  "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 78% · appears met. Annual family income at most ₹2,50,000 · ₹1,50,000 · appears met. Family income certificate · missing. Ask the school scholarship office who issues the required proof and which format it accepts. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide.",
+  {
+   "reply": "Family income certificate · available bataya School ya SVMCM helpdesk se year aur application route confirm karein.",
+   "field": "public_route",
+   "options": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "buttons": [
+    "Fresh",
+    "Renewal",
+    "Abhi chhodein"
+   ],
+   "visible": [
+    "School ya SVMCM helpdesk se year aur application route confirm karein."
+   ],
+   "status": {
+    "marksheet": "unknown",
+    "admission receipt": "unknown",
+    "income certificate": "available",
+    "residence certificate": "unknown",
+    "bank passbook": "unknown",
+    "last exam record": "unknown",
+    "gap declaration": "unknown"
+   }
+  },
+  "The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Family income certificate · reported available Class 10 marks at least 60% · 78% · appears met. Annual family income at most ₹2,50,000 · ₹1,50,000 · appears met. Ask the school or SVMCM helpdesk to confirm the cycle and application route. Based on self-reports. JanSathi AI cannot verify documents or decide eligibility. Only an authorized institution can decide.",
+  {
+   "errors": [],
+   "field": "public_certificate",
+   "document": "",
+   "status": "unknown",
+   "shown": "unknown",
+   "reply": "Kya aap keh rahe hain ki parivaar ka aay pramaan patra nahi hai?",
+   "choices": [
+    "confirm_missing_income",
+    "another",
+    "unknown",
+    "cancel_certificate"
+   ],
+   "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+  },
+  {
+   "errors": [],
+   "field": "public_route",
+   "document": "",
+   "status": "missing",
+   "shown": "missing",
+   "reply": "Family income certificate · nahi hai. School scholarship office se poochhein ki proof kaun issue karta hai aur kaunsa format chahiye. Fresh application ya renewal?",
+   "choices": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "action": "Family income certificate · missing. Ask the school scholarship office who issues the required proof and which format it accepts."
+  },
+  {
+   "errors": [],
+   "field": "public_certificate",
+   "document": "",
+   "status": "unknown",
+   "shown": "unknown",
+   "reply": "Kya aap parivaar ke aay pramaan patra ki baat kar rahe hain?",
+   "choices": [
+    "yes",
+    "another",
+    "unknown",
+    "cancel_certificate"
+   ],
+   "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+  },
+  {
+   "errors": [],
+   "field": "public_document",
+   "document": "income certificate",
+   "status": "unknown",
+   "shown": "unknown",
+   "reply": "Aay pramaan patra ka status kya hai?",
+   "choices": [
+    "available",
+    "missing",
+    "pending",
+    "expired",
+    "doc_unknown",
+    "cancel_certificate"
+   ],
+   "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+  },
+  {
+   "errors": [],
+   "field": "public_route",
+   "document": "",
+   "status": "unknown",
+   "shown": "unknown",
+   "reply": "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain. Class 10 marks kam se kam 60% · 78% · condition poori lagti hai. Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai. Fresh application ya renewal?",
+   "choices": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+  },
+  {
+   "errors": [],
+   "field": "public_certificate",
+   "document": "",
+   "status": "unknown",
+   "shown": "unknown",
+   "reply": "क्या आप कह रहे हैं कि परिवार का आय प्रमाण पत्र नहीं है?",
+   "choices": [
+    "confirm_missing_income",
+    "another",
+    "unknown",
+    "cancel_certificate"
+   ],
+   "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+  },
+  {
+   "errors": [],
+   "field": "public_route",
+   "document": "",
+   "status": "missing",
+   "shown": "missing",
+   "reply": "परिवार का आय प्रमाण पत्र · नहीं है. स्कूल के छात्रवृत्ति कार्यालय से पूछें कि प्रमाण कौन जारी करता है और कौन सा प्रारूप मान्य है। नया आवेदन या नवीनीकरण?",
+   "choices": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "action": "Family income certificate · missing. Ask the school scholarship office who issues the required proof and which format it accepts."
+  },
+  {
+   "errors": [],
+   "field": "public_certificate",
+   "document": "",
+   "status": "unknown",
+   "shown": "unknown",
+   "reply": "क्या आप परिवार के आय प्रमाण पत्र की बात कर रहे हैं?",
+   "choices": [
+    "yes",
+    "another",
+    "unknown",
+    "cancel_certificate"
+   ],
+   "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+  },
+  {
+   "errors": [],
+   "field": "public_document",
+   "document": "income certificate",
+   "status": "unknown",
+   "shown": "unknown",
+   "reply": "आय प्रमाण पत्र की स्थिति क्या है?",
+   "choices": [
+    "available",
+    "missing",
+    "pending",
+    "expired",
+    "doc_unknown",
+    "cancel_certificate"
+   ],
+   "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+  },
+  {
+   "errors": [],
+   "field": "public_route",
+   "document": "",
+   "status": "unknown",
+   "shown": "unknown",
+   "reply": "Swami Vivekananda Merit-cum-Means Scholarship · समीक्षित नियम 2025-26 के हैं। वर्तमान आवेदन अवधि की पुष्टि नहीं है। नए आवेदन और संस्थान की अंतिम तिथियों की पुष्टि नहीं है। कक्षा 10 में कम से कम 60% · 78% · पूरी होती दिखती है. परिवार की अधिकतम वार्षिक आय ₹2,50,000 · ₹1,50,000 · पूरी होती दिखती है. नया आवेदन या नवीनीकरण?",
+   "choices": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+  },
+  {
+   "errors": [],
+   "field": "public_certificate",
+   "document": "",
+   "status": "unknown",
+   "shown": "unknown",
+   "reply": "Are you saying the family income certificate is missing?",
+   "choices": [
+    "confirm_missing_income",
+    "another",
+    "unknown",
+    "cancel_certificate"
+   ],
+   "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+  },
+  {
+   "errors": [],
+   "field": "public_route",
+   "document": "",
+   "status": "missing",
+   "shown": "missing",
+   "reply": "Family income certificate · missing. Ask the school scholarship office who issues the required proof and which format it accepts. Fresh application or renewal?",
+   "choices": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "action": "Family income certificate · missing. Ask the school scholarship office who issues the required proof and which format it accepts."
+  },
+  {
+   "errors": [],
+   "field": "public_certificate",
+   "document": "",
+   "status": "unknown",
+   "shown": "unknown",
+   "reply": "Do you mean the family income certificate?",
+   "choices": [
+    "yes",
+    "another",
+    "unknown",
+    "cancel_certificate"
+   ],
+   "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+  },
+  {
+   "errors": [],
+   "field": "public_document",
+   "document": "income certificate",
+   "status": "unknown",
+   "shown": "unknown",
+   "reply": "What is the status of the income certificate?",
+   "choices": [
+    "available",
+    "missing",
+    "pending",
+    "expired",
+    "doc_unknown",
+    "cancel_certificate"
+   ],
+   "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+  },
+  {
+   "errors": [],
+   "field": "public_route",
+   "document": "",
+   "status": "unknown",
+   "shown": "unknown",
+   "reply": "Swami Vivekananda Merit-cum-Means Scholarship · The reviewed rules cover 2025-26. The current application window is unverified. Fresh student closing date and institution deadline unconfirmed. Class 10 marks at least 60% · 78% · appears met. Annual family income at most ₹2,50,000 · ₹1,50,000 · appears met. Fresh application or renewal?",
+   "choices": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+  },
+  {
+   "errors": [],
+   "field": "public_certificate",
+   "document": "",
+   "status": "unknown",
+   "shown": "unknown",
+   "reply": "Which document do you mean? Type its name.",
+   "choices": [
+    "unknown",
+    "cancel_certificate"
+   ],
+   "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+  },
+  {
+   "reply": "Kya aap keh rahe hain ki parivaar ka aay pramaan patra nahi hai?",
+   "field": "public_certificate",
+   "options": [
+    "confirm_missing_income",
+    "another",
+    "unknown",
+    "cancel_certificate"
+   ],
+   "buttons": [
+    "Haan, aay pramaan patra nahi hai",
+    "Doosra document",
+    "Pata nahi",
+    "Cancel karein"
+   ],
+   "visible": [
+    "School ya SVMCM helpdesk se year aur application route confirm karein."
+   ],
+   "status": {
+    "marksheet": "unknown",
+    "admission receipt": "unknown",
+    "income certificate": "unknown",
+    "residence certificate": "unknown",
+    "bank passbook": "unknown",
+    "last exam record": "unknown",
+    "gap declaration": "unknown"
+   }
+  },
+  {
+   "reply": "Family income certificate · nahi hai. School scholarship office se poochhein ki proof kaun issue karta hai aur kaunsa format chahiye. Fresh application ya renewal?",
+   "field": "public_route",
+   "options": [
+    "fresh",
+    "renewal",
+    "public_skip"
+   ],
+   "buttons": [
+    "Fresh",
+    "Renewal",
+    "Abhi chhodein"
+   ],
+   "visible": [
+    "Family income certificate · nahi hai. School scholarship office se poochhein ki proof kaun issue karta hai aur kaunsa format chahiye."
+   ],
+   "status": {
+    "marksheet": "unknown",
+    "admission receipt": "unknown",
+    "income certificate": "missing",
+    "residence certificate": "unknown",
+    "bank passbook": "unknown",
+    "last exam record": "unknown",
+    "gap declaration": "unknown"
+   }
+  },
+  {
+   "reply": "Kya aap parivaar ke aay pramaan patra ki baat kar rahe hain?",
+   "field": "public_certificate",
+   "options": [
+    "yes",
+    "another",
+    "unknown",
+    "cancel_certificate"
+   ],
+   "buttons": [
+    "Haan",
+    "Doosra document",
+    "Pata nahi",
+    "Cancel karein"
+   ],
+   "visible": [
+    "School ya SVMCM helpdesk se year aur application route confirm karein."
+   ],
+   "status": {
+    "marksheet": "unknown",
+    "admission receipt": "unknown",
+    "income certificate": "unknown",
+    "residence certificate": "unknown",
+    "bank passbook": "unknown",
+    "last exam record": "unknown",
+    "gap declaration": "unknown"
+   }
+  },
+  {
+   "reply": "Kaunsa document? Uska naam likhein.",
+   "field": "public_certificate",
+   "options": [
+    "unknown",
+    "cancel_certificate"
+   ],
+   "buttons": [
+    "Pata nahi",
+    "Cancel karein"
+   ],
+   "visible": [
+    "School ya SVMCM helpdesk se year aur application route confirm karein."
+   ],
+   "status": {
+    "marksheet": "unknown",
+    "admission receipt": "unknown",
+    "income certificate": "unknown",
+    "residence certificate": "unknown",
+    "bank passbook": "unknown",
+    "last exam record": "unknown",
+    "gap declaration": "unknown"
+   }
+  }
+ ],
+ "format": "Each integer in matrix turns, browser steps, browser facts and browser speech indexes observations from zero. Browser latency samples are documented separately. Matrix order follows cases.json twice, direct then detour."
+}

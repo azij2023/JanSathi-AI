@@ -654,3 +654,9 @@ The original scorer moved from 32 to 36 complete journeys out of 51. It still re
 Started from 53bf30f. Reproduced changes to a daughter's result on both the public site and local HTTP. The backend now checks whether the user asserted an actual result, requires a contextual ownership answer, accepts polite cancellation and processes document observations without resolving the score proposal. Added coverage for mixed document observations, saved restart, keyboard selection and independent review tasks.
 
 The frozen 40-case matrix moved from 16 to 40 complete conversations and from 41 to 65 successful turns. The earlier 36/51 complete journeys and 393/420 turns were unchanged. No independent reviews were performed. Continue supervised testing. See [measurements](step19-8-2/README.md), [exceptions](step19-8-2/ledger.md) and [reproduction](step19-8-2/reproduce.md).
+
+## Step 19.9 · Public certificate clarification
+
+Started from d6944fa. Reproduced substring matches and stale route choices on the original citizen site in Chrome and Edge. Added token boundaries, a minimal saved clarification stage, explicit missing-proof confirmation and separate status selection after identity-only confirmation. The editable transcript and historical speech runner are unchanged.
+
+The same-author typed matrix improved from 28/66 to 66/66 complete. Eight unintended first-turn assignments fell to zero. The sequential synthetic voice attempt remained 0/1 complete. A separate typed setup followed by unedited hi05 and one confirmation reached the specific missing-certificate referral. No independent reviewer took part. Keep supervised testing. See the [report](step19-9/README.md), [ledger](step19-9/ledger.md), [reproduction guide](step19-9/reproduce.md) and [review tasks](step19-9/review.md).

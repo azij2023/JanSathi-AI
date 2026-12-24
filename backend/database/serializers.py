@@ -38,6 +38,7 @@ def context(state):
         public_route=state.public_route, public_institution=state.public_institution,
         marks_stage=state.marks_stage, proposed_marks=state.proposed_marks,
         public_switch=state.public_switch, public_review=state.public_review,
+        certificate_stage=state.certificate_stage,
         public_version=state.public_version, public_document=state.public_document,
         public_exception=state.public_exception,
         public_inquiry=state.public_inquiry, public_ends=state.public_ends,

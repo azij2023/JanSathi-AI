@@ -34,6 +34,9 @@ CHOICES = {
     "current_applicant": ("current applicant", "This student", "इसी विद्यार्थी के", "Isi student ke"),
     "other_applicant": ("another applicant", "Another person", "किसी और के", "Kisi aur ke"),
     "cancel_marks": ("cancel correction", "Cancel correction", "बदलाव रद्द करें", "Badlav cancel karein"),
+    "confirm_missing_income": ("confirm missing income", "Yes, income certificate missing",
+                               "हाँ, आय प्रमाण पत्र नहीं है", "Haan, aay pramaan patra nahi hai"),
+    "cancel_certificate": ("cancel certificate", "Cancel", "रद्द करें", "Cancel karein"),
     "type_marks": ("custom marks reply", "Type another answer", "अपना उत्तर लिखें", "Apna jawab likhein"),
     "class_ten": ("class 10", "Class 10", "कक्षा 10", "Class 10"),
     "original_year": ("return to original year", "Return to my year", "मूल वर्ष पर लौटें", "Pehle wala year"),
@@ -119,8 +122,13 @@ def choices(state):
         return key, ["original_year"] if state.public_year else []
     if key == "public_person":
         return key, ["same_student"]
+    if key == "public_certificate":
+        confirm = {"missing_income": ["confirm_missing_income"], "income": ["yes"]}
+        options = confirm.get(state.certificate_stage, [])
+        return key, options + (["another"] if options else []) + ["unknown", "cancel_certificate"]
     if key == "public_document":
-        return key, ["available", "missing", "pending", "expired", "doc_unknown"]
+        extra = ["cancel_certificate"] if state.certificate_stage == "status" else []
+        return key, ["available", "missing", "pending", "expired", "doc_unknown"] + extra
     if key == "public_route":
         return key, ["fresh", "renewal", "public_skip"]
     if key == "public_institution":

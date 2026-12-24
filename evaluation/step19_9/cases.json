@@ -1,0 +1,326 @@
+[
+ {
+  "lang": "hinglish",
+  "text": "Mere paas haaee pramaan patra nahi hai",
+  "field": "public_certificate",
+  "status": "unknown",
+  "key": "income certificate",
+  "follow": [
+   "Haan",
+   "public_route",
+   "missing"
+  ]
+ },
+ {
+  "lang": "hinglish",
+  "text": "Mere paas haaee pramaan patra hai",
+  "field": "public_certificate",
+  "status": "unknown",
+  "key": "income certificate",
+  "follow": [
+   "Haan",
+   "public_document",
+   "unknown"
+  ]
+ },
+ {
+  "lang": "hinglish",
+  "text": "Mere paas aay pramaan patra nahi hai",
+  "field": "public_route",
+  "status": "missing",
+  "key": "income certificate",
+  "follow": null
+ },
+ {
+  "lang": "hinglish",
+  "text": "Mere paas haaee pramaan patra nahi hai",
+  "field": "public_certificate",
+  "status": "unknown",
+  "key": "income certificate",
+  "follow": [
+   "cancel",
+   "public_route",
+   "unknown"
+  ]
+ },
+ {
+  "lang": "hi",
+  "text": "मेरे पास हाई प्रमाण पत्र नहीं है",
+  "field": "public_certificate",
+  "status": "unknown",
+  "key": "income certificate",
+  "follow": [
+   "हाँ",
+   "public_route",
+   "missing"
+  ]
+ },
+ {
+  "lang": "hi",
+  "text": "मेरे पास हाई प्रमाण पत्र है",
+  "field": "public_certificate",
+  "status": "unknown",
+  "key": "income certificate",
+  "follow": [
+   "हाँ",
+   "public_document",
+   "unknown"
+  ]
+ },
+ {
+  "lang": "hi",
+  "text": "मेरे पास आय प्रमाण पत्र नहीं है",
+  "field": "public_route",
+  "status": "missing",
+  "key": "income certificate",
+  "follow": null
+ },
+ {
+  "lang": "hi",
+  "text": "मेरे पास हाई प्रमाण पत्र नहीं है",
+  "field": "public_certificate",
+  "status": "unknown",
+  "key": "income certificate",
+  "follow": [
+   "cancel",
+   "public_route",
+   "unknown"
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "My high certificate is missing",
+  "field": "public_certificate",
+  "status": "unknown",
+  "key": "income certificate",
+  "follow": [
+   "yes",
+   "public_route",
+   "missing"
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "My high certificate is available",
+  "field": "public_certificate",
+  "status": "unknown",
+  "key": "income certificate",
+  "follow": [
+   "yes",
+   "public_document",
+   "unknown"
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "My income certificate is missing",
+  "field": "public_route",
+  "status": "missing",
+  "key": "income certificate",
+  "follow": null
+ },
+ {
+  "lang": "en",
+  "text": "My high certificate is missing",
+  "field": "public_certificate",
+  "status": "unknown",
+  "key": "income certificate",
+  "follow": [
+   "cancel",
+   "public_route",
+   "unknown"
+  ]
+ },
+ {
+  "lang": "hinglish",
+  "text": "Mere paas haay pramaan patra nahi hai",
+  "field": "public_certificate",
+  "status": "unknown",
+  "key": "income certificate",
+  "follow": null
+ },
+ {
+  "lang": "hinglish",
+  "text": "Mere paas haay pramaan patra hai",
+  "field": "public_certificate",
+  "status": "unknown",
+  "key": "income certificate",
+  "follow": null
+ },
+ {
+  "lang": "hinglish",
+  "text": "मेरे पास हाय प्रमाण पत्र नहीं है",
+  "field": "public_certificate",
+  "status": "unknown",
+  "key": "income certificate",
+  "follow": null
+ },
+ {
+  "lang": "hinglish",
+  "text": "Mere paas haaee प्रमाण पत्र nahi hai!",
+  "field": "public_certificate",
+  "status": "unknown",
+  "key": "income certificate",
+  "follow": null
+ },
+ {
+  "lang": "en",
+  "text": "Mere paas laay pramaan patra nahi hai",
+  "field": "public_certificate",
+  "status": "unknown",
+  "key": "income certificate",
+  "follow": [
+   "yes",
+   "public_certificate",
+   "unknown"
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "My graincome certificate is missing",
+  "field": "public_certificate",
+  "status": "unknown",
+  "key": "income certificate",
+  "follow": [
+   "yes",
+   "public_certificate",
+   "unknown"
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "My certificate is missing",
+  "field": "public_certificate",
+  "status": "unknown",
+  "key": "income certificate",
+  "follow": [
+   "yes",
+   "public_certificate",
+   "unknown"
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "मेरे पास उपाय प्रमाण पत्र नहीं है",
+  "field": "public_certificate",
+  "status": "unknown",
+  "key": "income certificate",
+  "follow": [
+   "yes",
+   "public_certificate",
+   "unknown"
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "I have a birth certificate",
+  "field": "public_certificate",
+  "status": "unknown",
+  "key": "income certificate",
+  "follow": [
+   "yes",
+   "public_certificate",
+   "unknown"
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "Mere paas xyz praman patra hai",
+  "field": "public_certificate",
+  "status": "unknown",
+  "key": "income certificate",
+  "follow": [
+   "yes",
+   "public_certificate",
+   "unknown"
+  ]
+ },
+ {
+  "lang": "hinglish",
+  "text": "Mere paas aae praman patra nahi hai",
+  "field": "public_route",
+  "status": "missing",
+  "key": "income certificate",
+  "follow": null
+ },
+ {
+  "lang": "hinglish",
+  "text": "aay प्रमाण पत्र nahi hai",
+  "field": "public_route",
+  "status": "missing",
+  "key": "income certificate",
+  "follow": null
+ },
+ {
+  "lang": "hinglish",
+  "text": "आय pramaan patra nahi hai",
+  "field": "public_route",
+  "status": "missing",
+  "key": "income certificate",
+  "follow": null
+ },
+ {
+  "lang": "hinglish",
+  "text": "Family income certificate missing.",
+  "field": "public_route",
+  "status": "missing",
+  "key": "income certificate",
+  "follow": null
+ },
+ {
+  "lang": "en",
+  "text": "My income certificate is not expired",
+  "field": "public_document",
+  "status": "unknown",
+  "key": "income certificate",
+  "follow": null
+ },
+ {
+  "lang": "en",
+  "text": "Income certificate",
+  "field": "public_document",
+  "status": "unknown",
+  "key": "income certificate",
+  "follow": null
+ },
+ {
+  "lang": "en",
+  "text": "Do I have an income certificate?",
+  "field": "public_document",
+  "status": "unknown",
+  "key": "income certificate",
+  "follow": null
+ },
+ {
+  "lang": "en",
+  "text": "Maybe my income certificate is missing",
+  "field": "public_document",
+  "status": "unknown",
+  "key": "income certificate",
+  "follow": null
+ },
+ {
+  "lang": "en",
+  "text": "I have my income certificate",
+  "field": "public_route",
+  "status": "available",
+  "key": "income certificate",
+  "follow": null
+ },
+ {
+  "lang": "en",
+  "text": "My domicile certificate is missing",
+  "field": "public_route",
+  "status": "missing",
+  "key": "residence certificate",
+  "follow": null
+ },
+ {
+  "lang": "en",
+  "text": "My admission receipt is missing",
+  "field": "public_route",
+  "status": "missing",
+  "key": "admission receipt",
+  "follow": null
+ }
+]

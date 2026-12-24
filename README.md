@@ -2,6 +2,10 @@
 
 **EY Techathon 7.0 — Problem Statement 1: AI for Every Citizen**
 
+## Step 19.9 · Unclear certificate names
+
+[Evidence, failure ledger and reproduction](docs/step19-9/README.md). The public site asks before recording a possible missing income certificate. An identity-only answer still requires an explicit status. The same-author paired text matrix passed 66/66. A synthetic voice journey remained incomplete, while one keyboard confirmation resolved unclear hi05 after typed setup. Continue supervised testing.
+
 ## Step 19.8.2 · Hypothetical scores and interruptions
 
 [Evidence and reproduction guide](docs/step19-8-2/README.md). The public assistant now keeps hypothetical scores out of a recorded result and can record a missing certificate while waiting for score ownership. The same-author matrix passed 40/40 conversations. Earlier frozen journeys remain 36/51. Continue supervised testing.

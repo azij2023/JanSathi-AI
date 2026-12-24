@@ -7,7 +7,7 @@ from backend.knowledge import public_scholarships as catalog
 from backend.intelligence.normalization import has_correction_cue
 from backend.policy.schemas import Truth
 from .questions import ask, local
-from . import marks_revision, preparation, public_context as context
+from . import certificate, marks_revision, preparation, public_context as context
 
 INTENTS = {
     "help": r"helpdesk|human (help|support)|सहायता केंद्र|speak with a person|insaan se baat|इंसान से बात|मानव सहायता",
@@ -83,6 +83,11 @@ def question(t):
             "Doosre student ke liye naya case shuru karein. Isi student ke saath continue karein?")
     if t.public_inquiry:
         return "public_inquiry", pause_message(t)
+    if t.certificate_stage == "status":
+        return "public_document", local(t, "What is the status of the income certificate?",
+            "आय प्रमाण पत्र की स्थिति क्या है?", "Aay pramaan patra ka status kya hai?")
+    if t.certificate_stage:
+        return "public_certificate", certificate.prompt(t)
     if t.marks_stage:
         return "public_marks", marks_revision.prompt(t)
     if t.public_document:
@@ -122,7 +127,7 @@ def comparison(t, pack):
 DOCUMENTS = {
     "marksheet": (r"marksheets?|mark sheets?|अंकपत्र|अंकतालिका", "Class 10 marksheet · both sides", "कक्षा 10 की अंकतालिका · दोनों ओर", "Class 10 marksheet · dono taraf"),
     "admission receipt": (r"(?:admission|enrolment|dakhil[ae]) (?:ki )?(?:receipt|rasid|raseed)|(?:दाखिले|प्रवेश) की रसीद", "Admission receipt", "प्रवेश की रसीद", "Admission receipt"),
-    "income certificate": (r"(?:family )?(?:income|aa[ey]|aay|aai|आय)(?: ka)?\s*(?:certificate|pram+a+n patra?|प्रमाण\s*पत्र)", "Family income certificate", "परिवार का आय प्रमाण पत्र", "Family income certificate"),
+    "income certificate": (certificate.INCOME, "Family income certificate", "परिवार का आय प्रमाण पत्र", "Family income certificate"),
     "residence certificate": (r"domicile (?:certificate|proof)|निवास प्रमाण", "Domicile proof", "निवास प्रमाण", "Domicile proof"),
     "bank passbook": (r"passbook|पासबुक", "Passbook first page · official portal only", "पासबुक का पहला पृष्ठ · केवल पोर्टल पर", "Passbook first page · sirf portal par"),
     "last exam record": (r"last exam record", "Last examination marksheet · both sides", "अंतिम परीक्षा की अंकतालिका · दोनों ओर", "Last exam marksheet · dono taraf"),
@@ -443,6 +448,7 @@ def handle(t):
                     return respond(t, pack, "discover")
             if text == "another applicant" or not re.search(r"apply|scholarship|छात्रवृत्ति|आवेदन", text):
                 marks_revision.clear(t)
+            t.certificate_stage = ""
             t.public_switch = True
             ask(t, *question(t))
             return stop(t, t.pending_question)
@@ -475,6 +481,24 @@ def handle(t):
     if t.marks_stage and not catalog.available():
         return stop(t, pause_message(t))
     if catalog.enabled() and not t.public_switch and (pack := catalog.available()):
+        if (t.public_discovery and intent not in {"document_alternative", "alternatives"}
+                and not context.excluded_reference(text, t.collected_facts.get("beneficiary"))
+                and not context.incidental(text, t.collected_facts.get("beneficiary"))):
+            decision = certificate.transition(t, text, DOCUMENTS)
+            if decision == "ask":
+                ask(t, *question(t))
+                return stop(t, t.pending_question)
+            if decision == "restore":
+                if t.marks_stage:
+                    ask(t, *question(t))
+                    return stop(t, t.pending_question)
+                return respond(t, pack, "requirements")
+            if decision == "missing":
+                # Reuse observation and conflict checks. This is never an
+                # override of an earlier report of availability.
+                return document_reply(t, "income certificate missing", pack)
+            if decision == "status":
+                return document_reply(t, text, pack)
         if t.marks_stage and intent == "alternatives":
             ask(t, *question(t))
             return stop(t, alternatives(t) + " " + t.pending_question)
