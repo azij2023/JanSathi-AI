@@ -71,6 +71,7 @@ Use the already configured key from backend/.env only. Never print or paste a cr
 
 ```powershell
 $py='.\backend\.venv\Scripts\python.exe'
+Remove-Item Env:GROQ_API_KEY -ErrorAction SilentlyContinue
 $env:HF_HUB_OFFLINE='1'
 $env:TRANSFORMERS_OFFLINE='1'
 $env:HF_HUB_DISABLE_IMPLICIT_TOKEN='1'
@@ -84,14 +85,16 @@ $env:GROQ_MODEL='openai/gpt-oss-20b'
 $env:CITIZEN_INTELLIGENCE_MODE='groq_hybrid'
 $env:GROQ_FREE_RPM=Read-Host 'Verified organization RPM'
 $env:GROQ_FREE_TPM=Read-Host 'Verified organization TPM'
-$env:GROQ_FREE_ATTEMPTS=Read-Host 'Cumulative attempt ceiling below remaining quota, maximum 30'
-$env:GROQ_FREE_TOKENS=Read-Host 'Conservative total token budget below remaining quota'
+$env:GROQ_FREE_ATTEMPTS=Read-Host 'Cumulative ceiling including prior reservations, maximum 8 for the supervised follow-up'
+$env:GROQ_FREE_TOKENS=Read-Host 'Cumulative token reservation including prior attempts, maximum 48000 for this follow-up'
 $env:GROQ_FREE_VERIFIED='yes'
 & $py -c "from backend.intelligence.experiment import status; s=status(); print(s); assert s['enabled']"
 if ($LASTEXITCODE) { throw 'Experiment unavailable' }
 & $py -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --no-access-log
 ```
 
-Open the original site in a fresh profile. Select English interface, Both display and Hinglish replies. Tick the temporary synthetic-text checkbox. Paste only the first [approved synthetic example](../../backend/intelligence/synthetic.json). Check the route and every detail in the proposed group. If accurate, answer “Haan, sahi hai”. Supply West Bengal, 2025-26 and WBBSE only when asked. View the report. A separate correction example in the same inventory requires another explicit confirmation. Uncheck to revert immediately. Never enter real information. A disabled checkbox or missing control is not permission to bypass the gate.
+For the completed follow-up the cumulative limits were 8 attempts and 48,000 tokens. Four reservations remain under those ceilings. This is historical accounting, not standing permission for more calls. For a separately authorized replay, use Chrome with a fresh profile and a disposable backend. The measured run redirected only the frontend API port to an isolated loopback instance. The standard port works when the local backend has stopped.
+
+Open the original site in a fresh profile. Select English interface, Both display and Hinglish replies. Tick the temporary synthetic-text checkbox. Paste only the first [approved synthetic example](../../backend/intelligence/synthetic.json). Check the route and every detail in the proposed group. For the original replay, enter “11” first and verify the group remains open with an empty report. If accurate, answer “Haan, sahi hai”. Supply West Bengal, 2025-26 and WBBSE only when asked. View the report. Wait at least 62 seconds from the first dispatch. A separate correction example in the same inventory requires another explicit confirmation. Uncheck to revert immediately. Never enter real information. A disabled checkbox or missing control is not permission to bypass the gate.
 
 For the optional preselected browser probe instead, in a separate clean client shell without credentials, set `$env:RUN_VERIFIED_FREE_EXPERIMENT='yes'` and run `py -3.14 -B evaluation/step19_9_2/live.py "$w/live.jsonl"`. It opens fresh synthetic cases, records only route metadata and timings, declines proposals and stops on fallback. It cannot establish successful guided completion by itself. Include all such attempts in the same aggregate budget. Stop the experimental server, close the experiment shells and restart with the offline preflight and local mode. Verify `/api/v1/citizen-intelligence` returns disabled.

@@ -177,7 +177,10 @@ def test_mocked_classifier(monkeypatch, failure):
     if failure:
         mock.side_effect = llm.LLMServiceError("timeout")
     monkeypatch.setattr(llm, "_infer_semantics", mock)
-    t = asyncio.run(Workflow(routes.generate_reply).run("owner", "Tell me about this."))
+    async def explicit_classifier(message, language):
+        return await llm.generate_reply(message, language, client=object(), retry_transient=False)
+
+    t = asyncio.run(Workflow(explicit_classifier).run("owner", "Tell me about this."))
     assert mock.await_count == 1 and not mock.call_args.kwargs["retry_transient"]
     assert t.processing_route == ("deterministic_fallback" if failure else "groq_semantic_intent")
 

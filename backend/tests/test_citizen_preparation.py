@@ -127,9 +127,9 @@ def test_selection_revision_and_correction(api):
     assert facts["income_amount"]["corrected"] and facts["income_amount"]["status"]=="confirmed"
 
 
-@pytest.mark.parametrize("local,failure,route",[(True,False,"deterministic"),(False,True,"deterministic_fallback"),
-                                                (False,False,"groq_semantic_intent")])
-def test_mocked_provider_routing(api,monkeypatch,local,failure,route):
+@pytest.mark.parametrize("local,failure,route",[(True,False,"deterministic"),(False,True,"deterministic"),
+                                                (False,False,"deterministic")])
+def test_http_excludes_legacy_provider(api,monkeypatch,local,failure,route):
     infer=AsyncMock(return_value=(ProviderSemanticReply(intent="service_inquiry"),1,None))
     if failure:
         infer.side_effect=llm.LLMServiceError("timeout")
@@ -137,7 +137,7 @@ def test_mocked_provider_routing(api,monkeypatch,local,failure,route):
     monkeypatch.setattr(llm,"has_groq_credentials",lambda: True)
     result=send(api,"Tell me about this.","en",local_only=local)
     assert result["processing_route"]==route
-    assert infer.await_count==int(not local)
+    infer.assert_not_awaited()
 
 
 def test_unexplained_amount(api):

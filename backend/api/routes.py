@@ -43,7 +43,8 @@ _local_only = ContextVar("citizen_local_only", default=False)
 
 
 async def generate_reply(message, language):
-    return await classify(message, language, retry_transient=False)
+    # No HTTP flag authorizes legacy inference. Only the gated graph node may dispatch.
+    return await classify(message, language, retry_transient=False, allow_provider=False)
 
 
 async def _generate(message, language):

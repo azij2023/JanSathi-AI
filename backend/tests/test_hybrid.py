@@ -80,7 +80,7 @@ def test_period(public_api, monkeypatch):
     assert state(sid).collected_facts == dict(income_period="monthly", income_owner="family", income_amount=180000)
 
 
-@pytest.mark.parametrize("damage", ["extra","missing","type","span","amount","score","period","owner",
+@pytest.mark.parametrize("damage", ["extra","missing","type","span","amount","score","misread","period","owner",
                                     "negated","doc","subject","hypothetical","class","wrong_student"])
 def test_untrusted_result(public_api, monkeypatch, damage):
     simulate(monkeypatch)
@@ -99,7 +99,7 @@ def test_untrusted_result(public_api, monkeypatch, damage):
     elif damage == "subject":
         claims[0]["subject"] = "other"
     else:
-        i, value = dict(amount=(4,"420000"),score=(3,"111"),owner=(5,"personal"),period=(6,"monthly"),
+        i, value = dict(amount=(4,"420000"),score=(3,"111"),misread=(3,"88"),owner=(5,"personal"),period=(6,"monthly"),
                         doc=(8,"available"), **{"class":(1,"12"), "wrong_student":(0,"daughter")})[damage]
         claims[i]["value"] = value
 
@@ -190,6 +190,41 @@ def test_account_before_attempt(public_api, monkeypatch,tmp_path,fault):
     with pytest.raises(experiment.Blocked):
         experiment.reserve()
     assert experiment.status()["enabled"] == (fault not in (401,429,"tier"))
+
+
+def test_replacement_with_misclassified_intent_needs_confirmation(public_api, monkeypatch):
+    client, _ = public_api
+    simulate(monkeypatch)
+    sid = post(client)["session_id"]
+    for text in ("11", "Haan, sahi hai", "West Bengal", "2025-26", "WBBSE"):
+        post(client, text, sid)
+    original = dict(state(sid).collected_facts)
+    assert original["income_amount"] == 180000
+
+    async def misclassified(args):
+        candidate = proposal(CORRECTION)
+        candidate["intents"] = ["discover"]
+        for claim in candidate["claims"]:
+            claim.update(operation="report", span=CORRECTION)
+        return reply(candidate)
+
+    monkeypatch.setattr(citizen, "_send", misclassified)
+    assert post(client, CORRECTION, sid)["expected_answer"]["field"] == "semantic_review"
+    assert state(sid).collected_facts == original
+    post(client, "Haan, sahi hai", sid)
+    assert state(sid).collected_facts == dict(original, income_amount=420000)
+    assert state(sid).document_statuses == {"income certificate": "missing"}
+    assert len(state(sid).correction_history) == 1
+
+
+def test_current_turn_numeric_grounding_only():
+    import json
+    probe = SimpleNamespace(current_message=OPENING, pending_field="", confirmed_facts=set())
+    body = json.loads(citizen.parameters(probe)["messages"][1]["content"])
+    assert body["numeric_readings"] == [
+        ["athattar pratishat", 78, "percent"], ["ek lakh assi hazar rupaye", 180000, "rupees"]]
+    probe.current_message = CORRECTION
+    assert "180000" not in citizen.parameters(probe)["messages"][1]["content"]
 
 
 def test_contract():

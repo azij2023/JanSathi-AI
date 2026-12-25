@@ -1,0 +1,160 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "provider": "Groq",
+  "account_plan": "Free (owner confirmed)",
+  "additional_cost_inr": 0,
+  "automatic_retries": 0,
+  "cap": 8,
+  "token_ceiling": 48000,
+  "token_reservations": 24000,
+  "attempts": [
+    {
+      "case": "original",
+      "variant": "initial_explicit_roles",
+      "provider_ms": 1249,
+      "website_ms": 1487,
+      "input_tokens": 821,
+      "output_tokens": 474,
+      "reasoning_in_output": 213,
+      "status": 200,
+      "limits": {
+        "limit-requests": 100,
+        "limit-tokens": 8000,
+        "remaining-requests": 99,
+        "remaining-tokens": 7023
+      },
+      "field_value_exact": {
+        "beneficiary": false,
+        "education_level": true,
+        "previous_exam_level": true,
+        "marks_percentage": false,
+        "income_amount": true,
+        "income_owner": true,
+        "income_period": true,
+        "support": false,
+        "income_certificate": false
+      },
+      "span_failures": [
+        "beneficiary"
+      ],
+      "intent_labels": [
+        "discover",
+        "education",
+        "document",
+        "answer"
+      ],
+      "operation_labels": [
+        "report"
+      ],
+      "route": "local_fallback"
+    },
+    {
+      "case": "original",
+      "variant": "canonical_codes",
+      "provider_ms": 937,
+      "website_ms": 1251,
+      "input_tokens": 795,
+      "output_tokens": 270,
+      "reasoning_in_output": 10,
+      "status": 200,
+      "limits": {
+        "limit-requests": 100,
+        "limit-tokens": 8000,
+        "remaining-requests": 98,
+        "remaining-tokens": 6731
+      },
+      "field_value_exact": {
+        "beneficiary": true,
+        "education_level": true,
+        "previous_exam_level": true,
+        "marks_percentage": false,
+        "income_amount": true,
+        "income_owner": true,
+        "income_period": true,
+        "support": true,
+        "income_certificate": true
+      },
+      "span_failures": [],
+      "intent_labels": [
+        "education",
+        "discover",
+        "document"
+      ],
+      "operation_labels": [
+        "report"
+      ],
+      "route": "local_fallback"
+    },
+    {
+      "case": "original",
+      "variant": "canonical_with_numeric_readings",
+      "provider_ms": 1103,
+      "website_ms": 1344,
+      "input_tokens": 864,
+      "output_tokens": 267,
+      "reasoning_in_output": 10,
+      "status": 200,
+      "limits": {
+        "limit-requests": 100,
+        "limit-tokens": 8000,
+        "remaining-requests": 97,
+        "remaining-tokens": 6990
+      },
+      "field_value_exact": {
+        "beneficiary": true,
+        "education_level": true,
+        "previous_exam_level": true,
+        "marks_percentage": true,
+        "income_amount": true,
+        "income_owner": true,
+        "income_period": true,
+        "support": true,
+        "income_certificate": true
+      },
+      "span_failures": [],
+      "intent_labels": [
+        "discover",
+        "education",
+        "document"
+      ],
+      "operation_labels": [
+        "report"
+      ],
+      "route": "groq_hybrid"
+    },
+    {
+      "case": "correction",
+      "variant": "canonical_with_numeric_readings",
+      "provider_ms": 562,
+      "website_ms": 835,
+      "input_tokens": 796,
+      "output_tokens": 159,
+      "reasoning_in_output": 33,
+      "status": 200,
+      "limits": {
+        "limit-requests": 100,
+        "limit-tokens": 8000,
+        "remaining-requests": 96,
+        "remaining-tokens": 6937
+      },
+      "field_value_exact": {
+        "income_amount": true,
+        "income_owner": true,
+        "income_period": true
+      },
+      "span_failures": [],
+      "intent_labels": [
+        "discover"
+      ],
+      "operation_labels": [
+        "report"
+      ],
+      "route": "groq_hybrid"
+    }
+  ],
+  "usage": {
+    "input_tokens": 3276,
+    "output_tokens": 1170,
+    "reasoning_in_output": 266
+  }
+}

@@ -4,7 +4,11 @@
 
 The exact unpunctuated transcript produced four of eight correct report fields and the missing certificate. Two class expressions competed for the current class. The local income parser associated the amount but missed the annual phrase. The browser hard-coded local processing and the old classifier considered only unknown intent. Neither could ask a model to bind roles across the paragraph. The five fields visible after “11” did not improve after “Haan, sahi hai”. The last reply differed from the earlier screenshot. Paired traces are in [results.json](../../evaluation/step19_9_2/results.json).
 
-## What still fails or remains unverified
+## Live follow-up
+
+The [live results](README.md#live-follow-up-on-the-original-website) supersede the earlier account-access limitation. The initial model output failed evidence checks and the second read 78 as 88. Both were rejected in full. Local number readings helped the third extraction. The fourth extracted replacement income correctly but missed the correction intent. Only the existing grouped confirmation applied it. Legacy HTTP inference was disabled explicitly before any live dispatch. The classifier itself is tested through a separate explicit library client.
+
+## Original offline limitations
 
 * No account-specific billing or remaining-quota evidence was available. The key presence check succeeded. Live model extraction, schema acceptance, model availability for this organization, refusal behavior, tokens and latency remain unmeasured. Simulated completions are constructed from known labels. Their precision cannot estimate real model accuracy. The repeated household text is explicitly synthetic. No outside participant provided data.
 * With the default controls, the original local behavior remains. An opt-in session can send only the reviewed synthetic inventory. The punctuation variant, another English paraphrase and a standalone income case are exercised by an extended test-only inventory. The exact earlier five draft replay in the experimental path is **incomplete**. In particular the unlisted numerical statements require local mode or a reviewed example. This is a new limitation of the experiment. No recordings were passed to the provider.

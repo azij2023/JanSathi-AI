@@ -4,7 +4,7 @@
 
 ## Step 19.9.2 · Multilingual citizen review
 
-**Supervised testing. Local processing by default.** The original site can use a separately authorized Groq experiment for reviewed synthetic text. It checks proposed facts against message evidence and asks for confirmation before changing the report. The six controlled profiles passed offline. Real Groq accuracy is unverified because the account plan and limits were unavailable. A configured key alone cannot activate the experiment.
+**Supervised testing. Local processing by default.** The original site can use a separately authorized Groq experiment for reviewed synthetic text. It checks proposed facts against message evidence and asks for confirmation before changing the report. The six controlled profiles passed offline. An owner-authorized Free-plan run confirmed all eight facts and missing proof on the original synthetic Hinglish case after two rejected attempts. The income correction required local confirmation. Broader live accuracy remains unknown. A configured key alone cannot activate the experiment.
 
 [Results and limitations](docs/step19-9-2/README.md) · [Safe setup and opt-in](docs/step19-9-2/reproduce.md) · [Architecture](docs/step19-9-2/architecture.md)
 
