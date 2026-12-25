@@ -124,6 +124,7 @@ export async function sendChatMessage(request, { signal } = {}) {
 
   const { data, headers } = await apiClient.post('/api/v1/chat', {
     message: request.message,
+    ...(request.approval && { approval: request.approval }),
     ...(request.selection && { selection: request.selection }),
     language: request.language,
     local_only: request.syntheticConsent !== true || !!request.selection,

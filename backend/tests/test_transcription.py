@@ -265,7 +265,9 @@ def test_hinglish_is_not_passed_as_unsupported_whisper_code(monkeypatch: pytest.
     output = transcription._transcribe_sync(decoded, "hinglish")
     assert output.transcript == "Namaste, help chahiye."
     assert output.speech_detected is True
-    assert seen["language"] is None
+    assert seen["language"] == "hi"
+    assert output.detected_language is None and output.effective_language == "hi"
+    assert "unexpected_script" not in output.review_reasons
     assert seen["task"] == "transcribe"
     assert seen["vad_filter"] is True
 

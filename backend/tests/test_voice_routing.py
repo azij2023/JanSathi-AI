@@ -39,7 +39,9 @@ def decoder(monkeypatch, text, effective, **scores):
     ("hi", "hi", "hi", "मेरा बेटा पढ़ता है।", "Devanagari"),
     ("en", "en", "en", "My son studies.", "Latin"),
     ("auto", None, "hi", "मेरे घर", "Devanagari"),
-    ("hinglish", None, "en", "Class eleven", "Latin"),
+    ("auto", None, "en", "Class eleven", "Latin"),
+    ("hinglish", "hi", "hi", "Class eleven", "Latin"),
+    ("hinglish", "hi", "hi", "कक्षा 11 English", "mixed"),
 ])
 def test_multipart_to_decoder(monkeypatch, language, hint, effective, text, script):
     call = decoder(monkeypatch, text, effective)

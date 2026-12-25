@@ -28,7 +28,9 @@ def configured():
 
 
 def capacity():
-    return min(30, config.GROQ_FREE_ATTEMPTS, config.GROQ_FREE_TOKENS // RESERVE)
+    import os
+    limit = 19 if os.getenv("JANSATHI_VOICE_PILOT") == "reviewed" else 30
+    return min(limit, config.GROQ_FREE_ATTEMPTS, config.GROQ_FREE_TOKENS // RESERVE)
 
 
 def connect():
@@ -37,6 +39,13 @@ def connect():
     db.execute("""CREATE TABLE IF NOT EXISTS attempts (
         id INTEGER PRIMARY KEY, scope TEXT, started REAL, result TEXT, ms INTEGER,
         input INTEGER, output INTEGER, reasoning INTEGER)""")
+    # Append-only review of historical transport misclassification. The original
+    # reservation always counts, with no update to its status or usage counters.
+    db.execute("""CREATE TABLE IF NOT EXISTS output_reviews (
+        attempt INTEGER PRIMARY KEY REFERENCES attempts(id), started REAL NOT NULL,
+        http_status INTEGER NOT NULL CHECK(http_status=400),
+        error_code TEXT NOT NULL CHECK(error_code='json_validate_failed'),
+        evidence_digest TEXT NOT NULL)""")
     return db
 
 
@@ -48,7 +57,13 @@ def reserve(dispatch=True):
     try:
         with db:
             db.execute("BEGIN IMMEDIATE")
-            rows = db.execute("SELECT scope,started,result FROM attempts ORDER BY id").fetchall()
+            rows = db.execute("""
+                SELECT a.scope, a.started,
+                  CASE WHEN a.result='configuration' AND r.http_status=400
+                       AND r.error_code='json_validate_failed' AND length(r.evidence_digest)=64
+                       AND r.started=a.started THEN 'invalid' ELSE a.result END
+                FROM attempts a LEFT JOIN output_reviews r ON a.id=r.attempt ORDER BY a.id
+            """).fetchall()
             if any(key != scope or result not in ("ok", "invalid", "refusal", "timeout", "provider_error")
                    for key, _, result in rows):
                 raise Blocked("paused")
@@ -80,3 +95,10 @@ def status():
         return {"enabled": True, "remaining": reserve(False), "model": MODEL}
     except (Blocked, sqlite3.Error, OSError):
         return {"enabled": False}
+
+
+def remaining_wait():
+    import math
+    with sqlite3.connect(LEDGER.as_uri() + "?mode=ro", uri=True) as db:
+        last = db.execute("SELECT MAX(started) FROM attempts").fetchone()[0]
+    return max(0, math.ceil(last + 61 - time.time())) if last else 0

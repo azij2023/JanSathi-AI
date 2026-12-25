@@ -1,0 +1,22 @@
+{
+  "attempt": 8,
+  "elapsed_ms": 1224,
+  "ledger_status": "configuration",
+  "response": [
+    {
+      "status": 400,
+      "limits": {
+        "limit-requests": 100,
+        "limit-tokens": 8000,
+        "remaining-requests": 94,
+        "remaining-tokens": 7025
+      }
+    },
+    {
+      "kind": "json_validate_failed",
+      "schema": true
+    }
+  ],
+  "classification": "invalid",
+  "reserved": 6000
+}

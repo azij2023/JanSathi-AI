@@ -1,0 +1,12 @@
+{
+  "model": "indic_multi_rnnt",
+  "requested_language": "hi",
+  "effective_language": "hi",
+  "detected_language": null,
+  "output_script": "Devanagari",
+  "fallback_reason": null,
+  "processing_time_ms": 8306,
+  "initialization_ms": 11403,
+  "elapsed_ms": 23062,
+  "worker_rss_mib": 2628.0
+}

@@ -319,7 +319,7 @@ def test_supervised_window_binding(public_api, monkeypatch, tmp_path):
 
 @pytest.mark.parametrize("index,field,span", [(2, "support", "school costs"),
                                                (4, "income_certificate", "missing")])
-def test_transfer_requires_complete_evidence(public_api, monkeypatch, index, field, span):
+def test_transfer_recovers_unique_connected_evidence(public_api, monkeypatch, index, field, span):
     simulate(monkeypatch)
     text = CASES["paragraphs"][index]
     candidate = proposal(text)
@@ -330,6 +330,7 @@ def test_transfer_requires_complete_evidence(public_api, monkeypatch, index, fie
 
     monkeypatch.setattr(citizen, "_send", incomplete)
     result = post(public_api[0], text)
-    assert result["processing_reason"] == "unsupported_evidence"
+    assert result["expected_answer"]["field"] == "semantic_review"
     current = state(result["session_id"])
-    assert not current.review and not current.collected_facts and not current.document_statuses
+    assert current.review and current.review.proof == "missing" and current.review.support
+    assert not current.collected_facts and not current.document_statuses

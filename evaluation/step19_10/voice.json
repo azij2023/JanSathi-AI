@@ -1,0 +1,423 @@
+{
+  "before": {
+    "captures": [
+      {
+        "clip": "hi01",
+        "model": "base",
+        "processing_time_ms": 8084,
+        "elapsed_ms": 11661,
+        "fallback_reason": null,
+        "field": null,
+        "scripts": [
+          "ARABIC"
+        ],
+        "raw_errors": 9,
+        "reference_words": 7,
+        "roman_exact": false,
+        "user_edited": false
+      },
+      {
+        "clip": "hi02",
+        "model": "base",
+        "processing_time_ms": 7791,
+        "elapsed_ms": 11406,
+        "fallback_reason": null,
+        "field": null,
+        "scripts": [
+          "ARABIC"
+        ],
+        "raw_errors": 9,
+        "reference_words": 9,
+        "roman_exact": false,
+        "user_edited": false
+      },
+      {
+        "clip": "hi03",
+        "model": "base",
+        "processing_time_ms": 8136,
+        "elapsed_ms": 12148,
+        "fallback_reason": null,
+        "field": null,
+        "scripts": [
+          "ARABIC"
+        ],
+        "raw_errors": 12,
+        "reference_words": 10,
+        "roman_exact": false,
+        "user_edited": false
+      },
+      {
+        "clip": "hi04",
+        "model": "base",
+        "processing_time_ms": 8106,
+        "elapsed_ms": 11824,
+        "fallback_reason": null,
+        "field": null,
+        "scripts": [
+          "ARABIC"
+        ],
+        "raw_errors": 9,
+        "reference_words": 8,
+        "roman_exact": false,
+        "user_edited": false
+      },
+      {
+        "clip": "hi05",
+        "model": "base",
+        "processing_time_ms": 7525,
+        "elapsed_ms": 10468,
+        "fallback_reason": null,
+        "field": null,
+        "scripts": [
+          "ARABIC"
+        ],
+        "raw_errors": 7,
+        "reference_words": 7,
+        "roman_exact": false,
+        "user_edited": false
+      }
+    ],
+    "wer": 1.1219512195121952,
+    "raw_exact": 0,
+    "roman_exact": 0,
+    "first_ms": 60987,
+    "elapsed_ms": 87109,
+    "first": {
+      "facts": {},
+      "checks": {
+        "profile": false,
+        "status": false,
+        "rendered": false,
+        "action": false,
+        "spoken": false,
+        "specific": false
+      },
+      "complete": false
+    }
+  },
+  "after": {
+    "captures": [
+      {
+        "clip": "hi01",
+        "model": "indic_multi_rnnt",
+        "processing_time_ms": 6042,
+        "elapsed_ms": 21927,
+        "fallback_reason": null,
+        "field": "education_level",
+        "scripts": [
+          "DEVANAGARI"
+        ],
+        "raw_errors": 0,
+        "reference_words": 7,
+        "roman_exact": true,
+        "user_edited": false
+      },
+      {
+        "clip": "hi02",
+        "model": "indic_multi_rnnt",
+        "processing_time_ms": 3030,
+        "elapsed_ms": 15479,
+        "fallback_reason": null,
+        "field": "spoken_income",
+        "scripts": [
+          "DEVANAGARI"
+        ],
+        "raw_errors": 2,
+        "reference_words": 9,
+        "roman_exact": false,
+        "user_edited": false
+      },
+      {
+        "clip": "hi03",
+        "model": "indic_multi_rnnt",
+        "processing_time_ms": 3168,
+        "elapsed_ms": 17286,
+        "fallback_reason": null,
+        "field": "spoken_income",
+        "scripts": [
+          "DEVANAGARI"
+        ],
+        "raw_errors": 0,
+        "reference_words": 10,
+        "roman_exact": true,
+        "user_edited": false
+      },
+      {
+        "clip": "hi04",
+        "model": "indic_multi_rnnt",
+        "processing_time_ms": 2804,
+        "elapsed_ms": 16066,
+        "fallback_reason": null,
+        "field": "spoken_income",
+        "scripts": [
+          "DEVANAGARI"
+        ],
+        "raw_errors": 0,
+        "reference_words": 8,
+        "roman_exact": true,
+        "user_edited": false
+      },
+      {
+        "clip": "hi05",
+        "model": "indic_multi_rnnt",
+        "processing_time_ms": 3684,
+        "elapsed_ms": 17117,
+        "fallback_reason": null,
+        "field": "public_certificate",
+        "scripts": [
+          "DEVANAGARI"
+        ],
+        "raw_errors": 1,
+        "reference_words": 7,
+        "roman_exact": false,
+        "user_edited": false
+      }
+    ],
+    "wer": 0.07317073170731707,
+    "raw_exact": 3,
+    "roman_exact": 3,
+    "first_ms": 90972,
+    "elapsed_ms": 129146,
+    "first": {
+      "facts": {
+        "support_requested": "Education expenses",
+        "previous_exam_level": "Class 10",
+        "education_level": "Class 11",
+        "marks_percentage": 78.0,
+        "beneficiary": "son"
+      },
+      "checks": {
+        "profile": false,
+        "status": false,
+        "rendered": false,
+        "action": false,
+        "spoken": false,
+        "specific": false
+      },
+      "complete": false
+    }
+  },
+  "responsive": {
+    "captures": [
+      {
+        "clip": "hi01",
+        "model": "indic_multi_rnnt",
+        "processing_time_ms": 4567,
+        "elapsed_ms": 14624,
+        "fallback_reason": null,
+        "field": "education_level",
+        "scripts": [
+          "DEVANAGARI"
+        ],
+        "raw_errors": 0,
+        "reference_words": 7,
+        "roman_exact": true,
+        "user_edited": false
+      },
+      {
+        "clip": "en09",
+        "model": "base",
+        "processing_time_ms": 1177,
+        "elapsed_ms": 3560,
+        "fallback_reason": null,
+        "field": null,
+        "scripts": [
+          "LATIN"
+        ],
+        "raw_errors": 0,
+        "reference_words": 1,
+        "roman_exact": true,
+        "user_edited": false
+      },
+      {
+        "clip": "hi02",
+        "model": "indic_multi_rnnt",
+        "processing_time_ms": 1363,
+        "elapsed_ms": 9542,
+        "fallback_reason": null,
+        "field": "spoken_income",
+        "scripts": [
+          "DEVANAGARI"
+        ],
+        "raw_errors": 2,
+        "reference_words": 9,
+        "roman_exact": false,
+        "user_edited": false
+      },
+      {
+        "clip": "en09",
+        "model": "base",
+        "processing_time_ms": 1119,
+        "elapsed_ms": 3391,
+        "fallback_reason": null,
+        "field": null,
+        "scripts": [
+          "LATIN"
+        ],
+        "raw_errors": 0,
+        "reference_words": 1,
+        "roman_exact": true,
+        "user_edited": false
+      },
+      {
+        "clip": "hi03",
+        "model": "indic_multi_rnnt",
+        "processing_time_ms": 1399,
+        "elapsed_ms": 10163,
+        "fallback_reason": null,
+        "field": "marks_percentage",
+        "scripts": [
+          "DEVANAGARI"
+        ],
+        "raw_errors": 0,
+        "reference_words": 10,
+        "roman_exact": true,
+        "user_edited": false
+      },
+      {
+        "clip": "en09",
+        "model": "base",
+        "processing_time_ms": 1055,
+        "elapsed_ms": 3325,
+        "fallback_reason": null,
+        "field": null,
+        "scripts": [
+          "LATIN"
+        ],
+        "raw_errors": 0,
+        "reference_words": 1,
+        "roman_exact": true,
+        "user_edited": false
+      },
+      {
+        "clip": "hi04",
+        "model": "indic_multi_rnnt",
+        "processing_time_ms": 5019,
+        "elapsed_ms": 17008,
+        "fallback_reason": null,
+        "field": "details",
+        "scripts": [
+          "DEVANAGARI"
+        ],
+        "raw_errors": 0,
+        "reference_words": 8,
+        "roman_exact": true,
+        "user_edited": false
+      },
+      {
+        "clip": "en09",
+        "model": "base",
+        "processing_time_ms": 4747,
+        "elapsed_ms": 8237,
+        "fallback_reason": null,
+        "field": "actions",
+        "scripts": [
+          "LATIN"
+        ],
+        "raw_errors": 0,
+        "reference_words": 1,
+        "roman_exact": true,
+        "user_edited": false
+      },
+      {
+        "clip": "hi05",
+        "model": "indic_multi_rnnt",
+        "processing_time_ms": 5773,
+        "elapsed_ms": 20090,
+        "fallback_reason": null,
+        "field": "public_certificate",
+        "scripts": [
+          "DEVANAGARI"
+        ],
+        "raw_errors": 1,
+        "reference_words": 7,
+        "roman_exact": false,
+        "user_edited": false
+      },
+      {
+        "clip": "en09",
+        "model": "base",
+        "processing_time_ms": 4761,
+        "elapsed_ms": 7931,
+        "fallback_reason": null,
+        "field": "actions",
+        "scripts": [
+          "LATIN"
+        ],
+        "raw_errors": 0,
+        "reference_words": 1,
+        "roman_exact": true,
+        "user_edited": false
+      }
+    ],
+    "wer": 0.06521739130434782,
+    "raw_exact": 8,
+    "roman_exact": 8,
+    "profile_ms": 101247,
+    "assisted_ms": 103034,
+    "elapsed_ms": 104105,
+    "profile": {
+      "facts": {
+        "support_requested": "Education expenses",
+        "previous_exam_level": "Class 10",
+        "education_level": "Class 11",
+        "marks_percentage": 78.0,
+        "income_amount": 150000.0,
+        "income_period": "annual",
+        "income_owner": "family",
+        "beneficiary": "son"
+      },
+      "checks": {
+        "profile": true,
+        "status": false,
+        "rendered": true,
+        "action": false,
+        "spoken": false,
+        "specific": false
+      },
+      "complete": false
+    },
+    "assisted": {
+      "facts": {
+        "support_requested": "Education expenses",
+        "previous_exam_level": "Class 10",
+        "education_level": "Class 11",
+        "marks_percentage": 78.0,
+        "income_amount": 150000.0,
+        "income_period": "annual",
+        "income_owner": "family",
+        "beneficiary": "son"
+      },
+      "checks": {
+        "profile": true,
+        "status": true,
+        "rendered": true,
+        "action": true,
+        "spoken": true,
+        "specific": true
+      },
+      "complete": true
+    },
+    "corrected": {
+      "facts": {
+        "support_requested": "Education expenses",
+        "previous_exam_level": "Class 10",
+        "education_level": "Class 11",
+        "marks_percentage": 78.0,
+        "income_amount": 420000.0,
+        "income_period": "annual",
+        "income_owner": "family",
+        "beneficiary": "son"
+      },
+      "checks": {
+        "profile": true,
+        "status": true,
+        "rendered": true,
+        "action": false,
+        "spoken": true,
+        "specific": false
+      },
+      "complete": false
+    }
+  }
+}

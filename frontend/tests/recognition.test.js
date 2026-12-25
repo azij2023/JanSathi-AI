@@ -108,3 +108,10 @@ test('append rejects duplicates and overflow without truncation', () => {
   assert.equal(appendTranscript('x'.repeat(1997), 'y').value.length, 2000)
   assert.equal(appendTranscript('x'.repeat(1998), 'y').error, 'tooLong')
 })
+
+
+test('Hinglish Whisper fallback is explicitly Hindi with no detection claim', () => {
+  const mixed = { ...result, requested_language: 'hinglish', effective_language: 'hi', detected_language: null }
+  assert.ok(matchesRecording(mixed, 'hinglish', false))
+  assert.equal(matchesRecording({ ...mixed, effective_language: 'ur' }, 'hinglish', false), false)
+})

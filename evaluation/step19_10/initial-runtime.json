@@ -1,0 +1,10 @@
+{
+  "evaluation/step19_9_3/expected.json": "f416e91baa4d4dec80062c7eabe95ac2194aa8d867c39ea87dbc8211a386cc8a",
+  "backend/intelligence/synthetic.json": "b650014eb36af3f7bcb8a602b754c61128d6870fdead20134b7c6453e142816f",
+  "backend/intelligence/citizen.py": "9b53e06475cf791f0f9e8666b9abf6ec961113ea15807e006fd210709096abb6",
+  "backend/workflow/hybrid.py": "13c18786b752d02dedf9222168f58148fe6dbafccb98a83827c99c37b333a02a",
+  "backend/intelligence/normalization.py": "a9a383625e25a675047341dcd31b08f854d489bc27ab41cfffedbbed2ba247bd",
+  "backend/intelligence/voice_pilot.py": "36f86414c3c195de79d6fb98d85dcdd996392afcfc2f5551b600f150b222f8ee",
+  "backend/intelligence/experiment.py": "fb57c5185a512cfeab43bd46fc86b877460279e7fbc70ec849e69f19398d917c",
+  "evaluation/step19_10/cases.json": "894c86d04c16bf8f22d7e1a2b6fc5f917acc71cdf1ec78bc02764fadd007df54"
+}

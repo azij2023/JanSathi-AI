@@ -1,3 +1,4 @@
+import { apiClient } from '../../services/api'
 import { useNavigate } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
 import { AudioLines, Pause, Play, RotateCcw, RotateCw, Settings2, Square, Volume2, X } from 'lucide-react'
@@ -140,9 +141,57 @@ function VoiceAssistant({ language, t, settings }) {
     }
   }
 
-  function handleSubmit(event) {
+  const [reviewed, setReviewed] = useState(null)
+  const [approvalNotice, setApprovalNotice] = useState('')
+  const approving = useRef(false)
+  const voiceMode = pilot?.voice && syntheticConsent
+  const reviewKey = JSON.stringify([draft, sessionId, saved?.revision, replyLanguage, messages.length])
+  const reviewRef = useRef(null)
+
+  useEffect(() => {
+    reviewRef.current = voiceMode ? reviewKey : null
+    return () => { reviewRef.current = null }
+  }, [voiceMode, reviewKey])
+
+  function clearReview() {
+    setReviewed(null)
+    setApprovalNotice('')
+    if (pilot?.voice && approving.current) {
+      reviewRef.current = null
+      void apiClient.delete('/api/v1/voice-approval').catch(() => {})
+    }
+  }
+
+  async function handleSubmit(event, local = false) {
     event?.preventDefault()
-    if (sendMessage(draft, replyLanguage)) {
+    if (approving.current || isProcessing) return
+    let approval
+    if (voiceMode && !local) {
+      if (reviewed !== reviewKey || busy || pendingTranscript || pilot.wait) {
+        setApprovalNotice('Review the current draft and wait for Groq, or use Send locally.')
+        return
+      }
+      approving.current = true
+      try {
+        const { data } = await apiClient.post('/api/v1/voice-approval', {
+          message: draft, language: replyLanguage, synthetic_only: true,
+          session_id: sessionId, revision: saved?.revision,
+        })
+        if (reviewRef.current !== reviewKey || !data.approval) {
+          void apiClient.delete('/api/v1/voice-approval').catch(() => {})
+          return
+        }
+        approval = data.approval
+      } catch {
+        setApprovalNotice('No external request. Check for private details, unsupported wording or a cooldown. Edit or send locally.')
+        return
+      } finally {
+        approving.current = false
+        setReviewed(null)
+      }
+    }
+    if (sendMessage(draft, replyLanguage, undefined, approval)) {
+      clearReview()
       stopSpeech()
       pendingAutoSpeechRef.current = null
       setUndoDraft(null)
@@ -155,6 +204,7 @@ function VoiceAssistant({ language, t, settings }) {
   }
 
   function changeDraft(nextValue) {
+    clearReview()
     setUndoDraft(null)
     edited.current = true
     draftRef.current = nextValue
@@ -167,6 +217,7 @@ function VoiceAssistant({ language, t, settings }) {
   }
 
   function restartConversation() {
+    clearReview()
     if (messages.length && !window.confirm(saved ? progress.keep : progress.clear)) return
     clearConversation()
     clearWorkspace()
@@ -278,8 +329,8 @@ function VoiceAssistant({ language, t, settings }) {
           )}
           <label className="synthetic-consent">
             <input type="checkbox" disabled={busy || isProcessing} checked={syntheticConsent}
-              onChange={event => setSyntheticConsent(event.target.checked)} />
-            {language === 'hi'
+              onChange={event => { clearReview(); setSyntheticConsent(event.target.checked) }} />
+            {pilot.voice ? 'Supervised Groq voice (synthetic test) · ' + pilot.model + ' · Local audio recognition. Only approved fictional text goes to Groq. Keep real details local.' : language === 'hi'
               ? 'केवल इस सत्र में स्वीकृत काल्पनिक संदेश Groq को समझने के लिए भेजें। निजी जानकारी न दें। स्थानीय मोड के लिए हटाएँ।'
               : language === 'hinglish'
                 ? 'Sirf is session ke manzoor kiye gaye kalpanik messages Groq ko samajhne ke liye bhejein. Niji jaankari na dein. Local ke liye tick hataayein.'
@@ -410,6 +461,19 @@ function VoiceAssistant({ language, t, settings }) {
               {t.retryMessage}
             </Button>
           )}
+        </div>
+      )}
+      {voiceMode && (
+        <div className="voice-approval">
+          <label className="synthetic-consent">
+            <input type="checkbox" disabled={!draft.trim() || busy || !!pendingTranscript || isProcessing}
+              checked={reviewed === reviewKey} onChange={event => setReviewed(event.target.checked ? reviewKey : null)} />
+            I reviewed the exact text below. It is fictional, contains no personal data and I approve one Groq request on Send.
+          </label>
+          {pilot.wait > 0 && <p role="status">Groq available in about {pilot.wait}s. Your draft stays here.</p>}
+          <button className="pilot-example send-local" type="button" disabled={busy || isProcessing}
+            onClick={event => handleSubmit(event, true)}>Send locally · confirmations and follow-ups</button>
+          {approvalNotice && <p role="alert">{approvalNotice}</p>}
         </div>
       )}
       <MessageInput

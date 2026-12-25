@@ -43,7 +43,17 @@ class LanguagesResponse(BaseModel):
     description: str
 
 
+class VoiceApproval(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    message: ChatMessage
+    synthetic_only: bool = Field(strict=True)
+    language: LanguageId
+    session_id: UUID | None = None
+    revision: int | None = Field(default=None, ge=1, strict=True)
+
+
 class ChatRequest(BaseModel):
+    approval: str | None = Field(default=None, min_length=40, max_length=64)
     synthetic_consent: bool = Field(default=False, strict=True)
     local_only: bool = Field(default=False, strict=True)
     model_config = ConfigDict(

@@ -69,9 +69,12 @@ export function RecognitionSettings({ language, settings, busy }) {
 
 export function RecognitionReview({ language, voice, pending, display }) {
   const data = voice.details
-  if (!data) return null
+  if (!data) return voice.previousRaw ? <p>Previous raw recognition · {voice.previousRaw}</p> : null
   const t = labels[language]
   return <>
+    <div className="voice-notice">Local · {data.model} · {data.requested} → {data.effective || 'unknown'} · {data.script} {data.fallbackReason}</div>
+    {voice.previousRaw && <p>Previous raw recognition · {voice.previousRaw}</p>}
+    {voice.transcript && <details><summary>Raw local recognition</summary>{voice.transcript}</details>}
     {data.requestedModel && data.requestedModel !== data.model &&
       <div className="voice-notice" role="status">{data.requestedModel} → {data.model}</div>}
     {voice.roman && display !== 'original' && <div className="transcript-reference">

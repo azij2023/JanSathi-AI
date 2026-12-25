@@ -1,0 +1,14 @@
+{
+  "evaluation/step19_9_3/expected.json": "f416e91baa4d4dec80062c7eabe95ac2194aa8d867c39ea87dbc8211a386cc8a",
+  "backend/intelligence/synthetic.json": "b650014eb36af3f7bcb8a602b754c61128d6870fdead20134b7c6453e142816f",
+  "backend/intelligence/citizen.py": "fd0b30bfc8664574482d4e373c89e17f75208201cc644ec8c5c3697f2339eab0",
+  "backend/workflow/hybrid.py": "a57143cd2e34583f1ed0c29ed3124c5488464b48d210fec75766c76bda5e726d",
+  "backend/intelligence/normalization.py": "a9a383625e25a675047341dcd31b08f854d489bc27ab41cfffedbbed2ba247bd",
+  "backend/intelligence/voice_pilot.py": "2628181e53e5df20cb529282f06a314b459476b2fa5555662d8a5b0d2478f4d0",
+  "backend/intelligence/experiment.py": "3de74a28c8cb5471dc8e7f0e6b287d2c66d13a869c8f06a37f4fa3f6d7e9ae7c",
+  "evaluation/step19_10/cases.json": "894c86d04c16bf8f22d7e1a2b6fc5f917acc71cdf1ec78bc02764fadd007df54",
+  "backend/voice/transcription.py": "e067b305aa37816fcfeebdfea142826fe34e723fdde41edb5587ba96018eafc2",
+  "backend/voice/roman.py": "96cf1583996e3a78754ae2de01852df374eb46a1cdcb72f36f985c489ae5bded",
+  "backend/api/routes.py": "670f8246cb34b9c0e95df65cfa2670bb664fd0bd84a7eb6dfe6ea40794863f6d",
+  "backend/api/schemas.py": "76c7458ba1004581d6d65b2db32349a05a8fbc42b48753f6f5c1d498354b3f5b"
+}

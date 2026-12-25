@@ -1,0 +1,805 @@
+{
+  "baseline": "072c7e7b3834c71676aa91372e95f1017c278a47",
+  "model": "openai/gpt-oss-20b",
+  "channel": "Chrome, typed synthetic, developer authored",
+  "independent_reviewers": 0,
+  "auto_retries": 0,
+  "additional_cost_inr": 0,
+  "prior_usage": 8076,
+  "reserved_tokens": 66000,
+  "attempt_limit": 19,
+  "attempts": [
+    {
+      "number": 8,
+      "case": 0,
+      "provider_ms": 1224,
+      "ledger": "configuration",
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_within_output": null,
+      "error": "json_validate_failed",
+      "http": {
+        "status": 400,
+        "limits": {
+          "limit-requests": 100,
+          "limit-tokens": 8000,
+          "remaining-requests": 94,
+          "remaining-tokens": 7025
+        }
+      },
+      "website": [
+        {
+          "ms": 1765,
+          "route": "local_fallback",
+          "reason": "configuration",
+          "question": null,
+          "fields": {},
+          "missing": false,
+          "action": null
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "case": 1,
+      "provider_ms": 1342,
+      "ledger": "ok",
+      "input_tokens": 843,
+      "output_tokens": 434,
+      "reasoning_within_output": 187,
+      "http": {
+        "status": 200,
+        "limits": {
+          "limit-requests": 100,
+          "limit-tokens": 8000,
+          "remaining-requests": 92,
+          "remaining-tokens": 6987
+        }
+      },
+      "intents": [
+        "education",
+        "discover",
+        "next"
+      ],
+      "claims": [
+        {
+          "field": "beneficiary",
+          "exact": true,
+          "subject": "student",
+          "operation": "report",
+          "span_exact": true,
+          "start": 0,
+          "length": 9
+        },
+        {
+          "field": "education_level",
+          "exact": true,
+          "subject": "student",
+          "operation": "report",
+          "span_exact": true,
+          "start": 10,
+          "length": 9
+        },
+        {
+          "field": "previous_exam_level",
+          "exact": true,
+          "subject": "student",
+          "operation": "report",
+          "span_exact": true,
+          "start": 28,
+          "length": 5
+        },
+        {
+          "field": "marks_percentage",
+          "exact": true,
+          "subject": "student",
+          "operation": "report",
+          "span_exact": true,
+          "start": 42,
+          "length": 10
+        },
+        {
+          "field": "income_amount",
+          "exact": true,
+          "subject": "family",
+          "operation": "report",
+          "span_exact": true,
+          "start": 84,
+          "length": 12
+        },
+        {
+          "field": "income_owner",
+          "exact": true,
+          "subject": "family",
+          "operation": "report",
+          "span_exact": true,
+          "start": 63,
+          "length": 6
+        },
+        {
+          "field": "income_period",
+          "exact": true,
+          "subject": "family",
+          "operation": "report",
+          "span_exact": true,
+          "start": 73,
+          "length": 7
+        },
+        {
+          "field": "support",
+          "exact": true,
+          "subject": "student",
+          "operation": "report",
+          "span_exact": true,
+          "start": 101,
+          "length": 19
+        },
+        {
+          "field": "income_certificate",
+          "exact": true,
+          "subject": "family",
+          "operation": "report",
+          "span_exact": true,
+          "start": 122,
+          "length": 22
+        }
+      ],
+      "review": {
+        "beneficiary": "son",
+        "education_level": "Class 11",
+        "previous_exam_level": "Class 10",
+        "marks_percentage": 78,
+        "income_amount": 180000,
+        "income_period": "annual",
+        "income_owner": "family",
+        "support": true,
+        "proof": "missing",
+        "discover": true
+      },
+      "expanded": [],
+      "website": [
+        {
+          "ms": 1759,
+          "route": "groq_hybrid",
+          "reason": null,
+          "question": "semantic_review",
+          "fields": {},
+          "missing": false,
+          "action": null
+        },
+        {
+          "ms": 182,
+          "route": "local_review",
+          "reason": null,
+          "question": "public_domicile",
+          "fields": {
+            "support_requested": "Education expenses",
+            "previous_exam_level": "Class 10",
+            "education_level": "Class 11",
+            "marks_percentage": 78,
+            "income_amount": 180000,
+            "income_period": "annual",
+            "income_owner": "family",
+            "beneficiary": "son"
+          },
+          "missing": false,
+          "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+        },
+        {
+          "ms": 259,
+          "route": "contextual",
+          "reason": null,
+          "question": "public_year",
+          "fields": {
+            "support_requested": "Education expenses",
+            "previous_exam_level": "Class 10",
+            "education_level": "Class 11",
+            "marks_percentage": 78,
+            "income_amount": 180000,
+            "income_period": "annual",
+            "income_owner": "family",
+            "beneficiary": "son"
+          },
+          "missing": false,
+          "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+        },
+        {
+          "ms": 445,
+          "route": "contextual",
+          "reason": null,
+          "question": "public_board",
+          "fields": {
+            "support_requested": "Education expenses",
+            "previous_exam_level": "Class 10",
+            "education_level": "Class 11",
+            "marks_percentage": 78,
+            "income_amount": 180000,
+            "income_period": "annual",
+            "income_owner": "family",
+            "beneficiary": "son"
+          },
+          "missing": false,
+          "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+        },
+        {
+          "ms": 388,
+          "route": "contextual",
+          "reason": null,
+          "question": "public_route",
+          "fields": {
+            "support_requested": "Education expenses",
+            "previous_exam_level": "Class 10",
+            "education_level": "Class 11",
+            "marks_percentage": 78,
+            "income_amount": 180000,
+            "income_period": "annual",
+            "income_owner": "family",
+            "beneficiary": "son"
+          },
+          "missing": true,
+          "action": "Family income certificate · missing. Ask the school scholarship office who issues the required proof and which format it accepts."
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "case": 2,
+      "provider_ms": 1256,
+      "ledger": "ok",
+      "input_tokens": 830,
+      "output_tokens": 723,
+      "reasoning_within_output": 480,
+      "http": {
+        "status": 200,
+        "limits": {
+          "limit-requests": 100,
+          "limit-tokens": 8000,
+          "remaining-requests": 91,
+          "remaining-tokens": 7016
+        }
+      },
+      "intents": [
+        "education",
+        "discover",
+        "document"
+      ],
+      "claims": [
+        {
+          "field": "beneficiary",
+          "exact": true,
+          "subject": "student",
+          "operation": "report",
+          "span_exact": true,
+          "start": 0,
+          "length": 9
+        },
+        {
+          "field": "education_level",
+          "exact": true,
+          "subject": "student",
+          "operation": "report",
+          "span_exact": true,
+          "start": 10,
+          "length": 8
+        },
+        {
+          "field": "previous_exam_level",
+          "exact": true,
+          "subject": "student",
+          "operation": "report",
+          "span_exact": true,
+          "start": 28,
+          "length": 8
+        },
+        {
+          "field": "marks_percentage",
+          "exact": true,
+          "subject": "student",
+          "operation": "report",
+          "span_exact": true,
+          "start": 40,
+          "length": 10
+        },
+        {
+          "field": "income_amount",
+          "exact": true,
+          "subject": "family",
+          "operation": "report",
+          "span_exact": true,
+          "start": 77,
+          "length": 13
+        },
+        {
+          "field": "income_owner",
+          "exact": true,
+          "subject": "family",
+          "operation": "report",
+          "span_exact": true,
+          "start": 56,
+          "length": 13
+        },
+        {
+          "field": "income_period",
+          "exact": true,
+          "subject": "family",
+          "operation": "report",
+          "span_exact": true,
+          "start": 70,
+          "length": 6
+        },
+        {
+          "field": "support",
+          "exact": true,
+          "subject": "student",
+          "operation": "report",
+          "span_exact": true,
+          "start": 95,
+          "length": 24
+        },
+        {
+          "field": "income_certificate",
+          "exact": true,
+          "subject": "family",
+          "operation": "report",
+          "span_exact": true,
+          "start": 120,
+          "length": 26
+        }
+      ],
+      "review": {
+        "beneficiary": "daughter",
+        "education_level": "Class 11",
+        "previous_exam_level": "Class 10",
+        "marks_percentage": 82,
+        "income_amount": 210000,
+        "income_period": "annual",
+        "income_owner": "family",
+        "support": true,
+        "proof": "missing",
+        "discover": true
+      },
+      "expanded": [],
+      "website": [
+        {
+          "ms": 1765,
+          "route": "groq_hybrid",
+          "reason": null,
+          "question": "semantic_review",
+          "fields": {},
+          "missing": false,
+          "action": null
+        },
+        {
+          "ms": 462,
+          "route": "local_review",
+          "reason": null,
+          "question": "public_domicile",
+          "fields": {
+            "support_requested": "Education expenses",
+            "previous_exam_level": "Class 10",
+            "education_level": "Class 11",
+            "marks_percentage": 82,
+            "income_amount": 210000,
+            "income_period": "annual",
+            "income_owner": "family",
+            "beneficiary": "daughter"
+          },
+          "missing": false,
+          "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+        },
+        {
+          "ms": 442,
+          "route": "contextual",
+          "reason": null,
+          "question": "public_year",
+          "fields": {
+            "support_requested": "Education expenses",
+            "previous_exam_level": "Class 10",
+            "education_level": "Class 11",
+            "marks_percentage": 82,
+            "income_amount": 210000,
+            "income_period": "annual",
+            "income_owner": "family",
+            "beneficiary": "daughter"
+          },
+          "missing": false,
+          "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+        },
+        {
+          "ms": 404,
+          "route": "contextual",
+          "reason": null,
+          "question": "public_board",
+          "fields": {
+            "support_requested": "Education expenses",
+            "previous_exam_level": "Class 10",
+            "education_level": "Class 11",
+            "marks_percentage": 82,
+            "income_amount": 210000,
+            "income_period": "annual",
+            "income_owner": "family",
+            "beneficiary": "daughter"
+          },
+          "missing": false,
+          "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+        },
+        {
+          "ms": 423,
+          "route": "contextual",
+          "reason": null,
+          "question": "public_route",
+          "fields": {
+            "support_requested": "Education expenses",
+            "previous_exam_level": "Class 10",
+            "education_level": "Class 11",
+            "marks_percentage": 82,
+            "income_amount": 210000,
+            "income_period": "annual",
+            "income_owner": "family",
+            "beneficiary": "daughter"
+          },
+          "missing": true,
+          "action": "Family income certificate · missing. Ask the school scholarship office who issues the required proof and which format it accepts."
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "case": 3,
+      "provider_ms": 1186,
+      "ledger": "configuration",
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_within_output": null,
+      "error": "json_validate_failed",
+      "http": {
+        "status": 400,
+        "limits": {
+          "limit-requests": 100,
+          "limit-tokens": 8000,
+          "remaining-requests": 90,
+          "remaining-tokens": 6442
+        }
+      },
+      "website": [
+        {
+          "ms": 1734,
+          "route": "local_fallback",
+          "reason": "configuration",
+          "question": null,
+          "fields": {},
+          "missing": false,
+          "action": null
+        }
+      ]
+    }
+  ],
+  "local_baseline": [
+    {
+      "route": "deterministic",
+      "question": null,
+      "fields": {}
+    },
+    {
+      "route": "deterministic",
+      "question": null,
+      "fields": {}
+    },
+    {
+      "route": "deterministic",
+      "question": "education_level",
+      "fields": {
+        "education_level": null,
+        "income_amount": 210000.0,
+        "income_period": "annual",
+        "income_owner": "family",
+        "beneficiary": "daughter"
+      }
+    },
+    {
+      "route": "deterministic",
+      "question": null,
+      "fields": {}
+    },
+    {
+      "route": "deterministic",
+      "question": "education_level",
+      "fields": {
+        "education_level": null,
+        "marks_percentage": 78.0,
+        "income_amount": 180000.0,
+        "income_owner": "family",
+        "beneficiary": "son"
+      }
+    },
+    {
+      "route": "deterministic",
+      "question": "income_amount",
+      "fields": {
+        "education_level": "Class 12",
+        "income_amount": 12000.0,
+        "income_period": "monthly",
+        "income_owner": "family",
+        "beneficiary": "daughter"
+      }
+    },
+    {
+      "route": "contextual",
+      "question": null,
+      "fields": {}
+    },
+    {
+      "route": "deterministic",
+      "question": "beneficiary",
+      "fields": {
+        "beneficiary": null
+      }
+    },
+    {
+      "route": "deterministic",
+      "question": "income_amount",
+      "fields": {
+        "income_amount": 170000.0,
+        "income_owner": "personal"
+      }
+    },
+    {
+      "route": "deterministic",
+      "question": "income_amount",
+      "fields": {
+        "income_amount": null
+      }
+    },
+    {
+      "route": "deterministic",
+      "question": null,
+      "fields": {}
+    },
+    {
+      "route": "deterministic",
+      "question": null,
+      "fields": {}
+    },
+    {
+      "route": "deterministic",
+      "question": null,
+      "fields": {}
+    },
+    {
+      "route": "deterministic",
+      "question": null,
+      "fields": {}
+    },
+    {
+      "route": "deterministic",
+      "question": null,
+      "fields": {}
+    },
+    {
+      "route": "deterministic",
+      "question": "exam_context",
+      "fields": {
+        "previous_exam_level": "Class 10",
+        "education_level": "Class 12",
+        "marks_percentage": 71.0,
+        "beneficiary": "daughter",
+        "completed_education_level": "Class 10"
+      }
+    },
+    {
+      "route": "deterministic",
+      "question": null,
+      "fields": {}
+    }
+  ],
+  "local_revised": [
+    {
+      "route": "deterministic",
+      "question": null,
+      "fields": {}
+    },
+    {
+      "route": "deterministic",
+      "question": null,
+      "fields": {}
+    },
+    {
+      "route": "deterministic",
+      "question": "education_level",
+      "fields": {
+        "education_level": null,
+        "income_amount": 210000.0,
+        "income_period": "annual",
+        "income_owner": "family",
+        "beneficiary": "daughter"
+      }
+    },
+    {
+      "route": "deterministic",
+      "question": null,
+      "fields": {}
+    },
+    {
+      "route": "deterministic",
+      "question": "education_level",
+      "fields": {
+        "education_level": null,
+        "marks_percentage": 78.0,
+        "income_amount": 180000.0,
+        "income_owner": "family",
+        "beneficiary": "son"
+      }
+    },
+    {
+      "route": "deterministic",
+      "question": "income_amount",
+      "fields": {
+        "education_level": "Class 12",
+        "income_amount": 12000.0,
+        "income_period": "monthly",
+        "income_owner": "family",
+        "beneficiary": "daughter"
+      }
+    },
+    {
+      "route": "contextual",
+      "question": null,
+      "fields": {}
+    },
+    {
+      "route": "deterministic",
+      "question": "beneficiary",
+      "fields": {
+        "beneficiary": null
+      }
+    },
+    {
+      "route": "deterministic",
+      "question": "income_amount",
+      "fields": {
+        "income_amount": 170000.0,
+        "income_owner": "personal"
+      }
+    },
+    {
+      "route": "deterministic",
+      "question": "income_amount",
+      "fields": {
+        "income_amount": null
+      }
+    },
+    {
+      "route": "deterministic",
+      "question": null,
+      "fields": {}
+    },
+    {
+      "route": "deterministic",
+      "question": null,
+      "fields": {}
+    },
+    {
+      "route": "deterministic",
+      "question": null,
+      "fields": {}
+    },
+    {
+      "route": "deterministic",
+      "question": null,
+      "fields": {}
+    },
+    {
+      "route": "deterministic",
+      "question": null,
+      "fields": {}
+    },
+    {
+      "route": "deterministic",
+      "question": "exam_context",
+      "fields": {
+        "previous_exam_level": "Class 10",
+        "education_level": "Class 12",
+        "marks_percentage": 71.0,
+        "beneficiary": "daughter",
+        "completed_education_level": "Class 10"
+      }
+    },
+    {
+      "route": "deterministic",
+      "question": null,
+      "fields": {}
+    }
+  ],
+  "mock": [
+    {
+      "case": 0,
+      "review": "semantic_review",
+      "confirmed": {
+        "support_requested": "Education expenses",
+        "previous_exam_level": "Class 10",
+        "education_level": "Class 11",
+        "marks_percentage": 78,
+        "income_amount": 180000,
+        "income_period": "annual",
+        "income_owner": "family",
+        "beneficiary": "son"
+      },
+      "expansions": [
+        [
+          "school costs",
+          "need help with school costs"
+        ]
+      ],
+      "reason": null
+    },
+    {
+      "case": 1,
+      "review": "semantic_review",
+      "confirmed": {
+        "support_requested": "Education expenses",
+        "previous_exam_level": "Class 10",
+        "education_level": "Class 11",
+        "marks_percentage": 78,
+        "income_amount": 180000,
+        "income_period": "annual",
+        "income_owner": "family",
+        "beneficiary": "son"
+      },
+      "expansions": [],
+      "reason": null
+    },
+    {
+      "case": 2,
+      "review": "semantic_review",
+      "confirmed": {
+        "support_requested": "Education expenses",
+        "previous_exam_level": "Class 10",
+        "education_level": "Class 11",
+        "marks_percentage": 82,
+        "income_amount": 210000,
+        "income_period": "annual",
+        "income_owner": "family",
+        "beneficiary": "daughter"
+      },
+      "expansions": [
+        [
+          "missing",
+          "income certificate missing"
+        ]
+      ],
+      "reason": null
+    },
+    {
+      "case": 3,
+      "review": "semantic_review",
+      "confirmed": {
+        "support_requested": "Education expenses",
+        "previous_exam_level": "Class 10",
+        "education_level": "Class 11",
+        "marks_percentage": 81,
+        "income_amount": 195000,
+        "income_period": "annual",
+        "income_owner": "family",
+        "beneficiary": "daughter"
+      },
+      "expansions": [],
+      "reason": null
+    },
+    {
+      "case": 4,
+      "review": "semantic_review",
+      "confirmed": {
+        "support_requested": "Education expenses",
+        "previous_exam_level": "Class 10",
+        "education_level": "Class 11",
+        "marks_percentage": 78,
+        "income_amount": 180000,
+        "income_period": "annual",
+        "income_owner": "family",
+        "beneficiary": "son"
+      },
+      "expansions": [],
+      "reason": null
+    }
+  ]
+}

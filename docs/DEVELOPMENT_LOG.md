@@ -680,3 +680,7 @@ Closed the legacy HTTP inference branch. Tested the original Hinglish case throu
 ## Step 19.9.3 · Supervised transfer trial
 
 Three frozen live paragraphs matched all profile values. Incomplete evidence rejected English and Hinglish safely. Hindi reached confirmation and school guidance. Seven cumulative reservations used, one reserved for the owner. Added a browser-bound pilot launcher, status, consent and an editable approved example. [Results](step19-9-3/README.md) · [Manual workflow](step19-9-3/manual.md).
+
+## Step 19.10 · Supervised voice and reviewed synthetic drafts
+
+Forced Hindi Whisper fallback for Hinglish, enabled the cached Indic route at startup and retained raw recognition alongside retry results. Added expiring owner approval and bounded same-clause evidence checks. The fixed clip stream remains incomplete. The assisted rerun confirmed eight facts. Two of four typed Groq inputs completed, with both English outputs rejected by the provider. Eleven cumulative reservations remain recorded and eight are available for the owner at launch. [Evidence](step19-10/README.md) · [Failures and limits](step19-10/ledger.md) · [Manual trial](step19-10/manual.md).

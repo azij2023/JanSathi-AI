@@ -108,7 +108,7 @@ export function ChatProvider({ children, demo = null }) {
     }
   }, [demo])
 
-  const runRequest = useCallback(async ({ message, language, citizenMessageId, selection }) => {
+  const runRequest = useCallback(async ({ message, language, citizenMessageId, selection, approval }) => {
     const generation = generationRef.current
     const controller = new AbortController()
     controllerRef.current = controller
@@ -121,7 +121,8 @@ export function ChatProvider({ children, demo = null }) {
       const response = await (demo?.send ?? sendChatMessage)({
         message,
         language,
-        syntheticConsent: !demo && hybridAvailable && syntheticConsent && !selection,
+        approval,
+        syntheticConsent: !demo && hybridAvailable && syntheticConsent && !selection && (!pilot?.voice || !!approval),
         session_id: sessionId,
         revision: saved?.revision,
         selection,
@@ -172,9 +173,9 @@ export function ChatProvider({ children, demo = null }) {
         controllerRef.current = null
       }
     }
-  }, [sessionId, saved, clearActive, demo, hybridAvailable, syntheticConsent, checkPilot])
+  }, [sessionId, saved, clearActive, demo, hybridAvailable, pilot, syntheticConsent, checkPilot])
 
-  const sendMessage = useCallback((message, language, selection) => {
+  const sendMessage = useCallback((message, language, selection, approval) => {
     if (processingRef.current) return false
     if (typeof message !== 'string' || !message.trim()) {
       setErrorCode('empty')
@@ -193,7 +194,7 @@ export function ChatProvider({ children, demo = null }) {
       delivery: 'pending',
     }])
     setRetryDraft({ id: citizenMessageId, message, language, selection })
-    void runRequest({ message, language, citizenMessageId, selection })
+    void runRequest({ message, language, citizenMessageId, selection, approval })
     return true
   }, [runRequest])
 
@@ -259,6 +260,12 @@ export function ChatProvider({ children, demo = null }) {
     }
   }, [sessionId, saved, demo])
 
+  useEffect(() => {
+    if (!pilot?.wait) return
+    const timer = setInterval(checkPilot, 2000)
+    return () => clearInterval(timer)
+  }, [pilot?.wait, checkPilot])
+
   const clearError = useCallback(() => setErrorCode(null), [])
   const value = useMemo(() => ({
     pilot, hybridAvailable, syntheticConsent, setSyntheticConsent,
@@ -267,7 +274,7 @@ export function ChatProvider({ children, demo = null }) {
     sessionId,
     isProcessing,
     errorCode,
-    canRetry: Boolean(retryDraft),
+    canRetry: !pilot?.voice && Boolean(retryDraft),
     sendMessage,
     retryMessage,
     restartConversation,

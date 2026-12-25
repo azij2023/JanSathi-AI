@@ -44,6 +44,9 @@ def _render(match):
 
 
 def roman_hindi(text: str) -> str | None:
+    from .quality import scripts_in
+    if scripts_in(text) & {"Arabic", "other"}:
+        return None
     if not re.search(r"[\u0904-\u0939\u0958-\u095f]", text):
         return None
     def render(match):

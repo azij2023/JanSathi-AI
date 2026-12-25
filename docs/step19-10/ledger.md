@@ -1,0 +1,23 @@
+# Failure ledger, budget and privacy
+
+## Account and attempts
+
+The owner confirmed Free, openai/gpt-oss-20b, 10 RPM, 100 RPD, 8,000 TPM and 200,000 TPD. Existing backend credential present. Authenticated model metadata was active and the existing ledger scope matched. The last response reported 90 daily requests and 6,442 minute tokens remaining. These are snapshots. [Groq limits](https://console.groq.com/docs/rate-limits), [billing](https://console.groq.com/docs/billing-faqs) and [structured output support](https://console.groq.com/docs/structured-outputs) do not independently verify organization billing history or daily token balance.
+
+The previous manual call was unused. Starting count 7 with 42,000 reserved and 8,076 tokens measured. Ceiling min(20, 7 + 12) = 19 calls, 114,000 reserved. Development stopped at 11 calls including two HTTP 400 failures, 66,000 reserved. Eight calls and 48,000 reservation tokens remained for the owner at launch. New measurable usage 1,673 input and 1,157 output including 667 reasoning tokens. At least 10,906 tokens measured cumulatively. Neither 400 reported usage. No automatic retries or alternate tiers, keys, accounts or models. Added spend ₹0 under the confirmed plan.
+
+Both English responses were HTTP 400 json_validate_failed. The original generic classifier recorded configuration and paused. The first pause was surfaced to the operator before continuation. After the instruction to continue, each verified invalid-output failure received an append-only review linked to the same attempt and timestamp. The original statuses, counts and full reservations remain. See [8](../../evaluation/step19_10/attempt8.json) and [11](../../evaluation/step19_10/attempt11.json). Neither case was retried. No English success is inferred from the mocked fixtures. The pinned SDK uses body for the error envelope. The final classifier recognizes this specific 400 there and keeps other configuration errors closed. No raw provider messages were saved.
+
+The unchanged 61-second cooldown is enforced at atomic reservation. The browser shows remaining wait and lets the user keep editing or continue locally. Dispatch timeout 20 s, 1,024 output-token maximum. Unknown configuration, different scope, unfinished request, tier mismatch, authentication or rate-limit failure, and exhaustion stay blocked. Do not remove or edit the ledger.
+
+## Boundaries
+
+The manual pilot uses a fresh browser owner and database, private loopback backend, explicit development flags and ordinary Chrome permission handling. The one-time proof is created on Send after attestation and bound to the exact UTF-8 draft digest, browser owner, case, revision and language. It expires after 90 seconds. Issuance replaces the previous proof. A lock protects consumption before dispatch. Alternate browsers, changed bytes, missing consent, replay and stale revisions fail. Local chat, reset, deletion, resume, save or process restart clears pending authority. No passing session IDs, files, recordings, names, prior values or transcript history to Groq. Only fictional text is authorized. Unknown terms, script, number shapes and identifiers may block a draft. Screening is conservative but imperfect. Use local mode for real information.
+
+## Other failures retained
+
+* The initial UI probe timed out before inference because the development frontend served an intermediate component. Reloading the complete component restored the attestation control. The ledger stayed at seven.
+* Both sequential audio evaluations returned exit 2. The first responsive attempt timed out waiting for the second English confirmation. A separate run completed. Spontaneous voice and end-to-end voice with live Groq remain unverified.
+* The first save/restore browser check timed out on the delete dialog. The unchanged rerun passed. The old SQLite synthetic generator required competition mode. Running it in public mode correctly rejected incompatible state.
+* First full backend run 1,112 passed and one obsolete automatic-Hinglish expectation failed. Explicit Auto retained that check. New Hinglish assertions require Hindi routing and no detection score. Earlier evidence-rejection tests passed on the original code. Revised tests require a valid proposal with zero writes until consent, and additional controls reject unsupported clauses.
+* The original 19.9.3 freeze files remain immutable. Use that historical checkout to reproduce its exact runtime. The old launcher is no longer authorized to spend calls. Initial and scored runtime manifests preserve trial hashes. The final manual manifest includes later privacy, diagnostic and negative-question guards. There was no prompt tuning between scored inputs.

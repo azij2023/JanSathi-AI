@@ -10,7 +10,7 @@ from typing import Literal
 from groq import APITimeoutError
 from pydantic import BaseModel, ConfigDict, Field
 
-from . import experiment as gate, llm
+from . import experiment as gate, llm, voice_pilot
 from .normalization import find_numeric_mentions
 
 requested = ContextVar("synthetic_consent", default=False)
@@ -49,8 +49,9 @@ subject family. support = education for study assistance. income_certificate = m
 if they do NOT have it, else available or expired. Absence is report, not negated.
 Subject student for all non-income fields. Use family or speaker for the certificate.
 span MUST be copied verbatim, case sensitive, no translation, no added punctuation.
-Include units for marks and income, study and help for support, document and polarity for
-certificate. Keep spans short. A scholarship search has intent discover. Use correct for
+Quote complete clauses including units for marks and income. For support quote both the
+request for help AND its school purpose. Quote income certificate AND polarity together.
+Include all applicable intents (education, document, discover, next). Keep spans verbatim. A scholarship search has intent discover. Use correct for
 replacement income components. Mark hypothetical, conditional, negated, approximate and
 non-INR amounts as non-reports. Never use questions as answers.
 Use numeric_readings for digit conversions of matching spans only. They do not establish
@@ -88,7 +89,7 @@ async def _send(args):
 
 
 async def interpret(t):
-    if t.current_message not in gate.ALLOWED:
+    if not voice_pilot.permits(t.current_message):
         raise gate.Blocked("synthetic_only")
     try:
         args = parameters(t)
@@ -106,6 +107,12 @@ async def interpret(t):
             return None, result
         except Exception as exc:
             code = getattr(exc, "status_code", 0)
+            # The pinned SDK stores the parsed error on body, not necessarily code.
+            body = getattr(exc, "body", None)
+            error = body.get("error", body) if isinstance(body, dict) else {}
+            if code == 400 and isinstance(error, dict) and error.get("code") == "json_validate_failed":
+                result = "invalid"
+                return None, result
             result = {429: "rate_limit", 401: "auth", 403: "auth"}.get(
                 code, "provider_error" if code in (500, 502, 503, 504) else "configuration")
             return None, result

@@ -2,6 +2,12 @@
 
 **EY Techathon 7.0 — Problem Statement 1: AI for Every Citizen**
 
+## Step 19.10 · Supervised natural Hindi and Hinglish voice
+
+[Owner voice trial](docs/step19-10/manual.md) · [Results](docs/step19-10/README.md) · [Local startup and tests](docs/step19-10/reproduce.md) · [Safety and cost](docs/step19-10/ledger.md)
+
+The ordinary site stays local. The private pilot supports an operator's own fictional wording with explicit one-time review, restricted vocabulary and local speech recognition. On five cached clips, the revised route produced Devanagari instead of Arabic script. Voice-only completion remains 0/1. Two of four live typed developer inputs reached confirmed reports. The real microphone trial is pending. Use the Step 19.10 launcher for this milestone.
+
 ## Step 19.9.3 · Supervised synthetic pilot
 
 The ordinary site stays local. [Manual Chrome pilot](docs/step19-9-3/manual.md) · [Trial evidence and limits](docs/step19-9-3/README.md). Three developer paragraphs produced 24/24 raw profile values with local numeric assistance. Only the Hindi proposal passed the complete evidence checks. One owner call remained at handoff. Use fictional text only.

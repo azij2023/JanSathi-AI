@@ -7,7 +7,7 @@ export const microphoneConstraints = {
 
 // Match the response to the recording that started this request.
 export function matchesRecording(data, language, retry) {
-  const mixedHindi = language === 'hinglish' && ['indic_multi_rnnt', 'indic_hi'].includes(data?.model)
+  const mixedHindi = language === 'hinglish' && (data?.detected_language === null || ['indic_multi_rnnt', 'indic_hi'].includes(data?.model))
   const forced = language === 'hi' || language === 'en' || mixedHindi
   return data?.requested_language === language && data.task === 'transcribe'
     && data.hindi_retry === retry && (!retry || language === 'hi')

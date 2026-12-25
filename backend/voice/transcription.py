@@ -118,7 +118,7 @@ def _transcribe_sync(audio: DecodedAudio, requested_language: str, hindi_retry: 
             model = _get_model("small", manual_retry=True)
         else:
             model = _get_model(size) if size else _get_model()
-        language_hint = requested_language if requested_language in {"hi", "en"} else None
+        language_hint = {"hinglish": "hi", "hi": "hi", "en": "en"}.get(requested_language)
         # A different model uses its measured Hindi baseline. A same-model retry
         # changes decoding only. Never pass reference text or expected values.
         retry_options = {}
@@ -150,7 +150,7 @@ def _transcribe_sync(audio: DecodedAudio, requested_language: str, hindi_retry: 
         # Forced decoding returns the supplied code and 1.0 without language detection.
         detected = effective if language_hint is None and transcript else None
         probability = getattr(info, "language_probability", None) if detected else None
-        script, reasons = assess_output(transcript, effective, probability, segments)
+        script, reasons = assess_output(transcript, "hinglish" if requested_language == "hinglish" else effective, probability, segments)
         outcome, warnings = signal_status(audio.signal, retained, transcript)
         return TranscriptionResult(
             transcript=transcript,
@@ -184,8 +184,12 @@ def _indian_draft(audio: DecodedAudio, language: str) -> TranscriptionResult:
     for name in (preferred, "indic_hi"):
         try:
             result = PROVIDERS[name].recognize(audio, "hi")
+            reasons = result.review_reasons
+            if language == "hinglish" and result.output_script == "Latin":
+                reasons = tuple(r for r in reasons if r != "unexpected_script")
             return replace(result, requested_language=language, requested_model=preferred,
-                           fallback_reason=reason, hindi_retry_model="small" if small_retry_enabled() else None)
+                           review_reasons=reasons, fallback_reason=reason,
+                           hindi_retry_model="small" if small_retry_enabled() else None)
         except TimeoutError:
             raise TranscriptionServiceError("timeout") from None
         except (MemoryError, TranscriptionServiceError) as exc:

@@ -3,7 +3,8 @@
 import asyncio
 import os
 from contextvars import ContextVar
-from backend.intelligence import citizen, experiment
+from backend.intelligence import citizen, experiment, voice_pilot
+from backend.api.schemas import VoiceApproval
 from backend.knowledge.public_scholarships import available as public_catalog
 from backend.workflow.scholarships import guidance as scholarship_guidance
 from datetime import datetime, timezone
@@ -99,9 +100,31 @@ def intelligence(http: Request, response: Response):
     if experiment.configured() and not _pilot_owner(_owner(http, response)):
         return {"enabled": False}
     status = experiment.status()
-    if status["enabled"]:
+    if status["enabled"] and voice_pilot.enabled():
+        status.update(voice=True, wait=experiment.remaining_wait())
+    elif status["enabled"]:
         status["example"] = experiment.EXAMPLE
     return status
+
+
+@router.post("/api/v1/voice-approval")
+def approve_voice(req: VoiceApproval, http: Request, response: Response):
+    owner = _owner(http, response)
+    if not _pilot_owner(owner) or not voice_pilot.enabled() or not req.synthetic_only:
+        voice_pilot.revoke(owner)
+        raise HTTPException(403, "Owner review required")
+    if not experiment.status()["enabled"] or experiment.remaining_wait():
+        voice_pilot.revoke(owner)
+        raise HTTPException(409, "Wait or continue locally")
+    token = voice_pilot.issue(owner, req)
+    if not token:
+        raise HTTPException(422, "Outside the synthetic pilot vocabulary. Use local mode.")
+    return {"approval": token}
+
+
+@router.delete("/api/v1/voice-approval", status_code=204)
+def revoke_voice(http: Request, response: Response):
+    voice_pilot.revoke(_owner(http, response))
 
 
 @router.get("/api/v1/citizen-context")
@@ -115,7 +138,9 @@ def citizen_context(response: Response):
 @router.post("/api/v1/chat/reset", status_code=204)
 async def reset_chat(http: Request, response: Response, session_id: UUID | None = Body(None, embed=True),
                      revision: int | None = Body(None, embed=True, ge=1)):
-    await workflow.reset(_owner(http, response), session_id, revision)
+    owner = _owner(http, response)
+    voice_pilot.revoke(owner)
+    await workflow.reset(owner, session_id, revision)
 
 
 @router.get("/api/v1/sessions")
@@ -143,6 +168,7 @@ async def save_progress(session_id: UUID, request: Consent, http: Request, respo
     if not request.consent:
         raise HTTPException(422, "Explicit consent is required.")
     store = _store()
+    voice_pilot.revoke(owner)
     saved = await workflow.save_progress(owner, session_id, consent=request.consent)
     if "authorization" not in http.headers:
         _cookie(http, response, http.cookies["jansathi_owner"], store.days * 86400)
@@ -152,13 +178,17 @@ async def save_progress(session_id: UUID, request: Consent, http: Request, respo
 @router.post("/api/v1/sessions/{session_id}/resume", response_model=ResumeInfo)
 async def resume_progress(session_id: UUID, http: Request, response: Response):
     _store()
-    return await workflow.resume(_owner(http, response), session_id)
+    owner = _owner(http, response)
+    voice_pilot.revoke(owner)
+    return await workflow.resume(owner, session_id)
 
 
 @router.delete("/api/v1/sessions/{session_id}", status_code=204)
 async def delete_progress(session_id: UUID, http: Request, response: Response):
     _store()
-    await workflow.delete_saved(_owner(http, response), session_id)
+    owner = _owner(http, response)
+    voice_pilot.revoke(owner)
+    await workflow.delete_saved(owner, session_id)
 
 
 @router.get(
@@ -264,6 +294,15 @@ async def chat(request: ChatRequest, http: Request, response: Response) -> ChatR
     opted_in = request.synthetic_consent and not request.local_only and not request.selection
     if opted_in and experiment.configured() and not _pilot_owner(owner):
         raise HTTPException(403, "Use the supervised pilot window.")
+    reviewed = opted_in and voice_pilot.enabled()
+    if reviewed:
+        if not voice_pilot.consume(owner, request):
+            raise HTTPException(409, "Review the current synthetic draft again.")
+    else:
+        voice_pilot.revoke(owner)
+        if request.approval:
+            raise HTTPException(409, "Approval no longer active.")
+    proof = voice_pilot.approved.set(voice_pilot.digest(request.message) if reviewed else None)
     consent = citizen.requested.set(opted_in)
     token = _local_only.set(request.local_only or request.synthetic_consent)
     try:
@@ -279,6 +318,7 @@ async def chat(request: ChatRequest, http: Request, response: Response) -> ChatR
         status_code, detail = _safe_ai_error(request.language, error.kind)
         raise HTTPException(status_code=status_code, detail=detail) from None
     finally:
+        voice_pilot.approved.reset(proof)
         citizen.requested.reset(consent)
         _local_only.reset(token)
     return ChatResponse(
