@@ -8,7 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, AwareDatetime
 
 from backend.workflow.suggestions import Expected
 from backend.knowledge.public_scholarships import Guidance
-from backend.workflow.state import IncomeDraft, Language, Session
+from backend.workflow.state import IncomeDraft, Language, Review, Session
 
 WORKFLOW_VERSION = 1
 
@@ -73,6 +73,7 @@ class Context(Record):
     public_inquiry: str = Field(default="", pattern=r"^(?:20\d{2}-\d{2}|ambiguous)?$")
     public_ends: dict[str, str] = {}
     public_validity: dict[str, Literal["future", "today", "expired", "valid", "not_expired"]] = {}
+    review: Review | None = None
     income_draft: IncomeDraft | None = None
     certificate_stage: Literal["", "name", "income", "missing_income", "status"] = ""
     public_document: str = Field(default="", max_length=50)

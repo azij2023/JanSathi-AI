@@ -2,6 +2,12 @@
 
 **EY Techathon 7.0 — Problem Statement 1: AI for Every Citizen**
 
+## Step 19.9.2 · Multilingual citizen review
+
+**Supervised testing. Local processing by default.** The original site can use a separately authorized Groq experiment for reviewed synthetic text. It checks proposed facts against message evidence and asks for confirmation before changing the report. The six controlled profiles passed offline. Real Groq accuracy is unverified because the account plan and limits were unavailable. A configured key alone cannot activate the experiment.
+
+[Results and limitations](docs/step19-9-2/README.md) · [Safe setup and opt-in](docs/step19-9-2/reproduce.md) · [Architecture](docs/step19-9-2/architecture.md)
+
 ## Step 19.9.1 · Spoken family income
 
 When the public site hears an unclear income word, it can ask the citizen to confirm an amount, owner and period together. An interrupted profile can retain school results, education support and a separate proof question. The five synthetic utterances still need follow-up answers. **Supervised testing only.** [Evidence, remaining failures and reproduction](docs/step19-9-1/README.md).
@@ -62,7 +68,7 @@ Install dependencies into that environment:
 
 The local `.env` file is ignored by Git. Copy values from `backend/.env.example` when configuring local settings; do not commit credentials. Whisper weights are not included or downloaded by dependency installation.
 
-To enable Groq locally, copy `backend/.env.example` to `backend/.env`, then set `GROQ_API_KEY` and optionally `GROQ_MODEL`. The default model is `openai/gpt-oss-20b`; the default request timeout is 20 seconds and the configurable completion budget is 1,024 tokens with low reasoning effort. Keep the key only in the backend environment file—never in a `VITE_*` variable or frontend code. Without a key, the backend still uses deterministic extraction and safe local response templates; responses are labelled non-live.
+Store an existing Groq credential only in the backend environment. Never put it in frontend code or a VITE variable. See the [synthetic experiment instructions](docs/step19-9-2/reproduce.md) for all required gates.
 
 ## Development progress
 
@@ -95,7 +101,8 @@ Interactive Swagger UI: <http://127.0.0.1:8000/docs>
 | GET | `/` | Application name, version, running status, and documentation path |
 | GET | `/health` | Local availability, version, and UTC timestamp; no external checks |
 | GET | `/api/v1/languages` | Hindi (`hi`), English (`en`), and Hinglish (`hinglish`) choices and language metadata |
-| POST | `/api/v1/chat` | Structured multilingual response when Groq is configured; labelled mock mode otherwise; no approved service recommendations |
+| POST | `/api/v1/chat` | Local conversation or separately authorized synthetic interpretation, with per-turn attribution |
+| GET | `/api/v1/citizen-intelligence` | Synthetic experiment availability and, when enabled, model and remaining attempt allowance |
 | POST | `/api/v1/transcribe` | Locally transcribes a short uploaded recording using Faster-Whisper; does not call Groq |
 
 Example chat request:
@@ -130,7 +137,7 @@ Illustrative deterministic response when no Groq key is configured (the session 
 
 ## Current limitations
 
-- Groq is used only to classify ambiguous intent when a backend key is configured. It does not extract citizen facts or generate responses in the current design. Step 7.5 rechecked previous schema failures with a larger completion budget, but that remains a small preliminary benchmark.
+- Earlier versions used a classifier for ambiguous intent. The current public experiment uses a separate strict claim contract and local response rendering.
 - Local speech uses Whisper Base or Small on CPU INT8 and optional development IndicConformer on CPU FP32. Real-world Hindi/Hinglish accuracy, real microphones, background noise, accents, and browser/codec combinations need further testing. Text-to-speech uses browser/device voices, whose language coverage, pronunciation, availability, and local-versus-remote behavior vary by platform.
 - Temporary conversations expire after inactivity (default 30 minutes). Explicitly saved progress uses SQLite with a fixed seven-day default lifetime.
 - No official eligibility decision or live government integration is provided. Live inference has not been validated against a real Groq request in this development step.
@@ -211,7 +218,7 @@ npm run lint
 
 ### Current frontend functionality and limitations
 
-- Chat uses the FastAPI `/api/v1/chat` endpoint. The backend returns a structured Groq response when configured or a clearly labelled mock response without a key. The assistant supports Enter-to-send, Shift+Enter for a newline, a 2000-character limit, empty-message validation, request loading, retry, and confirmed restart.
+- Chat uses the FastAPI `/api/v1/chat` endpoint. Processing labels describe the latest individual response. The assistant supports Enter-to-send, Shift+Enter for a newline, a 2000-character limit, validation, loading, retry and confirmed restart.
 - Chat messages stay in memory. Saved applications can be resumed from structured progress using the same authorized browser profile.
 - The microphone asks for permission only after a click, records up to 30 seconds, and sends the audio to local Faster-Whisper. The returned transcript is editable and is not sent to chat automatically. Existing typed drafts are not overwritten without an explicit choice.
 - Assistant responses can be replayed with the speaker button. Automatic speech is off until the citizen enables it. Voice controls include pause, resume, stop, speed, volume, and voice selection; playback stops when recording begins, the conversation restarts, the language changes, or the citizen navigates away.

@@ -7,6 +7,8 @@ function newMessageId() {
 }
 
 export function ChatProvider({ children, demo = null }) {
+  const [hybridAvailable, setHybridAvailable] = useState(false)
+  const [syntheticConsent, setSyntheticConsent] = useState(false)
   const [journey, setJourney] = useState(null)
   const [workspaceKey, setWorkspaceKey] = useState(0)
   const [saved, setSaved] = useState(null)
@@ -21,6 +23,7 @@ export function ChatProvider({ children, demo = null }) {
   const processingRef = useRef(false)
 
   const clearActive = useCallback((reason = null) => {
+    setSyntheticConsent(false)
     generationRef.current += 1
     setWorkspaceKey(generationRef.current)
     controllerRef.current?.abort()
@@ -51,6 +54,9 @@ export function ChatProvider({ children, demo = null }) {
         // Report export and storage also verify scope on each request.
       }
     }
+    apiClient.get('/api/v1/citizen-intelligence').then(({ data }) => {
+      if (active) setHybridAvailable(data.enabled === true)
+    }).catch(() => { if (active) setHybridAvailable(false) })
     checkScope()
     window.addEventListener('focus', checkScope)
     window.addEventListener('pageshow', checkScope)
@@ -102,6 +108,7 @@ export function ChatProvider({ children, demo = null }) {
       const response = await (demo?.send ?? sendChatMessage)({
         message,
         language,
+        syntheticConsent: !demo && hybridAvailable && syntheticConsent && !selection,
         session_id: sessionId,
         revision: saved?.revision,
         selection,
@@ -123,6 +130,8 @@ export function ChatProvider({ children, demo = null }) {
           scholarship: response.public_scholarship,
           expected: response.expected_answer,
           isMock: response.is_mock,
+          reason: response.processing_reason,
+          model: response.processing_model,
           route: response.journey?.processing_route ?? response.processing_route,
           prepared: !demo && selection?.value === 'summary',
           language: response.language,
@@ -149,7 +158,7 @@ export function ChatProvider({ children, demo = null }) {
         controllerRef.current = null
       }
     }
-  }, [sessionId, saved, clearActive, demo])
+  }, [sessionId, saved, clearActive, demo, hybridAvailable, syntheticConsent])
 
   const sendMessage = useCallback((message, language, selection) => {
     if (processingRef.current) return false
@@ -216,6 +225,7 @@ export function ChatProvider({ children, demo = null }) {
       } else {
         setErrorCode(null)
         setRetryDraft(null)
+        setSyntheticConsent(false)
         setSessionId(result?.session_id ?? null)
         setMessages(action === 'resume' ? [{
           id: newMessageId(), role: 'assistant', language: result.preferred_language,
@@ -237,6 +247,7 @@ export function ChatProvider({ children, demo = null }) {
 
   const clearError = useCallback(() => setErrorCode(null), [])
   const value = useMemo(() => ({
+    hybridAvailable, syntheticConsent, setSyntheticConsent,
     messages, demo, journey,
     saved, progressBusy, changeProgress, workspaceKey,
     sessionId,
@@ -247,7 +258,7 @@ export function ChatProvider({ children, demo = null }) {
     retryMessage,
     restartConversation,
     clearError,
-  }), [messages, demo, journey, workspaceKey, saved, progressBusy, changeProgress, sessionId, isProcessing, errorCode, retryDraft, sendMessage, retryMessage, restartConversation, clearError])
+  }), [hybridAvailable, syntheticConsent, messages, demo, journey, workspaceKey, saved, progressBusy, changeProgress, sessionId, isProcessing, errorCode, retryDraft, sendMessage, retryMessage, restartConversation, clearError])
 
   return <ChatContext.Provider value={value}>{children}</ChatContext.Provider>
 }

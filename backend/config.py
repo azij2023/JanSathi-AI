@@ -81,3 +81,11 @@ WHISPER_MAX_FILE_BYTES = int(WHISPER_MAX_FILE_MB * 1024 * 1024)
 WHISPER_CPU_THREADS = min(_positive_int("WHISPER_CPU_THREADS", 4), os.cpu_count() or 4)
 WHISPER_MAX_CONCURRENT = _positive_int("WHISPER_MAX_CONCURRENT", 1)
 WHISPER_TIMEOUT_SECONDS = _positive_float("WHISPER_TIMEOUT_SECONDS", 90.0)
+
+# Explicit development experiment. Invalid or absent limits disable dispatch.
+CITIZEN_INTELLIGENCE_MODE = os.getenv("CITIZEN_INTELLIGENCE_MODE", "local")
+GROQ_FREE_VERIFIED = os.getenv("GROQ_FREE_VERIFIED", "") == "yes"
+GROQ_FREE_ATTEMPTS = _positive_int("GROQ_FREE_ATTEMPTS", 0)
+GROQ_FREE_TOKENS = _positive_int("GROQ_FREE_TOKENS", 0)
+GROQ_FREE_RPM = _positive_int("GROQ_FREE_RPM", 0)
+GROQ_FREE_TPM = _positive_int("GROQ_FREE_TPM", 0)

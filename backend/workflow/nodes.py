@@ -65,6 +65,13 @@ def initialize(t: Turn):
         t.assistant_response = local(t, "I cannot share private information.", "मैं निजी जानकारी साझा नहीं कर सकता।",
                                      "Private information share nahi kar sakta.")
         return "finalize"
+    from backend.intelligence.citizen import requested
+    if (t.review or requested.get()) and not t.development and scholarships.catalog.enabled():
+        return "interpret"
+    return local_dispatch(t)
+
+
+def local_dispatch(t):
     if route := scholarships.handle(t):
         return route
     if route := preparation.handle(t):

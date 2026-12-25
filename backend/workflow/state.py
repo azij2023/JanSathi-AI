@@ -19,6 +19,19 @@ class IncomeDraft(BaseModel):
     period: Literal["annual", "monthly"] | None = None
 
 
+class Review(BaseModel):
+    beneficiary: Literal["son", "daughter"] | None = None
+    education_level: Literal["Class 11", "Class 12"] | None = None
+    previous_exam_level: Literal["Class 10", "Class 11"] | None = None
+    marks_percentage: int | None = Field(default=None, ge=0, le=100)
+    income_amount: int | None = Field(default=None, ge=0, lt=1000000000)
+    income_period: Literal["monthly", "annual"] | None = None
+    income_owner: Literal["personal", "family"] | None = None
+    support: bool = False
+    proof: Literal["missing", "available", "expired", "unknown"] | None = None
+    discover: bool = False
+
+
 class Session(BaseModel):
     session_id: UUID
     turn_id: int = Field(default=0, ge=0)
@@ -64,6 +77,7 @@ class Session(BaseModel):
     public_inquiry: str = Field(default="", pattern=r"^(?:20\d{2}-\d{2}|ambiguous)?$")
     public_ends: dict[str, str] = {}
     public_validity: dict[str, Literal["future", "today", "expired", "valid", "not_expired"]] = {}
+    review: Review | None = None
     income_draft: IncomeDraft | None = None
     certificate_stage: Literal["", "name", "income", "missing_income", "status"] = ""
     public_document: str = Field(default="", max_length=50)
@@ -114,6 +128,8 @@ class Turn(Session):
     clarification_reason: str = ""
     escalation_required: bool = False
     escalation_reason: str = ""
+    processing_reason: str | None = None
+    processing_model: str | None = None
     processing_route: str = "deterministic"
     response_type: str = "acknowledgement"
     assistant_response: str = ""

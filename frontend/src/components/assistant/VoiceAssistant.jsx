@@ -28,6 +28,7 @@ function VoiceAssistant({ language, t, settings }) {
   const append = pendingTranscript && appendTranscript(draft, pendingTranscript)
   const [showSpeechSettings, setShowSpeechSettings] = useState(false)
   const {
+    hybridAvailable, syntheticConsent, setSyntheticConsent,
     messages, saved, progressBusy, sessionId, demo,
     isProcessing,
     errorCode,
@@ -259,6 +260,17 @@ function VoiceAssistant({ language, t, settings }) {
         <h2 id="voice-title">{t.voiceTitle}</h2>
         <p>{voiceT.hint}</p>
       </div>
+      {hybridAvailable && !demo && (
+        <label className="synthetic-consent">
+          <input type="checkbox" disabled={busy} checked={syntheticConsent}
+            onChange={event => setSyntheticConsent(event.target.checked)} />
+          {language === 'hi'
+            ? 'केवल इस सत्र में स्वीकृत काल्पनिक संदेश Groq को समझने के लिए भेजें। निजी जानकारी न दें। स्थानीय मोड के लिए हटाएँ।'
+            : language === 'hinglish'
+              ? 'Sirf is session ke manzoor kiye gaye kalpanik messages Groq ko samajhne ke liye bhejein. Niji jaankari na dein. Local ke liye tick hataayein.'
+              : 'Send approved synthetic text to Groq for interpretation this session. No real personal data. Uncheck for local processing.'}
+        </label>
+      )}
       <RecognitionSettings settings={settings} language={language} busy={busy} />
       <div className="voice-control">
         <div className="microphone-wrap">

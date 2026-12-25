@@ -9,6 +9,7 @@ import logging
 import re
 from time import perf_counter
 
+import httpx
 from groq import (
     APIConnectionError,
     APIResponseValidationError,
@@ -166,7 +167,9 @@ def get_groq_client() -> AsyncGroq:
     if _client is None or _client_key != key:
         _client = AsyncGroq(
             api_key=key,
-            timeout=config.GROQ_TIMEOUT_SECONDS,
+            base_url="https://api.groq.com",
+            http_client=httpx.AsyncClient(trust_env=False, follow_redirects=False),
+            timeout=min(20, config.GROQ_TIMEOUT_SECONDS),
             max_retries=0,
         )
         _client_key = key
@@ -255,7 +258,10 @@ async def _infer_semantics(
     client: AsyncGroq | None,
     retry_transient: bool,
 ) -> tuple[ProviderSemanticReply, int, object | None]:
-    client = client or get_groq_client()
+    # Legacy classifier remains available to explicit library clients only.
+    # HTTP callers must use the separately authorized citizen experiment.
+    if client is None:
+        raise LLMServiceError("not_configured")
     started = perf_counter()
     response = None
     attempts = 2 if retry_transient else 1

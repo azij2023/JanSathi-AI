@@ -1,0 +1,437 @@
+{
+ "unchanged_stream_and_assisted": [
+  {
+   "mode": "sequential",
+   "captures": [
+    {
+     "clip": "hi01",
+     "transcript": "मेरा बेटा ग्यारहवीं कक्षा में पढ़ता है",
+     "roman_transcript": "Mera beta gyarahvin kaksha mein padhta hai",
+     "model": "indic_multi_rnnt",
+     "processing_time_ms": 912,
+     "fallback_reason": null,
+     "elapsed_ms": 7345,
+     "sent": "Mera beta gyarahvin kaksha mein padhta hai",
+     "field": "education_level",
+     "reply": "Kya abhi Class 11 mein padh rahe hain?"
+    },
+    {
+     "clip": "hi02",
+     "transcript": "मेरे परिवार की सालाना आए डेढ़ लाख रुपये हैं",
+     "roman_transcript": "Mere parivaar ki saalana aae dedh lakh rupaye hain",
+     "model": "indic_multi_rnnt",
+     "processing_time_ms": 961,
+     "fallback_reason": null,
+     "elapsed_ms": 8565,
+     "sent": "Mere parivaar ki saalana aae dedh lakh rupaye hain",
+     "field": "spoken_income",
+     "reply": "Kya family ki saalana income ₹1,50,000 hai?"
+    },
+    {
+     "clip": "hi03",
+     "transcript": "मेरे बेटे को दसवीं में अठहत्तर प्रतिशत अंक मिले हैं",
+     "roman_transcript": "Mere bete ko dasvin mein athattar pratishat ank mile hain",
+     "model": "indic_multi_rnnt",
+     "processing_time_ms": 959,
+     "fallback_reason": null,
+     "elapsed_ms": 8020,
+     "sent": "Mere bete ko dasvin mein athattar pratishat ank mile hain",
+     "field": "spoken_income",
+     "reply": "Note kiya. Kya family ki saalana income ₹1,50,000 hai?"
+    },
+    {
+     "clip": "hi04",
+     "transcript": "मुझे उसकी पढ़ाई के लिए आर्थिक सहायता चाहिए",
+     "roman_transcript": "Mujhe uski padhai ke liye aarthik sahayata chahiye",
+     "model": "indic_multi_rnnt",
+     "processing_time_ms": 1027,
+     "fallback_reason": null,
+     "elapsed_ms": 7691,
+     "sent": "Mujhe uski padhai ke liye aarthik sahayata chahiye",
+     "field": "spoken_income",
+     "reply": "Kya family ki saalana income ₹1,50,000 hai?"
+    },
+    {
+     "clip": "hi05",
+     "transcript": "मेरे पास हाय प्रमाण पत्र नहीं है",
+     "roman_transcript": "Mere paas haay pramaan patra nahi hai",
+     "model": "indic_multi_rnnt",
+     "processing_time_ms": 963,
+     "fallback_reason": null,
+     "elapsed_ms": 6928,
+     "sent": "Mere paas haay pramaan patra nahi hai",
+     "field": "public_certificate",
+     "reply": "Kya aap keh rahe hain ki parivaar ka aay pramaan patra nahi hai?"
+    },
+    {
+     "clip": "d19_1",
+     "transcript": "स्टूडेंट ऑलरेडी एनरोल्ड है",
+     "roman_transcript": "Stoodent olaredi enarold hai",
+     "model": "indic_multi_rnnt",
+     "processing_time_ms": 888,
+     "fallback_reason": null,
+     "elapsed_ms": 6437
+    },
+    {
+     "clip": "d19_1",
+     "transcript": "स्टूडेंट ऑलरेडी एनरोल्ड है",
+     "roman_transcript": "Stoodent olaredi enarold hai",
+     "model": "indic_multi_rnnt",
+     "processing_time_ms": 872,
+     "fallback_reason": null,
+     "elapsed_ms": 6338
+    },
+    {
+     "clip": "retry",
+     "transcript": "Student already enrolled here.",
+     "roman_transcript": null,
+     "model": "base",
+     "processing_time_ms": 489,
+     "fallback_reason": null,
+     "elapsed_ms": 871
+    }
+   ],
+   "assistance": [
+    "separate typed opening for enrollment retry after scoring",
+    "discarded enrollment retry"
+   ],
+   "first_field": "public_certificate",
+   "first": {
+    "facts": {
+     "support_requested": "Education expenses",
+     "previous_exam_level": "Class 10",
+     "education_level": "Class 11",
+     "marks_percentage": 78.0,
+     "beneficiary": "son"
+    },
+    "status": null,
+    "visible": [],
+    "speech": "no approved service information is available. requirements and readiness have not been assessed. review your details with the assistant. based on self-reports. jansathi ai cannot verify documents or decide eligibility. only an authorized institution can decide.",
+    "checks": {
+     "profile": false,
+     "status": false,
+     "rendered": false,
+     "action": false,
+     "spoken": false,
+     "specific": false
+    },
+    "complete": false
+   },
+   "first_ms": 39604,
+   "retry_blocker": "Current question does not offer English retry",
+   "elapsed_ms": 53956
+  },
+  {
+   "mode": "assisted",
+   "captures": [
+    {
+     "clip": "hi05",
+     "transcript": "मेरे पास हाय प्रमाण पत्र नहीं है",
+     "roman_transcript": "Mere paas haay pramaan patra nahi hai",
+     "model": "indic_multi_rnnt",
+     "processing_time_ms": 885,
+     "fallback_reason": null,
+     "elapsed_ms": 6674,
+     "sent": "Mere paas haay pramaan patra nahi hai",
+     "field": "public_certificate",
+     "reply": "Kya aap keh rahe hain ki parivaar ka aay pramaan patra nahi hai?"
+    }
+   ],
+   "assistance": [
+    "six typed setup turns",
+    "keyboard confirmation of missing income proof"
+   ],
+   "first_field": "public_certificate",
+   "first": {
+    "facts": {
+     "support_requested": "Education expenses",
+     "previous_exam_level": "Class 10",
+     "education_level": "Class 11",
+     "marks_percentage": 78.0,
+     "income_amount": 150000.0,
+     "income_period": "annual",
+     "income_owner": "family",
+     "beneficiary": "son"
+    },
+    "status": "unknown",
+    "visible": [
+     "Ask the school or SVMCM helpdesk to confirm the cycle and application route."
+    ],
+    "speech": "the reviewed rules cover 2025-26. the current application window is unverified. fresh student closing date and institution deadline unconfirmed. class 10 marks at least 60% · 78% · appears met. annual family income at most ₹2,50,000 · ₹1,50,000 · appears met. ask the school or svmcm helpdesk to confirm the cycle and application route. based on self-reports. jansathi ai cannot verify documents or decide eligibility. only an authorized institution can decide.",
+    "checks": {
+     "profile": true,
+     "status": false,
+     "rendered": true,
+     "action": false,
+     "spoken": false,
+     "specific": false
+    },
+    "complete": false
+   },
+   "first_ms": 7628,
+   "button": {
+    "facts": {
+     "support_requested": "Education expenses",
+     "previous_exam_level": "Class 10",
+     "education_level": "Class 11",
+     "marks_percentage": 78.0,
+     "income_amount": 150000.0,
+     "income_period": "annual",
+     "income_owner": "family",
+     "beneficiary": "son"
+    },
+    "status": "missing",
+    "visible": [
+     "Family income certificate · missing. Ask the school scholarship office who issues the required proof and which format it accepts."
+    ],
+    "speech": "the reviewed rules cover 2025-26. the current application window is unverified. fresh student closing date and institution deadline unconfirmed. class 10 marks at least 60% · 78% · appears met. annual family income at most ₹2,50,000 · ₹1,50,000 · appears met. family income certificate · missing. ask the school scholarship office who issues the required proof and which format it accepts. based on self-reports. jansathi ai cannot verify documents or decide eligibility. only an authorized institution can decide.",
+    "checks": {
+     "profile": true,
+     "status": true,
+     "rendered": true,
+     "action": true,
+     "spoken": true,
+     "specific": true
+    },
+    "complete": true
+   },
+   "elapsed_ms": 7899
+  }
+ ],
+ "responsive": {
+  "captures": [
+   {
+    "clip": "hi01",
+    "transcript": "मेरा बेटा ग्यारहवीं कक्षा में पढ़ता है",
+    "roman_transcript": "Mera beta gyarahvin kaksha mein padhta hai",
+    "model": "indic_multi_rnnt",
+    "processing_time_ms": 957,
+    "fallback_reason": null,
+    "elapsed_ms": 6816,
+    "sent": "Mera beta gyarahvin kaksha mein padhta hai",
+    "field": "education_level",
+    "reply": "Kya abhi Class 11 mein padh rahe hain?",
+    "raw_exact": true,
+    "roman_exact": true
+   },
+   {
+    "clip": "en09",
+    "transcript": "Yes",
+    "roman_transcript": null,
+    "model": "base",
+    "processing_time_ms": 481,
+    "fallback_reason": null,
+    "elapsed_ms": 2537,
+    "sent": "Yes",
+    "field": null,
+    "reply": "Theek hai.",
+    "raw_exact": true,
+    "roman_exact": true
+   },
+   {
+    "clip": "hi02",
+    "transcript": "मेरे परिवार की सालाना आए डेढ़ लाख रुपये हैं",
+    "roman_transcript": "Mere parivaar ki saalana aae dedh lakh rupaye hain",
+    "model": "indic_multi_rnnt",
+    "processing_time_ms": 928,
+    "fallback_reason": null,
+    "elapsed_ms": 7436,
+    "sent": "Mere parivaar ki saalana aae dedh lakh rupaye hain",
+    "field": "spoken_income",
+    "reply": "Kya family ki saalana income ₹1,50,000 hai?",
+    "raw_exact": false,
+    "roman_exact": false
+   },
+   {
+    "clip": "en09",
+    "transcript": "Yes.",
+    "roman_transcript": null,
+    "model": "base",
+    "processing_time_ms": 502,
+    "fallback_reason": null,
+    "elapsed_ms": 2623,
+    "sent": "Yes.",
+    "field": null,
+    "reply": "Aur kya batana hai?",
+    "raw_exact": true,
+    "roman_exact": true
+   },
+   {
+    "clip": "hi03",
+    "transcript": "मेरे बेटे को दसवीं में अठहत्तर प्रतिशत अंक मिले हैं",
+    "roman_transcript": "Mere bete ko dasvin mein athattar pratishat ank mile hain",
+    "model": "indic_multi_rnnt",
+    "processing_time_ms": 1053,
+    "fallback_reason": null,
+    "elapsed_ms": 8081,
+    "sent": "Mere bete ko dasvin mein athattar pratishat ank mile hain",
+    "field": "marks_percentage",
+    "reply": "Maine samjha ki Class 10 ki exam mein 78 percent marks aaye. Kya yeh sahi hai?",
+    "raw_exact": true,
+    "roman_exact": true
+   },
+   {
+    "clip": "en09",
+    "transcript": "Yes",
+    "roman_transcript": null,
+    "model": "base",
+    "processing_time_ms": 489,
+    "fallback_reason": null,
+    "elapsed_ms": 2572,
+    "sent": "Yes",
+    "field": null,
+    "reply": "Theek hai.",
+    "raw_exact": true,
+    "roman_exact": true
+   },
+   {
+    "clip": "hi04",
+    "transcript": "मुझे उसकी पढ़ाई के लिए आर्थिक सहायता चाहिए",
+    "roman_transcript": "Mujhe uski padhai ke liye aarthik sahayata chahiye",
+    "model": "indic_multi_rnnt",
+    "processing_time_ms": 920,
+    "fallback_reason": null,
+    "elapsed_ms": 7540,
+    "sent": "Mujhe uski padhai ke liye aarthik sahayata chahiye",
+    "field": "details",
+    "reply": "Aapko padhai ke kharch ke liye madad chahiye. Aapka beta abhi Class 11 mein hai. Class 10 mein 78% marks mile. Family ki saalana income ₹1,50,000 hai. Public catalog dekhne ke liye scholarship ke baare mein poochhein. Kya ye details sahi hain?",
+    "raw_exact": true,
+    "roman_exact": true
+   },
+   {
+    "clip": "en09",
+    "transcript": "Yes.",
+    "roman_transcript": null,
+    "model": "base",
+    "processing_time_ms": 500,
+    "fallback_reason": null,
+    "elapsed_ms": 2544,
+    "sent": "Yes.",
+    "field": "actions",
+    "reply": "Details confirm ho gayi hain. Summary dekhein ya aur details jodein.",
+    "raw_exact": true,
+    "roman_exact": true
+   },
+   {
+    "clip": "hi05",
+    "transcript": "मेरे पास हाय प्रमाण पत्र नहीं है",
+    "roman_transcript": "Mere paas haay pramaan patra nahi hai",
+    "model": "indic_multi_rnnt",
+    "processing_time_ms": 885,
+    "fallback_reason": null,
+    "elapsed_ms": 6924,
+    "sent": "Mere paas haay pramaan patra nahi hai",
+    "field": "public_certificate",
+    "reply": "Kya aap keh rahe hain ki parivaar ka aay pramaan patra nahi hai?",
+    "raw_exact": false,
+    "roman_exact": false
+   },
+   {
+    "clip": "en09",
+    "transcript": "Yes",
+    "roman_transcript": null,
+    "model": "base",
+    "processing_time_ms": 541,
+    "fallback_reason": null,
+    "elapsed_ms": 2669,
+    "sent": "Yes",
+    "field": "actions",
+    "reply": "Aapko padhai ke kharch ke liye madad chahiye. Aapka beta abhi Class 11 mein hai. Class 10 mein 78% marks mile. Family ki saalana income ₹1,50,000 hai. Public catalog dekhne ke liye scholarship ke baare mein poochhein. Summary dekhein ya aur details jodein.",
+    "raw_exact": true,
+    "roman_exact": true
+   }
+  ],
+  "assistance": [
+   "Usamedal ye koee scholarship hai yaa nahi",
+   "West Bengal",
+   "2025-26",
+   "WBBSE"
+  ],
+  "profile": {
+   "facts": {
+    "support_requested": "Education expenses",
+    "previous_exam_level": "Class 10",
+    "education_level": "Class 11",
+    "marks_percentage": 78.0,
+    "income_amount": 150000.0,
+    "income_period": "annual",
+    "income_owner": "family",
+    "beneficiary": "son"
+   },
+   "status": null,
+   "visible": [],
+   "speech": "no approved service information is available. requirements and readiness have not been assessed. review your details with the assistant. based on self-reports. jansathi ai cannot verify documents or decide eligibility. only an authorized institution can decide.",
+   "checks": {
+    "profile": true,
+    "status": false,
+    "rendered": true,
+    "action": false,
+    "spoken": false,
+    "specific": false
+   },
+   "complete": false
+  },
+  "profile_ms": 51216,
+  "context": [
+   "Kya student ka domicile West Bengal hai?",
+   "Kaunsa academic year?",
+   "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Comparison se pehle student details check karein. School ya SVMCM helpdesk se year aur application route confirm karein. Class 10 ka kaunsa board?",
+   "Swami Vivekananda Merit-cum-Means Scholarship · Reviewed rules 2025-26 ke hain. Abhi application window verified nahi hai. Fresh student aur institution ki last dates confirm nahi hain. Class 10 marks kam se kam 60% · 78% · condition poori lagti hai. Saalana family income zyada se zyada ₹2,50,000 · ₹1,50,000 · condition poori lagti hai. Fresh application ya renewal?"
+  ],
+  "assisted": {
+   "facts": {
+    "support_requested": "Education expenses",
+    "previous_exam_level": "Class 10",
+    "education_level": "Class 11",
+    "marks_percentage": 78.0,
+    "income_amount": 150000.0,
+    "income_period": "annual",
+    "income_owner": "family",
+    "beneficiary": "son"
+   },
+   "status": "missing",
+   "visible": [
+    "Family income certificate · missing. Ask the school scholarship office who issues the required proof and which format it accepts."
+   ],
+   "speech": "the reviewed rules cover 2025-26. the current application window is unverified. fresh student closing date and institution deadline unconfirmed. class 10 marks at least 60% · 78% · appears met. annual family income at most ₹2,50,000 · ₹1,50,000 · appears met. family income certificate · missing. ask the school scholarship office who issues the required proof and which format it accepts. based on self-reports. jansathi ai cannot verify documents or decide eligibility. only an authorized institution can decide.",
+   "checks": {
+    "profile": true,
+    "status": true,
+    "rendered": true,
+    "action": true,
+    "spoken": true,
+    "specific": true
+   },
+   "complete": true
+  },
+  "assisted_ms": 51681,
+  "correction_input": "Actually meri family ki saalana income dedh lakh nahi chaar lakh bees hazaar rupaye hai.",
+  "corrected": {
+   "facts": {
+    "support_requested": "Education expenses",
+    "previous_exam_level": "Class 10",
+    "education_level": "Class 11",
+    "marks_percentage": 78.0,
+    "income_amount": 420000.0,
+    "income_period": "annual",
+    "income_owner": "family",
+    "beneficiary": "son"
+   },
+   "status": "missing",
+   "visible": [
+    "Ask the school scholarship office which options and documents apply this year given your reported income. The authority decides."
+   ],
+   "speech": "the reviewed rules cover 2025-26. the current application window is unverified. fresh student closing date and institution deadline unconfirmed. family income certificate · missing class 10 marks at least 60% · 78% · appears met. annual family income at most ₹2,50,000 · ₹4,20,000 · outside standard criterion. ask the school scholarship office which options and documents apply this year given your reported income. the authority decides. based on self-reports. jansathi ai cannot verify documents or decide eligibility. only an authorized institution can decide.",
+   "checks": {
+    "profile": true,
+    "status": true,
+    "rendered": true,
+    "action": false,
+    "spoken": true,
+    "specific": false
+   },
+   "complete": false
+  },
+  "elapsed_ms": 51914
+ }
+}

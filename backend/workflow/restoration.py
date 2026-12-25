@@ -64,6 +64,9 @@ def restore_workflow_state(state, development):
             t.confirmation_fields.clear()
             t.workflow_status = "knowledge_unavailable"
             t.current_stage = "knowledge_unavailable"
+    elif not development and t.review:
+        from .hybrid import prompt
+        prompt(t)
     elif not development and t.income_draft and pending in spoken.FIELDS:
         spoken.prompt(t)
     elif not development and not t.public_discovery and t.certificate_stage:

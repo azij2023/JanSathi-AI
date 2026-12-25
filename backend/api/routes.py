@@ -2,6 +2,7 @@
 
 import asyncio
 from contextvars import ContextVar
+from backend.intelligence import citizen, experiment
 from backend.knowledge.public_scholarships import available as public_catalog
 from backend.workflow.scholarships import guidance as scholarship_guidance
 from datetime import datetime, timezone
@@ -84,6 +85,12 @@ def _owner(http: Request, response: Response) -> str:
         raise HTTPException(403, "Invalid session binding.") from None
     response.headers["Cache-Control"] = "no-store"
     return sha256(token.encode()).hexdigest()
+
+
+@router.get("/api/v1/citizen-intelligence")
+def intelligence(response: Response):
+    response.headers["Cache-Control"] = "no-store"
+    return experiment.status()
 
 
 @router.get("/api/v1/citizen-context")
@@ -230,9 +237,9 @@ def _safe_ai_error(language: str, kind: str) -> tuple[int, str]:
     tags=["Conversation"],
     summary="Send a multilingual citizen chat message",
     description=(
-        "Uses deterministic fact extraction first and a compact strict Groq intent classifier only when meaning remains ambiguous. "
-        "If the provider is unavailable, a deterministic fallback is labelled as non-AI. "
-        "No approved government information pack is connected, so specific service guidance and eligibility advice are not provided."
+        "Local processing is the default. The development-only Groq experiment requires "
+        "separate synthetic consent, an approved text and server authorization. "
+        "Proposals require confirmation. Only the configured knowledge scope can supply guidance."
     ),
     responses={
         422: {"description": "Request validation failed; citizen input is not echoed."},
@@ -242,7 +249,8 @@ def _safe_ai_error(language: str, kind: str) -> tuple[int, str]:
     },
 )
 async def chat(request: ChatRequest, http: Request, response: Response) -> ChatResponse:
-    token = _local_only.set(request.local_only)
+    consent = citizen.requested.set(request.synthetic_consent and not request.local_only and not request.selection)
+    token = _local_only.set(request.local_only or request.synthetic_consent)
     try:
         turn = await workflow.run(_owner(http, response), request.message, request.language, request.session_id,
                                   revision=request.revision, selection=request.selection)
@@ -256,13 +264,15 @@ async def chat(request: ChatRequest, http: Request, response: Response) -> ChatR
         status_code, detail = _safe_ai_error(request.language, error.kind)
         raise HTTPException(status_code=status_code, detail=detail) from None
     finally:
+        citizen.requested.reset(consent)
         _local_only.reset(token)
     return ChatResponse(
         public_scholarship=scholarship_guidance(turn, public_catalog()),
         expected_answer=expected(turn, turn.saved_revision),
         success=True, session_id=turn.session_id, language=request.language,
         response=turn.assistant_response, current_stage=turn.current_stage,
-        is_mock=turn.processing_route != "groq_semantic_intent",
+        is_mock=turn.processing_route not in {"groq_semantic_intent", "groq_hybrid"},
+        processing_reason=turn.processing_reason, processing_model=turn.processing_model,
         processing_route=turn.processing_route, response_type=turn.response_type,
         clarification_required=turn.clarification_required, timestamp=datetime.now(timezone.utc),
     )

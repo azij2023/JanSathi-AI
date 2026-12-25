@@ -22,7 +22,10 @@ def compile_graph(generator, *, instrument=None):
         async def run(state: Flow):
             t = state["turn"]
             t.nodes.append(name)
-            if name == "extract":
+            if name == "interpret":
+                from .hybrid import interpret
+                dest = await interpret(t)
+            elif name == "extract":
                 dest = await nodes.extract(t, generator)
             elif name == "knowledge" and t.interactive:
                 dest = await interactive.identify(t)
@@ -35,7 +38,11 @@ def compile_graph(generator, *, instrument=None):
         return run
 
     graph.add_edge(START, "initialize")
-    for name, targets in ROUTES.items():
+    # ROUTES also describes the archived offline evaluation stages. The
+    # synthetic review is a public extension, never a stage in those traces.
+    routes = {**ROUTES, "interpret": ["finalize", "merge", "respond", "extract"],
+              "initialize": ["interpret", *ROUTES["initialize"]]}
+    for name, targets in routes.items():
         handler = step(name)
         graph.add_node(name, instrument(name, handler) if instrument else handler)
         if len(targets) == 1:

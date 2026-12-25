@@ -44,6 +44,7 @@ class LanguagesResponse(BaseModel):
 
 
 class ChatRequest(BaseModel):
+    synthetic_consent: bool = Field(default=False, strict=True)
     local_only: bool = Field(default=False, strict=True)
     model_config = ConfigDict(
         extra="forbid",
@@ -95,6 +96,8 @@ class ChatResponse(BaseModel):
     current_stage: str
     clarification_required: bool = False
     response_type: str = "acknowledgement"
+    processing_reason: str | None = None
+    processing_model: str | None = None
     processing_route: str = "deterministic"
     is_mock: bool
     timestamp: datetime

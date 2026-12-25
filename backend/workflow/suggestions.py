@@ -95,6 +95,8 @@ CHOICES = {
 def choices(state):
     key = state.pending_field
     proposal = state.conflicting_facts.get(key)
+    if key == "semantic_review":
+        return "confirmation", ["confirm_details", "no", "unknown"]
     if key == "spoken_income":
         return "confirmation", ["yes", "no", "edit_income", "unknown", "cancel_income"]
     if key == "spoken_edit":
@@ -170,6 +172,8 @@ def expected(state, revision=None):
     index = {"en":1,"hi":2,"hinglish":3}[state.preferred_language]
     identity = (state.knowledge_mode, state.public_version, state.interactive, state.session_id, state.turn_id, state.pending_field, kind, tuple(keys),
                 state.preferred_language, revision)
+    if state.review:
+        identity += (state.review.model_dump_json(), tuple(sorted(state.confirmed_facts)))
     return Expected(question_id=sha256(str(identity).encode()).hexdigest()[:24],
                     field=state.pending_field, kind=kind, attempts=state.question_attempts,
                     confirmations=state.confirmation_fields, revision=revision,

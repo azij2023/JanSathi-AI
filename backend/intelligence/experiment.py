@@ -1,0 +1,80 @@
+"""One fail-closed experiment per OS account, independent of session storage."""
+import hashlib
+import json
+from pathlib import Path
+import sqlite3
+import time
+
+from backend import config
+
+MODEL = "openai/gpt-oss-20b"
+LEDGER = Path.home() / ".jansathi" / "step1992.sqlite3"
+RESERVE = 6000
+ALLOWED = frozenset(json.loads(Path(__file__).with_name("synthetic.json").read_text(encoding="utf8")))
+
+
+class Blocked(Exception):
+    pass
+
+
+def configured():
+    return bool(config.APP_ENV == "development" and config.CITIZEN_SERVICE_MODE == "public"
+                and config.CITIZEN_INTELLIGENCE_MODE == "groq_hybrid"
+                and config.GROQ_FREE_VERIFIED and config.GROQ_API_KEY
+                and config.GROQ_MODEL == MODEL and config.GROQ_FREE_RPM > 1
+                and config.GROQ_FREE_TPM > RESERVE and capacity())
+
+
+def capacity():
+    return min(30, config.GROQ_FREE_ATTEMPTS, config.GROQ_FREE_TOKENS // RESERVE)
+
+
+def connect():
+    LEDGER.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    db = sqlite3.connect(LEDGER, timeout=1)
+    db.execute("""CREATE TABLE IF NOT EXISTS attempts (
+        id INTEGER PRIMARY KEY, scope TEXT, started REAL, result TEXT, ms INTEGER,
+        input INTEGER, output INTEGER, reasoning INTEGER)""")
+    return db
+
+
+def reserve(dispatch=True):
+    if not configured():
+        raise Blocked("disabled")
+    scope = hashlib.sha256((MODEL + config.GROQ_API_KEY).encode()).hexdigest()
+    db = connect()
+    try:
+        with db:
+            db.execute("BEGIN IMMEDIATE")
+            rows = db.execute("SELECT scope,started,result FROM attempts ORDER BY id").fetchall()
+            if any(key != scope or result not in ("ok", "invalid", "refusal", "timeout", "provider_error")
+                   for key, _, result in rows):
+                raise Blocked("paused")
+            remaining = capacity() - len(rows)
+            if remaining <= 0:
+                raise Blocked("budget")
+            if not dispatch:
+                return remaining
+            if rows and time.time() - rows[-1][1] < 61:
+                raise Blocked("cooldown")
+            return db.execute("INSERT INTO attempts(scope,started,result) VALUES(?,?,'reserved')",
+                              (scope, time.time())).lastrowid
+    finally:
+        db.close()
+
+
+def finish(ticket, result, ms, usage):
+    db = connect()
+    try:
+        with db:
+            db.execute("UPDATE attempts SET result=?,ms=?,input=?,output=?,reasoning=? WHERE id=?",
+                       (result, ms, *usage, ticket))
+    finally:
+        db.close()
+
+
+def status():
+    try:
+        return {"enabled": True, "remaining": reserve(False), "model": MODEL}
+    except (Blocked, sqlite3.Error, OSError):
+        return {"enabled": False}

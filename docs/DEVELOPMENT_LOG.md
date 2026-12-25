@@ -666,3 +666,9 @@ The same-author typed matrix improved from 28/66 to 66/66 complete. Eight uninte
 Started from c9a47ff on main. Reproduced a repeated request for digits on the citizen site and through the public workflow. Scoped a possible income homophone to a separate, consent-resumable draft. Added explicit confirmation, component questions, revision-bound options and a return path from proof clarification. The original recognition models, public catalog, competition pack rules and frontend input remain unchanged.
 
 The [paired evidence](step19-9-1/README.md) records 18/36 → 35/36 same-author cases, 1,037 backend tests and 64 frontend tests. The five-clip stream remains incomplete. The [ledger](step19-9-1/ledger.md) retains disagreement on the scholarship-amount card and earlier journey failures. No independent review or deployment. Supervised testing only.
+
+## Step 19.9.2 · Multilingual citizen review with optional Groq interpretation
+
+Started at ff9a250. Reproduced the punctuation-free synthetic paragraph on the original site and preserved local behavior. Added a separate public interpretation branch before short-answer routing. The provider contract supplies proposed intents, values, evidence and operations. Confirmation, provenance, sources, advice and report rendering remain local. A persistent attempt ledger, independent server and session controls, and a reviewed synthetic inventory restrict access.
+
+The [paired evaluation](step19-9-2/README.md) measured 15/48 exact fields locally and 48/48 proposed and confirmed with controlled fake responses. No live requests were authorized by the available plan evidence. The archived trace-stage integration failure and the first two frontend label failures are recorded in the [ledger](step19-9-2/ledger.md). Final offline suites passed 1,085 backend and 66 frontend checks. No independent participants. Continue supervised testing only.
