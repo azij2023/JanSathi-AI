@@ -1,0 +1,7 @@
+{
+  "evaluation/step19_9_3/expected.json": "f416e91baa4d4dec80062c7eabe95ac2194aa8d867c39ea87dbc8211a386cc8a",
+  "backend/intelligence/synthetic.json": "b650014eb36af3f7bcb8a602b754c61128d6870fdead20134b7c6453e142816f",
+  "backend/intelligence/citizen.py": "4ba6c423947cdb18b011394f7f9eea73b5f42d019d06b44ad5f9c912a17f9261",
+  "backend/workflow/hybrid.py": "7efb98c0fb9e2e84703d99492fd674f0c65cca0d62c805279ab54babac64a8dd",
+  "backend/intelligence/normalization.py": "a9a383625e25a675047341dcd31b08f854d489bc27ab41cfffedbbed2ba247bd"
+}

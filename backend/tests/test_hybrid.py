@@ -126,6 +126,7 @@ def test_closed(monkeypatch,tmp_path,flag,value):
 def test_no_bypass(public_api, monkeypatch, tmp_path):
     client, _ = public_api
     enabled(monkeypatch,tmp_path/"ledger")
+    monkeypatch.setattr(routes,"_pilot_owner",lambda owner: True)
     monkeypatch.setattr(routes, "generate_reply", lambda m,l: llm.generate_reply(m,l))
     for kwargs in (dict(local_only=True),dict(synthetic_consent=False)):
         assert post(client, **kwargs)["processing_route"] != "groq_hybrid"
@@ -162,6 +163,7 @@ def test_atomic_cap(tmp_path,monkeypatch):
 @pytest.mark.parametrize("fault", [401,429,500,"timeout","refusal","tier","malformed"])
 def test_account_before_attempt(public_api, monkeypatch,tmp_path,fault):
     enabled(monkeypatch,tmp_path/"ledger")
+    monkeypatch.setattr(routes,"_pilot_owner",lambda owner: True)
     calls = []
 
     async def broken(args):
@@ -294,3 +296,40 @@ def test_no_external_context_values(public_api,monkeypatch):
                             confirmed_facts=t.confirmed_facts)
     body = citizen.parameters(probe)["messages"][1]["content"]
     assert sid not in body and "180000" not in body and OPENING not in body
+
+
+def test_supervised_window_binding(public_api, monkeypatch, tmp_path):
+    from hashlib import sha256
+    from uuid import uuid4
+
+    client, _ = public_api
+    enabled(monkeypatch, tmp_path/"ledger")
+    owner = str(uuid4())
+    monkeypatch.setenv("JANSATHI_PILOT_OWNER_SHA256", sha256(owner.encode()).hexdigest())
+    status = "/api/v1/citizen-intelligence"
+    payload = dict(message=OPENING, language="en", synthetic_consent=True, local_only=False)
+    assert not client.get(status).json()["enabled"]
+    assert client.post("/api/v1/chat", json=payload).status_code == 403
+    client.cookies.set("jansathi_owner", owner)
+    data = client.get(status).json()
+    assert data["enabled"] and data["remaining"] == 30 and data["example"] == OPENING
+    assert client.post("/api/v1/chat", json=payload | {"local_only": True}).is_success
+    assert experiment.reserve(False) == 30
+
+
+@pytest.mark.parametrize("index,field,span", [(2, "support", "school costs"),
+                                               (4, "income_certificate", "missing")])
+def test_transfer_requires_complete_evidence(public_api, monkeypatch, index, field, span):
+    simulate(monkeypatch)
+    text = CASES["paragraphs"][index]
+    candidate = proposal(text)
+    next(c for c in candidate["claims"] if c["field"] == field)["span"] = span
+
+    async def incomplete(args):
+        return reply(candidate)
+
+    monkeypatch.setattr(citizen, "_send", incomplete)
+    result = post(public_api[0], text)
+    assert result["processing_reason"] == "unsupported_evidence"
+    current = state(result["session_id"])
+    assert not current.review and not current.collected_facts and not current.document_statuses

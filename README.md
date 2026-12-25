@@ -2,6 +2,10 @@
 
 **EY Techathon 7.0 — Problem Statement 1: AI for Every Citizen**
 
+## Step 19.9.3 · Supervised synthetic pilot
+
+The ordinary site stays local. [Manual Chrome pilot](docs/step19-9-3/manual.md) · [Trial evidence and limits](docs/step19-9-3/README.md). Three developer paragraphs produced 24/24 raw profile values with local numeric assistance. Only the Hindi proposal passed the complete evidence checks. One owner call remained at handoff. Use fictional text only.
+
 ## Step 19.9.2 · Multilingual citizen review
 
 **Supervised testing. Local processing by default.** The original site can use a separately authorized Groq experiment for reviewed synthetic text. It checks proposed facts against message evidence and asks for confirmation before changing the report. The six controlled profiles passed offline. An owner-authorized Free-plan run confirmed all eight facts and missing proof on the original synthetic Hinglish case after two rejected attempts. The income correction required local confirmation. Broader live accuracy remains unknown. A configured key alone cannot activate the experiment.

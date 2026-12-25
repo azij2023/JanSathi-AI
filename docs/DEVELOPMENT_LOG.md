@@ -676,3 +676,7 @@ The [paired evaluation](step19-9-2/README.md) measured 15/48 exact fields locall
 ## Step 19.9.2 · Supervised live follow-up
 
 Closed the legacy HTTP inference branch. Tested the original Hinglish case through the citizen site on the owner-confirmed Groq Free plan. Two rejected profiles stayed out of the report. After adding local numeric readings, the third proposal confirmed all eight facts plus missing proof. The fourth correctly extracted replacement income but mislabeled the intent. The local confirmation and before/after PDF checks passed. Four attempts used 4,446 tokens with zero automatic retries and ₹0 added cost. [Results, scope and limitations](step19-9-2/README.md#live-follow-up-on-the-original-website).
+
+## Step 19.9.3 · Supervised transfer trial
+
+Three frozen live paragraphs matched all profile values. Incomplete evidence rejected English and Hinglish safely. Hindi reached confirmation and school guidance. Seven cumulative reservations used, one reserved for the owner. Added a browser-bound pilot launcher, status, consent and an editable approved example. [Results](step19-9-3/README.md) · [Manual workflow](step19-9-3/manual.md).

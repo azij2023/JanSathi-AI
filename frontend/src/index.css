@@ -94,6 +94,10 @@ button:focus-visible, a:focus-visible, select:focus-visible, textarea:focus-visi
 .status-badge { display: inline-flex; align-items: center; gap: 6px; width: fit-content; padding: 5px 8px; color: #708093; background: #f2f5f7; border: 1px solid #e8edf1; border-radius: 100px; font-size: 9px; font-weight: 700; white-space: nowrap; }
 .status-teal { color: #08766e; background: #eaf6f3; border-color: #d8ece7; }
 .status-dot { width: 6px; height: 6px; background: currentColor; border-radius: 50%; }
+.pilot-status { text-align: center; color: var(--muted); font-size: 12px; }
+.pilot-example { display: block; margin: 8px auto; padding: 9px 14px; border-radius: 8px; border: 1px solid currentColor; background: white; color: var(--navy); font-weight: 600; }
+.pilot-example:disabled { opacity: .55; }
+.synthetic-consent { display: flex; align-items: start; gap: 8px; font-size: 13px; line-height: 1.5; }
 .voice-welcome { margin: 8px 0 3px; text-align: center; }
 .voice-icon { display: grid; place-items: center; width: 38px; height: 38px; margin: 0 auto 8px; color: var(--teal); background: #ecf7f5; border: 1px solid #dcefeb; border-radius: 12px; }
 .voice-welcome h2 { margin: 0; color: var(--navy); font-size: clamp(17px, 1.5vw, 20px); font-weight: 700; letter-spacing: -0.4px; }

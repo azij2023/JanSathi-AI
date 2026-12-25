@@ -10,7 +10,9 @@ from backend import config
 MODEL = "openai/gpt-oss-20b"
 LEDGER = Path.home() / ".jansathi" / "step1992.sqlite3"
 RESERVE = 6000
-ALLOWED = frozenset(json.loads(Path(__file__).with_name("synthetic.json").read_text(encoding="utf8")))
+_inventory = json.loads(Path(__file__).with_name("synthetic.json").read_text(encoding="utf8"))
+EXAMPLE = _inventory[0]
+ALLOWED = frozenset(_inventory)
 
 
 class Blocked(Exception):

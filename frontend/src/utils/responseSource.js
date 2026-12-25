@@ -8,6 +8,7 @@ const labels = {
 export function responseSource(message, t) {
   if (message.route === 'groq_hybrid') return `Groq · ${message.model} · local review`
   if (message.route === 'simulated') return 'Simulated interpretation · no Groq request'
+  if (message.reason === 'unsupported_evidence') return 'Local fallback · interpretation rejected · unsupported evidence'
   if (message.reason) return `Local processing · ${message.reason.replaceAll('_', ' ')}`
   if (message.route === 'local_review') return ['Local contextual reply', 'स्थानीय संदर्भ से उत्तर', 'Pichhli baat ke hisaab se local jawab'][t.sourceLanguage ?? 0]
   if (t.routes?.[message.route]) return t.routes[message.route]

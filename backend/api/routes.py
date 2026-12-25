@@ -1,6 +1,7 @@
 """HTTP route handlers for JanSathi AI."""
 
 import asyncio
+import os
 from contextvars import ContextVar
 from backend.intelligence import citizen, experiment
 from backend.knowledge.public_scholarships import available as public_catalog
@@ -88,10 +89,19 @@ def _owner(http: Request, response: Response) -> str:
     return sha256(token.encode()).hexdigest()
 
 
+def _pilot_owner(owner: str) -> bool:
+    return owner == os.getenv("JANSATHI_PILOT_OWNER_SHA256", "")
+
+
 @router.get("/api/v1/citizen-intelligence")
-def intelligence(response: Response):
+def intelligence(http: Request, response: Response):
     response.headers["Cache-Control"] = "no-store"
-    return experiment.status()
+    if experiment.configured() and not _pilot_owner(_owner(http, response)):
+        return {"enabled": False}
+    status = experiment.status()
+    if status["enabled"]:
+        status["example"] = experiment.EXAMPLE
+    return status
 
 
 @router.get("/api/v1/citizen-context")
@@ -250,10 +260,14 @@ def _safe_ai_error(language: str, kind: str) -> tuple[int, str]:
     },
 )
 async def chat(request: ChatRequest, http: Request, response: Response) -> ChatResponse:
-    consent = citizen.requested.set(request.synthetic_consent and not request.local_only and not request.selection)
+    owner = _owner(http, response)
+    opted_in = request.synthetic_consent and not request.local_only and not request.selection
+    if opted_in and experiment.configured() and not _pilot_owner(owner):
+        raise HTTPException(403, "Use the supervised pilot window.")
+    consent = citizen.requested.set(opted_in)
     token = _local_only.set(request.local_only or request.synthetic_consent)
     try:
-        turn = await workflow.run(_owner(http, response), request.message, request.language, request.session_id,
+        turn = await workflow.run(owner, request.message, request.language, request.session_id,
                                   revision=request.revision, selection=request.selection)
         if turn.saved_revision:
             response.headers["X-Session-Revision"] = str(turn.saved_revision)

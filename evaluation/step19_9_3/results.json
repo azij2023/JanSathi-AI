@@ -1,0 +1,286 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "baseline": "84afe31c10fc82f6827af988948c23a682ab7a01",
+  "retry_count": 0,
+  "added_cost_inr": 0,
+  "author": "developer",
+  "independent_reviewers": 0,
+  "cases": [
+    {
+      "attempt": 5,
+      "elapsed_ms": 873,
+      "input_tokens": 811,
+      "output_tokens": 320,
+      "reasoning_in_output": 83,
+      "status": 200,
+      "limits": {
+        "limit-requests": 100,
+        "limit-tokens": 8000,
+        "remaining-requests": 95,
+        "remaining-tokens": 7033
+      },
+      "model_intents": [
+        "education",
+        "discover",
+        "next"
+      ],
+      "value_exact": {
+        "beneficiary": true,
+        "education_level": true,
+        "previous_exam_level": true,
+        "marks_percentage": true,
+        "income_amount": true,
+        "income_owner": true,
+        "income_period": true,
+        "support": true,
+        "income_certificate": true
+      },
+      "span_exact": {
+        "beneficiary": true,
+        "education_level": true,
+        "previous_exam_level": true,
+        "marks_percentage": true,
+        "income_amount": true,
+        "income_owner": true,
+        "income_period": true,
+        "support": true,
+        "income_certificate": true
+      },
+      "line": 64,
+      "local": [
+        {
+          "ms": 219,
+          "route": "deterministic",
+          "reason": null,
+          "question": null,
+          "fields": {},
+          "action": null,
+          "summary_mentions_missing": false
+        }
+      ],
+      "hybrid": [
+        {
+          "ms": 1149,
+          "route": "local_fallback",
+          "reason": "unsupported_evidence",
+          "question": null,
+          "fields": {},
+          "action": null,
+          "summary_mentions_missing": false
+        }
+      ]
+    },
+    {
+      "attempt": 6,
+      "elapsed_ms": 747,
+      "input_tokens": 818,
+      "output_tokens": 360,
+      "reasoning_in_output": 119,
+      "status": 200,
+      "limits": {
+        "limit-requests": 100,
+        "limit-tokens": 8000,
+        "remaining-requests": 94,
+        "remaining-tokens": 7015
+      },
+      "model_intents": [
+        "discover"
+      ],
+      "value_exact": {
+        "beneficiary": true,
+        "education_level": true,
+        "previous_exam_level": true,
+        "marks_percentage": true,
+        "income_amount": true,
+        "income_owner": true,
+        "income_period": true,
+        "support": true,
+        "income_certificate": true
+      },
+      "span_exact": {
+        "beneficiary": true,
+        "education_level": true,
+        "previous_exam_level": true,
+        "marks_percentage": true,
+        "income_amount": true,
+        "income_owner": true,
+        "income_period": true,
+        "support": true,
+        "income_certificate": true
+      },
+      "review": {
+        "beneficiary": "son",
+        "education_level": "Class 11",
+        "previous_exam_level": "Class 10",
+        "marks_percentage": 78,
+        "income_amount": 180000,
+        "income_period": "annual",
+        "income_owner": "family",
+        "support": true,
+        "proof": "missing",
+        "discover": true
+      },
+      "local": [
+        {
+          "ms": 173,
+          "route": "deterministic",
+          "reason": null,
+          "question": null,
+          "fields": {},
+          "action": null,
+          "summary_mentions_missing": false
+        }
+      ],
+      "hybrid": [
+        {
+          "ms": 1077,
+          "route": "groq_hybrid",
+          "reason": null,
+          "question": "semantic_review",
+          "fields": {},
+          "action": null,
+          "summary_mentions_missing": false
+        },
+        {
+          "ms": 272,
+          "route": "local_review",
+          "reason": null,
+          "question": "public_domicile",
+          "fields": {
+            "support_requested": "Education expenses",
+            "previous_exam_level": "Class 10",
+            "education_level": "Class 11",
+            "marks_percentage": 78,
+            "income_amount": 180000,
+            "income_period": "annual",
+            "income_owner": "family",
+            "beneficiary": "son"
+          },
+          "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route.",
+          "summary_mentions_missing": false
+        },
+        {
+          "ms": 190,
+          "route": "contextual",
+          "reason": "synthetic_only",
+          "question": "public_year",
+          "fields": {
+            "support_requested": "Education expenses",
+            "previous_exam_level": "Class 10",
+            "education_level": "Class 11",
+            "marks_percentage": 78,
+            "income_amount": 180000,
+            "income_period": "annual",
+            "income_owner": "family",
+            "beneficiary": "son"
+          },
+          "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route.",
+          "summary_mentions_missing": false
+        },
+        {
+          "ms": 209,
+          "route": "contextual",
+          "reason": "synthetic_only",
+          "question": "public_board",
+          "fields": {
+            "support_requested": "Education expenses",
+            "previous_exam_level": "Class 10",
+            "education_level": "Class 11",
+            "marks_percentage": 78,
+            "income_amount": 180000,
+            "income_period": "annual",
+            "income_owner": "family",
+            "beneficiary": "son"
+          },
+          "action": "Ask the school or SVMCM helpdesk to confirm the cycle and application route.",
+          "summary_mentions_missing": false
+        },
+        {
+          "ms": 231,
+          "route": "contextual",
+          "reason": "synthetic_only",
+          "question": "public_route",
+          "fields": {
+            "support_requested": "Education expenses",
+            "previous_exam_level": "Class 10",
+            "education_level": "Class 11",
+            "marks_percentage": 78,
+            "income_amount": 180000,
+            "income_period": "annual",
+            "income_owner": "family",
+            "beneficiary": "son"
+          },
+          "action": "Family income certificate · missing. Ask the school scholarship office who issues the required proof and which format it accepts.",
+          "summary_mentions_missing": true
+        }
+      ]
+    },
+    {
+      "attempt": 7,
+      "elapsed_ms": 1019,
+      "input_tokens": 805,
+      "output_tokens": 516,
+      "reasoning_in_output": 280,
+      "status": 200,
+      "limits": {
+        "limit-requests": 100,
+        "limit-tokens": 8000,
+        "remaining-requests": 93,
+        "remaining-tokens": 6875
+      },
+      "model_intents": [
+        "discover"
+      ],
+      "value_exact": {
+        "beneficiary": true,
+        "education_level": true,
+        "previous_exam_level": true,
+        "marks_percentage": true,
+        "income_amount": true,
+        "income_owner": true,
+        "income_period": true,
+        "support": true,
+        "income_certificate": true
+      },
+      "span_exact": {
+        "beneficiary": true,
+        "education_level": true,
+        "previous_exam_level": true,
+        "marks_percentage": true,
+        "income_amount": true,
+        "income_owner": true,
+        "income_period": true,
+        "support": true,
+        "income_certificate": true
+      },
+      "line": 58,
+      "local": [
+        {
+          "ms": 146,
+          "route": "deterministic",
+          "reason": null,
+          "question": "education_level",
+          "fields": {
+            "income_amount": 210000.0,
+            "income_period": "annual",
+            "income_owner": "family",
+            "beneficiary": "daughter"
+          },
+          "action": null,
+          "summary_mentions_missing": false
+        }
+      ],
+      "hybrid": [
+        {
+          "ms": 1211,
+          "route": "local_fallback",
+          "reason": "unsupported_evidence",
+          "question": null,
+          "fields": {},
+          "action": null,
+          "summary_mentions_missing": false
+        }
+      ]
+    }
+  ]
+}

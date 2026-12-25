@@ -7,7 +7,8 @@ function newMessageId() {
 }
 
 export function ChatProvider({ children, demo = null }) {
-  const [hybridAvailable, setHybridAvailable] = useState(false)
+  const [pilot, setPilot] = useState(null)
+  const hybridAvailable = pilot?.enabled === true
   const [syntheticConsent, setSyntheticConsent] = useState(false)
   const [journey, setJourney] = useState(null)
   const [workspaceKey, setWorkspaceKey] = useState(0)
@@ -39,6 +40,17 @@ export function ChatProvider({ children, demo = null }) {
     setErrorCode(reason)
   }, [])
 
+  const checkPilot = useCallback(async () => {
+    try {
+      const { data } = await apiClient.get('/api/v1/citizen-intelligence')
+      setPilot(data)
+      if (!data.enabled) setSyntheticConsent(false)
+    } catch {
+      setPilot(null)
+      setSyntheticConsent(false)
+    }
+  }, [])
+
   useEffect(() => {
     if (demo) return
     let active = true
@@ -54,20 +66,21 @@ export function ChatProvider({ children, demo = null }) {
         // Report export and storage also verify scope on each request.
       }
     }
-    apiClient.get('/api/v1/citizen-intelligence').then(({ data }) => {
-      if (active) setHybridAvailable(data.enabled === true)
-    }).catch(() => { if (active) setHybridAvailable(false) })
+    const initialPilotCheck = setTimeout(checkPilot, 0)
+    window.addEventListener('focus', checkPilot)
     checkScope()
     window.addEventListener('focus', checkScope)
     window.addEventListener('pageshow', checkScope)
     const timer = setInterval(checkScope, 5000)
     return () => {
       active = false
+      clearTimeout(initialPilotCheck)
+      window.removeEventListener('focus', checkPilot)
       clearInterval(timer)
       window.removeEventListener('focus', checkScope)
       window.removeEventListener('pageshow', checkScope)
     }
-  }, [demo, clearActive])
+  }, [demo, clearActive, checkPilot])
 
   useEffect(() => {
     if (!saved) return
@@ -152,13 +165,14 @@ export function ChatProvider({ children, demo = null }) {
         clearActive(error.status === 404 ? 'expired' : 'stale')
       } else setErrorCode(error.kind || 'unknown')
     } finally {
+      if (!demo && syntheticConsent) await checkPilot()
       if (generation === generationRef.current) {
         processingRef.current = false
         setIsProcessing(false)
         controllerRef.current = null
       }
     }
-  }, [sessionId, saved, clearActive, demo, hybridAvailable, syntheticConsent])
+  }, [sessionId, saved, clearActive, demo, hybridAvailable, syntheticConsent, checkPilot])
 
   const sendMessage = useCallback((message, language, selection) => {
     if (processingRef.current) return false
@@ -247,7 +261,7 @@ export function ChatProvider({ children, demo = null }) {
 
   const clearError = useCallback(() => setErrorCode(null), [])
   const value = useMemo(() => ({
-    hybridAvailable, syntheticConsent, setSyntheticConsent,
+    pilot, hybridAvailable, syntheticConsent, setSyntheticConsent,
     messages, demo, journey,
     saved, progressBusy, changeProgress, workspaceKey,
     sessionId,
@@ -258,7 +272,7 @@ export function ChatProvider({ children, demo = null }) {
     retryMessage,
     restartConversation,
     clearError,
-  }), [hybridAvailable, syntheticConsent, messages, demo, journey, workspaceKey, saved, progressBusy, changeProgress, sessionId, isProcessing, errorCode, retryDraft, sendMessage, retryMessage, restartConversation, clearError])
+  }), [pilot, hybridAvailable, syntheticConsent, messages, demo, journey, workspaceKey, saved, progressBusy, changeProgress, sessionId, isProcessing, errorCode, retryDraft, sendMessage, retryMessage, restartConversation, clearError])
 
   return <ChatContext.Provider value={value}>{children}</ChatContext.Provider>
 }
